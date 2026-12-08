@@ -131,7 +131,39 @@
     { n: "rocket", k: "launch startup ship fast", s: '<path d="M12 3c3 2 5 6 5 10l-3 3h-4l-3-3c0-4 2-8 5-10z"/><circle cx="12" cy="10" r="1.6"/><path d="M9 16l-2 4 4-2M15 16l2 4-4-2"/>' },
     { n: "thumbs-up", k: "like approve good", s: '<path d="M7 11v8H4v-8z"/><path d="M7 11l4-7a2 2 0 0 1 3 2l-1 4h5a2 2 0 0 1 2 2.4l-1.2 5A2 2 0 0 1 16 19H7"/>' },
     { n: "thumbs-down", k: "dislike reject bad", s: '<path d="M17 13V5h3v8z"/><path d="M17 13l-4 7a2 2 0 0 1-3-2l1-4H6a2 2 0 0 1-2-2.4l1.2-5A2 2 0 0 1 8 5h9"/>' },
-    { n: "calendar-check", k: "date done scheduled confirm", s: '<path d="M4 6h16v14H4z"/><path d="M4 10h16M8 3v4M16 3v4"/><path d="M9 15l2 2 4-4"/>' }
+    { n: "calendar-check", k: "date done scheduled confirm", s: '<path d="M4 6h16v14H4z"/><path d="M4 10h16M8 3v4M16 3v4"/><path d="M9 15l2 2 4-4"/>' },
+    // more editing
+    { n: "remove", k: "minus subtract take away", s: '<path d="M5 12h14"/>' },
+    { n: "cut", k: "scissors clip trim", s: '<circle cx="6.5" cy="7" r="2.3"/><circle cx="6.5" cy="17" r="2.3"/><path d="M8.5 8.4L19 18M8.5 15.6L19 6"/>' },
+    { n: "paste", k: "clipboard insert", s: '<path d="M6 7h12v13H6z"/><path d="M9.5 5h5v3h-5z"/>' },
+    { n: "select", k: "checkbox selection choose tick", s: '<path d="M4 4h16v16H4z"/><path d="M8 12l3 3 5-6"/>' },
+    { n: "crop", k: "trim photo frame", s: '<path d="M7 3v14h14"/><path d="M3 7h14v14"/>' },
+    // media transport
+    { n: "rewind", k: "back media previous skip", f: true, s: '<path d="M11 6L4 12l7 6z"/><path d="M20 6l-7 6 7 6z"/>' },
+    { n: "fast-forward", k: "forward media next skip", f: true, s: '<path d="M4 6l7 6-7 6z"/><path d="M13 6l7 6-7 6z"/>' },
+    { n: "shuffle", k: "random mix media", s: '<path d="M4 7h4l8 10h4"/><path d="M4 17h4l8-10h4"/><path d="M17 4l3 3-3 3M17 14l3 3-3 3"/>' },
+    { n: "repeat", k: "loop media again", s: '<path d="M7 7h10a3 3 0 0 1 3 3v1"/><path d="M17 17H7a3 3 0 0 1-3-3v-1"/><path d="M7 4L4 7l3 3M17 20l3-3-3-3"/>' },
+    { n: "mute", k: "volume off silent sound", s: '<path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 10l4 4M20 10l-4 4"/>' },
+    // communication
+    { n: "reply-all", k: "respond mail everyone", s: '<path d="M8 8L3 12l5 4"/><path d="M12 8l-4 4 4 4"/><path d="M12 12h5a4 4 0 0 1 4 4v1"/>' },
+    { n: "rss", k: "feed subscribe news", s: '<circle cx="6" cy="18" r="1.4"/><path d="M5 11a8 8 0 0 1 8 8"/><path d="M5 5a14 14 0 0 1 14 14"/>' },
+    { n: "emoji", k: "smiley face emoticon happy", s: '<circle cx="12" cy="12" r="8"/><path d="M9 10v.1M15 10v.1"/><path d="M8.5 14a4 4 0 0 0 7 0"/>' },
+    // connectivity + status
+    { n: "bluetooth", k: "wireless connect device", s: '<path d="M7 16.5L17 7.5 12 3v18l5-4.5L7 7.5"/>' },
+    { n: "airplane", k: "flight mode travel plane", f: true, s: '<path d="M12 3c.8 0 1.2.9 1.2 2v4.5l7 4v1.8l-7-2v3.7l1.8 1.3v1.4L12 19l-3-1.8v-1.4l1.8-1.3V13.3l-7 2v-1.8l7-4V5c0-1.1.4-2 1.2-2z"/>' },
+    { n: "signal", k: "cellular bars reception network", f: true, s: '<path d="M4 17h2v3H4zM9.5 13h2v7h-2zM15 9h2v11h-2zM20 5h2v15h-2z"/>' },
+    { n: "sync", k: "refresh update two arrows", s: '<path d="M4 9a8 8 0 0 1 13-3l2 2"/><path d="M20 15a8 8 0 0 1-13 3l-2-2"/><path d="M19 4v4h-4M5 20v-4h4"/>' },
+    // files
+    { n: "folder-open", k: "directory open files", s: '<path d="M4 7h6l2 2h8v2H4z"/><path d="M3 11h18l-2.5 9H5.5z"/>' },
+    { n: "new-folder", k: "directory add create", s: '<path d="M4 7h6l2 2h8v9H4z"/><path d="M14 13.5h4M16 11.5v4"/>' },
+    { n: "unlock", k: "open unlocked security", s: '<path d="M6 11h12v9H6z"/><path d="M9 11V8a3 3 0 0 1 5.8-1"/>' },
+    // time
+    { n: "alarm", k: "clock wake reminder", s: '<circle cx="12" cy="13" r="7"/><path d="M12 10v3l2.5 1.5"/><path d="M4.5 6L8 3M19.5 6L16 3"/>' },
+    { n: "timer", k: "stopwatch countdown clock", s: '<circle cx="12" cy="13" r="7"/><path d="M12 13V9"/><path d="M10 3h4M18.5 6.5L20 5"/>' },
+    // maps
+    { n: "directions", k: "navigate route turn maps", s: '<path d="M3 12l9-9 9 9-9 9z"/><path d="M10 15v-3a2 2 0 0 1 2-2h3"/><path d="M13 7l3 3-3 3"/>' },
+    { n: "compass", k: "navigate direction explore", s: '<circle cx="12" cy="12" r="8"/><path d="M15 9l-2 5-4 1 2-5z"/>' },
+    { n: "locate", k: "gps location crosshair position", s: '<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>' }
   ];
 
   function svgInline(ic) {

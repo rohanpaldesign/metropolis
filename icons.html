@@ -5,10 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Icon library, Metropolis</title>
 <meta name="description" content="Search and download the open Metropolis icon set, Metro-style SVG glyphs.">
-<link rel="stylesheet" href="css/metropolis.css?v=14">
+<link rel="stylesheet" href="css/metropolis.css?v=15">
 <style>
+  .page-wide { max-width: none; }
   .lib-tools { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: 22px; }
-  .lib-search { flex: 1; min-width: 220px; background: var(--chrome); border: 1px solid var(--line); color: var(--fg); font-family: inherit; font-size: var(--t-sub); padding: 12px 16px; }
+  .lib-search { flex: 1; min-width: 220px; max-width: 520px; background: var(--chrome); border: 1px solid var(--line); color: var(--fg); font-family: inherit; font-size: var(--t-sub); padding: 12px 16px; }
   .lib-search::placeholder { color: var(--faint); }
   .lib-count { color: var(--subtle); font-size: var(--t-body); white-space: nowrap; }
   .lib-cell { cursor: pointer; border: 0; width: 100%; font-family: inherit; }
@@ -36,7 +37,7 @@
     <button class="theme-toggle" aria-label="Switch theme" title="Switch theme"></button>
   </header>
 
-  <main class="page">
+  <main class="page page-wide">
     <p class="crumb"><a href="foundations.html">foundations</a> / <a href="iconography.html">iconography</a> / library</p>
     <h1 class="page-title" style="margin-top:10px">icon library</h1>
     <p class="lead">Search the open Metropolis icon set and download any glyph as an SVG. Every icon is monochrome and driven by <code>currentColor</code>, so it takes your accent or ink. See <a href="iconography.html" style="color:var(--accent)">iconography</a> for usage guidelines.</p>
@@ -67,7 +68,7 @@
     <div class="note">Original glyphs, redrawn in the Metro style. Inspired by Microsoft's Metro and the Segoe symbol fonts; not affiliated with or endorsed by Microsoft, and the Segoe fonts are not redistributed here.</div>
   </footer>
 
-  <script src="js/icons.js?v=2"></script>
+  <script src="js/icons.js?v=3"></script>
   <script>
     (function () {
       var list = window.MetroIcons.list;
@@ -126,6 +127,6 @@
       };
     })();
   </script>
-  <script src="js/metropolis.js?v=14"></script>
+  <script src="js/metropolis.js?v=15"></script>
 </body>
 </html>
