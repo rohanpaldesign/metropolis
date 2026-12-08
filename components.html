@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Components, Metropolis</title>
-<link rel="icon" href="assets/favicon.png">
-<link rel="stylesheet" href="css/metropolis.css?v=14">
+<meta name="description" content="The Metropolis component set: live tiles, buttons, toggles, navigation and more, each built on the foundations.">
+<link rel="stylesheet" href="css/metropolis.css?v=16">
 </head>
 <body>
   <header class="topbar">
@@ -23,68 +23,54 @@
   <main class="page">
     <p class="overline">metropolis</p>
     <h1 class="page-title" data-enter>components</h1>
-    <p class="prose muted" style="max-width:60ch">Live, interactive components, press to tilt, click to flip or toggle. All built from the tokens in foundations.</p>
+    <p class="lead" data-enter>The parts you build with. Each one puts the foundations to work: type carries the surface, motion gives it life, and a single accent does the pointing. Every component has its own page with live demos, the specs, the rules, and how it traces back to Metro.</p>
 
-    <div class="section" data-enter>
-      <h2 class="section-head">live tile</h2>
-      <p class="prose muted">A flat accent tile: launcher plus glanceable surface, with a flip face and a badge. Click to flip.</p>
-      <div class="spec-row">
-        <div class="c-tile flip" data-tilt>
-          <div class="face front"><span class="glyph">&#9925;</span><span class="label">weather</span></div>
-          <div class="face back"><span style="font-size:40px;font-weight:200">14&deg;</span></div>
-        </div>
-        <div class="c-tile" data-tilt style="--accent:#e51400"><span class="glyph">&#9993;</span><span class="label">mail</span><span class="badge">8</span></div>
-        <div class="c-tile wide flip" data-tilt style="--accent:#8c00ff">
-          <div class="face front"><span class="glyph">&#9834;</span><span class="label">music</span></div>
-          <div class="face back"><span class="label" style="position:static">Kraftwerk, Metropolis</span></div>
-        </div>
+    <div class="hub">
+      <a class="hub-card" href="tiles.html" data-enter>
+        <h3>Live tiles</h3>
+        <p>The face of an app: a launch point that is also alive with content. Sizes, anatomy, flip and peek.</p>
+      </a>
+      <a class="hub-card" href="buttons.html" data-enter>
+        <h3>Buttons &amp; toggles</h3>
+        <p>Outline and accent buttons, the press tilt, and the on/off toggle switch.</p>
+      </a>
+      <div class="hub-card soon" data-enter>
+        <h3>Pivot &amp; panorama</h3>
+        <p>The two Metro navigation models: tabbed pivots and the wide panoramic canvas.</p>
+        <span class="tag">coming soon</span>
       </div>
-    </div>
-
-    <div class="section" data-enter>
-      <h2 class="section-head">pivot</h2>
-      <p class="prose muted">Tabbed horizontal peer views. Click a header.</p>
-      <div class="c-pivot" style="margin-top:14px">
-        <button aria-current="true">inbox</button><button aria-current="false">unread</button><button aria-current="false">flagged</button>
+      <div class="hub-card soon" data-enter>
+        <h3>App bar</h3>
+        <p>The bottom bar of circular icon buttons, with an overflow menu.</p>
+        <span class="tag">coming soon</span>
       </div>
-    </div>
-
-    <div class="section" data-enter>
-      <h2 class="section-head">list</h2>
-      <ul class="c-list">
-        <li data-tilt><span class="ava">AS</span><span><span class="pri">Albert Shum</span><span class="sec">design lead</span></span></li>
-        <li data-tilt><span class="ava" style="--accent:#60a917">JF</span><span><span class="pri">Jeff Fong</span><span class="sec">wp design</span></span></li>
-        <li data-tilt><span class="ava" style="--accent:#fa6800">MS</span><span><span class="pri">Michael Smuga</span><span class="sec">studio director</span></span></li>
-      </ul>
-    </div>
-
-    <div class="section" data-enter>
-      <h2 class="section-head">app bar</h2>
-      <p class="prose muted">Circular icon buttons for the page's actions.</p>
-      <div class="c-appbar" style="margin-top:14px">
-        <button data-tilt>&#8592;</button><button data-tilt>&#8635;</button><button data-tilt>+</button><button class="more" data-tilt>&middot;&middot;&middot;</button>
+      <div class="hub-card soon" data-enter>
+        <h3>Lists</h3>
+        <p>Long, grouped, scannable lists with glyph or image leads.</p>
+        <span class="tag">coming soon</span>
       </div>
-    </div>
-
-    <div class="section" data-enter>
-      <h2 class="section-head">toggle &amp; button</h2>
-      <div class="spec-row" style="align-items:center">
-        <div class="c-toggle on"><span class="track"><span class="thumb"></span></span><span class="state">on</span></div>
-        <button class="c-btn" data-tilt>button</button>
-        <button class="c-btn accent" data-tilt>accent</button>
+      <div class="hub-card soon" data-enter>
+        <h3>Text input</h3>
+        <p>Flat, square fields that let the content and the accent do the work.</p>
+        <span class="tag">coming soon</span>
       </div>
-    </div>
-
-    <div class="section" data-enter>
-      <h2 class="section-head">panorama &amp; more</h2>
-      <p class="prose">See the panorama, turnstile navigation and tilt in motion on the <a href="demo/" style="color:var(--accent)">interaction demo</a>, a full phone shell built with these same components.</p>
+      <div class="hub-card soon" data-enter>
+        <h3>Progress</h3>
+        <p>The indeterminate dot run and the determinate bar.</p>
+        <span class="tag">coming soon</span>
+      </div>
+      <div class="hub-card soon" data-enter>
+        <h3>Dialogs &amp; toasts</h3>
+        <p>Full-width message dialogs and the quiet notification toast.</p>
+        <span class="tag">coming soon</span>
+      </div>
     </div>
   </main>
 
   <footer class="footer">
-    <div>Designed &amp; built by <a href="https://github.com/rohanpaldesign">Rohan Pal</a> &middot; open-source, MIT.</div>
+    <div>Designed and built by <a href="https://github.com/rohanpaldesign">Rohan Pal</a> &middot; open-source, MIT.</div>
     <div class="note">Inspired by Microsoft's Metro. Not affiliated with or endorsed by Microsoft.</div>
   </footer>
-  <script src="js/metropolis.js?v=14"></script>
+  <script src="js/metropolis.js?v=16"></script>
 </body>
 </html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live tiles, Metropolis</title>
+<meta name="description" content="Live tiles in Metropolis: the face of an app, both a launch point and a glanceable, living surface. Sizes, anatomy, flip and peek.">
+<link rel="stylesheet" href="css/metropolis.css?v=16">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html"><span class="brand-word">metropolis</span></a>
+    <nav class="pivot-nav">
+      <a href="index.html">overview</a>
+      <a href="principles.html">principles</a>
+      <a href="foundations.html">foundations</a>
+      <a href="components.html" aria-current="page">components</a>
+      <a href="demo/">demo</a>
+    </nav>
+    <button class="theme-toggle" aria-label="Switch theme" title="Switch theme"></button>
+  </header>
+
+  <main class="page">
+    <p class="crumb"><a href="components.html">components</a> / live tiles</p>
+    <h1 class="page-title" data-enter style="margin-top:10px">live tiles</h1>
+    <p class="lead" data-enter>A tile is the face of an app. It is the thing you tap to open it, and, while it sits there, a small living surface that shows what is happening inside. The tile is the content, not a picture of a button that leads to content. This is the idea Metro is best remembered for.</p>
+
+    <section class="section" data-enter>
+      <h2 class="section-head">Sizes</h2>
+      <p class="prose muted">Three footprints, each earning its room. <b>Small</b> is a bare launch point, an icon and nothing more. <b>Medium</b> adds a name and a single live figure. <b>Wide</b> has space for a real glance: a headline, a count, a line of status. Pick the smallest size that still says something.</p>
+      <div class="tile-row">
+        <div class="tile-demo">
+          <div class="c-tile small" data-tilt style="--accent:#1ba1e2"><span class="glyph" data-icon="mail"></span></div>
+          <span class="tile-cap">small</span>
+        </div>
+        <div class="tile-demo">
+          <div class="c-tile" data-tilt style="--accent:#e51400"><span class="glyph" data-icon="mail"></span><span class="label">mail</span><span class="badge">8</span></div>
+          <span class="tile-cap">medium</span>
+        </div>
+        <div class="tile-demo">
+          <div class="c-tile wide" data-tilt style="--accent:#8c00ff">
+            <span class="glyph" data-icon="calendar"></span><span class="label">calendar</span>
+            <span class="tile-live">10:00 &middot; Design review<br>13:30 &middot; 1:1 with Sam</span>
+          </div>
+          <span class="tile-cap">wide</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" data-enter>
+      <h2 class="section-head">Anatomy</h2>
+      <p class="prose muted">A tile holds at most a few things, and lets each one breathe. Everything sits on a flat field of one accent (or a full-bleed image). There is no border and no rounded corner; the edge of the color is the edge of the tile.</p>
+      <div class="tile-row">
+        <div class="c-tile" data-tilt style="--accent:#00aba9"><span class="glyph" data-icon="message"></span><span class="label">messages</span><span class="badge">3</span></div>
+        <ul class="anatomy">
+          <li><b>Field</b> — a solid accent or a full-bleed image, square to the edge.</li>
+          <li><b>Glyph</b> — the app's mark, upper-left, monochrome.</li>
+          <li><b>Name</b> — lower-left, light weight, lowercase.</li>
+          <li><b>Count</b> — a single badge, upper-right, for one number that matters.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" data-enter>
+      <h2 class="section-head">Living surfaces</h2>
+      <p class="prose muted">What makes a tile <i>live</i> is that it updates and shows that content in place. Two patterns do most of the work. <b>Flip</b> turns the tile over to a second face. <b>Peek</b> slides a line of fresh content up from the bottom and back. Tap either tile to see it.</p>
+      <div class="tile-row">
+        <div class="tile-demo">
+          <div class="c-tile flip" data-tilt style="--accent:#1ba1e2">
+            <div class="face front"><span class="glyph" data-icon="people"></span><span class="label">people</span></div>
+            <div class="face back"><span class="tile-live big">Sam posted<br>a new photo</span></div>
+          </div>
+          <span class="tile-cap">flip &middot; tap</span>
+        </div>
+        <div class="tile-demo">
+          <div class="c-tile peek" data-tilt style="--accent:#60a917">
+            <div class="peek-stack">
+              <div class="peek-panel"><span class="glyph" data-icon="cloud"></span><span class="label">weather</span></div>
+              <div class="peek-panel"><span class="tile-live big">72&deg; sunny<br>clear all day</span></div>
+            </div>
+          </div>
+          <span class="tile-cap">peek &middot; tap</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" data-enter>
+      <h2 class="section-head">Motion</h2>
+      <p class="prose muted">Tiles are never static chrome. When a screen of them opens they arrive in a quick staggered cascade rather than all at once, and pressing a tile tilts it in three dimensions toward the point of contact, then lets it settle back. The press tilt is live on every tile above. For the full motion vocabulary, see <a href="motion.html">motion</a>.</p>
+    </section>
+
+    <section class="section" data-enter>
+      <h2 class="section-head">Specs</h2>
+      <div class="code">/* footprints (medium is the baseline unit) */
+small:   1x1   ~70px
+medium:  2x2    150px      /* the base tile */
+wide:    4x2    312px      /* ~2.06 : 1 */
+gap between tiles: 12px
+
+name:    lower-left, caption weight 300, lowercase
+glyph:   upper-left, ~28px, monochrome
+badge:   upper-right, one number only
+radius:  0            /* square, always */
+flip:    ~600ms, rotateX           peek: ~450ms, translateY</div>
+    </section>
+
+    <section class="section" data-enter>
+      <h2 class="section-head">Using it</h2>
+      <div class="dd">
+        <div class="do">
+          <h4>Do</h4>
+          <ul>
+            <li>Show one live, glanceable thing per tile.</li>
+            <li>Let a solid accent or a full-bleed image fill the square.</li>
+            <li>Keep one clear focal element and a lot of air.</li>
+            <li>Match the size to how much there is to say.</li>
+          </ul>
+        </div>
+        <div class="dont">
+          <h4>Don't</h4>
+          <ul>
+            <li>Crowd a tile with several numbers or lines.</li>
+            <li>Add borders, shadows or rounded corners.</li>
+            <li>Shrink content until the text is unreadable.</li>
+            <li>Animate constantly; update when there is news.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="sources">
+      <h2>Sources</h2>
+      <ul>
+        <li><a href="https://tableless.github.io/exemplos/pdf/guidelines-interface-mobiles/UI%20Design%20and%20Interaction%20Guide%20for%20Windows%20Phone%207%20v2.0.pdf">UI Design and Interaction Guide for Windows Phone 7 v2.0</a> <span>Microsoft, 2010</span></li>
+        <li><a href="https://blogs.windows.com/windowsdeveloper/2011/02/17/from-transportation-to-pixels/">From Transportation to Pixels</a> <span>Windows Phone Design Team, 2011</span></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div>Designed and built by <a href="https://github.com/rohanpaldesign">Rohan Pal</a> &middot; open-source, MIT.</div>
+    <div class="note">Inspired by Microsoft's Metro. Not affiliated with or endorsed by Microsoft.</div>
+  </footer>
+  <script src="js/icons.js?v=4"></script>
+  <script src="js/metropolis.js?v=16"></script>
+</body>
+</html>
