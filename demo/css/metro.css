@@ -260,6 +260,7 @@ html[data-theme="light"] .pano-bg { background:
   transform-origin: top left;
   border-radius: 0;
   background: var(--bg);
+  box-shadow: 0 0 0 6px var(--bg);   /* overscan onto the black bezel so no gray edge shows */
 }
 /* capacitive keys: invisible hit areas over the shell's printed buttons (chin ~83-96%) */
 .device.m-mobile .wp7-keys {
