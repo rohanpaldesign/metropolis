@@ -119,8 +119,11 @@
   });
 
   function setAppbar(id) {
+    const hidden = id === "start";
     const ab = document.querySelector(".appbar");
-    if (ab) ab.classList.toggle("is-hidden", id === "start");
+    if (ab) ab.classList.toggle("is-hidden", hidden);
+    const ph = document.getElementById("phone");
+    if (ph) ph.classList.toggle("no-appbar", hidden);
   }
   setAppbar(($(".page.is-active") || {}).id);
 

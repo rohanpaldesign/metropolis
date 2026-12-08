@@ -212,6 +212,7 @@ html[data-theme="light"] .pano-bg { background:
 }
 .appbar-more { margin-left: auto; background: 0; border: 0; color: var(--fg); font-size: 22px; cursor: pointer; letter-spacing: 2px; }
 .appbar.is-hidden { display: none; }  /* no app bar on the Start screen */
+.phone.no-appbar .page { bottom: 0; }  /* reclaim the app bar space when it is hidden */
 
 /* ---------- controls panel ---------- */
 .controls { width: 280px; color: #eee; font-size: 14px; }
