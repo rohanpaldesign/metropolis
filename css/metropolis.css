@@ -296,3 +296,8 @@ a { text-decoration: none; }
 .anatomy { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; align-content: start; max-width: 42ch; }
 .anatomy li { font-size: var(--t-body); color: var(--subtle); line-height: 1.5; }
 .anatomy b { color: var(--fg); font-weight: 400; }
+
+/* buttons: pointer + keyboard states (web) */
+.c-btn:hover { background: color-mix(in srgb, var(--accent) 14%, transparent); }
+.c-btn.accent:hover { background: color-mix(in srgb, #000 10%, var(--accent)); }
+.c-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }

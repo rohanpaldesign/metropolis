@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Live tiles, Metropolis</title>
 <meta name="description" content="Live tiles in Metropolis: the face of an app, both a launch point and a glanceable, living surface. Sizes, anatomy, flip and peek.">
-<link rel="stylesheet" href="css/metropolis.css?v=16">
+<link rel="stylesheet" href="css/metropolis.css?v=17">
 </head>
 <body>
   <header class="topbar">
@@ -76,7 +76,7 @@
           <div class="c-tile peek" data-tilt style="--accent:#60a917">
             <div class="peek-stack">
               <div class="peek-panel"><span class="glyph" data-icon="cloud"></span><span class="label">weather</span></div>
-              <div class="peek-panel"><span class="tile-live big">72&deg; sunny<br>clear all day</span></div>
+              <div class="peek-panel"><span class="glyph" data-icon="sun"></span><span class="tile-live">72&deg; sunny<br>clear all day</span></div>
             </div>
           </div>
           <span class="tile-cap">peek &middot; tap</span>
@@ -102,6 +102,28 @@ glyph:   upper-left, ~28px, monochrome
 badge:   upper-right, one number only
 radius:  0            /* square, always */
 flip:    ~600ms, rotateX           peek: ~450ms, translateY</div>
+    </section>
+
+    <section class="section" data-enter>
+      <h2 class="section-head">On mobile</h2>
+      <p class="prose muted">On a phone the tile is the home screen. This is where Metro began: a vertical, thumb-scrolled grid that is both the launcher and the first thing you read in the morning. Space is tight and glanced at often, so flip and peek earn their keep.</p>
+      <ul class="anatomy">
+        <li><b>Launcher</b> — tap to open; press and hold to rearrange, resize or unpin.</li>
+        <li><b>Glance</b> — a count and one live line answer "anything new?" without opening the app.</li>
+        <li><b>Pin what matters</b> — a person, a playlist or a page, not only apps.</li>
+        <li><b>Reach</b> — keep the important tiles within a thumb; two small columns fit most phones.</li>
+      </ul>
+    </section>
+
+    <section class="section" data-enter>
+      <h2 class="section-head">On the web</h2>
+      <p class="prose muted">On a larger screen the same tile becomes a dashboard or a hub. There is room for many tiles at once, grouped into labelled sections, and a pointer changes the interaction: hover can surface options, but nothing essential should hide behind it.</p>
+      <ul class="anatomy">
+        <li><b>Dashboard</b> — wide and large tiles carry real data: a chart, a list, a status line.</li>
+        <li><b>Groups</b> — cluster tiles under section headers rather than one long run.</li>
+        <li><b>Pointer</b> — click to open, right-click for options; show the count without a hover.</li>
+        <li><b>Keyboard</b> — tiles are focusable and open with Enter.</li>
+      </ul>
     </section>
 
     <section class="section" data-enter>
@@ -142,6 +164,6 @@ flip:    ~600ms, rotateX           peek: ~450ms, translateY</div>
     <div class="note">Inspired by Microsoft's Metro. Not affiliated with or endorsed by Microsoft.</div>
   </footer>
   <script src="js/icons.js?v=4"></script>
-  <script src="js/metropolis.js?v=16"></script>
+  <script src="js/metropolis.js?v=17"></script>
 </body>
 </html>
