@@ -237,37 +237,44 @@ html[data-theme="light"] .pano-bg { background:
 .mode-tab { background: 0; border: 0; font-family: inherit; cursor: pointer; font-size: 20px; font-weight: 300; letter-spacing: .3px; color: var(--subtle); padding: 0 0 4px; transition: color var(--dur-fast,.12s) var(--ease-out); }
 .mode-tab.is-active, .mode-tab:hover { color: var(--fg); }
 
+/* device picker: which mobile shell */
+.device-select { display: flex; gap: 20px; margin-top: -6px; }
+.dev-tab { background: 0; border: 0; font-family: inherit; cursor: pointer; font-size: 14px; font-weight: 300; letter-spacing: .3px; color: var(--subtle); padding: 0; transition: color var(--dur-fast,.12s) var(--ease-out); }
+.dev-tab.is-active { color: var(--accent); }
+.dev-tab:hover { color: var(--fg); }
+
 .device { position: relative; }
 
 /* ---- shared chrome, hidden by default ---- */
 .web-bar, .wp7-top, .wp7-keys { display: none; }
 
-/* ---- Windows Phone 7: exact shell PNG with the live screen behind the cutout ---- */
+/* ---- mobile shells: exact PNG with the live screen over the cutout ---- */
 .device.m-mobile {
   width: 360px;
   max-width: 92vw;
-  aspect-ratio: 666 / 1200;
-  background: url("../img/wp7-shell.png") center / 100% 100% no-repeat;
   filter: drop-shadow(0 34px 60px rgba(0,0,0,.5));
 }
+.device.m-mobile.d-htc   { aspect-ratio: 666 / 1200;  background: url("../img/wp7-shell.png")  center / 100% 100% no-repeat; }
+.device.m-mobile.d-lumia { aspect-ratio: 1526 / 2794; background: url("../img/lumia-1020.png") center / 100% 100% no-repeat; }
 .device.m-mobile .web-bar, .device.m-mobile .wp7-top { display: none; }
+
 .device.m-mobile .phone {
   position: absolute;
-  left: 14.114%;
-  top: 10.5%;
   width: 360px;
-  height: 604px;                     /* true WP7 screen: 0.596 aspect, ends at 77.4% */
-  transform: scale(0.71922);         /* JS refines this to the actual device width */
   transform-origin: top left;
   border-radius: 0;
   background: var(--bg);
   box-shadow: 0 0 0 6px var(--bg);   /* overscan onto the black bezel so no gray edge shows */
 }
-/* capacitive keys: invisible hit areas over the shell's printed buttons (chin ~83-96%) */
-.device.m-mobile .wp7-keys {
-  display: flex; align-items: center; justify-content: space-around;
-  position: absolute; left: 8%; right: 8%; top: 83%; height: 13%; margin: 0;
-}
+/* HTC WP7 cutout (screen 14.1%-86% / 10.5%-77.4%, aspect 0.596) */
+.device.m-mobile.d-htc   .phone { left: 14.114%; top: 10.5%; height: 604px; transform: scale(0.71922); }
+/* Lumia 1020 cutout (screen 9.0%-90.1% / 8.5%-84.9%, aspect 0.580) */
+.device.m-mobile.d-lumia .phone { left: 9.04%;   top: 8.52%; height: 621px; transform: scale(0.81060); }
+
+/* capacitive keys: invisible hit areas over the shell's printed buttons */
+.device.m-mobile .wp7-keys { display: flex; align-items: center; justify-content: space-around; position: absolute; margin: 0; }
+.device.m-mobile.d-htc   .wp7-keys { left: 8%;  right: 8%;  top: 83%;   height: 13%; }
+.device.m-mobile.d-lumia .wp7-keys { left: 10%; right: 10%; top: 85.5%; height: 9%; }
 .device.m-mobile .wp7-key { width: 32%; height: 100%; background: transparent; border: 0; cursor: pointer; padding: 0; }
 .device.m-mobile .wp7-key svg { display: none; }
 

@@ -131,18 +131,28 @@
      DEVICE FRAME: mobile (WP7) / web selector + hardware keys
      ============================================================ */
   const device = document.getElementById("device");
+  const deviceSelect = document.getElementById("deviceSelect");
+  const DEV_WF = { htc: 0.71922, lumia: 0.81060 };   // screen-width fraction per shell
   function fitWp7() {
     const phone = document.getElementById("phone");
     if (!phone || !device) return;
-    phone.style.transform = device.classList.contains("m-mobile")
-      ? "scale(" + (device.clientWidth * 0.71922 / 360) + ")"
-      : "";
+    if (!device.classList.contains("m-mobile")) { phone.style.transform = ""; return; }
+    const dev = device.classList.contains("d-lumia") ? "lumia" : "htc";
+    phone.style.transform = "scale(" + (device.clientWidth * DEV_WF[dev] / 360) + ")";
   }
   $$(".mode-tab").forEach(tab => tab.addEventListener("click", () => {
     $$(".mode-tab").forEach(t => { const on = t === tab; t.classList.toggle("is-active", on); t.setAttribute("aria-selected", String(on)); });
     const mobile = tab.dataset.mode === "mobile";
     device.classList.toggle("m-mobile", mobile);
     device.classList.toggle("m-web", !mobile);
+    if (deviceSelect) deviceSelect.style.display = mobile ? "flex" : "none";
+    fitWp7();
+  }));
+  $$(".dev-tab").forEach(tab => tab.addEventListener("click", () => {
+    $$(".dev-tab").forEach(t => { const on = t === tab; t.classList.toggle("is-active", on); t.setAttribute("aria-selected", String(on)); });
+    const lumia = tab.dataset.dev === "lumia";
+    device.classList.toggle("d-lumia", lumia);
+    device.classList.toggle("d-htc", !lumia);
     fitWp7();
   }));
   fitWp7();
