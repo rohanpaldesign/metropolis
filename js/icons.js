@@ -150,7 +150,7 @@
     { n: "emoji", k: "smiley face emoticon happy", s: '<circle cx="12" cy="12" r="8"/><path d="M9 10v.1M15 10v.1"/><path d="M8.5 14a4 4 0 0 0 7 0"/>' },
     // connectivity + status
     { n: "bluetooth", k: "wireless connect device", s: '<path d="M7 16.5L17 7.5 12 3v18l5-4.5L7 7.5"/>' },
-    { n: "airplane", k: "flight mode travel plane", f: true, s: '<path d="M12 3c.8 0 1.2.9 1.2 2v4.5l7 4v1.8l-7-2v3.7l1.8 1.3v1.4L12 19l-3-1.8v-1.4l1.8-1.3V13.3l-7 2v-1.8l7-4V5c0-1.1.4-2 1.2-2z"/>' },
+    { n: "airplane", k: "flight mode travel plane", f: true, s: '<path d="M12 2.4C12.7 2.4 13 3.8 13 5.5L13 9.5 21.5 14 21.5 15.4 13 12.8 13 17.2 16 19.6 16 20.8 12.6 19.8 12 20.2 11.4 19.8 8 20.8 8 19.6 11 17.2 11 12.8 2.5 15.4 2.5 14 11 9.5 11 5.5C11 3.8 11.3 2.4 12 2.4Z"/>' },
     { n: "signal", k: "cellular bars reception network", f: true, s: '<path d="M4 17h2v3H4zM9.5 13h2v7h-2zM15 9h2v11h-2zM20 5h2v15h-2z"/>' },
     { n: "sync", k: "refresh update two arrows", s: '<path d="M4 9a8 8 0 0 1 13-3l2 2"/><path d="M20 15a8 8 0 0 1-13 3l-2-2"/><path d="M19 4v4h-4M5 20v-4h4"/>' },
     // files
@@ -176,7 +176,30 @@
       '" stroke="' + stroke + '" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">' + ic.s + '</svg>';
   }
 
-  window.MetroIcons = { list: ICONS, svgInline: svgInline, svgFile: svgFile };
+  /* App-bar circle variant: the glyph centred inside a thin ring, as Metro's
+     Windows Phone app-bar buttons drew it. The glyph is scaled to ~half the
+     ring, with its stroke-width pre-divided by the scale so it still renders
+     at the normal weight after scaling. */
+  function circleInner(ic) {
+    const scale = 0.5;
+    const glyph = ic.f
+      ? 'fill="currentColor" stroke="none"'
+      : 'fill="none" stroke="currentColor" stroke-width="' + (1.6 / scale).toFixed(2) + '" stroke-linejoin="round" stroke-linecap="round"';
+    return '<circle cx="12" cy="12" r="11" fill="none" stroke="currentColor" stroke-width="1.1"/>' +
+      '<g transform="translate(12 12) scale(' + scale + ') translate(-12 -12)" ' + glyph + '>' + ic.s + '</g>';
+  }
+  function svgInlineCircle(ic) {
+    return '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none">' + circleInner(ic) + '</svg>';
+  }
+  function svgFileCircle(ic) {
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none">' + circleInner(ic) + '</svg>';
+  }
+
+  window.MetroIcons = {
+    list: ICONS,
+    svgInline: svgInline, svgFile: svgFile,
+    svgInlineCircle: svgInlineCircle, svgFileCircle: svgFileCircle
+  };
 
   // fill any <span data-icon="name"> slots on the page
   document.addEventListener("DOMContentLoaded", function () {
