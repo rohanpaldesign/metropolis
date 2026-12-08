@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dialogs &amp; toasts, Metropolis</title>
 <meta name="description" content="Metro dialogs and toasts: a full-width message dialog and a brief notification toast.">
-<link rel="stylesheet" href="css/metropolis.css?v=20">
+<link rel="stylesheet" href="css/metropolis.css?v=21">
 </head>
 <body>
   <header class="topbar">
@@ -43,7 +43,6 @@
       <h2 class="section-head">Toast</h2>
       <p class="prose muted">For a brief, non-blocking notice: something saved, sent or arrived. It slides in from the top in the accent color, holds for a moment, and slides away without asking anything. Tap to show one.</p>
       <button class="c-btn" id="toastBtn" data-tilt style="margin-top:16px">show a toast</button>
-      <div class="c-toast" id="toast">message sent</div>
     </section>
 
     <section class="section" data-enter>
@@ -131,6 +130,7 @@
     <div>Designed and built by <a href="https://github.com/rohanpaldesign">Rohan Pal</a> &middot; open-source, MIT.</div>
     <div class="note">Inspired by Microsoft's Metro. Not affiliated with or endorsed by Microsoft.</div>
   </footer>
-  <script src="js/metropolis.js?v=20"></script>
+  <div class="c-toast" id="toast">message sent</div>
+  <script src="js/metropolis.js?v=21"></script>
 </body>
 </html>
