@@ -32,11 +32,17 @@
 
   /* ---- theme toggle (dark default, as Metro shipped) ---- */
   const tgl = $(".theme-toggle");
-  if (tgl) tgl.addEventListener("click", () => {
-    const light = document.documentElement.dataset.theme === "light";
-    document.documentElement.dataset.theme = light ? "dark" : "light";
-    tgl.textContent = light ? "dark theme" : "light theme";
-  });
+  if (tgl) {
+    tgl.innerHTML =
+      '<svg class="ti ti-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4.1"/><path d="M12 2.6v2.3M12 19.1v2.3M4.7 4.7l1.6 1.6M17.7 17.7l1.6 1.6M2.6 12h2.3M19.1 12h2.3M4.7 19.3l1.6-1.6M17.7 6.3l1.6-1.6"/></svg>' +
+      '<svg class="ti ti-moon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M20.2 13.4A7.7 7.7 0 1 1 10.6 3.8a6.1 6.1 0 0 0 9.6 9.6z"/></svg>';
+    tgl.setAttribute("aria-label", "Switch between light and dark theme");
+    tgl.setAttribute("title", "Switch theme");
+    tgl.addEventListener("click", () => {
+      const light = document.documentElement.dataset.theme === "light";
+      document.documentElement.dataset.theme = light ? "dark" : "light";
+    });
+  }
 
   /* ---- live motion demos (data-motion on a chip) ---- */
   const MOTION = {

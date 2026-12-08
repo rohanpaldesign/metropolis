@@ -79,11 +79,14 @@ body {
 .theme-toggle {
   margin-left: auto;
   background: none; border: 0; padding: 0; cursor: pointer;
-  font-family: inherit; font-size: var(--t-sub); font-weight: 300;
-  letter-spacing: .2px; color: var(--faint);
+  color: var(--faint); line-height: 0;
   transition: color .12s ease;
 }
 .theme-toggle:hover { color: var(--accent); }
+.theme-toggle .ti { display: none; width: 19px; height: 19px; }
+/* dark (default) shows the sun (tap for light); light shows the moon */
+html:not([data-theme="light"]) .theme-toggle .ti-sun { display: block; }
+html[data-theme="light"] .theme-toggle .ti-moon { display: block; }
 
 /* ---------------- hero ---------------- */
 .hero { padding: clamp(28px,6vw,48px) var(--margin) 24px; }
