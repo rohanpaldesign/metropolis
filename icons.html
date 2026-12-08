@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Icon library, Metropolis</title>
+<meta name="description" content="Search and download the open Metropolis icon set, Metro-style SVG glyphs.">
+<link rel="stylesheet" href="css/metropolis.css?v=7">
+<style>
+  .lib-tools { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: 22px; }
+  .lib-search { flex: 1; min-width: 220px; background: var(--chrome); border: 1px solid var(--line); color: var(--fg); font-family: inherit; font-size: var(--t-sub); padding: 12px 16px; }
+  .lib-search::placeholder { color: var(--faint); }
+  .lib-count { color: var(--subtle); font-size: var(--t-body); white-space: nowrap; }
+  .lib-cell { cursor: pointer; border: 0; width: 100%; font-family: inherit; }
+  .lib-cell:hover { background: color-mix(in srgb, var(--accent) 16%, var(--bg)); }
+  .lib-empty { color: var(--subtle); margin-top: 24px; }
+  .lib-modal { position: fixed; inset: 0; background: rgba(0,0,0,.6); display: grid; place-items: center; z-index: 50; padding: 20px; }
+  .lib-modal[hidden] { display: none; }
+  .lib-modal-card { background: var(--bg); border: 1px solid var(--line); padding: 34px; min-width: 280px; max-width: 360px; position: relative; text-align: center; }
+  .lib-close { position: absolute; top: 8px; right: 12px; background: 0; border: 0; color: var(--fg); font-size: 26px; cursor: pointer; line-height: 1; }
+  .lib-modal-icon .ic { width: 64px; height: 64px; margin: 0 auto; color: var(--accent); }
+  .lib-modal-name { margin-top: 16px; font-size: var(--t-sub); color: var(--subtle); }
+  .lib-actions { display: flex; gap: 10px; justify-content: center; margin-top: 24px; flex-wrap: wrap; }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html"><span class="brand-word">metropolis</span></a>
+    <nav class="pivot-nav">
+      <a href="index.html">overview</a>
+      <a href="principles.html">principles</a>
+      <a href="foundations.html" aria-current="page">foundations</a>
+      <a href="components.html">components</a>
+      <a href="demo/">demo</a>
+    </nav>
+    <button class="theme-toggle">light theme</button>
+  </header>
+
+  <main class="page">
+    <p class="crumb"><a href="foundations.html">foundations</a> / <a href="iconography.html">iconography</a> / library</p>
+    <h1 class="page-title" style="margin-top:10px">icon library</h1>
+    <p class="lead">Search the open Metropolis icon set and download any glyph as an SVG. Every icon is monochrome and driven by <code>currentColor</code>, so it takes your accent or ink. See <a href="iconography.html" style="color:var(--accent)">iconography</a> for usage guidelines.</p>
+
+    <div class="lib-tools">
+      <input class="lib-search" id="search" type="search" placeholder="Search icons, e.g. mail, arrow, settings" autocomplete="off" aria-label="Search icons">
+      <span class="lib-count" id="count"></span>
+    </div>
+
+    <div class="icon-grid" id="grid" style="margin-top:16px"></div>
+    <p class="lib-empty" id="empty" hidden>No icons match that search.</p>
+  </main>
+
+  <div class="lib-modal" id="modal" hidden>
+    <div class="lib-modal-card">
+      <button class="lib-close" id="closeBtn" aria-label="Close">&times;</button>
+      <div class="lib-modal-icon" id="modalIcon"></div>
+      <div class="lib-modal-name" id="modalName"></div>
+      <div class="lib-actions">
+        <button class="c-btn" id="copyBtn">copy SVG</button>
+        <button class="c-btn accent" id="dlBtn">download SVG</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div>Designed and built by <a href="https://github.com/rohanpaldesign">Rohan Pal</a> &middot; open-source, MIT.</div>
+    <div class="note">Original glyphs, redrawn in the Metro style. Inspired by Microsoft's Metro and the Segoe symbol fonts; not affiliated with or endorsed by Microsoft, and the Segoe fonts are not redistributed here.</div>
+  </footer>
+
+  <script src="js/icons.js"></script>
+  <script>
+    (function () {
+      var list = window.MetroIcons.list;
+      var grid = document.getElementById("grid");
+      var count = document.getElementById("count");
+      var empty = document.getElementById("empty");
+      var search = document.getElementById("search");
+      var modal = document.getElementById("modal");
+      var modalIcon = document.getElementById("modalIcon");
+      var modalName = document.getElementById("modalName");
+
+      function render(q) {
+        q = (q || "").trim().toLowerCase();
+        var items = list.filter(function (ic) {
+          return !q || ic.n.indexOf(q) !== -1 || (ic.k || "").indexOf(q) !== -1;
+        });
+        grid.innerHTML = items.map(function (ic) {
+          return '<button class="icon-cell lib-cell" data-n="' + ic.n + '">' +
+            window.MetroIcons.svgInline(ic) + '<span class="name">' + ic.n + '</span></button>';
+        }).join("");
+        count.textContent = items.length + " icon" + (items.length !== 1 ? "s" : "");
+        empty.hidden = items.length !== 0;
+      }
+      render("");
+      search.addEventListener("input", function (e) { render(e.target.value); });
+
+      function current() { return list.find(function (i) { return i.n === modal.dataset.n; }); }
+      grid.addEventListener("click", function (e) {
+        var cell = e.target.closest(".lib-cell");
+        if (!cell) return;
+        var ic = list.find(function (i) { return i.n === cell.dataset.n; });
+        if (!ic) return;
+        modal.dataset.n = ic.n;
+        modalIcon.innerHTML = window.MetroIcons.svgInline(ic);
+        modalName.textContent = ic.n;
+        modal.hidden = false;
+      });
+      document.getElementById("closeBtn").onclick = function () { modal.hidden = true; };
+      modal.addEventListener("click", function (e) { if (e.target === modal) modal.hidden = true; });
+
+      var copyBtn = document.getElementById("copyBtn");
+      copyBtn.onclick = function () {
+        var ic = current(); if (!ic) return;
+        if (navigator.clipboard) navigator.clipboard.writeText(window.MetroIcons.svgFile(ic)).catch(function(){});
+        copyBtn.textContent = "copied";
+        setTimeout(function () { copyBtn.textContent = "copy SVG"; }, 1200);
+      };
+      document.getElementById("dlBtn").onclick = function () {
+        var ic = current(); if (!ic) return;
+        var blob = new Blob([window.MetroIcons.svgFile(ic)], { type: "image/svg+xml" });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url; a.download = "metro-" + ic.n + ".svg";
+        document.body.appendChild(a); a.click(); a.remove();
+        URL.revokeObjectURL(url);
+      };
+    })();
+  </script>
+  <script src="js/metropolis.js?v=7"></script>
+</body>
+</html>
