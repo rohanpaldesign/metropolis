@@ -230,8 +230,10 @@ html[data-theme="light"] .pano-bg { background:
 .controls { width: 280px; color: #eee; font-size: 14px; }
 .controls h3 { font-weight: 300; font-size: 28px; margin-bottom: 4px; }
 .controls-sub { color: #aaa; margin-bottom: 20px; line-height: 1.4; }
-.control-row { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
-.control-row label { width: 56px; color: #888; text-transform: lowercase; }
+.control-row { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 18px; }
+.control-row label { width: 56px; flex: none; color: #888; text-transform: lowercase; padding-top: 9px; }
+.control-row .seg, .control-row .swatches { flex: 1; }
+.seg:not(.seg-col) .seg-opt { flex: 1; text-align: center; }
 .swatches { display: flex; flex-wrap: wrap; gap: 8px; }
 .swatch { width: 24px; height: 24px; border: 0; cursor: pointer; outline: 2px solid transparent; }
 .swatch[aria-pressed="true"] { outline: 2px solid #fff; outline-offset: 2px; }
