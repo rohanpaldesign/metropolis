@@ -200,8 +200,8 @@ html[data-theme="light"] .pano-bg { background:
 
 /* ---------- app bar ---------- */
 .appbar {
-  position: absolute; left: 0; right: 0; bottom: 0; height: 72px;   /* fixed 72px */
-  background: var(--chrome);
+  position: absolute; left: 0; right: 0; bottom: 0; height: 72px;   /* fixed 72px, part of the screen */
+  background: var(--bg);
   display: flex; align-items: center; gap: 28px; padding: 0 20px;
 }
 .appbar-btn {
@@ -260,7 +260,6 @@ html[data-theme="light"] .pano-bg { background:
   transform-origin: top left;
   border-radius: 0;
   background: var(--bg);
-  box-shadow: 0 0 0 4px #000;        /* guard any edge sliver; bleeds onto the black bezel */
 }
 /* capacitive keys: invisible hit areas over the shell's printed buttons */
 .device.m-mobile .wp7-keys {
