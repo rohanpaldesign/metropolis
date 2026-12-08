@@ -257,3 +257,11 @@ a { text-decoration: none; }
 .pivot-nav::-webkit-scrollbar { display: none; }
 .pivot-nav a { flex: none; }
 .theme-toggle { flex: none; }
+
+/* small screens: pivot headers get a full-width scrolling row of their own */
+@media (max-width: 640px) {
+  .topbar { flex-wrap: wrap; row-gap: 8px; }
+  .brand { order: 1; }
+  .theme-toggle { order: 2; margin-left: auto; }
+  .pivot-nav { order: 3; flex-basis: 100%; }
+}
