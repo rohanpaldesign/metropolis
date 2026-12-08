@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dialogs &amp; toasts, Metropolis</title>
+<meta name="description" content="Metro dialogs and toasts: a full-width message dialog and a brief notification toast.">
+<link rel="stylesheet" href="css/metropolis.css?v=20">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html"><span class="brand-word">metropolis</span></a>
+    <nav class="pivot-nav">
+      <a href="index.html">overview</a>
+      <a href="principles.html">principles</a>
+      <a href="foundations.html">foundations</a>
+      <a href="components.html" aria-current="page">components</a>
+      <a href="demo/">demo</a>
+    </nav>
+    <button class="theme-toggle" aria-label="Switch theme" title="Switch theme"></button>
+  </header>
+
+  <div class="withtoc">
+  <main class="page">
+    <p class="crumb"><a href="components.html">components</a> / dialogs &amp; toasts</p>
+    <h1 class="page-title" data-enter style="margin-top:10px">dialogs &amp; toasts</h1>
+    <p class="lead" data-enter>When the app has to interrupt, it does so plainly. A <b>message dialog</b> takes over for a decision that cannot wait: a title, a line of explanation and a couple of clear actions. A <b>toast</b> slides in from the top for a brief notice and slides away on its own, blocking nothing.</p>
+
+    <section class="section" data-enter>
+      <h2 class="section-head">Message dialog</h2>
+      <p class="prose muted">For a choice that must be made before anything else. It is flat and square, titled in plain words, with the actions laid out as buttons rather than tiny links. Reserve it for real decisions, not for information you could show inline.</p>
+      <div class="c-dialog" style="margin-top:16px">
+        <h4>delete this tile?</h4>
+        <p>It will be removed from your Start screen. You can pin it again later.</p>
+        <div class="row">
+          <button class="c-btn accent" data-tilt>delete</button>
+          <button class="c-btn" data-tilt>cancel</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" data-enter>
+      <h2 class="section-head">Toast</h2>
+      <p class="prose muted">For a brief, non-blocking notice: something saved, sent or arrived. It slides in from the top in the accent color, holds for a moment, and slides away without asking anything. Tap to show one.</p>
+      <button class="c-btn" id="toastBtn" data-tilt style="margin-top:16px">show a toast</button>
+      <div class="c-toast" id="toast">message sent</div>
+    </section>
+
+    <section class="section" data-enter>
+      <h2 class="section-head">Which to use</h2>
+      <p class="prose muted">If the person must act before continuing, use a <b>dialog</b>. If you are only telling them something and the app can carry on, use a <b>toast</b>. A dialog demands an answer; a toast expects to be ignored. Never use a dialog for a message that a toast could carry.</p>
+    </section>
+
+    <section class="section" data-enter>
+      <div class="ctx">
+        <div class="ctx-tabs" role="tablist" aria-label="Platform">
+          <button class="ctx-tab" role="tab" aria-selected="true" data-ctx="mobile">mobile</button>
+          <button class="ctx-tab" role="tab" aria-selected="false" data-ctx="web">web</button>
+        </div>
+        <div class="ctx-panel" role="tabpanel" data-ctx="mobile">
+          <p class="prose muted">On a phone a dialog spans the full width and its actions are big enough to tap confidently; a toast drops from the top notification area and does not steal focus. Both keep the flat, square, accent-led look.</p>
+          <ul class="anatomy">
+            <li><b>Full width</b>: the dialog stretches edge to edge.</li>
+            <li><b>Big actions</b>: buttons sized for a thumb.</li>
+            <li><b>Top toast</b>: slides from the notification area, auto-dismisses.</li>
+            <li><b>No focus steal</b>: a toast never interrupts typing.</li>
+          </ul>
+        </div>
+        <div class="ctx-panel" role="tabpanel" data-ctx="web" hidden>
+          <p class="prose muted">On a larger screen a dialog is centered and constrained rather than full-bleed, with a dim behind it, and it traps focus until answered (Esc cancels). Toasts stack in a corner and each dismisses on its own or on click.</p>
+          <ul class="anatomy">
+            <li><b>Centered</b>: a constrained dialog over a dimmed page.</li>
+            <li><b>Focus trap</b>: keyboard stays in the dialog; Esc cancels.</li>
+            <li><b>Corner toasts</b>: stack and auto-dismiss, click to clear.</li>
+            <li><b>One default</b>: the primary action is the accent button.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" data-enter>
+      <h2 class="section-head">Using it</h2>
+      <div class="dd">
+        <div class="do">
+          <h4>Do</h4>
+          <ul>
+            <li>Use a dialog only for a real decision.</li>
+            <li>Title it in plain words and name the actions clearly.</li>
+            <li>Use a toast for brief, ignorable notices.</li>
+            <li>Let toasts dismiss themselves.</li>
+          </ul>
+        </div>
+        <div class="dont">
+          <h4>Don't</h4>
+          <ul>
+            <li>Interrupt with a dialog for mere information.</li>
+            <li>Label buttons "yes/no" for a destructive choice.</li>
+            <li>Make a toast demand a tap to continue.</li>
+            <li>Stack dialogs on top of each other.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="sources">
+      <h2>Sources</h2>
+      <ul>
+        <li><a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh202871(v=vs.105)">Animations, motion, and output for Windows Phone</a> <span>Microsoft</span></li>
+        <li><a href="https://tableless.github.io/exemplos/pdf/guidelines-interface-mobiles/UI%20Design%20and%20Interaction%20Guide%20for%20Windows%20Phone%207%20v2.0.pdf">UI Design and Interaction Guide for Windows Phone 7 v2.0</a> <span>Microsoft, 2010</span></li>
+      </ul>
+    </section>
+  </main>
+  <aside class="toc">
+    <p class="toc-head">On this page</p>
+    <nav class="toc-sections" id="onthispage"></nav>
+    <p class="toc-head">Components</p>
+    <select class="toc-select" id="compSelect" aria-label="Go to a component">
+      <option value="tiles.html">Live tiles</option>
+      <option value="buttons.html">Buttons &amp; toggles</option>
+      <option value="pivot.html">Pivot &amp; panorama</option>
+      <option value="appbar.html">App bar</option>
+      <option value="lists.html">Lists</option>
+      <option value="inputs.html">Text input</option>
+      <option value="progress.html">Progress</option>
+      <option value="dialogs.html" selected>Dialogs &amp; toasts</option>
+    </select>
+  </aside>
+  </div>
+
+  <footer class="footer">
+    <div>Designed and built by <a href="https://github.com/rohanpaldesign">Rohan Pal</a> &middot; open-source, MIT.</div>
+    <div class="note">Inspired by Microsoft's Metro. Not affiliated with or endorsed by Microsoft.</div>
+  </footer>
+  <script src="js/metropolis.js?v=20"></script>
+</body>
+</html>

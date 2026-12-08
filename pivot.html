@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pivot &amp; panorama, Metropolis</title>
+<meta name="description" content="Metro's two navigation models: the tabbed pivot and the wide panoramic canvas.">
+<link rel="stylesheet" href="css/metropolis.css?v=20">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html"><span class="brand-word">metropolis</span></a>
+    <nav class="pivot-nav">
+      <a href="index.html">overview</a>
+      <a href="principles.html">principles</a>
+      <a href="foundations.html">foundations</a>
+      <a href="components.html" aria-current="page">components</a>
+      <a href="demo/">demo</a>
+    </nav>
+    <button class="theme-toggle" aria-label="Switch theme" title="Switch theme"></button>
+  </header>
+
+  <div class="withtoc">
+  <main class="page">
+    <p class="crumb"><a href="components.html">components</a> / pivot &amp; panorama</p>
+    <h1 class="page-title" data-enter style="margin-top:10px">pivot &amp; panorama</h1>
+    <p class="lead" data-enter>Two ways to move through an app without heavy chrome. A <b>pivot</b> is a set of views you flick between, each a filter or facet of the same content. A <b>panorama</b> is a single canvas wider than the screen that you pan across, with the title and the next section bleeding past the edge to invite the swipe.</p>
+
+    <section class="section" data-enter>
+      <h2 class="section-head">Pivot</h2>
+      <p class="prose muted">Headers sit in large light type across the top; the active one is full strength, the rest recede, and the next peeks in from the right. Tap a header (or flick the content) to move between views. Use it for a few related lists, not for unrelated destinations.</p>
+      <div class="c-pivot" data-panels="pivotPanels" style="margin-top:16px">
+        <button aria-current="true">inbox</button>
+        <button aria-current="false">unread</button>
+        <button aria-current="false">flagged</button>
+      </div>
+      <div id="pivotPanels">
+        <div class="c-pivot-panel on">
+          <ul class="c-list">
+            <li><span class="ava" style="--tile:#1ba1e2">DT</span><span><span class="pri">Design Team</span><span class="sec">Turnstile timing review</span></span></li>
+            <li><span class="ava" style="--tile:#e51400">AS</span><span><span class="pri">Albert</span><span class="sec">content before chrome</span></span></li>
+            <li><span class="ava" style="--tile:#60a917">B2</span><span><span class="pri">Build 2011</span><span class="sec">principles &amp; personality</span></span></li>
+          </ul>
+        </div>
+        <div class="c-pivot-panel">
+          <ul class="c-list">
+            <li><span class="ava" style="--tile:#1ba1e2">DT</span><span><span class="pri">Design Team</span><span class="sec">Turnstile timing review</span></span></li>
+          </ul>
+        </div>
+        <div class="c-pivot-panel">
+          <ul class="c-list">
+            <li><span class="ava" style="--tile:#60a917">B2</span><span><span class="pri">Build 2011</span><span class="sec">principles &amp; personality</span></span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" data-enter>
+      <h2 class="section-head">Panorama</h2>
+      <p class="prose muted">One long horizontal canvas. The title runs off the right edge, sections sit side by side, and the next one peeks in so you know to keep panning. It is a branded hub, a place to land and explore, not a place to get work done. Drag it sideways.</p>
+      <div class="c-pano">
+        <div class="c-pano-track">
+          <div class="c-pano-sec" style="width:auto"><div class="c-pano-title">people</div></div>
+          <div class="c-pano-sec">
+            <h4>all</h4>
+            <ul class="c-list">
+              <li><span class="ava" style="--tile:#1ba1e2">AS</span><span><span class="pri">Albert Shum</span><span class="sec">design lead</span></span></li>
+              <li><span class="ava" style="--tile:#e51400">JF</span><span><span class="pri">Jeff Fong</span><span class="sec">wp design</span></span></li>
+            </ul>
+          </div>
+          <div class="c-pano-sec"><h4>what's new</h4><p>The background pans at a slower rate than the content, so the canvas feels deep rather than flat.</p></div>
+          <div class="c-pano-sec"><h4>recent</h4><p>Each section is its own width; the next one peeks in to invite the swipe.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" data-enter>
+      <h2 class="section-head">Which to use</h2>
+      <p class="prose muted">Reach for a <b>pivot</b> when the views are the same kind of thing seen different ways: all, unread, flagged. Reach for a <b>panorama</b> when you want a wide, magazine-like front door to a hub that mixes content types and invites browsing. Never nest one inside the other.</p>
+    </section>
+
+    <section class="section" data-enter>
+      <div class="ctx">
+        <div class="ctx-tabs" role="tablist" aria-label="Platform">
+          <button class="ctx-tab" role="tab" aria-selected="true" data-ctx="mobile">mobile</button>
+          <button class="ctx-tab" role="tab" aria-selected="false" data-ctx="web">web</button>
+        </div>
+        <div class="ctx-panel" role="tabpanel" data-ctx="mobile">
+          <p class="prose muted">On a phone both models are driven by the thumb: flick left and right between pivot headers, pan the panorama sideways. The peek of the next section is the main affordance, since there is no room for tabs or arrows.</p>
+          <ul class="anatomy">
+            <li><b>Flick</b>: swipe the content to change pivot view, not only the header.</li>
+            <li><b>Peek</b>: always show a sliver of the next header or section.</li>
+            <li><b>Few views</b>: three or four pivot headers; more becomes a scroll.</li>
+            <li><b>Panorama as hub</b>: the app's landing, not a working screen.</li>
+          </ul>
+        </div>
+        <div class="ctx-panel" role="tabpanel" data-ctx="web" hidden>
+          <p class="prose muted">With a pointer, the pivot becomes a row of clickable tabs and the panorama a wide horizontally scrolling canvas with visible scroll affordances. Keyboard users move between tabs with the arrow keys, and each view is focusable.</p>
+          <ul class="anatomy">
+            <li><b>Click</b>: headers are tabs; the content can still scroll.</li>
+            <li><b>Keyboard</b>: arrow keys move between pivot headers.</li>
+            <li><b>Width</b>: a panorama can show more sections at once; keep the peek.</li>
+            <li><b>Restraint</b>: don't turn a pivot into a full top menu bar.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" data-enter>
+      <h2 class="section-head">Using it</h2>
+      <div class="dd">
+        <div class="do">
+          <h4>Do</h4>
+          <ul>
+            <li>Keep pivot headers to a few related views.</li>
+            <li>Let the next header or section peek in.</li>
+            <li>Use a panorama as a branded hub to explore.</li>
+            <li>Let type and space carry the structure.</li>
+          </ul>
+        </div>
+        <div class="dont">
+          <h4>Don't</h4>
+          <ul>
+            <li>Use a pivot as a top-level app menu.</li>
+            <li>Nest a pivot inside a panorama.</li>
+            <li>Add borders or boxes around the views.</li>
+            <li>Hide that more content sits off-screen.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="sources">
+      <h2>Sources</h2>
+      <ul>
+        <li><a href="https://tableless.github.io/exemplos/pdf/guidelines-interface-mobiles/UI%20Design%20and%20Interaction%20Guide%20for%20Windows%20Phone%207%20v2.0.pdf">UI Design and Interaction Guide for Windows Phone 7 v2.0</a> <span>Microsoft, 2010</span></li>
+        <li><a href="https://blogs.windows.com/windowsdeveloper/2011/02/17/from-transportation-to-pixels/">From Transportation to Pixels</a> <span>Windows Phone Design Team, 2011</span></li>
+      </ul>
+    </section>
+  </main>
+  <aside class="toc">
+    <p class="toc-head">On this page</p>
+    <nav class="toc-sections" id="onthispage"></nav>
+    <p class="toc-head">Components</p>
+    <select class="toc-select" id="compSelect" aria-label="Go to a component">
+      <option value="tiles.html">Live tiles</option>
+      <option value="buttons.html">Buttons &amp; toggles</option>
+      <option value="pivot.html" selected>Pivot &amp; panorama</option>
+      <option value="appbar.html">App bar</option>
+      <option value="lists.html">Lists</option>
+      <option value="inputs.html">Text input</option>
+      <option value="progress.html">Progress</option>
+      <option value="dialogs.html">Dialogs &amp; toasts</option>
+    </select>
+  </aside>
+  </div>
+
+  <footer class="footer">
+    <div>Designed and built by <a href="https://github.com/rohanpaldesign">Rohan Pal</a> &middot; open-source, MIT.</div>
+    <div class="note">Inspired by Microsoft's Metro. Not affiliated with or endorsed by Microsoft.</div>
+  </footer>
+  <script src="js/metropolis.js?v=20"></script>
+</body>
+</html>

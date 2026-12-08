@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Progress, Metropolis</title>
+<meta name="description" content="Metro progress: the indeterminate dot run and the thin determinate bar.">
+<link rel="stylesheet" href="css/metropolis.css?v=20">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html"><span class="brand-word">metropolis</span></a>
+    <nav class="pivot-nav">
+      <a href="index.html">overview</a>
+      <a href="principles.html">principles</a>
+      <a href="foundations.html">foundations</a>
+      <a href="components.html" aria-current="page">components</a>
+      <a href="demo/">demo</a>
+    </nav>
+    <button class="theme-toggle" aria-label="Switch theme" title="Switch theme"></button>
+  </header>
+
+  <div class="withtoc">
+  <main class="page">
+    <p class="crumb"><a href="components.html">components</a> / progress</p>
+    <h1 class="page-title" data-enter style="margin-top:10px">progress</h1>
+    <p class="lead" data-enter>Metro shows waiting two ways. When it cannot tell how long, a short run of dots sweeps across the screen, light and almost playful. When it can, a thin bar fills from the left. Either way it stays a hairline on the content, never a heavy spinner in a box.</p>
+
+    <section class="section" data-enter>
+      <h2 class="section-head">Indeterminate</h2>
+      <p class="prose muted">Five small dots travel across together on a staggered cadence, the signature Metro loading animation. It says "working" without pretending to know how far along it is, and it takes almost no room.</p>
+      <div class="c-dots"><i></i><i></i><i></i><i></i><i></i></div>
+    </section>
+
+    <section class="section" data-enter>
+      <h2 class="section-head">Determinate</h2>
+      <p class="prose muted">When the length is known, a thin accent bar fills against a quiet track. No percentage label unless the number matters; the fill itself is the message.</p>
+      <div class="c-bar"><i></i></div>
+    </section>
+
+    <section class="section" data-enter>
+      <h2 class="section-head">A quiet ring</h2>
+      <p class="prose muted">For a compact, in-place wait (inside a tile or a button) a thin ring spins instead of the dot run. It keeps the same flat, hairline character: a single accent arc on a faint track, no drop shadow or gradient.</p>
+      <div class="c-ring"></div>
+    </section>
+
+    <section class="section" data-enter>
+      <div class="ctx">
+        <div class="ctx-tabs" role="tablist" aria-label="Platform">
+          <button class="ctx-tab" role="tab" aria-selected="true" data-ctx="mobile">mobile</button>
+          <button class="ctx-tab" role="tab" aria-selected="false" data-ctx="web">web</button>
+        </div>
+        <div class="ctx-panel" role="tabpanel" data-ctx="mobile">
+          <p class="prose muted">On a phone the dot run sits near the top of the screen or inside the surface that is loading, so the rest of the content can still be read. It respects reduced-motion: if the person has asked for less motion, it holds still or fades instead.</p>
+          <ul class="anatomy">
+            <li><b>Dots</b>: the default for an unknown wait.</li>
+            <li><b>In place</b>: load within the tile, list or page that is waiting.</li>
+            <li><b>Reduced motion</b>: fall back to a still or fading state.</li>
+            <li><b>No blocking box</b>: don't cover the screen with a spinner.</li>
+          </ul>
+        </div>
+        <div class="ctx-panel" role="tabpanel" data-ctx="web" hidden>
+          <p class="prose muted">On a larger screen a determinate bar can sit at the top of a panel or the page, and a ring works inside a button during a submit. Keep it to one indicator per region, and show a percentage only when the exact figure is useful.</p>
+          <ul class="anatomy">
+            <li><b>Top bar</b>: a determinate bar across a panel or page.</li>
+            <li><b>Inline ring</b>: a small ring in a button while it works.</li>
+            <li><b>One per region</b>: don't stack several indicators.</li>
+            <li><b>Percentage</b>: only when the number helps the decision.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" data-enter>
+      <h2 class="section-head">Using it</h2>
+      <div class="dd">
+        <div class="do">
+          <h4>Do</h4>
+          <ul>
+            <li>Use the dot run for an unknown wait.</li>
+            <li>Use a thin bar when the length is known.</li>
+            <li>Keep indicators flat and hairline-thin.</li>
+            <li>Honor reduced-motion settings.</li>
+          </ul>
+        </div>
+        <div class="dont">
+          <h4>Don't</h4>
+          <ul>
+            <li>Drop a heavy spinner in a modal box.</li>
+            <li>Fake a determinate bar when you can't measure.</li>
+            <li>Add gradients, shadows or 3D to the indicator.</li>
+            <li>Stack multiple progress elements at once.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="sources">
+      <h2>Sources</h2>
+      <ul>
+        <li><a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh202871(v=vs.105)">Animations, motion, and output for Windows Phone</a> <span>Microsoft</span></li>
+        <li><a href="https://tableless.github.io/exemplos/pdf/guidelines-interface-mobiles/UI%20Design%20and%20Interaction%20Guide%20for%20Windows%20Phone%207%20v2.0.pdf">UI Design and Interaction Guide for Windows Phone 7 v2.0</a> <span>Microsoft, 2010</span></li>
+      </ul>
+    </section>
+  </main>
+  <aside class="toc">
+    <p class="toc-head">On this page</p>
+    <nav class="toc-sections" id="onthispage"></nav>
+    <p class="toc-head">Components</p>
+    <select class="toc-select" id="compSelect" aria-label="Go to a component">
+      <option value="tiles.html">Live tiles</option>
+      <option value="buttons.html">Buttons &amp; toggles</option>
+      <option value="pivot.html">Pivot &amp; panorama</option>
+      <option value="appbar.html">App bar</option>
+      <option value="lists.html">Lists</option>
+      <option value="inputs.html">Text input</option>
+      <option value="progress.html" selected>Progress</option>
+      <option value="dialogs.html">Dialogs &amp; toasts</option>
+    </select>
+  </aside>
+  </div>
+
+  <footer class="footer">
+    <div>Designed and built by <a href="https://github.com/rohanpaldesign">Rohan Pal</a> &middot; open-source, MIT.</div>
+    <div class="note">Inspired by Microsoft's Metro. Not affiliated with or endorsed by Microsoft.</div>
+  </footer>
+  <script src="js/metropolis.js?v=20"></script>
+</body>
+</html>

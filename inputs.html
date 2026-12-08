@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Text input, Metropolis</title>
+<meta name="description" content="Metro text fields: flat, square, with a quiet label and an accent border on focus.">
+<link rel="stylesheet" href="css/metropolis.css?v=20">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html"><span class="brand-word">metropolis</span></a>
+    <nav class="pivot-nav">
+      <a href="index.html">overview</a>
+      <a href="principles.html">principles</a>
+      <a href="foundations.html">foundations</a>
+      <a href="components.html" aria-current="page">components</a>
+      <a href="demo/">demo</a>
+    </nav>
+    <button class="theme-toggle" aria-label="Switch theme" title="Switch theme"></button>
+  </header>
+
+  <div class="withtoc">
+  <main class="page">
+    <p class="crumb"><a href="components.html">components</a> / text input</p>
+    <h1 class="page-title" data-enter style="margin-top:10px">text input</h1>
+    <p class="lead" data-enter>Text fields are as flat as everything else in the system: a square box with a hairline border and a quiet lowercase label above it. The content you type is the point, so the field stays plain until you are in it, when the border takes the accent and the fill drops away.</p>
+
+    <section class="section" data-enter>
+      <h2 class="section-head">Fields</h2>
+      <p class="prose muted">A label sits above each field in small muted type. The box is square with a 2px border, no rounding and no shadow. Click into one to see the focus state.</p>
+      <div style="margin-top:16px">
+        <label class="c-field"><span class="c-flabel">name</span><input class="c-input" type="text" placeholder="Albert Shum"></label>
+        <label class="c-field"><span class="c-flabel">email</span><input class="c-input" type="email" placeholder="you@example.com"></label>
+        <label class="c-field"><span class="c-flabel">message</span><textarea class="c-textarea" rows="3" placeholder="Say something"></textarea></label>
+      </div>
+    </section>
+
+    <section class="section" data-enter>
+      <h2 class="section-head">Focus</h2>
+      <p class="prose muted">On focus the border turns the one accent and the background clears to the page color, so the active field stands out without a glow or a drop shadow. The placeholder is faint and disappears as you type; there is no floating-label animation, just plain text and a clear edge.</p>
+    </section>
+
+    <section class="section" data-enter>
+      <div class="ctx">
+        <div class="ctx-tabs" role="tablist" aria-label="Platform">
+          <button class="ctx-tab" role="tab" aria-selected="true" data-ctx="mobile">mobile</button>
+          <button class="ctx-tab" role="tab" aria-selected="false" data-ctx="web">web</button>
+        </div>
+        <div class="ctx-panel" role="tabpanel" data-ctx="mobile">
+          <p class="prose muted">On a phone fields are full-width and tall enough to tap, and focusing one brings up the keyboard, so the field scrolls to sit above it. The accent border confirms which field has the keyboard.</p>
+          <ul class="anatomy">
+            <li><b>Full width</b>: fields span the content width.</li>
+            <li><b>Tall targets</b>: comfortable to tap and read.</li>
+            <li><b>Keyboard</b>: the focused field stays visible above it.</li>
+            <li><b>One accent</b>: the active border is the only highlight.</li>
+          </ul>
+        </div>
+        <div class="ctx-panel" role="tabpanel" data-ctx="web" hidden>
+          <p class="prose muted">With a pointer and keyboard, fields can sit in denser forms and tab order matters. Hover gives a subtle border shift; focus takes the accent and a visible focus ring for keyboard users. Validation text sits quietly below the field.</p>
+          <ul class="anatomy">
+            <li><b>Tab order</b>: fields follow a sensible sequence.</li>
+            <li><b>Focus ring</b>: visible for keyboard users, not just color.</li>
+            <li><b>Density</b>: shorter fields and multi-column forms are fine.</li>
+            <li><b>Inline help</b>: hints and errors below, in muted or accent text.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" data-enter>
+      <h2 class="section-head">Using it</h2>
+      <div class="dd">
+        <div class="do">
+          <h4>Do</h4>
+          <ul>
+            <li>Keep the box square with a hairline border.</li>
+            <li>Label every field in quiet type above it.</li>
+            <li>Use the accent only for the focused border.</li>
+            <li>Show hints and errors in plain text below.</li>
+          </ul>
+        </div>
+        <div class="dont">
+          <h4>Don't</h4>
+          <ul>
+            <li>Round the corners or add inner shadows.</li>
+            <li>Rely on a placeholder as the only label.</li>
+            <li>Add glows or animated floating labels.</li>
+            <li>Color a field red before it is even touched.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="sources">
+      <h2>Sources</h2>
+      <ul>
+        <li><a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/ff402557(v=vs.105)">Themes for Windows Phone</a> <span>Microsoft</span></li>
+        <li><a href="https://tableless.github.io/exemplos/pdf/guidelines-interface-mobiles/UI%20Design%20and%20Interaction%20Guide%20for%20Windows%20Phone%207%20v2.0.pdf">UI Design and Interaction Guide for Windows Phone 7 v2.0</a> <span>Microsoft, 2010</span></li>
+      </ul>
+    </section>
+  </main>
+  <aside class="toc">
+    <p class="toc-head">On this page</p>
+    <nav class="toc-sections" id="onthispage"></nav>
+    <p class="toc-head">Components</p>
+    <select class="toc-select" id="compSelect" aria-label="Go to a component">
+      <option value="tiles.html">Live tiles</option>
+      <option value="buttons.html">Buttons &amp; toggles</option>
+      <option value="pivot.html">Pivot &amp; panorama</option>
+      <option value="appbar.html">App bar</option>
+      <option value="lists.html">Lists</option>
+      <option value="inputs.html" selected>Text input</option>
+      <option value="progress.html">Progress</option>
+      <option value="dialogs.html">Dialogs &amp; toasts</option>
+    </select>
+  </aside>
+  </div>
+
+  <footer class="footer">
+    <div>Designed and built by <a href="https://github.com/rohanpaldesign">Rohan Pal</a> &middot; open-source, MIT.</div>
+    <div class="note">Inspired by Microsoft's Metro. Not affiliated with or endorsed by Microsoft.</div>
+  </footer>
+  <script src="js/metropolis.js?v=20"></script>
+</body>
+</html>

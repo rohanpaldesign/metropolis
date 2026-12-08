@@ -163,3 +163,37 @@
   }, { rootMargin: "0px 0px -72% 0px", threshold: 0 });
   heads.forEach(function (h) { obs.observe(h); });
 })();
+
+/* ---- component rail: dropdown navigation ---- */
+(function () {
+  var s = document.getElementById("compSelect");
+  if (s) s.addEventListener("change", function () { if (s.value) location.href = s.value; });
+})();
+
+/* ---- pivot demo: switch panels on header click ---- */
+(function () {
+  document.querySelectorAll(".c-pivot[data-panels]").forEach(function (p) {
+    var heads = [].slice.call(p.querySelectorAll("button"));
+    var panels = [].slice.call(document.querySelectorAll("#" + p.dataset.panels + " .c-pivot-panel"));
+    heads.forEach(function (b, i) {
+      b.addEventListener("click", function () {
+        heads.forEach(function (x) { x.setAttribute("aria-current", "false"); });
+        b.setAttribute("aria-current", "true");
+        panels.forEach(function (pn, j) { pn.classList.toggle("on", i === j); });
+      });
+    });
+  });
+})();
+
+/* ---- toast demo ---- */
+(function () {
+  var btn = document.getElementById("toastBtn");
+  var toast = document.getElementById("toast");
+  if (!btn || !toast) return;
+  var t;
+  btn.addEventListener("click", function () {
+    toast.classList.add("show");
+    clearTimeout(t);
+    t = setTimeout(function () { toast.classList.remove("show"); }, 2200);
+  });
+})();
