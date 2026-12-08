@@ -235,3 +235,14 @@ th { color: var(--subtle); font-weight: 400; }
   .specimen .label { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) { * { animation-duration: .001ms !important; transition-duration: .001ms !important; } }
+
+/* ---- iconography ---- */
+.icon-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px,1fr)); gap: 1px; margin-top: 22px; background: var(--line); border: 1px solid var(--line); }
+.icon-cell { background: var(--bg); display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 22px 8px; text-align: center; }
+.ic { width: 26px; height: 26px; color: var(--fg); fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; display: block; }
+.ic.ic--fill { fill: currentColor; stroke: none; }
+.icon-cell .name { font-size: var(--t-caption); color: var(--subtle); }
+.icon-appbar { display: flex; gap: 18px; flex-wrap: wrap; align-items: center; margin-top: 16px; }
+.icon-appbar .btn { width: 48px; height: 48px; border-radius: 50%; border: 2px solid var(--fg); display: grid; place-items: center; }
+.icon-appbar .btn .ic { width: 22px; height: 22px; }
+.icon-appbar .btn.accent { border-color: var(--accent); background: var(--accent); color: #fff; }

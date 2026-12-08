@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iconography, Metropolis</title>
+<meta name="description" content="The Metropolis icon set: open, redrawn Metro-style glyphs, and how to use them.">
+<link rel="stylesheet" href="css/metropolis.css?v=7">
+</head>
+<body>
+  <!-- icon sprite -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+    <symbol id="ic-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+    <symbol id="ic-home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M6 10v9h12v-9"/></symbol>
+    <symbol id="ic-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-5-5"/></symbol>
+    <symbol id="ic-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.4"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M18.4 5.6l-1.8 1.8M7.4 16.6l-1.8 1.8"/></symbol>
+    <symbol id="ic-add" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="ic-edit" viewBox="0 0 24 24"><path d="M4 20l.8-4L16 4.8l3.2 3.2L8 19.2 4 20z"/></symbol>
+    <symbol id="ic-delete" viewBox="0 0 24 24"><path d="M5 7h14"/><path d="M9 7V5h6v2"/><path d="M7 7l1 13h8l1-13"/></symbol>
+    <symbol id="ic-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="ic-check" viewBox="0 0 24 24"><path d="M5 13l4.5 4.5L19 8"/></symbol>
+    <symbol id="ic-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v4h-4"/></symbol>
+    <symbol id="ic-share" viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.3"/><circle cx="17" cy="6" r="2.3"/><circle cx="17" cy="18" r="2.3"/><path d="M8 11l7-4M8 13l7 4"/></symbol>
+    <symbol id="ic-download" viewBox="0 0 24 24"><path d="M12 4v11"/><path d="M8 11l4 4 4-4"/><path d="M5 19h14"/></symbol>
+    <symbol id="ic-upload" viewBox="0 0 24 24"><path d="M12 20V9"/><path d="M8 13l4-4 4 4"/><path d="M5 5h14"/></symbol>
+    <symbol id="ic-mail" viewBox="0 0 24 24"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></symbol>
+    <symbol id="ic-calendar" viewBox="0 0 24 24"><path d="M4 6h16v14H4z"/><path d="M4 10h16"/><path d="M8 3v4M16 3v4"/></symbol>
+    <symbol id="ic-people" viewBox="0 0 24 24"><circle cx="9" cy="9" r="3"/><path d="M4 20c0-3 2-5 5-5s5 2 5 5"/><circle cx="16.5" cy="9.5" r="2.3"/><path d="M15 15.2c2.6.2 5 2 5 4.8"/></symbol>
+    <symbol id="ic-phone" viewBox="0 0 24 24"><path d="M6 4h3.5l1.8 4.5-2.3 1.6a11 11 0 0 0 4.9 4.9l1.6-2.3 4.5 1.8V18a2 2 0 0 1-2 2A14 14 0 0 1 4 6a2 2 0 0 1 2-2z"/></symbol>
+    <symbol id="ic-camera" viewBox="0 0 24 24"><path d="M4 8h3l1.8-2h6.4L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.4"/></symbol>
+    <symbol id="ic-pictures" viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><circle cx="9" cy="10" r="1.7"/><path d="M4 17l5-5 4 4 3-3 4 4"/></symbol>
+    <symbol id="ic-music" viewBox="0 0 24 24"><path d="M9 18V6l10-2v10"/><circle cx="6.8" cy="18" r="2.2"/><circle cx="16.8" cy="14" r="2.2"/></symbol>
+    <symbol id="ic-video" viewBox="0 0 24 24"><path d="M4 7h12v10H4z"/><path d="M16 10l4-2v8l-4-2"/></symbol>
+    <symbol id="ic-folder" viewBox="0 0 24 24"><path d="M4 7h6l2 2h8v10H4z"/></symbol>
+    <symbol id="ic-play" viewBox="0 0 24 24"><path d="M8 5l12 7-12 7z"/></symbol>
+    <symbol id="ic-pause" viewBox="0 0 24 24"><path d="M8 5h3v14H8zM13 5h3v14h-3z"/></symbol>
+    <symbol id="ic-stop" viewBox="0 0 24 24"><path d="M6 6h12v12H6z"/></symbol>
+    <symbol id="ic-next" viewBox="0 0 24 24"><path d="M8 6l8 6-8 6z"/><path d="M17 6v12"/></symbol>
+    <symbol id="ic-previous" viewBox="0 0 24 24"><path d="M16 6l-8 6 8 6z"/><path d="M7 6v12"/></symbol>
+    <symbol id="ic-more" viewBox="0 0 24 24"><circle cx="6" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="18" cy="12" r="1.5"/></symbol>
+    <symbol id="ic-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="ic-pin" viewBox="0 0 24 24"><path d="M12 21s6.5-6 6.5-11.5A6.5 6.5 0 1 0 5.5 9.5C5.5 15 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.2"/></symbol>
+    <symbol id="ic-cloud" viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .4-8 6 6 0 0 0-11.5 1.2A3.6 3.6 0 0 0 7 18z"/></symbol>
+    <symbol id="ic-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3.5 2"/></symbol>
+    <symbol id="ic-lock" viewBox="0 0 24 24"><path d="M6 10h12v9H6z"/><path d="M8.5 10V7a3.5 3.5 0 0 1 7 0v3"/></symbol>
+    <symbol id="ic-volume" viewBox="0 0 24 24"><path d="M4 9v6h3.5L12 19V5L7.5 9H4z"/><path d="M15.5 9a4 4 0 0 1 0 6"/></symbol>
+    <symbol id="ic-star" viewBox="0 0 24 24"><path d="M12 4l2.5 5.2 5.7.8-4.1 4 .97 5.7L12 17l-5.1 2.7.97-5.7-4.1-4 5.7-.8z"/></symbol>
+    <symbol id="ic-heart" viewBox="0 0 24 24"><path d="M12 20.5S4 15 4 9.2A3.6 3.6 0 0 1 12 7a3.6 3.6 0 0 1 8 2.2C20 15 12 20.5 12 20.5z"/></symbol>
+  </defs></svg>
+
+  <header class="topbar">
+    <a class="brand" href="index.html"><span class="brand-word">metropolis</span></a>
+    <nav class="pivot-nav">
+      <a href="index.html">overview</a>
+      <a href="principles.html">principles</a>
+      <a href="foundations.html" aria-current="page">foundations</a>
+      <a href="components.html">components</a>
+      <a href="demo/">demo</a>
+    </nav>
+    <button class="theme-toggle">light theme</button>
+  </header>
+
+  <main class="page">
+    <p class="crumb"><a href="foundations.html">foundations</a> / iconography</p>
+    <h1 class="page-title" data-enter style="margin-top:10px">iconography</h1>
+    <p class="lead" data-enter>Icons are graphic, flat and monochromatic: touch targets and wayfinding glyphs, not detailed illustrations. They tint with the current color and never carry gradients or shadows.</p>
+
+    <section class="section" data-enter>
+      <h2 class="section-head">How it works</h2>
+      <p class="prose muted">In Metro, icons shipped as a symbol font. Over the years that was Segoe UI Symbol, then Segoe MDL2 Assets, then Segoe Fluent Icons, each glyph mapped to a private Unicode code point, all a fixed width and height so they could be layered and colored, and auto-tinted by the light or dark theme.</p>
+      <p class="prose muted">Those fonts belong to Microsoft and only render where the font is installed, so Metropolis ships its own <b>open, redrawn set as monochrome SVG glyphs</b>, mapped to the same vocabulary. They inherit <code>currentColor</code>, so one color token drives them, and they work on any platform.</p>
+    </section>
+
+    <section class="section">
+      <h2 class="section-head">The set</h2>
+      <p class="prose muted">The core glyphs, redrawn in the Metro style. The complete Segoe set is far larger; this is the working set a Metropolis app needs.</p>
+      <div class="icon-grid">
+        <div class="icon-cell"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-back"/></svg><span class="name">back</span></div>
+        <div class="icon-cell"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-home"/></svg><span class="name">home</span></div>
+        <div class="icon-cell"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-search"/></svg><span class="name">search</span></div>
+        <div class="icon-cell"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-settings"/></svg><span class="name">settings</span></div>
+        <div class="icon-cell"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-add"/></svg><span class="name">add</span></div>
+        <div class="icon-cell"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-edit"/></svg><span class="name">edit</span></div>
+        <div class="icon-cell"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-delete"/></svg><span class="name">delete</span></div>
+        <div class="icon-cell"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-close"/></svg><span class="name">close</span></div>
+        <div class="icon-cell"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-check"/></svg><span class="name">check</span></div>
+        <div class="icon-cell"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-refresh"/></svg><span class="name">refresh</span></div>
+        <div class="icon-cell"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-share"/></svg><span class="name">share</span></div>
+        <div class="icon-cell"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-download"/></svg><span class="name">download</span></div>
+        <div class="icon-cell"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-upload"/></svg><span class="name">upload</span></div>
+        <div class="icon-cell"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-mail"/></svg><span class="name">mail</span></div>
+        <div class="icon-cell"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-calendar"/></svg><span class="name">calendar</span></div>
+        <div class="icon-cell"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-people"/></svg><span class="name">people</span></div>
+        <div class="icon-cell"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-phone"/></svg><span class="name">phone</span></div>
+        <div class="icon-cell"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-camera"/></svg><span class="name">camera</span></div>
+        <div class="icon-cell"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-pictures"/></svg><span class="name">pictures</span></div>
+        <div class="icon-cell"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-music"/></svg><span class="name">music</span></div>
+        <div class="icon-cell"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-video"/></svg><span class="name">video</span></div>
+        <div class="icon-cell"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-folder"/></svg><span class="name">folder</span></div>
+        <div class="icon-cell"><svg class="ic ic--fill" viewBox="0 0 24 24"><use href="#ic-play"/></svg><span class="name">play</span></div>
+        <div class="icon-cell"><svg class="ic ic--fill" viewBox="0 0 24 24"><use href="#ic-pause"/></svg><span class="name">pause</span></div>
+        <div class="icon-cell"><svg class="ic ic--fill" viewBox="0 0 24 24"><use href="#ic-stop"/></svg><span class="name">stop</span></div>
+        <div class="icon-cell"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-previous"/></svg><span class="name">previous</span></div>
+        <div class="icon-cell"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-next"/></svg><span class="name">next</span></div>
+        <div class="icon-cell"><svg class="ic ic--fill" viewBox="0 0 24 24"><use href="#ic-more"/></svg><span class="name">more</span></div>
+        <div class="icon-cell"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-menu"/></svg><span class="name">menu</span></div>
+        <div class="icon-cell"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-pin"/></svg><span class="name">pin</span></div>
+        <div class="icon-cell"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-cloud"/></svg><span class="name">cloud</span></div>
+        <div class="icon-cell"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-clock"/></svg><span class="name">clock</span></div>
+        <div class="icon-cell"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-lock"/></svg><span class="name">lock</span></div>
+        <div class="icon-cell"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-volume"/></svg><span class="name">volume</span></div>
+        <div class="icon-cell"><svg class="ic ic--fill" viewBox="0 0 24 24"><use href="#ic-star"/></svg><span class="name">star</span></div>
+        <div class="icon-cell"><svg class="ic ic--fill" viewBox="0 0 24 24"><use href="#ic-heart"/></svg><span class="name">heart</span></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-head">In the app bar</h2>
+      <p class="prose muted">The signature Metro treatment: a glyph centered in a thin circular button, auto-tinted by theme or accent.</p>
+      <div class="icon-appbar">
+        <span class="btn"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-back"/></svg></span>
+        <span class="btn"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-refresh"/></svg></span>
+        <span class="btn"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-add"/></svg></span>
+        <span class="btn accent"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-check"/></svg></span>
+        <span class="btn"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-share"/></svg></span>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-head">Using them</h2>
+      <div class="dd">
+        <div class="do">
+          <h4>Do</h4>
+          <ul>
+            <li>Keep glyphs flat, monochrome and geometric.</li>
+            <li>Color with one token (<code>currentColor</code> or the accent).</li>
+            <li>Give each a hit area of about 44px, even if the glyph is small.</li>
+            <li>Pair an icon with a label where meaning could be unclear.</li>
+          </ul>
+        </div>
+        <div class="dont">
+          <h4>Don't</h4>
+          <ul>
+            <li>Add gradients, shadows or multiple colors.</li>
+            <li>Mix stroke weights or icon styles.</li>
+            <li>Lean on icons where plain type is clearer (content over chrome).</li>
+            <li>Ship the Segoe fonts; use open glyphs instead.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="sources">
+      <h2>Sources</h2>
+      <ul>
+        <li><a href="https://learn.microsoft.com/en-us/windows/uwp/style/segoe-ui-symbol-font">Segoe MDL2 Assets icons</a> <span>Microsoft</span></li>
+        <li><a href="https://learn.microsoft.com/en-us/windows/apps/design/style/segoe-fluent-icons-font">Segoe Fluent Icons font</a> <span>Microsoft</span></li>
+        <li><a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/ff431806(v=vs.105)">App bar icon buttons for Windows Phone</a> <span>Microsoft</span></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div>Designed and built by <a href="https://github.com/rohanpaldesign">Rohan Pal</a> &middot; open-source, MIT.</div>
+    <div class="note">Icons are original, redrawn in the Metro style. Inspired by Microsoft's Metro and the Segoe symbol fonts; not affiliated with or endorsed by Microsoft, and the Segoe fonts are not redistributed here.</div>
+  </footer>
+  <script src="js/metropolis.js?v=7"></script>
+</body>
+</html>
