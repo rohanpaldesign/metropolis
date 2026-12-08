@@ -64,7 +64,7 @@ body {
   position: sticky; top: 0; z-index: 10;
   display: flex; flex-wrap: wrap; align-items: center; gap: 10px 26px;
   padding: 12px var(--margin);
-  background: var(--bg); border-bottom: 1px solid var(--line);
+  background: var(--bg);
 }
 .brand { text-decoration: none; color: var(--fg); }
 .brand-word { font-size: var(--t-sub); font-weight: 400; letter-spacing: .2px; }
@@ -267,6 +267,6 @@ a { text-decoration: none; }
 }
 
 /* pivot nav as its own full-width sticky bar on small screens */
-.subnav { position: sticky; top: 0; z-index: 9; background: var(--bg); border-bottom: 1px solid var(--line); padding: 10px var(--margin); }
+.subnav { position: sticky; top: 0; z-index: 9; background: var(--bg); padding: 10px var(--margin); }
 .subnav .pivot-nav { width: 100%; }
 @media (max-width: 640px) { .topbar { position: static; } }
