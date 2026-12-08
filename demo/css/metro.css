@@ -240,24 +240,32 @@ html[data-theme="light"] .pano-bg { background:
 /* ---- shared chrome, hidden by default ---- */
 .web-bar, .wp7-top, .wp7-keys { display: none; }
 
-/* ---- Windows Phone 7 body ---- */
+/* ---- Windows Phone 7 body (HTC-style glossy slab) ---- */
 .device.m-mobile {
-  background: linear-gradient(#161616, #050505);
-  border-radius: 44px;
-  padding: 14px 18px 6px;
-  box-shadow: 0 30px 90px rgba(0,0,0,.6), inset 0 0 0 1px #2b2b2b, inset 0 2px 1px rgba(255,255,255,.07);
+  padding: 32px 15px 16px;
+  border-radius: 52px;
+  background:
+    /* bright metal side rails catching light */
+    linear-gradient(90deg, rgba(198,206,214,.6), rgba(198,206,214,0) 11px) left center / 13px 64% no-repeat,
+    linear-gradient(270deg, rgba(198,206,214,.6), rgba(198,206,214,0) 11px) right center / 13px 64% no-repeat,
+    /* glossy black face, lit from the top */
+    linear-gradient(172deg, #2b2f34 0%, #15181c 16%, #0a0c0e 48%, #050506 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255,255,255,.06),
+    inset 0 3px 2px rgba(255,255,255,.18),
+    inset 0 -4px 4px rgba(0,0,0,.7),
+    inset 13px 0 16px -13px rgba(255,255,255,.08),
+    inset -13px 0 16px -13px rgba(255,255,255,.08),
+    0 46px 120px rgba(0,0,0,.66);
 }
-.device.m-mobile .wp7-top { display: flex; justify-content: center; align-items: center; height: 26px; }
-.wp7-speaker { width: 48px; height: 4px; border-radius: 3px; background: #2c2c2c; }
-.device.m-mobile .phone { border-radius: 2px; }
-.device.m-mobile .wp7-keys {
-  display: flex; align-items: center; justify-content: space-around;
-  height: 50px; margin-top: 4px;
-}
-.wp7-key { background: 0; border: 0; cursor: pointer; color: #6d6d6d; display: grid; place-items: center; width: 70px; height: 42px; will-change: transform; }
-.wp7-key:hover { color: #9c9c9c; }
-.wp7-key svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.wp7-key.start svg { fill: currentColor; stroke: none; }
+.device.m-mobile .wp7-top { display: flex; justify-content: center; align-items: center; height: 32px; }
+.wp7-speaker { width: 60px; height: 5px; border-radius: 3px; background: linear-gradient(#000, #16191c); box-shadow: inset 0 1px 1px rgba(0,0,0,.9), 0 1px 0 rgba(255,255,255,.06); }
+.device.m-mobile .phone { border-radius: 3px; box-shadow: 0 0 0 2px #000, 0 0 0 3px rgba(255,255,255,.05), inset 0 0 22px rgba(0,0,0,.45); }
+.device.m-mobile .wp7-keys { display: flex; align-items: center; justify-content: space-around; height: 60px; margin-top: 8px; }
+.wp7-key { background: 0; border: 0; cursor: pointer; color: #8f9397; display: grid; place-items: center; width: 76px; height: 48px; will-change: transform; transition: color .12s; }
+.wp7-key:hover { color: #c6c9cc; }
+.wp7-key svg { width: 27px; height: 27px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.wp7-key.start svg { width: 25px; height: 25px; fill: currentColor; stroke: none; }
 
 /* ---- web browser window ---- */
 .device.m-web {
