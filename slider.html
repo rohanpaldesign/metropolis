@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slider, Metropolis</title>
+<meta name="description" content="The slider in Metropolis: a flat track that fills with the accent, dragged by a square thumb, for a value across a range.">
+<link rel="stylesheet" href="css/metropolis.css?v=23">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html"><span class="brand-word">metropolis</span></a>
+    <nav class="pivot-nav">
+      <a href="index.html">overview</a>
+      <a href="principles.html">principles</a>
+      <a href="foundations.html">foundations</a>
+      <a href="components.html" aria-current="page">components</a>
+      <a href="demo/">demo</a>
+    </nav>
+    <button class="theme-toggle" aria-label="Switch theme" title="Switch theme"></button>
+  </header>
+
+  <div class="withtoc">
+  <main class="page">
+    <p class="crumb"><a href="components.html">components</a> / slider</p>
+    <h1 class="page-title" data-enter style="margin-top:10px">slider</h1>
+    <p class="lead" data-enter>For a value along a continuous range where the exact number matters less than the feel of more or less: volume, brightness, a filter. A flat track, a square accent thumb, nothing else. Drag it.</p>
+
+    <section class="section" data-enter>
+      <h2 class="section-head">The control</h2>
+      <p class="prose muted">A thin track with a square thumb. The part behind the thumb is unfilled chrome; the thumb itself is the one spot of accent. Drag to set the value.</p>
+      <div class="demo-row">
+        <input class="c-slider" type="range" min="0" max="100" value="60" aria-label="Volume">
+      </div>
+    </section>
+
+    <section class="section" data-enter>
+      <h2 class="section-head">Anatomy</h2>
+      <p class="prose muted">The track is a 4px line. The thumb is a tall, thin rectangle in the accent, square-cornered like everything else, big enough to grab with a thumb. There is no bulb, no shadow, no bevel.</p>
+      <div class="code">track:   4px tall, chrome colour
+thumb:   14 x 28 rectangle, accent, radius 0
+range:   min to max, optional step
+label:   name the value above or beside
+motion:  the thumb tracks the finger, no lag</div>
+    </section>
+
+    <section class="section" data-enter>
+      <h2 class="section-head">When a number matters</h2>
+      <p class="prose muted">A slider is for approximate, felt values. When the precise figure counts, show it live beside the track, or use a <a href="inputs.html">text input</a> or a <a href="picker.html">list picker</a> instead. Pair a slider with a readout only when seeing the number as you drag genuinely helps.</p>
+    </section>
+
+    <section class="section" data-enter>
+      <div class="ctx">
+        <div class="ctx-tabs" role="tablist" aria-label="Platform">
+          <button class="ctx-tab" role="tab" aria-selected="true" data-ctx="mobile">mobile</button>
+          <button class="ctx-tab" role="tab" aria-selected="false" data-ctx="web">web</button>
+        </div>
+        <div class="ctx-panel" role="tabpanel" data-ctx="mobile">
+          <p class="prose muted">On a phone the thumb is dragged directly under the finger, which also covers it, so any live readout belongs above the track where it stays visible. Make the thumb and its hit area generous.</p>
+          <ul class="anatomy">
+            <li><b>Thumb</b>: large enough to grab; the hit area extends past the shape.</li>
+            <li><b>Readout</b>: place it above the track so the finger does not hide it.</li>
+            <li><b>Width</b>: the track runs nearly full-width for a usable throw.</li>
+            <li><b>Steps</b>: coarse steps are kinder than hunting for one exact pixel.</li>
+          </ul>
+        </div>
+        <div class="ctx-panel" role="tabpanel" data-ctx="web" hidden>
+          <p class="prose muted">With a pointer the thumb can be smaller, and the keyboard drives it precisely: arrow keys nudge by one step, Page Up and Down by a larger jump. A hover state and an inline readout both fit.</p>
+          <ul class="anatomy">
+            <li><b>Keyboard</b>: arrows step; Home and End jump to the ends.</li>
+            <li><b>Focus</b>: a visible ring on the thumb.</li>
+            <li><b>Readout</b>: inline beside the track reads well with a pointer.</li>
+            <li><b>Precision</b>: a paired text field lets users type an exact value.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" data-enter>
+      <h2 class="section-head">Using it</h2>
+      <div class="dd">
+        <div class="do">
+          <h4>Do</h4>
+          <ul>
+            <li>Use it for felt, continuous values like volume.</li>
+            <li>Keep one accent thumb on a plain track.</li>
+            <li>Show a live readout when the number helps.</li>
+            <li>Make the thumb easy to grab with a thumb.</li>
+          </ul>
+        </div>
+        <div class="dont">
+          <h4>Don't</h4>
+          <ul>
+            <li>Use a slider where an exact value is required.</li>
+            <li>Add a round bulb, a shadow or a gradient track.</li>
+            <li>Hide the readout under the dragging finger.</li>
+            <li>Make the throw so short it is hard to set.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="sources">
+      <h2>Sources</h2>
+      <ul>
+        <li><a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/ff402557(v=vs.105)">Themes for Windows Phone</a> <span>Microsoft</span></li>
+        <li><a href="https://tableless.github.io/exemplos/pdf/guidelines-interface-mobiles/UI%20Design%20and%20Interaction%20Guide%20for%20Windows%20Phone%207%20v2.0.pdf">UI Design and Interaction Guide for Windows Phone 7 v2.0</a> <span>Microsoft, 2010</span></li>
+      </ul>
+    </section>
+  </main>
+  <aside class="toc">
+    <p class="toc-head">On this page</p>
+    <nav class="toc-sections" id="onthispage"></nav>
+    <p class="toc-head">Components</p>
+    <select class="toc-select" id="compSelect" aria-label="Go to a component"></select>
+  </aside>
+  </div>
+
+  <footer class="footer">
+    <div>Designed and built by <a href="https://github.com/rohanpaldesign">Rohan Pal</a> &middot; open-source, MIT.</div>
+    <div class="note">Inspired by Microsoft's Metro. Not affiliated with or endorsed by Microsoft.</div>
+  </footer>
+  <script src="js/metropolis.js?v=23"></script>
+</body>
+</html>

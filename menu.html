@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Context menu, Metropolis</title>
+<meta name="description" content="The context menu in Metropolis: a flat list of actions that a press-and-hold raises next to an item.">
+<link rel="stylesheet" href="css/metropolis.css?v=23">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html"><span class="brand-word">metropolis</span></a>
+    <nav class="pivot-nav">
+      <a href="index.html">overview</a>
+      <a href="principles.html">principles</a>
+      <a href="foundations.html">foundations</a>
+      <a href="components.html" aria-current="page">components</a>
+      <a href="demo/">demo</a>
+    </nav>
+    <button class="theme-toggle" aria-label="Switch theme" title="Switch theme"></button>
+  </header>
+
+  <div class="withtoc">
+  <main class="page">
+    <p class="crumb"><a href="components.html">components</a> / context menu</p>
+    <h1 class="page-title" data-enter style="margin-top:10px">context menu</h1>
+    <p class="lead" data-enter>A short list of actions for one item, raised by a press and hold. It is how Metro offers the secondary things, pin, share, delete, without a row of icons cluttering every list item. Hold an item, and its actions appear.</p>
+
+    <section class="section" data-enter>
+      <h2 class="section-head">The control</h2>
+      <p class="prose muted">Here the hold is stood in for by a button. Open it to see the flat list of actions; tap one, or tap away to dismiss. The menu is plain type on chrome, no icons, no dividers, no shadow of its own beyond a quiet darkening behind it.</p>
+      <div class="demo-row" style="flex-direction:column;align-items:flex-start">
+        <button class="c-btn" id="menuBtn" data-tilt>hold an item</button>
+        <div class="c-menu" id="menu" hidden>
+          <button>pin to start</button>
+          <button>share</button>
+          <button>delete</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" data-enter>
+      <h2 class="section-head">Anatomy</h2>
+      <p class="prose muted">A single column of actions in plain words. It appears next to the item it acts on, so there is no doubt what it applies to. Keep it to a handful of verbs; this is not a place for a whole menu system. Destructive actions sit last.</p>
+      <div class="code">trigger:  press and hold on an item
+list:     verbs, one per row, lowercase
+anchor:   appears beside the held item
+length:   a few actions; not a full menu
+dismiss:  tap an action, or tap away</div>
+    </section>
+
+    <section class="section" data-enter>
+      <h2 class="section-head">Menu or app bar</h2>
+      <p class="prose muted">The <a href="appbar.html">app bar</a> holds the actions for the whole screen; the context menu holds the actions for one item in it. If an action applies to everything on the page, it belongs in the app bar. If it applies to the thing under the finger, it belongs in the menu.</p>
+    </section>
+
+    <section class="section" data-enter>
+      <div class="ctx">
+        <div class="ctx-tabs" role="tablist" aria-label="Platform">
+          <button class="ctx-tab" role="tab" aria-selected="true" data-ctx="mobile">mobile</button>
+          <button class="ctx-tab" role="tab" aria-selected="false" data-ctx="web">web</button>
+        </div>
+        <div class="ctx-panel" role="tabpanel" data-ctx="mobile">
+          <p class="prose muted">On a phone the trigger is a press and hold, and the rest of the screen dims so the menu stands forward. Because it is hold-to-open, every action in it must also be reachable another way for anyone who does not discover the gesture.</p>
+          <ul class="anatomy">
+            <li><b>Trigger</b>: press and hold on the item for a moment.</li>
+            <li><b>Dim</b>: the screen behind darkens to focus the menu.</li>
+            <li><b>Rows</b>: tall enough to tap cleanly, one verb each.</li>
+            <li><b>Backup</b>: never make hold the only path to an action.</li>
+          </ul>
+        </div>
+        <div class="ctx-panel" role="tabpanel" data-ctx="web" hidden>
+          <p class="prose muted">With a pointer the same list opens on a right-click, anchored where the click landed, and the keyboard walks it: arrows move, Enter chooses, Esc closes. A context menu key or a long-standing convention makes it discoverable.</p>
+          <ul class="anatomy">
+            <li><b>Trigger</b>: right-click, anchored at the pointer.</li>
+            <li><b>Keyboard</b>: arrows move, Enter selects, Esc closes.</li>
+            <li><b>Focus</b>: the first item takes focus when it opens.</li>
+            <li><b>Backup</b>: mirror the actions in a visible toolbar too.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" data-enter>
+      <h2 class="section-head">Using it</h2>
+      <div class="dd">
+        <div class="do">
+          <h4>Do</h4>
+          <ul>
+            <li>Use it for secondary actions on a single item.</li>
+            <li>Keep it to a few plain verbs, destructive last.</li>
+            <li>Anchor it to the item it affects.</li>
+            <li>Offer every action a second, visible way in.</li>
+          </ul>
+        </div>
+        <div class="dont">
+          <h4>Don't</h4>
+          <ul>
+            <li>Hide essential actions behind hold alone.</li>
+            <li>Build a deep, nested menu system here.</li>
+            <li>Add icons, dividers or a heavy drop shadow.</li>
+            <li>Put screen-wide actions in it; those are app bar.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="sources">
+      <h2>Sources</h2>
+      <ul>
+        <li><a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/ff431806(v=vs.105)">App bar icon buttons for Windows Phone</a> <span>Microsoft</span></li>
+        <li><a href="https://tableless.github.io/exemplos/pdf/guidelines-interface-mobiles/UI%20Design%20and%20Interaction%20Guide%20for%20Windows%20Phone%207%20v2.0.pdf">UI Design and Interaction Guide for Windows Phone 7 v2.0</a> <span>Microsoft, 2010</span></li>
+      </ul>
+    </section>
+  </main>
+  <aside class="toc">
+    <p class="toc-head">On this page</p>
+    <nav class="toc-sections" id="onthispage"></nav>
+    <p class="toc-head">Components</p>
+    <select class="toc-select" id="compSelect" aria-label="Go to a component"></select>
+  </aside>
+  </div>
+
+  <footer class="footer">
+    <div>Designed and built by <a href="https://github.com/rohanpaldesign">Rohan Pal</a> &middot; open-source, MIT.</div>
+    <div class="note">Inspired by Microsoft's Metro. Not affiliated with or endorsed by Microsoft.</div>
+  </footer>
+  <script src="js/metropolis.js?v=23"></script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radio buttons, Metropolis</title>
+<meta name="description" content="Radio buttons in Metropolis: a flat circular outline with an accent dot, for choosing one from a short set.">
+<link rel="stylesheet" href="css/metropolis.css?v=23">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html"><span class="brand-word">metropolis</span></a>
+    <nav class="pivot-nav">
+      <a href="index.html">overview</a>
+      <a href="principles.html">principles</a>
+      <a href="foundations.html">foundations</a>
+      <a href="components.html" aria-current="page">components</a>
+      <a href="demo/">demo</a>
+    </nav>
+    <button class="theme-toggle" aria-label="Switch theme" title="Switch theme"></button>
+  </header>
+
+  <div class="withtoc">
+  <main class="page">
+    <p class="crumb"><a href="components.html">components</a> / radio buttons</p>
+    <h1 class="page-title" data-enter style="margin-top:10px">radio buttons</h1>
+    <p class="lead" data-enter>For a short set where exactly one choice is allowed. Picking one clears the rest. The control is a circle, the one round form in a square system, so it reads instantly as single-select; a filled accent dot marks the choice.</p>
+
+    <section class="section" data-enter>
+      <h2 class="section-head">The control</h2>
+      <p class="prose muted">Choose a size. Only one can be on, so selecting another releases the one before it. Keep the set short enough to read at a glance; past five or six, reach for a <a href="picker.html">list picker</a>.</p>
+      <div class="c-choices">
+        <label class="c-radio"><input type="radio" name="size" checked><span class="dot"></span> small</label>
+        <label class="c-radio"><input type="radio" name="size"><span class="dot"></span> medium</label>
+        <label class="c-radio"><input type="radio" name="size"><span class="dot"></span> large</label>
+      </div>
+    </section>
+
+    <section class="section" data-enter>
+      <h2 class="section-head">Anatomy</h2>
+      <p class="prose muted">A 2px circular outline when unselected. Selecting it keeps the ring and drops a solid accent dot in the centre. The circle is deliberate: it is the one place the system breaks its own square rule, to say "pick one" without a word.</p>
+      <div class="code">ring:      20 x 20, 2px border, circular
+selected:  accent ring + solid accent dot
+dot:       centred, ~8px
+label:     body size, weight 300, lowercase
+rule:      name every radio in a group the same</div>
+    </section>
+
+    <section class="section" data-enter>
+      <h2 class="section-head">Radio or checkbox</h2>
+      <p class="prose muted">Radios are for one-of-many; <a href="checkbox.html">checkboxes</a> are for any-of-many. If a user could reasonably want none or several, it is not a radio. And once selected, a radio group stays selected: there is no "unpick" back to nothing, so include an explicit option for that when it matters.</p>
+    </section>
+
+    <section class="section" data-enter>
+      <div class="ctx">
+        <div class="ctx-tabs" role="tablist" aria-label="Platform">
+          <button class="ctx-tab" role="tab" aria-selected="true" data-ctx="mobile">mobile</button>
+          <button class="ctx-tab" role="tab" aria-selected="false" data-ctx="web">web</button>
+        </div>
+        <div class="ctx-panel" role="tabpanel" data-ctx="mobile">
+          <p class="prose muted">On a phone a short radio set works inline, but a longer one is better as a full-screen <a href="picker.html">list picker</a> that opens, lets you choose, and returns. Keep inline radios to a handful, stacked in one column.</p>
+          <ul class="anatomy">
+            <li><b>Count</b>: inline up to about five; beyond that, open a picker screen.</li>
+            <li><b>Target</b>: the whole row is the hit area, not just the ring.</li>
+            <li><b>Layout</b>: one per line; never a grid of radios on a narrow screen.</li>
+            <li><b>Default</b>: pre-select the safest or most common option.</li>
+          </ul>
+        </div>
+        <div class="ctx-panel" role="tabpanel" data-ctx="web" hidden>
+          <p class="prose muted">With a pointer and keyboard a radio group gains arrow-key navigation: the arrows move the selection within the set, and Tab moves between groups. Denser layouts are fine, including two short columns.</p>
+          <ul class="anatomy">
+            <li><b>Keyboard</b>: arrow keys move selection; Tab leaves the group.</li>
+            <li><b>Focus</b>: a visible ring on the selected or focused control.</li>
+            <li><b>Layout</b>: a second column is acceptable for a longer set.</li>
+            <li><b>Default</b>: always start with one option selected.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" data-enter>
+      <h2 class="section-head">Using it</h2>
+      <div class="dd">
+        <div class="do">
+          <h4>Do</h4>
+          <ul>
+            <li>Use it when exactly one choice is allowed.</li>
+            <li>Keep the set short and pre-select a default.</li>
+            <li>Give every radio in a group the same name.</li>
+            <li>Mark the choice with the accent dot in the ring.</li>
+          </ul>
+        </div>
+        <div class="dont">
+          <h4>Don't</h4>
+          <ul>
+            <li>Use radios where several answers could be valid.</li>
+            <li>Leave a group with nothing selected on load.</li>
+            <li>Stack a dozen radios instead of opening a picker.</li>
+            <li>Square off the ring; the circle is the signal.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="sources">
+      <h2>Sources</h2>
+      <ul>
+        <li><a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/ff402557(v=vs.105)">Themes for Windows Phone</a> <span>Microsoft</span></li>
+        <li><a href="https://tableless.github.io/exemplos/pdf/guidelines-interface-mobiles/UI%20Design%20and%20Interaction%20Guide%20for%20Windows%20Phone%207%20v2.0.pdf">UI Design and Interaction Guide for Windows Phone 7 v2.0</a> <span>Microsoft, 2010</span></li>
+      </ul>
+    </section>
+  </main>
+  <aside class="toc">
+    <p class="toc-head">On this page</p>
+    <nav class="toc-sections" id="onthispage"></nav>
+    <p class="toc-head">Components</p>
+    <select class="toc-select" id="compSelect" aria-label="Go to a component"></select>
+  </aside>
+  </div>
+
+  <footer class="footer">
+    <div>Designed and built by <a href="https://github.com/rohanpaldesign">Rohan Pal</a> &middot; open-source, MIT.</div>
+    <div class="note">Inspired by Microsoft's Metro. Not affiliated with or endorsed by Microsoft.</div>
+  </footer>
+  <script src="js/metropolis.js?v=23"></script>
+</body>
+</html>

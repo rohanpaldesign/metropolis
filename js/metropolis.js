@@ -164,10 +164,48 @@
   heads.forEach(function (h) { obs.observe(h); });
 })();
 
-/* ---- component rail: dropdown navigation ---- */
+/* ---- component rail: dropdown built from one list ---- */
+/* add a component in ONE place and every page's dropdown updates */
+var COMPONENTS = [
+  ["tiles.html", "Live tiles"],
+  ["buttons.html", "Buttons & toggles"],
+  ["checkbox.html", "Checkbox"],
+  ["radio.html", "Radio buttons"],
+  ["slider.html", "Slider"],
+  ["inputs.html", "Text input"],
+  ["picker.html", "List picker"],
+  ["datetime.html", "Date & time"],
+  ["pivot.html", "Pivot & panorama"],
+  ["appbar.html", "App bar"],
+  ["menu.html", "Context menu"],
+  ["lists.html", "Lists"],
+  ["progress.html", "Progress"],
+  ["dialogs.html", "Dialogs & toasts"]
+];
 (function () {
   var s = document.getElementById("compSelect");
-  if (s) s.addEventListener("change", function () { if (s.value) location.href = s.value; });
+  if (!s) return;
+  var cur = (location.pathname.split("/").pop() || "").toLowerCase();
+  s.innerHTML = COMPONENTS.map(function (c) {
+    var sel = c[0] === cur ? " selected" : "";
+    return '<option value="' + c[0] + '"' + sel + '>' + c[1] + "</option>";
+  }).join("");
+  s.addEventListener("change", function () {
+    if (s.value && s.value !== cur) location.href = s.value;
+  });
+})();
+
+/* ---- context menu / flyout demo ---- */
+(function () {
+  var btn = document.getElementById("menuBtn");
+  var menu = document.getElementById("menu");
+  if (!btn || !menu) return;
+  btn.addEventListener("click", function (e) {
+    e.stopPropagation();
+    menu.hidden = !menu.hidden;
+  });
+  document.addEventListener("click", function () { menu.hidden = true; });
+  menu.addEventListener("click", function (e) { e.stopPropagation(); });
 })();
 
 /* ---- pivot demo: switch panels on header click ---- */

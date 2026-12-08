@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Date &amp; time, Metropolis</title>
+<meta name="description" content="The date and time pickers in Metropolis: looping wheels of values, one column each, the current value in the accent.">
+<link rel="stylesheet" href="css/metropolis.css?v=23">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html"><span class="brand-word">metropolis</span></a>
+    <nav class="pivot-nav">
+      <a href="index.html">overview</a>
+      <a href="principles.html">principles</a>
+      <a href="foundations.html">foundations</a>
+      <a href="components.html" aria-current="page">components</a>
+      <a href="demo/">demo</a>
+    </nav>
+    <button class="theme-toggle" aria-label="Switch theme" title="Switch theme"></button>
+  </header>
+
+  <div class="withtoc">
+  <main class="page">
+    <p class="crumb"><a href="components.html">components</a> / date &amp; time</p>
+    <h1 class="page-title" data-enter style="margin-top:10px">date &amp; time</h1>
+    <p class="lead" data-enter>Setting a date or a time is a special kind of picking: the values are ordered and they loop. Metro answers it with wheels, one column per part, that you flick up and down. The value in the centre, in the accent, is the one that is set.</p>
+
+    <section class="section" data-enter>
+      <h2 class="section-head">The control</h2>
+      <p class="prose muted">Three columns for a date: month, day, year. Each is a wheel; the dimmed values above and below are the neighbours you would reach by flicking. The accent value in the middle row is the current setting.</p>
+      <div class="c-wheels" aria-hidden="true">
+        <div class="c-wheel"><span class="dim">May</span><span class="now">Jun</span><span class="dim">Jul</span></div>
+        <div class="c-wheel"><span class="dim">20</span><span class="now">21</span><span class="dim">22</span></div>
+        <div class="c-wheel"><span class="dim">2010</span><span class="now">2011</span><span class="dim">2012</span></div>
+      </div>
+      <p class="prose muted" style="margin-top:18px">A time picker is the same idea with fewer columns: hour, minute, and an am or pm wheel.</p>
+      <div class="c-wheels" aria-hidden="true">
+        <div class="c-wheel"><span class="dim">8</span><span class="now">9</span><span class="dim">10</span></div>
+        <div class="c-wheel"><span class="dim">44</span><span class="now">45</span><span class="dim">46</span></div>
+        <div class="c-wheel"><span class="dim">am</span><span class="now">pm</span><span class="dim">am</span></div>
+      </div>
+    </section>
+
+    <section class="section" data-enter>
+      <h2 class="section-head">Anatomy</h2>
+      <p class="prose muted">Each column is a looping list: flick past December and January comes round again. Only the selected row is in the accent; its neighbours are faint, which both shows where you are and hints that there is more in each direction. Columns are ordered the way the locale writes the value.</p>
+      <div class="code">columns:  one per part (month / day / year)
+selected: centre row, accent colour
+loop:     each wheel wraps around
+faint:    neighbours dimmed, as a preview
+order:    follows the locale's date format</div>
+    </section>
+
+    <section class="section" data-enter>
+      <h2 class="section-head">Why wheels</h2>
+      <p class="prose muted">A calendar grid is better for "sometime next month"; wheels are better for a known value you can dial straight to. Metro favours wheels because they are fast with a thumb, they fit one part per column, and they carry no chrome. For picking a range or browsing a month, a flat calendar surface is the better tool.</p>
+    </section>
+
+    <section class="section" data-enter>
+      <div class="ctx">
+        <div class="ctx-tabs" role="tablist" aria-label="Platform">
+          <button class="ctx-tab" role="tab" aria-selected="true" data-ctx="mobile">mobile</button>
+          <button class="ctx-tab" role="tab" aria-selected="false" data-ctx="web">web</button>
+        </div>
+        <div class="ctx-panel" role="tabpanel" data-ctx="mobile">
+          <p class="prose muted">On a phone the wheels are the native gesture: a field shows the set value, and tapping it opens a full screen of columns you flick, with a tick to confirm. This is where the control is at its best.</p>
+          <ul class="anatomy">
+            <li><b>Open</b>: tapping the field opens a full-screen set of wheels.</li>
+            <li><b>Flick</b>: each column spins under the thumb and settles on a row.</li>
+            <li><b>Confirm</b>: a tick accepts, a back gesture cancels.</li>
+            <li><b>Momentum</b>: a hard flick spins further, then eases to rest.</li>
+          </ul>
+        </div>
+        <div class="ctx-panel" role="tabpanel" data-ctx="web" hidden>
+          <p class="prose muted">With a pointer and keyboard, typing is often faster than spinning. Offer a plain text field in the locale's format alongside the wheels, and let a scroll or the arrow keys drive a column when the pointer is over it.</p>
+          <ul class="anatomy">
+            <li><b>Type</b>: a text field in the locale format, for quick entry.</li>
+            <li><b>Scroll</b>: the wheel under the pointer responds to the wheel gesture.</li>
+            <li><b>Keyboard</b>: arrows move a focused column; Enter confirms.</li>
+            <li><b>Calendar</b>: offer a grid when browsing beats dialling.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" data-enter>
+      <h2 class="section-head">Using it</h2>
+      <div class="dd">
+        <div class="do">
+          <h4>Do</h4>
+          <ul>
+            <li>Use wheels for a known date or time to dial straight to.</li>
+            <li>Put the selected value in the centre, in the accent.</li>
+            <li>Order the columns to match the locale.</li>
+            <li>Let each wheel loop around.</li>
+          </ul>
+        </div>
+        <div class="dont">
+          <h4>Don't</h4>
+          <ul>
+            <li>Use wheels for browsing a month; use a calendar grid.</li>
+            <li>Colour every row; only the selected one is accent.</li>
+            <li>Force a US order on a locale that writes day first.</li>
+            <li>Dead-end the ends of a wheel instead of looping.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="sources">
+      <h2>Sources</h2>
+      <ul>
+        <li><a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/ff402557(v=vs.105)">Themes for Windows Phone</a> <span>Microsoft</span></li>
+        <li><a href="https://tableless.github.io/exemplos/pdf/guidelines-interface-mobiles/UI%20Design%20and%20Interaction%20Guide%20for%20Windows%20Phone%207%20v2.0.pdf">UI Design and Interaction Guide for Windows Phone 7 v2.0</a> <span>Microsoft, 2010</span></li>
+      </ul>
+    </section>
+  </main>
+  <aside class="toc">
+    <p class="toc-head">On this page</p>
+    <nav class="toc-sections" id="onthispage"></nav>
+    <p class="toc-head">Components</p>
+    <select class="toc-select" id="compSelect" aria-label="Go to a component"></select>
+  </aside>
+  </div>
+
+  <footer class="footer">
+    <div>Designed and built by <a href="https://github.com/rohanpaldesign">Rohan Pal</a> &middot; open-source, MIT.</div>
+    <div class="note">Inspired by Microsoft's Metro. Not affiliated with or endorsed by Microsoft.</div>
+  </footer>
+  <script src="js/metropolis.js?v=23"></script>
+</body>
+</html>

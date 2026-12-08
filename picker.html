@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>List picker, Metropolis</title>
+<meta name="description" content="The list picker in Metropolis: a flat field with an accent edge that opens a full list to choose one value from many.">
+<link rel="stylesheet" href="css/metropolis.css?v=23">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html"><span class="brand-word">metropolis</span></a>
+    <nav class="pivot-nav">
+      <a href="index.html">overview</a>
+      <a href="principles.html">principles</a>
+      <a href="foundations.html">foundations</a>
+      <a href="components.html" aria-current="page">components</a>
+      <a href="demo/">demo</a>
+    </nav>
+    <button class="theme-toggle" aria-label="Switch theme" title="Switch theme"></button>
+  </header>
+
+  <div class="withtoc">
+  <main class="page">
+    <p class="crumb"><a href="components.html">components</a> / list picker</p>
+    <h1 class="page-title" data-enter style="margin-top:10px">list picker</h1>
+    <p class="lead" data-enter>When one choice is needed from too many to show as <a href="radio.html">radios</a>, the list picker collapses them to a single field. It shows the current value and an accent edge; opening it reveals the full list to pick from.</p>
+
+    <section class="section" data-enter>
+      <h2 class="section-head">The control</h2>
+      <p class="prose muted">A flat field with the chosen value and a quiet chevron. The left edge carries a bar of the accent so it reads as an input, not a label. Open it to choose.</p>
+      <div class="demo-row">
+        <select class="c-picker" aria-label="Country">
+          <option>United States</option>
+          <option>United Kingdom</option>
+          <option>India</option>
+          <option>Japan</option>
+          <option>Germany</option>
+          <option>Brazil</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="section" data-enter>
+      <h2 class="section-head">Anatomy</h2>
+      <p class="prose muted">The closed field is type on chrome with a 3px accent bar down the left and a thin chevron on the right. The chevron is drawn, not a system arrow, so it matches the rest: square-cut strokes, no fill. Open, it becomes a plain list of values.</p>
+      <div class="code">field:    type on chrome, 3px accent left edge
+chevron:  drawn, thin, accent-neutral
+open:     a flat list; the current value marked
+closed:   shows the chosen value only
+few:      5+ options; fewer should be radios</div>
+    </section>
+
+    <section class="section" data-enter>
+      <h2 class="section-head">Picker or radios</h2>
+      <p class="prose muted">Below about five options, lay them out as <a href="radio.html">radio buttons</a> so the whole set is visible. At five or more, or when the list is long or scrolls, the picker keeps the form short and opens the full set only when asked.</p>
+    </section>
+
+    <section class="section" data-enter>
+      <div class="ctx">
+        <div class="ctx-tabs" role="tablist" aria-label="Platform">
+          <button class="ctx-tab" role="tab" aria-selected="true" data-ctx="mobile">mobile</button>
+          <button class="ctx-tab" role="tab" aria-selected="false" data-ctx="web">web</button>
+        </div>
+        <div class="ctx-panel" role="tabpanel" data-ctx="mobile">
+          <p class="prose muted">On a phone a short picker opens in place; a long one takes over the whole screen as its own page of choices, then returns you to the form. A very long list gains an index or a search field at the top.</p>
+          <ul class="anatomy">
+            <li><b>Short list</b>: expands inline under the field.</li>
+            <li><b>Long list</b>: opens full-screen, one tappable row per value.</li>
+            <li><b>Find</b>: a search or alphabet index for very long lists.</li>
+            <li><b>Return</b>: picking a value closes the list and updates the field.</li>
+          </ul>
+        </div>
+        <div class="ctx-panel" role="tabpanel" data-ctx="web" hidden>
+          <p class="prose muted">With a pointer the picker drops a menu below the field and the keyboard drives it: type to jump to a value, arrows to move, Enter to choose. It stays anchored to the field rather than taking the whole screen.</p>
+          <ul class="anatomy">
+            <li><b>Dropdown</b>: a menu anchored under the field.</li>
+            <li><b>Type-ahead</b>: typing jumps to the matching value.</li>
+            <li><b>Keyboard</b>: arrows move, Enter selects, Esc closes.</li>
+            <li><b>Scroll</b>: the open list scrolls; the field stays put.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" data-enter>
+      <h2 class="section-head">Using it</h2>
+      <div class="dd">
+        <div class="do">
+          <h4>Do</h4>
+          <ul>
+            <li>Use it for one choice from five or more values.</li>
+            <li>Show the current value in the closed field.</li>
+            <li>Give long lists a search or an index.</li>
+            <li>Keep the accent edge and the drawn chevron.</li>
+          </ul>
+        </div>
+        <div class="dont">
+          <h4>Don't</h4>
+          <ul>
+            <li>Hide three options behind a picker; use radios.</li>
+            <li>Leave the field blank with no default or hint.</li>
+            <li>Swap the drawn chevron for a glossy system arrow.</li>
+            <li>Let a huge list open with no way to search it.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="sources">
+      <h2>Sources</h2>
+      <ul>
+        <li><a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/ff402557(v=vs.105)">Themes for Windows Phone</a> <span>Microsoft</span></li>
+        <li><a href="https://tableless.github.io/exemplos/pdf/guidelines-interface-mobiles/UI%20Design%20and%20Interaction%20Guide%20for%20Windows%20Phone%207%20v2.0.pdf">UI Design and Interaction Guide for Windows Phone 7 v2.0</a> <span>Microsoft, 2010</span></li>
+      </ul>
+    </section>
+  </main>
+  <aside class="toc">
+    <p class="toc-head">On this page</p>
+    <nav class="toc-sections" id="onthispage"></nav>
+    <p class="toc-head">Components</p>
+    <select class="toc-select" id="compSelect" aria-label="Go to a component"></select>
+  </aside>
+  </div>
+
+  <footer class="footer">
+    <div>Designed and built by <a href="https://github.com/rohanpaldesign">Rohan Pal</a> &middot; open-source, MIT.</div>
+    <div class="note">Inspired by Microsoft's Metro. Not affiliated with or endorsed by Microsoft.</div>
+  </footer>
+  <script src="js/metropolis.js?v=23"></script>
+</body>
+</html>

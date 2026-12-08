@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkbox, Metropolis</title>
+<meta name="description" content="The checkbox in Metropolis: a flat, square box that fills with the accent and a white tick when checked.">
+<link rel="stylesheet" href="css/metropolis.css?v=23">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html"><span class="brand-word">metropolis</span></a>
+    <nav class="pivot-nav">
+      <a href="index.html">overview</a>
+      <a href="principles.html">principles</a>
+      <a href="foundations.html">foundations</a>
+      <a href="components.html" aria-current="page">components</a>
+      <a href="demo/">demo</a>
+    </nav>
+    <button class="theme-toggle" aria-label="Switch theme" title="Switch theme"></button>
+  </header>
+
+  <div class="withtoc">
+  <main class="page">
+    <p class="crumb"><a href="components.html">components</a> / checkbox</p>
+    <h1 class="page-title" data-enter style="margin-top:10px">checkbox</h1>
+    <p class="lead" data-enter>For settings that are independent of one another, where any number can be on at once. The box is a flat, square outline that fills with the one accent and shows a white tick when checked. No rounded corners, no gradient, no drop shadow.</p>
+
+    <section class="section" data-enter>
+      <h2 class="section-head">The control</h2>
+      <p class="prose muted">Tick the ones you want. Each is its own yes or no; checking one says nothing about the others. The label sits to the right in plain, lowercase words.</p>
+      <div class="c-choices">
+        <label class="c-check"><input type="checkbox" checked><span class="box"></span> push notifications</label>
+        <label class="c-check"><input type="checkbox"><span class="box"></span> email me a weekly summary</label>
+        <label class="c-check"><input type="checkbox" checked><span class="box"></span> keep me signed in</label>
+      </div>
+    </section>
+
+    <section class="section" data-enter>
+      <h2 class="section-head">Anatomy</h2>
+      <p class="prose muted">A 2px square outline when empty. When checked it fills solid with the accent and a white tick is drawn inside, so the state reads from across the room. The whole row, box and label, is one tap target.</p>
+      <div class="code">box:      20 x 20, 2px border, radius 0
+checked:  solid accent fill + white tick
+tick:     drawn, not a font glyph
+label:    body size, weight 300, lowercase
+target:   the full row is clickable</div>
+    </section>
+
+    <section class="section" data-enter>
+      <h2 class="section-head">Checkbox or toggle</h2>
+      <p class="prose muted">Use a checkbox in a list of independent options, or where the change applies only when a form is submitted. Use the <a href="buttons.html">toggle switch</a> for a single setting that takes effect the instant it is flipped. One is for a set, the other for a switch.</p>
+    </section>
+
+    <section class="section" data-enter>
+      <div class="ctx">
+        <div class="ctx-tabs" role="tablist" aria-label="Platform">
+          <button class="ctx-tab" role="tab" aria-selected="true" data-ctx="mobile">mobile</button>
+          <button class="ctx-tab" role="tab" aria-selected="false" data-ctx="web">web</button>
+        </div>
+        <div class="ctx-panel" role="tabpanel" data-ctx="mobile">
+          <p class="prose muted">On a phone the box is small but the tap area is not. The whole row reacts, so a thumb never has to find a 20px square. Checkboxes stack in a single column down the page rather than sitting side by side.</p>
+          <ul class="anatomy">
+            <li><b>Target</b>: the full row, at least ~44px tall, is the hit area.</li>
+            <li><b>Layout</b>: one per line, stacked; never two across on a narrow screen.</li>
+            <li><b>Feedback</b>: the box fills on tap with no hover state to stand in for.</li>
+            <li><b>Grouping</b>: a short heading above a set reads better than a box per word.</li>
+          </ul>
+        </div>
+        <div class="ctx-panel" role="tabpanel" data-ctx="web" hidden>
+          <p class="prose muted">With a pointer the box can sit in denser forms and gains a hover and a focus state. Space toggles the focused box; a group of related boxes can carry a "select all" at the top.</p>
+          <ul class="anatomy">
+            <li><b>Hover</b>: the outline shifts to full strength on hover.</li>
+            <li><b>Focus</b>: a visible ring; Space checks and unchecks.</li>
+            <li><b>Density</b>: tighter rows are fine; keep the tick legible.</li>
+            <li><b>Select all</b>: offer one parent box for a long list.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" data-enter>
+      <h2 class="section-head">Using it</h2>
+      <div class="dd">
+        <div class="do">
+          <h4>Do</h4>
+          <ul>
+            <li>Use it for independent options that can all be on.</li>
+            <li>Keep the whole row tappable.</li>
+            <li>Write a plain, lowercase label per box.</li>
+            <li>Fill with the accent and a white tick when checked.</li>
+          </ul>
+        </div>
+        <div class="dont">
+          <h4>Don't</h4>
+          <ul>
+            <li>Use a checkbox where only one choice is allowed; use a radio.</li>
+            <li>Round the corners or add a gradient to the box.</li>
+            <li>Rely on a tiny 20px square as the only tap target.</li>
+            <li>Mix checkboxes and radios in one unlabelled group.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="sources">
+      <h2>Sources</h2>
+      <ul>
+        <li><a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/ff402557(v=vs.105)">Themes for Windows Phone</a> <span>Microsoft</span></li>
+        <li><a href="https://tableless.github.io/exemplos/pdf/guidelines-interface-mobiles/UI%20Design%20and%20Interaction%20Guide%20for%20Windows%20Phone%207%20v2.0.pdf">UI Design and Interaction Guide for Windows Phone 7 v2.0</a> <span>Microsoft, 2010</span></li>
+      </ul>
+    </section>
+  </main>
+  <aside class="toc">
+    <p class="toc-head">On this page</p>
+    <nav class="toc-sections" id="onthispage"></nav>
+    <p class="toc-head">Components</p>
+    <select class="toc-select" id="compSelect" aria-label="Go to a component"></select>
+  </aside>
+  </div>
+
+  <footer class="footer">
+    <div>Designed and built by <a href="https://github.com/rohanpaldesign">Rohan Pal</a> &middot; open-source, MIT.</div>
+    <div class="note">Inspired by Microsoft's Metro. Not affiliated with or endorsed by Microsoft.</div>
+  </footer>
+  <script src="js/metropolis.js?v=23"></script>
+</body>
+</html>

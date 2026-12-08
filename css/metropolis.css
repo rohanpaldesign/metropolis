@@ -382,3 +382,44 @@ a.toc-link:hover { color: var(--fg); }
 /* app bar demo icons + list group headers */
 .c-appbar button svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .c-group { font-size: var(--t-title); font-weight: 300; color: var(--accent); margin: 20px 0 6px; text-transform: lowercase; }
+
+/* ======== more components: selection, slider, picker, wheels, menu ======== */
+/* checkbox + radio (Metro: square check, circular radio) */
+.c-check, .c-radio { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; font-size: var(--t-sub); font-weight: 300; color: var(--fg); user-select: none; }
+.c-check input, .c-radio input { position: absolute; opacity: 0; width: 0; height: 0; }
+.c-check .box { width: 20px; height: 20px; flex: none; border: 2px solid var(--faint); position: relative; transition: border-color .12s, background .12s; }
+.c-check:hover .box { border-color: var(--fg); }
+.c-check input:checked + .box { background: var(--accent); border-color: var(--accent); }
+.c-check input:checked + .box::after { content: ""; position: absolute; left: 5px; top: 1px; width: 6px; height: 11px; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.c-radio .dot { width: 20px; height: 20px; flex: none; border: 2px solid var(--faint); border-radius: 50%; position: relative; transition: border-color .12s; }
+.c-radio:hover .dot { border-color: var(--fg); }
+.c-radio input:checked + .dot { border-color: var(--accent); }
+.c-radio input:checked + .dot::after { content: ""; position: absolute; inset: 3px; background: var(--accent); border-radius: 50%; }
+.c-check input:focus-visible + .box, .c-radio input:focus-visible + .dot { outline: 2px solid var(--accent); outline-offset: 2px; }
+.c-choices { display: flex; flex-direction: column; gap: 14px; margin-top: 16px; }
+
+/* slider (flat track, square accent thumb) */
+.c-slider { -webkit-appearance: none; appearance: none; width: 100%; max-width: 360px; height: 4px; background: var(--chrome); outline: 0; margin-top: 20px; cursor: pointer; }
+.c-slider::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 28px; background: var(--accent); border: 0; border-radius: 0; cursor: pointer; }
+.c-slider::-moz-range-thumb { width: 14px; height: 28px; background: var(--accent); border: 0; border-radius: 0; cursor: pointer; }
+
+/* list picker (reuse the Metro select look) */
+.c-picker { -webkit-appearance: none; -moz-appearance: none; appearance: none; min-width: 240px; max-width: 360px; color: var(--fg); border: 0; border-left: 3px solid var(--accent); font-family: inherit; font-size: var(--t-sub); padding: 11px 38px 11px 14px; cursor: pointer; border-radius: 0; margin-top: 16px; background-color: var(--chrome); background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238a8a8a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M6 9l6 6 6-6'/></svg>"); background-repeat: no-repeat; background-position: right 14px center; }
+.c-picker option { background: var(--chrome); color: var(--fg); }
+
+/* date/time wheels (static representation of the spinning picker) */
+.c-wheels { display: flex; gap: 8px; margin-top: 18px; }
+.c-wheel { background: var(--chrome); padding: 8px 20px; text-align: center; }
+.c-wheel span { display: block; line-height: 1.5; }
+.c-wheel .dim { color: var(--faint); font-size: var(--t-body); }
+.c-wheel .now { font-size: var(--t-title); font-weight: 300; color: var(--accent); }
+
+/* context menu / flyout */
+.c-menu { margin-top: 12px; background: var(--chrome); display: inline-flex; flex-direction: column; min-width: 200px; }
+.c-menu[hidden] { display: none; }
+.c-menu button { background: 0; border: 0; color: var(--fg); font-family: inherit; font-size: var(--t-sub); font-weight: 300; text-align: left; padding: 13px 18px; cursor: pointer; }
+.c-menu button:hover { background: color-mix(in srgb, var(--accent) 16%, var(--chrome)); }
+
+/* component hub: group headings */
+.hub-group { font-size: var(--t-sub); font-weight: 300; color: var(--faint); text-transform: lowercase; letter-spacing: .04em; margin: 46px 0 16px; }
+.hub-group:first-of-type { margin-top: 30px; }
