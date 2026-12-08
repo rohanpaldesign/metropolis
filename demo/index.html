@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Metropolis — a Metro design reconstruction</title>
+<link rel="stylesheet" href="css/metro.css">
+</head>
+<body>
+<div class="stage">
+  <div class="phone" id="phone">
+    <div class="status-bar">
+      <span id="clock">9:42</span>
+      <span class="status-icons">&#9679;&#9679;&#9679; &nbsp; &#9670; &nbsp; &#9211;</span>
+    </div>
+
+    <!-- ========== START SCREEN ========== -->
+    <section class="page is-active" id="start" data-page>
+      <div class="start-scroll">
+        <header class="page-head"><h1 class="title1">metropolis</h1></header>
+        <div class="tilegrid">
+          <button class="tile wide accent" data-tilt data-nav="people">
+            <span class="tile-glyph">&#128101;</span><span class="tile-label">people</span><span class="tile-badge">3</span>
+          </button>
+          <button class="tile flip" data-tilt data-flip style="--tile:#00aba9">
+            <span class="tile-face tile-front"><span class="tile-glyph">&#9925;</span><span class="tile-label">weather</span></span>
+            <span class="tile-face tile-back"><span class="tile-big">14&deg;</span><span class="tile-label">cloudy &middot; seattle</span></span>
+          </button>
+          <button class="tile" data-tilt data-nav="mail" style="--tile:#e51400">
+            <span class="tile-glyph">&#9993;</span><span class="tile-label">mail</span><span class="tile-badge">8</span>
+          </button>
+          <button class="tile flip" data-tilt data-flip style="--tile:#8c00ff">
+            <span class="tile-face tile-front"><span class="tile-glyph">&#9834;</span><span class="tile-label">music</span></span>
+            <span class="tile-face tile-back"><span class="tile-label">now playing</span><span class="tile-sub">Kraftwerk &mdash; Metropolis</span></span>
+          </button>
+          <button class="tile" data-tilt style="--tile:#60a917"><span class="tile-glyph">&#128247;</span><span class="tile-label">photos</span></button>
+          <button class="tile" data-tilt style="--tile:#fa6800"><span class="tile-glyph">&#128197;</span><span class="tile-label">calendar</span></button>
+          <button class="tile wide" data-tilt data-nav="about" style="--tile:#1ba1e2">
+            <span class="tile-glyph">&#9873;</span><span class="tile-label">about this demo</span>
+          </button>
+          <button class="tile" data-tilt style="--tile:#6a00ff"><span class="tile-glyph">&#9881;</span><span class="tile-label">settings</span></button>
+          <button class="tile" data-tilt style="--tile:#a20025"><span class="tile-glyph">&#128269;</span><span class="tile-label">store</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== PEOPLE (PANORAMA) ========== -->
+    <section class="page" id="people" data-page hidden>
+      <div class="panorama" data-panorama>
+        <div class="pano-bg" data-pano-bg></div>
+        <h1 class="pano-title title-huge">people</h1>
+        <div class="pano-track" data-pano-track>
+          <div class="pano-section">
+            <h2 class="section-head">all</h2>
+            <ul class="people-list">
+              <li data-tilt><span class="avatar" style="--tile:#1ba1e2">AS</span><span><span class="p-name">Albert Shum</span><span class="p-sub">design lead</span></span></li>
+              <li data-tilt><span class="avatar" style="--tile:#e51400">JF</span><span><span class="p-name">Jeff Fong</span><span class="p-sub">wp design</span></span></li>
+              <li data-tilt><span class="avatar" style="--tile:#60a917">MS</span><span><span class="p-name">Michael Smuga</span><span class="p-sub">studio director</span></span></li>
+              <li data-tilt><span class="avatar" style="--tile:#fa6800">CR</span><span><span class="p-name">Chad Roberts</span><span class="p-sub">ux lead</span></span></li>
+            </ul>
+          </div>
+          <div class="pano-section">
+            <h2 class="section-head">what's new</h2>
+            <p class="pano-body">Panorama is a canvas wider than the screen. The title bleeds off the right edge and the background pans at a slower rate than the content &mdash; drag left and right to feel the parallax.</p>
+          </div>
+          <div class="pano-section">
+            <h2 class="section-head">recent</h2>
+            <p class="pano-body">Sections sit side by side; the next one peeks in to invite the swipe.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== MAIL (PIVOT) ========== -->
+    <section class="page" id="mail" data-page hidden>
+      <div class="pivot" data-pivot>
+        <header class="page-head sub"><span class="overline">metropolis</span><h1 class="title1">mail</h1></header>
+        <nav class="pivot-heads" data-pivot-heads>
+          <button class="pivot-head is-active" data-i="0">inbox</button>
+          <button class="pivot-head" data-i="1">unread</button>
+          <button class="pivot-head" data-i="2">flagged</button>
+        </nav>
+        <div class="pivot-track" data-pivot-track>
+          <div class="pivot-panel">
+            <ul class="mail-list">
+              <li data-tilt><span class="m-from">Design Team</span><span class="m-sub">Turnstile timing review</span></li>
+              <li data-tilt><span class="m-from">Albert</span><span class="m-sub">content before chrome</span></li>
+              <li data-tilt><span class="m-from">Build 2011</span><span class="m-sub">principles &amp; personality</span></li>
+            </ul>
+          </div>
+          <div class="pivot-panel">
+            <ul class="mail-list">
+              <li data-tilt><span class="m-from">Design Team</span><span class="m-sub">Turnstile timing review</span></li>
+            </ul>
+          </div>
+          <div class="pivot-panel">
+            <ul class="mail-list">
+              <li data-tilt><span class="m-from">Build 2011</span><span class="m-sub">principles &amp; personality</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== ABOUT ========== -->
+    <section class="page" id="about" data-page hidden>
+      <div class="start-scroll">
+        <header class="page-head sub"><span class="overline">metropolis</span><h1 class="title1">about</h1></header>
+        <div class="about-body">
+          <p>A faithful, unofficial reconstruction of Microsoft's <b>Metro</b> design language &mdash; the signature interactions, built to spec.</p>
+          <p class="subtle">Reproduced here: turnstile page navigation, tilt-on-press, Live Tile flip &amp; badges, panorama with parallax, and pivot. Typography uses the Segoe stack and the Metro type ramp; one accent over a dark/light theme.</p>
+          <p class="subtle">Tap any tile to navigate (turnstile). Press and hold to feel the tilt. Use the panel to swap accent and theme.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== APP BAR ========== -->
+    <div class="appbar">
+      <button class="appbar-btn" id="backBtn" title="back" data-tilt>&#8592;</button>
+      <button class="appbar-btn" title="refresh" data-tilt>&#8635;</button>
+      <button class="appbar-btn" title="add" data-tilt>+</button>
+      <button class="appbar-more" title="more" data-tilt>&middot;&middot;&middot;</button>
+    </div>
+  </div>
+
+  <!-- ========== CONTROLS ========== -->
+  <aside class="controls">
+    <h3>metropolis</h3>
+    <p class="controls-sub">A Metro interaction reconstruction. Tap tiles to navigate, press to tilt.</p>
+    <div class="control-row">
+      <label>accent</label>
+      <div class="swatches" id="swatches"></div>
+    </div>
+    <div class="control-row">
+      <label>theme</label>
+      <button class="toggle" id="themeToggle">dark</button>
+    </div>
+    <div class="control-row">
+      <label>motion</label>
+      <button class="toggle" id="motionToggle">on</button>
+    </div>
+    <p class="credit">Unofficial. Built from the Metro research dossier.</p>
+  </aside>
+</div>
+<script src="js/metro.js"></script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+/* ============================================================
+   Metropolis Design System — shared interactions
+   Tilt-on-press, theme toggle, and live motion demos, built to
+   the documented Metro motion specs.  (c) Rohan Pal — MIT.
+   ============================================================ */
+(() => {
+  "use strict";
+  const $  = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const EASE_OUT = "cubic-bezier(0.1,0.9,0.2,1)";
+  const EASE_INOUT = "cubic-bezier(0.4,0,0.2,1)";
+
+  /* ---- tilt on press (WP toolkit tilt: toward contact, ~200ms return) ---- */
+  function bindTilt(el) {
+    el.addEventListener("pointerdown", e => {
+      if (reduced()) return;
+      const r = el.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width - 0.5;
+      const py = (e.clientY - r.top) / r.height - 0.5;
+      el.style.transition = `transform 100ms ${EASE_OUT}`;
+      el.style.transform = `perspective(800px) rotateX(${(-py*10).toFixed(2)}deg) rotateY(${(px*10).toFixed(2)}deg) scale(.985)`;
+      const back = () => {
+        el.style.transition = `transform 200ms ${EASE_OUT}`;
+        el.style.transform = "perspective(800px) rotateX(0) rotateY(0) scale(1)";
+        removeEventListener("pointerup", back); removeEventListener("pointercancel", back);
+      };
+      addEventListener("pointerup", back); addEventListener("pointercancel", back);
+    });
+  }
+  $$("[data-tilt]").forEach(bindTilt);
+
+  /* ---- theme toggle (dark default, as Metro shipped) ---- */
+  const tgl = $(".theme-toggle");
+  if (tgl) tgl.addEventListener("click", () => {
+    const light = document.documentElement.dataset.theme === "light";
+    document.documentElement.dataset.theme = light ? "dark" : "light";
+    tgl.textContent = light ? "dark theme" : "light theme";
+  });
+
+  /* ---- live motion demos (data-motion on a chip) ---- */
+  const MOTION = {
+    turnstile: el => el.animate(
+      [{ transform: "rotateY(80deg)", opacity: 0, transformOrigin: "left center" },
+       { transform: "rotateY(0deg)", opacity: 1, transformOrigin: "left center" }],
+      { duration: 350, easing: EASE_OUT }),
+    tilt: el => el.animate(
+      [{ transform: "perspective(800px) rotateX(0) scale(1)" },
+       { transform: "perspective(800px) rotateX(12deg) scale(.96)", offset: .4 },
+       { transform: "perspective(800px) rotateX(0) scale(1)" }],
+      { duration: 400, easing: EASE_OUT }),
+    continuum: el => el.animate(
+      [{ transform: "translateX(40px)", opacity: 0 }, { transform: "translateX(0)", opacity: 1 }],
+      { duration: 350, easing: EASE_OUT }),
+    slide: el => el.animate(
+      [{ transform: "translateX(100%)", opacity: 0 }, { transform: "translateX(0)", opacity: 1 }],
+      { duration: 300, easing: EASE_OUT }),
+    swivel: el => el.animate(
+      [{ transform: "perspective(800px) rotateX(-90deg)", opacity: 0, transformOrigin: "center bottom" },
+       { transform: "perspective(800px) rotateX(0)", opacity: 1, transformOrigin: "center bottom" }],
+      { duration: 300, easing: EASE_INOUT }),
+  };
+  $$("[data-motion]").forEach(el => el.addEventListener("click", () => {
+    if (reduced()) return;
+    (MOTION[el.dataset.motion] || MOTION.slide)(el);
+  }));
+
+  /* ---- entrance turnstile on page sections ---- */
+  if (!reduced()) {
+    $$("[data-enter]").forEach((el, i) => {
+      el.style.opacity = "0";
+      el.animate(
+        [{ transform: "rotateY(-70deg)", opacity: 0, transformOrigin: "left center" },
+         { transform: "rotateY(0deg)", opacity: 1, transformOrigin: "left center" }],
+        { duration: 350, delay: 60 + i * 45, easing: EASE_OUT, fill: "forwards" });
+    });
+  }
+
+  /* ---- component demos: tile flip, toggle, pivot ---- */
+  $$(".c-tile.flip").forEach(t => t.addEventListener("click", () => t.classList.toggle("flipped")));
+  $$(".c-toggle").forEach(t => t.addEventListener("click", () => {
+    t.classList.toggle("on");
+    const s = t.querySelector(".state"); if (s) s.textContent = t.classList.contains("on") ? "on" : "off";
+  }));
+  $$(".c-pivot").forEach(p => $$("button", p).forEach(b => b.addEventListener("click", () => {
+    $$("button", p).forEach(x => x.setAttribute("aria-current", "false"));
+    b.setAttribute("aria-current", "true");
+  })));
+
+  /* ---- swatches: copy hex, and set the live accent ---- */
+  $$(".swatch").forEach(s => s.addEventListener("click", () => {
+    const hex = s.querySelector("code")?.textContent?.trim();
+    if (!hex) return;
+    if (s.hasAttribute("data-accent")) document.documentElement.style.setProperty("--accent", hex);
+    if (navigator.clipboard) navigator.clipboard.writeText(hex).catch(() => {});
+  }));
+})();

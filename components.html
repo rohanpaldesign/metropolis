@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Components — Metropolis</title>
+<link rel="icon" href="assets/favicon.png">
+<link rel="stylesheet" href="css/metropolis.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html"><span class="brand-mark">M</span><span class="brand-word">metropolis</span></a>
+    <nav class="pivot-nav">
+      <a href="index.html">overview</a>
+      <a href="principles.html">principles</a>
+      <a href="foundations.html">foundations</a>
+      <a href="components.html" aria-current="page">components</a>
+      <a href="demo/">demo</a>
+    </nav>
+    <button class="theme-toggle">light theme</button>
+  </header>
+
+  <main class="page">
+    <p class="overline">metropolis</p>
+    <h1 class="page-title" data-enter>components</h1>
+    <p class="prose muted" style="max-width:60ch">Live, interactive components — press to tilt, click to flip or toggle. All built from the tokens in foundations.</p>
+
+    <div class="section" data-enter>
+      <h2 class="section-head">live tile</h2>
+      <p class="prose muted">A flat accent tile: launcher plus glanceable surface, with a flip face and a badge. Click to flip.</p>
+      <div class="spec-row">
+        <div class="c-tile flip" data-tilt>
+          <div class="face front"><span class="glyph">&#9925;</span><span class="label">weather</span></div>
+          <div class="face back"><span style="font-size:40px;font-weight:200">14&deg;</span></div>
+        </div>
+        <div class="c-tile" data-tilt style="--accent:#e51400"><span class="glyph">&#9993;</span><span class="label">mail</span><span class="badge">8</span></div>
+        <div class="c-tile wide flip" data-tilt style="--accent:#8c00ff">
+          <div class="face front"><span class="glyph">&#9834;</span><span class="label">music</span></div>
+          <div class="face back"><span class="label" style="position:static">Kraftwerk — Metropolis</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section" data-enter>
+      <h2 class="section-head">pivot</h2>
+      <p class="prose muted">Tabbed horizontal peer views. Click a header.</p>
+      <div class="c-pivot" style="margin-top:14px">
+        <button aria-current="true">inbox</button><button aria-current="false">unread</button><button aria-current="false">flagged</button>
+      </div>
+    </div>
+
+    <div class="section" data-enter>
+      <h2 class="section-head">list</h2>
+      <ul class="c-list">
+        <li data-tilt><span class="ava">AS</span><span><span class="pri">Albert Shum</span><span class="sec">design lead</span></span></li>
+        <li data-tilt><span class="ava" style="--accent:#60a917">JF</span><span><span class="pri">Jeff Fong</span><span class="sec">wp design</span></span></li>
+        <li data-tilt><span class="ava" style="--accent:#fa6800">MS</span><span><span class="pri">Michael Smuga</span><span class="sec">studio director</span></span></li>
+      </ul>
+    </div>
+
+    <div class="section" data-enter>
+      <h2 class="section-head">app bar</h2>
+      <p class="prose muted">Circular icon buttons for the page's actions.</p>
+      <div class="c-appbar" style="margin-top:14px">
+        <button data-tilt>&#8592;</button><button data-tilt>&#8635;</button><button data-tilt>+</button><button class="more" data-tilt>&middot;&middot;&middot;</button>
+      </div>
+    </div>
+
+    <div class="section" data-enter>
+      <h2 class="section-head">toggle &amp; button</h2>
+      <div class="spec-row" style="align-items:center">
+        <div class="c-toggle on"><span class="track"><span class="thumb"></span></span><span class="state">on</span></div>
+        <button class="c-btn" data-tilt>button</button>
+        <button class="c-btn accent" data-tilt>accent</button>
+      </div>
+    </div>
+
+    <div class="section" data-enter>
+      <h2 class="section-head">panorama &amp; more</h2>
+      <p class="prose">See the panorama, turnstile navigation and tilt in motion on the <a href="demo/" style="color:var(--accent)">interaction demo</a> — a full phone shell built with these same components.</p>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div>Designed &amp; built by <a href="https://github.com/rohanpaldesign">Rohan Pal</a> &middot; open-source, MIT.</div>
+    <div class="note">Inspired by Microsoft's Metro. Not affiliated with or endorsed by Microsoft.</div>
+  </footer>
+  <script src="js/metropolis.js"></script>
+</body>
+</html>
