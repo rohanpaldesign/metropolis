@@ -85,6 +85,15 @@
   /* ---- component demos: tile flip, toggle, pivot ---- */
   $$(".c-tile.flip").forEach(t => t.addEventListener("click", () => t.classList.toggle("flipped")));
   $$(".c-tile.peek").forEach(t => t.addEventListener("click", () => t.classList.toggle("peeked")));
+
+  /* ---- context selector (mobile / web), sub-page style ---- */
+  $$(".ctx").forEach(ctx => {
+    const tabs = $$(".ctx-tab", ctx), panels = $$(".ctx-panel", ctx);
+    tabs.forEach(tab => tab.addEventListener("click", () => {
+      tabs.forEach(t => t.setAttribute("aria-selected", String(t === tab)));
+      panels.forEach(p => { p.hidden = p.dataset.ctx !== tab.dataset.ctx; });
+    }));
+  });
   $$(".c-toggle").forEach(t => t.addEventListener("click", () => {
     t.classList.toggle("on");
     const s = t.querySelector(".state"); if (s) s.textContent = t.classList.contains("on") ? "on" : "off";

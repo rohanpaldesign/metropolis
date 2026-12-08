@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Buttons &amp; toggles, Metropolis</title>
 <meta name="description" content="Buttons and the toggle switch in Metropolis: flat, square, outlined or filled with the accent, with a press tilt.">
-<link rel="stylesheet" href="css/metropolis.css?v=17">
+<link rel="stylesheet" href="css/metropolis.css?v=18">
 </head>
 <body>
   <header class="topbar">
@@ -64,25 +64,30 @@ motion: thumb slides, ~167ms, ease-out</div>
     </section>
 
     <section class="section" data-enter>
-      <h2 class="section-head">On mobile</h2>
-      <p class="prose muted">On a phone a button is something you hit with a thumb, so the target matters more than the border. Primary actions go big and low, within easy reach, and icon actions move into the app bar rather than crowding the content.</p>
-      <ul class="anatomy">
-        <li><b>Target</b> — at least ~44px tall with room around it; the tap area can exceed the visible border.</li>
-        <li><b>Primary action</b> — one accent button, often full-width at the bottom of a form or sheet.</li>
-        <li><b>Icon actions</b> — belong in the app bar as circular buttons, not as text buttons inline.</li>
-        <li><b>Feedback</b> — the press tilt stands in for hover, which does not exist on touch.</li>
-      </ul>
-    </section>
-
-    <section class="section" data-enter>
-      <h2 class="section-head">On the web</h2>
-      <p class="prose muted">With a pointer and a keyboard the same button can be smaller and denser, and it gains states that touch never had. Dialog and form actions sit inline, usually right-aligned, with the accent button marking the one default action.</p>
-      <ul class="anatomy">
-        <li><b>Hover</b> — a quiet accent shift on hover; never hide the label or its meaning behind it.</li>
-        <li><b>Focus</b> — a visible focus ring for keyboard users; Enter or Space activates.</li>
-        <li><b>Placement</b> — inline in toolbars and dialog footers, the primary action last and accented.</li>
-        <li><b>Density</b> — smaller targets are fine; the toggle switch can shrink in a dense settings list.</li>
-      </ul>
+      <div class="ctx">
+        <div class="ctx-tabs" role="tablist" aria-label="Platform">
+          <button class="ctx-tab" role="tab" aria-selected="true" data-ctx="mobile">mobile</button>
+          <button class="ctx-tab" role="tab" aria-selected="false" data-ctx="web">web</button>
+        </div>
+        <div class="ctx-panel" role="tabpanel" data-ctx="mobile">
+          <p class="prose muted">On a phone a button is something you hit with a thumb, so the target matters more than the border. Primary actions go big and low, within easy reach, and icon actions move into the app bar rather than crowding the content.</p>
+          <ul class="anatomy">
+            <li><b>Target</b> — at least ~44px tall with room around it; the tap area can exceed the visible border.</li>
+            <li><b>Primary action</b> — one accent button, often full-width at the bottom of a form or sheet.</li>
+            <li><b>Icon actions</b> — belong in the app bar as circular buttons, not as text buttons inline.</li>
+            <li><b>Feedback</b> — the press tilt stands in for hover, which does not exist on touch.</li>
+          </ul>
+        </div>
+        <div class="ctx-panel" role="tabpanel" data-ctx="web" hidden>
+          <p class="prose muted">With a pointer and a keyboard the same button can be smaller and denser, and it gains states that touch never had. Dialog and form actions sit inline, usually right-aligned, with the accent button marking the one default action.</p>
+          <ul class="anatomy">
+            <li><b>Hover</b> — a quiet accent shift on hover; never hide the label or its meaning behind it.</li>
+            <li><b>Focus</b> — a visible focus ring for keyboard users; Enter or Space activates.</li>
+            <li><b>Placement</b> — inline in toolbars and dialog footers, the primary action last and accented.</li>
+            <li><b>Density</b> — smaller targets are fine; the toggle switch can shrink in a dense settings list.</li>
+          </ul>
+        </div>
+      </div>
     </section>
 
     <section class="section" data-enter>
@@ -123,6 +128,6 @@ motion: thumb slides, ~167ms, ease-out</div>
     <div>Designed and built by <a href="https://github.com/rohanpaldesign">Rohan Pal</a> &middot; open-source, MIT.</div>
     <div class="note">Inspired by Microsoft's Metro. Not affiliated with or endorsed by Microsoft.</div>
   </footer>
-  <script src="js/metropolis.js?v=17"></script>
+  <script src="js/metropolis.js?v=18"></script>
 </body>
 </html>
