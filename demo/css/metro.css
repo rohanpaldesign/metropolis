@@ -242,20 +242,19 @@ html[data-theme="light"] .pano-bg { background:
 
 /* ---- Windows Phone 7 body (HTC-style glossy slab) ---- */
 .device.m-mobile {
-  padding: 32px 15px 16px;
-  border-radius: 52px;
+  padding: 32px 14px 16px;
+  /* tight corners, long straight sides, slightly squarer bottom */
+  border-radius: 34px 34px 24px 24px;
   background:
-    /* bright metal side rails catching light */
-    linear-gradient(90deg, rgba(198,206,214,.6), rgba(198,206,214,0) 11px) left center / 13px 64% no-repeat,
-    linear-gradient(270deg, rgba(198,206,214,.6), rgba(198,206,214,0) 11px) right center / 13px 64% no-repeat,
+    /* thin bright metal edge on each straight side */
+    linear-gradient(90deg, rgba(205,212,219,.65), rgba(205,212,219,0) 6px) left center / 7px 82% no-repeat,
+    linear-gradient(270deg, rgba(205,212,219,.65), rgba(205,212,219,0) 6px) right center / 7px 82% no-repeat,
     /* glossy black face, lit from the top */
     linear-gradient(172deg, #2b2f34 0%, #15181c 16%, #0a0c0e 48%, #050506 100%);
   box-shadow:
     inset 0 0 0 1px rgba(255,255,255,.06),
     inset 0 3px 2px rgba(255,255,255,.18),
     inset 0 -4px 4px rgba(0,0,0,.7),
-    inset 13px 0 16px -13px rgba(255,255,255,.08),
-    inset -13px 0 16px -13px rgba(255,255,255,.08),
     0 46px 120px rgba(0,0,0,.66);
 }
 .device.m-mobile .wp7-top { display: flex; justify-content: center; align-items: center; height: 32px; }
