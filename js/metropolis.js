@@ -95,3 +95,28 @@
     if (navigator.clipboard) navigator.clipboard.writeText(hex).catch(() => {});
   }));
 })();
+
+/* ---- responsive pivot nav: its own sticky bar on small screens ---- */
+(function () {
+  function setupNav() {
+    var topbar = document.querySelector(".topbar");
+    var nav = document.querySelector(".pivot-nav");
+    if (!topbar || !nav) return;
+    var mobile = window.matchMedia("(max-width: 640px)").matches;
+    var sub = document.querySelector(".subnav");
+    if (mobile) {
+      if (!sub) {
+        sub = document.createElement("div");
+        sub.className = "subnav";
+        topbar.parentNode.insertBefore(sub, topbar.nextSibling);
+      }
+      if (nav.parentNode !== sub) sub.appendChild(nav);
+    } else if (sub) {
+      topbar.insertBefore(nav, topbar.querySelector(".theme-toggle"));
+      sub.remove();
+    }
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", setupNav);
+  else setupNav();
+  window.addEventListener("resize", setupNav);
+})();
