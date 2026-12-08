@@ -78,9 +78,12 @@ body {
 .pivot-nav a[aria-current="page"] { color: var(--fg); }
 .theme-toggle {
   margin-left: auto;
-  background: 0; border: 1px solid var(--line); color: var(--fg);
-  font-family: inherit; font-size: var(--t-caption); padding: 6px 14px; cursor: pointer;
+  background: none; border: 0; padding: 0; cursor: pointer;
+  font-family: inherit; font-size: var(--t-sub); font-weight: 300;
+  letter-spacing: .2px; color: var(--faint);
+  transition: color .12s ease;
 }
+.theme-toggle:hover { color: var(--accent); }
 
 /* ---------------- hero ---------------- */
 .hero { padding: clamp(28px,6vw,48px) var(--margin) 24px; }
