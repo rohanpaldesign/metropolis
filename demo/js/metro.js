@@ -102,6 +102,7 @@
     turnstileOut(cur, back, () => {
       cur.classList.remove("is-active"); cur.hidden = true;
       next.hidden = false; next.classList.add("is-active");
+      setAppbar(id);
       // reset inline transforms left by tilt
       turnChildren(next).forEach(k => { k.style.transform = ""; });
       turnstileIn(next, back);
@@ -116,6 +117,12 @@
   $("#backBtn").addEventListener("click", () => {
     if (stack.length > 1) { stack.pop(); go(stack[stack.length - 1], true); }
   });
+
+  function setAppbar(id) {
+    const ab = document.querySelector(".appbar");
+    if (ab) ab.classList.toggle("is-hidden", id === "start");
+  }
+  setAppbar(($(".page.is-active") || {}).id);
 
   /* ============================================================
      DEVICE FRAME: mobile (WP7) / web selector + hardware keys
