@@ -132,7 +132,7 @@
     const phone = document.getElementById("phone");
     if (!phone || !device) return;
     phone.style.transform = device.classList.contains("m-mobile")
-      ? "scale(" + (device.clientWidth * 0.71772 / 360) + ")"
+      ? "scale(" + (device.clientWidth * 0.71922 / 360) + ")"
       : "";
   }
   $$(".mode-tab").forEach(tab => tab.addEventListener("click", () => {

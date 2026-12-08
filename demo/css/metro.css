@@ -255,16 +255,16 @@ html[data-theme="light"] .pano-bg { background:
   left: 14.114%;
   top: 10.5%;
   width: 360px;
-  height: 718px;
-  transform: scale(0.71772);        /* JS refines this to the actual device width */
+  height: 604px;                     /* true WP7 screen: 0.596 aspect, ends at 77.4% */
+  transform: scale(0.71922);         /* JS refines this to the actual device width */
   transform-origin: top left;
   border-radius: 0;
   background: var(--bg);
 }
-/* capacitive keys: invisible hit areas over the shell's printed buttons */
+/* capacitive keys: invisible hit areas over the shell's printed buttons (chin ~83-96%) */
 .device.m-mobile .wp7-keys {
   display: flex; align-items: center; justify-content: space-around;
-  position: absolute; left: 12%; right: 12%; top: 90.2%; height: 6.6%; margin: 0;
+  position: absolute; left: 8%; right: 8%; top: 83%; height: 13%; margin: 0;
 }
 .device.m-mobile .wp7-key { width: 32%; height: 100%; background: transparent; border: 0; cursor: pointer; padding: 0; }
 .device.m-mobile .wp7-key svg { display: none; }
