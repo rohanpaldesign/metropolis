@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Color, Metropolis</title>
+<link rel="stylesheet" href="css/metropolis.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html"><span class="brand-word">metropolis</span></a>
+    <nav class="pivot-nav">
+      <a href="index.html">overview</a>
+      <a href="principles.html">principles</a>
+      <a href="foundations.html" aria-current="page">foundations</a>
+      <a href="components.html">components</a>
+      <a href="demo/">demo</a>
+    </nav>
+    <button class="theme-toggle">light theme</button>
+  </header>
+
+  <main class="page">
+    <p class="crumb"><a href="foundations.html">foundations</a> / color</p>
+    <h1 class="page-title" data-enter style="margin-top:10px">color</h1>
+    <p class="lead" data-enter>The whole model is one accent over a dark or light canvas. Nothing else. That restraint is what makes it read as Metro.</p>
+
+    <section class="section" data-enter>
+      <h2 class="section-head">The accent</h2>
+      <p class="prose muted">Pick one accent. It carries emphasis, tiles, links and selection, system wide. Click a swatch to apply it to this whole site, and to copy its hex.</p>
+      <div class="swatches">
+        <div class="swatch" data-accent style="background:#1ba1e2"><code>#1BA1E2</code><span>cyan</span></div>
+        <div class="swatch" data-accent style="background:#0050ef"><code>#0050EF</code><span>cobalt</span></div>
+        <div class="swatch" data-accent style="background:#6a00ff"><code>#6A00FF</code><span>indigo</span></div>
+        <div class="swatch" data-accent style="background:#aa00ff"><code>#AA00FF</code><span>violet</span></div>
+        <div class="swatch" data-accent style="background:#d80073"><code>#D80073</code><span>magenta</span></div>
+        <div class="swatch" data-accent style="background:#e51400"><code>#E51400</code><span>red</span></div>
+        <div class="swatch" data-accent style="background:#fa6800"><code>#FA6800</code><span>orange</span></div>
+        <div class="swatch" data-accent style="background:#a4c400"><code>#A4C400</code><span>lime</span></div>
+        <div class="swatch" data-accent style="background:#008a00"><code>#008A00</code><span>emerald</span></div>
+        <div class="swatch" data-accent style="background:#00aba9"><code>#00ABA9</code><span>teal</span></div>
+      </div>
+      <p class="prose muted" style="margin-top:14px">These ten are drawn from the canonical Windows Phone accents. Metro shipped ten on WP7 and twenty on WP8; a Metropolis theme exposes the accent as a single swappable token.</p>
+    </section>
+
+    <section class="section">
+      <h2 class="section-head">Theme &amp; hierarchy</h2>
+      <p class="prose muted">Two backgrounds, dark or light. Text hierarchy comes from <b>opacity on one ink color</b>, not a separate grey scale, which keeps contrast predictable across both themes.</p>
+      <table>
+        <tr><th>Token</th><th>Dark</th><th>Light</th><th>Role</th></tr>
+        <tr><td>--bg</td><td>#000000</td><td>#FFFFFF</td><td>canvas</td></tr>
+        <tr><td>--fg</td><td>#FFFFFF</td><td>#000000</td><td>primary ink</td></tr>
+        <tr><td>--subtle</td><td>55% ink</td><td>55% ink</td><td>secondary text</td></tr>
+        <tr><td>--faint</td><td>30% ink</td><td>30% ink</td><td>disabled, hints</td></tr>
+        <tr><td>--accent</td><td colspan="2">user choice</td><td>emphasis, tiles, links</td></tr>
+      </table>
+    </section>
+
+    <section class="section">
+      <h2 class="section-head">Using it</h2>
+      <div class="dd">
+        <div class="do">
+          <h4>Do</h4>
+          <ul>
+            <li>Commit to one accent per experience.</li>
+            <li>Use saturated, flat fills on neutral canvases.</li>
+            <li>Keep body text at 4.5:1 contrast or better.</li>
+            <li>Respect the user's dark or light choice.</li>
+          </ul>
+        </div>
+        <div class="dont">
+          <h4>Don't</h4>
+          <ul>
+            <li>Mix several accents on one screen.</li>
+            <li>Use gradients or drop shadows for color.</li>
+            <li>Build a grey ramp instead of using opacity.</li>
+            <li>Rely on color alone to carry meaning.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="sources">
+      <h2>Source</h2>
+      <ul>
+        <li><a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/ff402557(v=vs.105)">Themes for Windows Phone</a> <span>Microsoft</span></li>
+        <li><a href="https://colorlib.com/etc/metro-colors.html">Metro UI color palette</a> <span>reference</span></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div>Designed and built by <a href="https://github.com/rohanpaldesign">Rohan Pal</a> &middot; open-source, MIT.</div>
+    <div class="note">Inspired by Microsoft's Metro. Not affiliated with or endorsed by Microsoft.</div>
+  </footer>
+  <script src="js/metropolis.js"></script>
+</body>
+</html>

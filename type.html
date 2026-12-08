@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Typography, Metropolis</title>
+<link rel="stylesheet" href="css/metropolis.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html"><span class="brand-word">metropolis</span></a>
+    <nav class="pivot-nav">
+      <a href="index.html">overview</a>
+      <a href="principles.html">principles</a>
+      <a href="foundations.html" aria-current="page">foundations</a>
+      <a href="components.html">components</a>
+      <a href="demo/">demo</a>
+    </nav>
+    <button class="theme-toggle">light theme</button>
+  </header>
+
+  <main class="page">
+    <p class="crumb"><a href="foundations.html">foundations</a> / typography</p>
+    <h1 class="page-title" data-enter style="margin-top:10px">typography</h1>
+    <p class="lead" data-enter>Type is the heart of Metro, and of Metropolis. It carries the hierarchy, so it does the work that lines, boxes and shadows do in other systems.</p>
+
+    <section class="section" data-enter>
+      <h2 class="section-head">The typeface</h2>
+      <p class="prose muted">The wordmark and all UI text use <b>Segoe UI</b>, Microsoft's humanist sans, with <b>Selawik</b>, their open, metric-compatible substitute, as the shipping fallback so the system stays legally clean. The signature move: the biggest text uses the <i>lightest</i> weight.</p>
+    </section>
+
+    <section class="section">
+      <h2 class="section-head">The ramp</h2>
+      <p class="prose muted">A small set of semantic styles, derived from the Windows Phone / Metro system sizes. Combine them for a clear hierarchy without a jumble of sizes.</p>
+      <div style="margin-top:20px">
+        <div class="specimen"><span class="label">Display &middot; 72 / 200</span><span class="sample t-display">Metropolis</span></div>
+        <div class="specimen"><span class="label">Header &middot; 42 / 200</span><span class="sample t-header">Alive in motion</span></div>
+        <div class="specimen"><span class="label">Title &middot; 32 / 300</span><span class="sample t-title">Content, not chrome</span></div>
+        <div class="specimen"><span class="label">Subtitle &middot; 20 / 300</span><span class="sample t-subt">Celebrate typography</span></div>
+        <div class="specimen"><span class="label">Body &middot; 15 / 400</span><span class="sample t-bodyt">The quick brown fox jumps over the lazy dog.</span></div>
+        <div class="specimen"><span class="label">Caption &middot; 13 / 400</span><span class="sample muted t-capt">Secondary text, labels and metadata.</span></div>
+      </div>
+      <table>
+        <tr><th>Token</th><th>Size</th><th>Weight</th><th>Role</th></tr>
+        <tr><td>display</td><td>72px</td><td>200 light</td><td>page title, wordmark</td></tr>
+        <tr><td>header</td><td>42px</td><td>200 light</td><td>section titles</td></tr>
+        <tr><td>title</td><td>32px</td><td>300 semilight</td><td>sub-sections</td></tr>
+        <tr><td>subtitle</td><td>20px</td><td>300 semilight</td><td>leads, navigation</td></tr>
+        <tr><td>body</td><td>15px</td><td>400 regular</td><td>paragraphs</td></tr>
+        <tr><td>caption</td><td>13px</td><td>400 regular</td><td>labels, metadata</td></tr>
+      </table>
+    </section>
+
+    <section class="section">
+      <h2 class="section-head">Using it</h2>
+      <div class="dd">
+        <div class="do">
+          <h4>Do</h4>
+          <ul>
+            <li>Let large, light type anchor the page.</li>
+            <li>Use weight and size for hierarchy, not boxes or rules.</li>
+            <li>Keep to the ramp; combine a few styles, not many.</li>
+            <li>Left align; give lines room to breathe.</li>
+          </ul>
+        </div>
+        <div class="dont">
+          <h4>Don't</h4>
+          <ul>
+            <li>Use heavy weights at display sizes.</li>
+            <li>Mix in unrelated typefaces.</li>
+            <li>Center long passages or justify text.</li>
+            <li>Shrink body text below 15px for density.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="sources">
+      <h2>Source</h2>
+      <ul>
+        <li><a href="https://tableless.github.io/exemplos/pdf/guidelines-interface-mobiles/UI%20Design%20and%20Interaction%20Guide%20for%20Windows%20Phone%207%20v2.0.pdf">UI Design and Interaction Guide for Windows Phone 7 v2.0</a> <span>Microsoft, 2010</span></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div>Designed and built by <a href="https://github.com/rohanpaldesign">Rohan Pal</a> &middot; open-source, MIT.</div>
+    <div class="note">Inspired by Microsoft's Metro. Not affiliated with or endorsed by Microsoft. Segoe UI is a Microsoft typeface and is not redistributed here.</div>
+  </footer>
+  <script src="js/metropolis.js"></script>
+</body>
+</html>

@@ -98,9 +98,9 @@ body {
 
 /* ---------------- content pages ---------------- */
 .page { padding: clamp(24px,5vw,40px) var(--margin) 64px; max-width: 1100px; }
-.page-title { font-size: var(--t-display); font-weight: 200; letter-spacing: -0.02em; line-height: .95; margin-bottom: 8px; text-wrap: balance; }
-.overline { font-size: var(--t-body); color: var(--subtle); text-transform: lowercase; letter-spacing: .4px; }
-.lead { font-size: var(--t-sub); color: var(--subtle); line-height: 1.4; max-width: 60ch; margin-top: 14px; text-wrap: pretty; }
+.page-title { font-size: var(--t-display); font-weight: 200; letter-spacing: -0.02em; line-height: .95; margin-bottom: clamp(18px,3vw,28px); text-wrap: balance; }
+.overline { font-size: var(--t-body); color: var(--subtle); text-transform: lowercase; letter-spacing: .4px; margin-bottom: 10px; }
+.lead { font-size: var(--t-sub); color: var(--subtle); line-height: 1.45; max-width: 60ch; text-wrap: pretty; }
 .section { margin-top: clamp(36px,6vw,52px); }
 .section-head { font-size: var(--t-header); font-weight: 200; margin-bottom: 14px; letter-spacing: -0.01em; text-wrap: balance; }
 .sub-head { font-size: var(--t-title); font-weight: 300; margin: 26px 0 10px; }
@@ -197,7 +197,40 @@ th { color: var(--subtle); font-weight: 400; }
 
 .spec-row { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; margin-top: 18px; }
 
+/* ---- principle blocks (scannable, well-spaced) ---- */
+.p-list { margin-top: 24px; }
+.principle { display: grid; grid-template-columns: 72px 1fr; gap: 24px; padding: 36px 0; border-top: 1px solid var(--line); }
+.principle:first-child { border-top: 0; padding-top: 8px; }
+.principle .num { font-size: clamp(36px,7vw,52px); font-weight: 200; color: var(--accent); line-height: 1; }
+.principle .pname { font-size: var(--t-title); font-weight: 300; margin-bottom: 10px; }
+.principle .pintro { font-size: var(--t-sub); color: var(--fg); font-weight: 300; margin-bottom: 12px; text-wrap: pretty; }
+.principle .pbody { font-size: var(--t-body); color: var(--subtle); line-height: 1.65; max-width: 64ch; text-wrap: pretty; }
+
+/* ---- hub cards (link into deep pages) ---- */
+.hub { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%,260px),1fr)); gap: 12px; margin-top: 24px; }
+.hub-card { text-decoration: none; color: var(--fg); background: var(--chrome); border-left: 4px solid var(--accent); padding: 22px; display: block; transition: background var(--d-fast) var(--ease-out); }
+.hub-card:hover { background: color-mix(in srgb, var(--accent) 16%, var(--chrome)); }
+.hub-card h3 { font-size: var(--t-title); font-weight: 300; margin-bottom: 8px; }
+.hub-card p { font-size: var(--t-body); color: var(--subtle); line-height: 1.5; }
+.hub-card.soon { opacity: .55; border-left-color: var(--faint); }
+.hub-card .tag { display: inline-block; margin-top: 10px; font-size: var(--t-caption); color: var(--faint); }
+
+/* ---- breadcrumb ---- */
+.crumb { font-size: var(--t-body); color: var(--subtle); }
+.crumb a { color: var(--subtle); text-decoration: none; }
+.crumb a:hover { color: var(--fg); }
+
+/* ---- do / don't ---- */
+.dd { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%,240px),1fr)); gap: 12px; margin-top: 16px; }
+.dd > div { padding: 16px 18px; background: var(--chrome); border-top: 3px solid var(--line); }
+.dd .do { border-top-color: #60a917; }
+.dd .dont { border-top-color: #e51400; }
+.dd h4 { font-size: var(--t-body); margin-bottom: 8px; font-weight: 400; }
+.dd ul { margin: 0; padding-left: 18px; }
+.dd li { font-size: var(--t-body); color: var(--subtle); line-height: 1.5; margin-bottom: 5px; }
+
 @media (max-width: 560px) {
+  .principle { grid-template-columns: 1fr; gap: 6px; padding: 28px 0; }
   .tile.wide { grid-column: span 2; }
   .specimen .label { width: 100%; }
 }

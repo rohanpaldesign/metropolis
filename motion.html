@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motion, Metropolis</title>
+<link rel="stylesheet" href="css/metropolis.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html"><span class="brand-word">metropolis</span></a>
+    <nav class="pivot-nav">
+      <a href="index.html">overview</a>
+      <a href="principles.html">principles</a>
+      <a href="foundations.html" aria-current="page">foundations</a>
+      <a href="components.html">components</a>
+      <a href="demo/">demo</a>
+    </nav>
+    <button class="theme-toggle">light theme</button>
+  </header>
+
+  <main class="page">
+    <p class="crumb"><a href="foundations.html">foundations</a> / motion</p>
+    <h1 class="page-title" data-enter style="margin-top:10px">motion</h1>
+    <p class="lead" data-enter>Motion is a material, not decoration. In Metro it supplied the emotion that other software got from glossy surfaces, and it made the UI feel fast because something was always moving.</p>
+
+    <section class="section" data-enter>
+      <h2 class="section-head">The vocabulary</h2>
+      <p class="prose muted">A small set of named transitions, drawn from the Windows Phone toolkit. Click a chip to play it.</p>
+      <div class="motion-row">
+        <div class="motion-chip" data-motion="turnstile" data-tilt>turnstile</div>
+        <div class="motion-chip" data-motion="tilt" data-tilt style="background:#8c00ff">tilt</div>
+        <div class="motion-chip" data-motion="continuum" data-tilt style="background:#00aba9">continuum</div>
+        <div class="motion-chip" data-motion="swivel" data-tilt style="background:#e51400">swivel</div>
+        <div class="motion-chip" data-motion="slide" data-tilt style="background:#fa6800">slide</div>
+      </div>
+      <table>
+        <tr><th>Transition</th><th>What it does</th><th>Where</th></tr>
+        <tr><td>Turnstile</td><td>Elements rotate into place in 3D, in staggered succession</td><td>page navigation</td></tr>
+        <tr><td>Tilt</td><td>Presses toward the contact point, returns on release</td><td>every tappable control</td></tr>
+        <tr><td>Continuum</td><td>A selected element carries context across a transition</td><td>list to detail</td></tr>
+        <tr><td>Swivel</td><td>Rotates up from flat to facing</td><td>popups, dialogs</td></tr>
+        <tr><td>Slide</td><td>Content slides in along an axis</td><td>general transitions</td></tr>
+      </table>
+    </section>
+
+    <section class="section">
+      <h2 class="section-head">Timing &amp; easing</h2>
+      <p class="prose muted">Durations use the Metro system tokens. The feel is a strong ease-out, a quick start that decelerates into place.</p>
+      <table>
+        <tr><th>Token</th><th>Duration</th><th>Use</th></tr>
+        <tr><td>faster</td><td>83ms</td><td>small state changes</td></tr>
+        <tr><td>fast</td><td>167ms</td><td>controls, hovers</td></tr>
+        <tr><td>normal</td><td>250ms</td><td>most transitions</td></tr>
+        <tr><td>page</td><td>350ms</td><td>navigation</td></tr>
+      </table>
+      <div class="code">--ease-out:   cubic-bezier(0.1, 0.9, 0.2, 1);   /* decelerate, the Metro feel */
+--ease-inout: cubic-bezier(0.4, 0, 0.2, 1);   /* turnstile rotation */</div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-head">Using it</h2>
+      <div class="dd">
+        <div class="do">
+          <h4>Do</h4>
+          <ul>
+            <li>Use motion to inform and to give feedback.</li>
+            <li>Keep transitions short and decelerating.</li>
+            <li>Carry context between screens (continuum).</li>
+            <li>Always honor <code>prefers-reduced-motion</code>.</li>
+          </ul>
+        </div>
+        <div class="dont">
+          <h4>Don't</h4>
+          <ul>
+            <li>Animate for decoration with no meaning.</li>
+            <li>Bounce or overshoot; this is not that system.</li>
+            <li>Block interaction while things animate.</li>
+            <li>Run long or looping motion on content.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="sources">
+      <h2>Source</h2>
+      <ul>
+        <li><a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh202871(v=vs.105)">Animations, motion, and output for Windows Phone</a> <span>Microsoft</span></li>
+        <li><a href="https://blogs.windows.com/windowsdeveloper/2011/02/17/from-transportation-to-pixels/">From Transportation to Pixels</a> <span>Windows Phone Design Team, 2011</span></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div>Designed and built by <a href="https://github.com/rohanpaldesign">Rohan Pal</a> &middot; open-source, MIT.</div>
+    <div class="note">Inspired by Microsoft's Metro. Not affiliated with or endorsed by Microsoft.</div>
+  </footer>
+  <script src="js/metropolis.js"></script>
+</body>
+</html>

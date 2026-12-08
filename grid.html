@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grid &amp; layout, Metropolis</title>
+<link rel="stylesheet" href="css/metropolis.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html"><span class="brand-word">metropolis</span></a>
+    <nav class="pivot-nav">
+      <a href="index.html">overview</a>
+      <a href="principles.html">principles</a>
+      <a href="foundations.html" aria-current="page">foundations</a>
+      <a href="components.html">components</a>
+      <a href="demo/">demo</a>
+    </nav>
+    <button class="theme-toggle">light theme</button>
+  </header>
+
+  <main class="page">
+    <p class="crumb"><a href="foundations.html">foundations</a> / grid &amp; layout</p>
+    <h1 class="page-title" data-enter style="margin-top:10px">grid &amp; layout</h1>
+    <p class="lead" data-enter>A simple unit grid holds everything in alignment, and square edges keep the system honest and flat. These are the quiet rules behind the clean look.</p>
+
+    <section class="section" data-enter>
+      <h2 class="section-head">The unit grid</h2>
+      <p class="prose muted">Spacing steps from a base unit: <b>1 unit = 20px</b>, with a 5px sub-unit for fine work (16 sub-units per unit). Sizes and gaps are multiples of these, so layouts line up without guesswork.</p>
+      <div class="code">--unit:   20px;   /* base spacing step */
+--sub:     5px;   /* fine step, 16 per unit */
+--margin: 24px;   /* page margin (fluid on small screens) */</div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-head">Square by choice</h2>
+      <p class="prose muted">Metropolis sets <b>radius 0</b> everywhere. Flat, square edges are the clearest break from today's rounded, soft interfaces, and the most direct link back to Metro. It is a stance, not an oversight.</p>
+      <div class="code">--radius: 0;   /* flat. square. on purpose. */</div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-head">Layout</h2>
+      <p class="prose muted">Lean into a wide margin and a full bleed canvas. Let content start from a consistent left edge, give sections generous vertical space, and let large type and imagery run to the edges rather than sitting inside boxes.</p>
+    </section>
+
+    <section class="section">
+      <h2 class="section-head">Using it</h2>
+      <div class="dd">
+        <div class="do">
+          <h4>Do</h4>
+          <ul>
+            <li>Size and space in multiples of the unit.</li>
+            <li>Align everything to a consistent left margin.</li>
+            <li>Keep edges square; let content bleed.</li>
+            <li>Give sections room; favor whitespace.</li>
+          </ul>
+        </div>
+        <div class="dont">
+          <h4>Don't</h4>
+          <ul>
+            <li>Round corners to soften the look.</li>
+            <li>Box content in cards with borders by default.</li>
+            <li>Use arbitrary, off-grid spacing values.</li>
+            <li>Crowd the canvas to fit more in.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="sources">
+      <h2>Source</h2>
+      <ul>
+        <li><a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh872191(v=win.10)">Laying out an app page</a> <span>Microsoft</span></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div>Designed and built by <a href="https://github.com/rohanpaldesign">Rohan Pal</a> &middot; open-source, MIT.</div>
+    <div class="note">Inspired by Microsoft's Metro. Not affiliated with or endorsed by Microsoft.</div>
+  </footer>
+  <script src="js/metropolis.js"></script>
+</body>
+</html>

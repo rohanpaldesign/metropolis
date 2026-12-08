@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Foundations, Metropolis</title>
-<link rel="icon" href="assets/favicon.png">
+<meta name="description" content="The building blocks of Metropolis: type, color, motion, grid and iconography.">
 <link rel="stylesheet" href="css/metropolis.css">
 </head>
 <body>
@@ -23,95 +23,35 @@
   <main class="page">
     <p class="overline">metropolis</p>
     <h1 class="page-title" data-enter>foundations</h1>
+    <p class="lead" data-enter>The building blocks of the system. Each one has its own page where you can go deep: the tokens, the specimens, the rules, and how it traces back to Metro.</p>
 
-    <!-- ===== TYPOGRAPHY ===== -->
-    <div class="section" id="type">
-      <h2 class="section-head" data-enter>type</h2>
-      <p class="prose muted">Type is the heart of the system. The wordmark and all UI text use <b>Segoe UI</b> (with Selawik, Microsoft's open Segoe-metric font, as the shipping fallback). The signature move: the biggest text uses the <i>lightest</i> weight.</p>
-      <div style="margin-top:24px">
-        <div class="specimen"><span class="label">Display &middot; 72 / 200</span><span class="sample t-display">Metropolis</span></div>
-        <div class="specimen"><span class="label">Header &middot; 42 / 200</span><span class="sample t-header">Alive in motion</span></div>
-        <div class="specimen"><span class="label">Title &middot; 32 / 300</span><span class="sample t-title">Content, not chrome</span></div>
-        <div class="specimen"><span class="label">Subtitle &middot; 20 / 300</span><span class="sample t-subt">Celebrate typography</span></div>
-        <div class="specimen"><span class="label">Body &middot; 15 / 400</span><span class="sample t-bodyt">The quick brown fox jumps over the lazy dog.</span></div>
-        <div class="specimen"><span class="label">Caption &middot; 13 / 400</span><span class="sample muted t-capt">Secondary text, labels and metadata.</span></div>
+    <div class="hub">
+      <a class="hub-card" href="type.html" data-enter>
+        <h3>Typography</h3>
+        <p>The Segoe type ramp, weights, and the rules that let type carry the interface.</p>
+      </a>
+      <a class="hub-card" href="color.html" data-enter>
+        <h3>Color</h3>
+        <p>One accent over dark or light, the accent palette, and hierarchy from opacity.</p>
+      </a>
+      <a class="hub-card" href="motion.html" data-enter>
+        <h3>Motion</h3>
+        <p>The transition vocabulary, durations and easing, with live demos.</p>
+      </a>
+      <a class="hub-card" href="grid.html" data-enter>
+        <h3>Grid &amp; layout</h3>
+        <p>The 20px unit grid, margins, and the deliberate square edges.</p>
+      </a>
+      <div class="hub-card soon" data-enter>
+        <h3>Iconography</h3>
+        <p>The Metro glyph set and how to use it.</p>
+        <span class="tag">coming next</span>
       </div>
-      <p class="prose muted" style="margin-top:20px">The ramp derives from the Windows Phone / Metro system sizes:</p>
-      <table>
-        <tr><th>Token</th><th>Size</th><th>Weight</th><th>Role</th></tr>
-        <tr><td>display</td><td>72px</td><td>200 light</td><td>page / wordmark</td></tr>
-        <tr><td>header</td><td>42px</td><td>200 light</td><td>section titles</td></tr>
-        <tr><td>title</td><td>32px</td><td>300 semilight</td><td>sub-sections</td></tr>
-        <tr><td>subtitle</td><td>20px</td><td>300 semilight</td><td>leads, nav</td></tr>
-        <tr><td>body</td><td>15px</td><td>400 regular</td><td>paragraphs</td></tr>
-        <tr><td>caption</td><td>13px</td><td>400 regular</td><td>labels, metadata</td></tr>
-      </table>
-    </div>
-
-    <!-- ===== COLOR ===== -->
-    <div class="section" id="color">
-      <h2 class="section-head">color</h2>
-      <p class="prose muted">One accent over a dark or light canvas, the whole Metro color model. Pick an accent (click to copy the hex):</p>
-      <div class="swatches">
-        <div class="swatch" data-accent style="background:#1ba1e2"><code>#1BA1E2</code><span>cyan</span></div>
-        <div class="swatch" data-accent style="background:#0050ef"><code>#0050EF</code><span>cobalt</span></div>
-        <div class="swatch" data-accent style="background:#6a00ff"><code>#6A00FF</code><span>indigo</span></div>
-        <div class="swatch" data-accent style="background:#aa00ff"><code>#AA00FF</code><span>violet</span></div>
-        <div class="swatch" data-accent style="background:#d80073"><code>#D80073</code><span>magenta</span></div>
-        <div class="swatch" data-accent style="background:#e51400"><code>#E51400</code><span>red</span></div>
-        <div class="swatch" data-accent style="background:#fa6800"><code>#FA6800</code><span>orange</span></div>
-        <div class="swatch" data-accent style="background:#a4c400"><code>#A4C400</code><span>lime</span></div>
-        <div class="swatch" data-accent style="background:#008a00"><code>#008A00</code><span>emerald</span></div>
-        <div class="swatch" data-accent style="background:#00aba9"><code>#00ABA9</code><span>teal</span></div>
-      </div>
-      <p class="prose muted" style="margin-top:22px">Hierarchy comes from <b>opacity on one ink color</b>, not a grey scale. Theme tokens:</p>
-      <table>
-        <tr><th>Token</th><th>Dark</th><th>Light</th><th>Role</th></tr>
-        <tr><td>--bg</td><td>#000000</td><td>#FFFFFF</td><td>canvas</td></tr>
-        <tr><td>--fg</td><td>#FFFFFF</td><td>#000000</td><td>primary ink</td></tr>
-        <tr><td>--subtle</td><td>55% ink</td><td>55% ink</td><td>secondary text</td></tr>
-        <tr><td>--accent</td><td colspan="2">user choice</td><td>emphasis, tiles, links</td></tr>
-      </table>
-    </div>
-
-    <!-- ===== GRID ===== -->
-    <div class="section" id="grid">
-      <h2 class="section-head">grid &amp; layout</h2>
-      <p class="prose muted">Built on Metro's unit grid: <b>1 unit = 20px</b>, sub-unit = 5px (16 sub-units per unit). Edges are square, radius 0 is a deliberate stance, the clearest break from Fluent's rounded softness. Content leans into a wide margin and a full-bleed canvas.</p>
-      <div class="code">--unit: 20px;   /* base spacing step */
---sub:  5px;    /* fine step (16 per unit) */
---margin: 24px; /* page margin */
---radius: 0;    /* flat. square. on purpose. */</div>
-    </div>
-
-    <!-- ===== MOTION ===== -->
-    <div class="section" id="motion">
-      <h2 class="section-head">motion</h2>
-      <p class="prose muted">Motion is a material. Durations use the Metro system tokens; the feel is a strong ease-out. Click a chip to play it:</p>
-      <div class="motion-row">
-        <div class="motion-chip" data-motion="turnstile" data-tilt>turnstile</div>
-        <div class="motion-chip" data-motion="tilt" data-tilt style="background:#8c00ff">tilt</div>
-        <div class="motion-chip" data-motion="continuum" data-tilt style="background:#00aba9">continuum</div>
-        <div class="motion-chip" data-motion="swivel" data-tilt style="background:#e51400">swivel</div>
-        <div class="motion-chip" data-motion="slide" data-tilt style="background:#fa6800">slide</div>
-      </div>
-      <table>
-        <tr><th>Token</th><th>Duration</th><th>Easing</th></tr>
-        <tr><td>fast</td><td>167ms</td><td>ease-out</td></tr>
-        <tr><td>normal</td><td>250ms</td><td>ease-out</td></tr>
-        <tr><td>page</td><td>350ms</td><td>cubic-bezier(0.1, 0.9, 0.2, 1)</td></tr>
-      </table>
-    </div>
-
-    <!-- ===== ICONOGRAPHY ===== -->
-    <div class="section" id="icons">
-      <h2 class="section-head">iconography</h2>
-      <p class="prose muted">Icons are graphic, flat and monochromatic, touch targets and wayfinding glyphs, not detailed illustrations. They tint with the accent and never carry gradients or shadows. Use a single-weight symbol font or monochrome SVG.</p>
     </div>
   </main>
 
   <footer class="footer">
-    <div>Designed &amp; built by <a href="https://github.com/rohanpaldesign">Rohan Pal</a> &middot; open-source, MIT.</div>
+    <div>Designed and built by <a href="https://github.com/rohanpaldesign">Rohan Pal</a> &middot; open-source, MIT.</div>
     <div class="note">Inspired by Microsoft's Metro. Not affiliated with or endorsed by Microsoft.</div>
   </footer>
   <script src="js/metropolis.js"></script>
