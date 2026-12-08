@@ -118,6 +118,26 @@
   });
 
   /* ============================================================
+     DEVICE FRAME: mobile (WP7) / web selector + hardware keys
+     ============================================================ */
+  const device = document.getElementById("device");
+  $$(".mode-tab").forEach(tab => tab.addEventListener("click", () => {
+    $$(".mode-tab").forEach(t => { const on = t === tab; t.classList.toggle("is-active", on); t.setAttribute("aria-selected", String(on)); });
+    const mobile = tab.dataset.mode === "mobile";
+    device.classList.toggle("m-mobile", mobile);
+    device.classList.toggle("m-web", !mobile);
+  }));
+
+  const wp7Back = $(".wp7-key.back");
+  if (wp7Back) { bindTilt(wp7Back); wp7Back.addEventListener("click", () => $("#backBtn").click()); }
+  const wp7Start = $(".wp7-key.start");
+  if (wp7Start) { bindTilt(wp7Start); wp7Start.addEventListener("click", () => {
+    if ($(".page.is-active").id !== "start") { stack.splice(0, stack.length, "start"); go("start", true); }
+  }); }
+  const wp7Search = $(".wp7-key.search");
+  if (wp7Search) bindTilt(wp7Search);
+
+  /* ============================================================
      LIVE TILE FLIP
      Flip tiles rotate front/back on a slow, staggered cadence.
      ============================================================ */
