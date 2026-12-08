@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Principles — Metropolis</title>
-<link rel="icon" href="assets/favicon.png">
+<title>Principles, Metropolis</title>
+<meta name="description" content="The five principles Metro was built on, preserved in Metropolis.">
 <link rel="stylesheet" href="css/metropolis.css">
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="index.html"><span class="brand-mark">M</span><span class="brand-word">metropolis</span></a>
+    <a class="brand" href="index.html"><span class="brand-word">metropolis</span></a>
     <nav class="pivot-nav">
       <a href="index.html">overview</a>
       <a href="principles.html" aria-current="page">principles</a>
@@ -23,27 +23,62 @@
   <main class="page">
     <p class="overline">metropolis</p>
     <h1 class="page-title" data-enter>principles</h1>
-    <p class="prose muted" style="margin-top:14px;max-width:60ch">Metro was built on five ideas. Metropolis keeps all five, and adds one rule the original learned the hard way: never trade discoverability or accessibility for minimalism.</p>
+    <p class="lead" data-enter>Metro was built on five ideas, first set out in Microsoft's Windows Phone Design System, codenamed Metro (2010). Metropolis preserves all five, and adds one rule the original learned the hard way.</p>
 
-    <div class="section">
+    <section class="section" data-enter>
+      <h2 class="section-head">The philosophy</h2>
+      <p class="prose muted">Metro took its cue from the typography of metro and airport wayfinding, where large, plain type has to be read instantly by people in motion. The team pursued a Bauhaus style of fierce reductionism, and reframed the whole task as a move away from iconographic design, realistic metaphors standing in for things, toward infographic design, where the content itself is the interface. The result was a language that felt less like a set of buttons and more like beautifully set information.</p>
+    </section>
+
+    <section class="section">
+      <h2 class="section-head">The five principles</h2>
+
+      <h3 class="sub-head">1. Clean, light, open and fast</h3>
+      <p class="prose">Reduce anything that is not content. Generous whitespace, a full bleed canvas, and a single primary task in focus. The interface should feel quick and responsive. In Microsoft's own usability testing, apps felt faster largely because something was always moving. Metropolis keeps the reduction and the sense of speed.</p>
+
+      <h3 class="sub-head">2. Celebrate typography</h3>
+      <p class="prose">Type is information, and type is beautiful. Big, thin, often lowercase text carries the structure, with all caps section titles set in Segoe. Type does the work that lines, boxes and shadows do in other systems, echoing the clarity of transit signage. In Metropolis this means Segoe UI, the light weights at large sizes, and hierarchy expressed through type rather than rules.</p>
+
+      <h3 class="sub-head">3. Alive in motion</h3>
+      <p class="prose">Motion is a material, not decoration. It supplies the emotion that other software of the era got from glossy, shiny surfaces. Transitions between screens matter as much as the screens themselves: turnstile, tilt and continuum. The panorama's parallax, where the background drifts slower than the content, was compared to Disney's multiplane camera. Metropolis uses motion to inform and to give feedback, and always honors a reduced motion preference.</p>
+
+      <h3 class="sub-head">4. Content, not chrome</h3>
+      <p class="prose">Minimize the boxes, frames and persistent navigation that surround content, so the content itself becomes the interface. An early Zune design note put it simply: not boxes. Metropolis holds to content first, with one correction below: content first never means content hidden.</p>
+
+      <h3 class="sub-head">5. Authentically digital</h3>
+      <p class="prose">Because we live in a digital world, an interface should look digital. This was a deliberate rejection of the skeuomorphism of the time, the fake legal pads and wooden bookshelves, in favor of crisp type and flat, vivid color that is native to the screen.</p>
+    </section>
+
+    <section class="section">
+      <h2 class="section-head">The Windows 8 reframing</h2>
+      <p class="prose muted">When Metro moved from the phone to the PC, Microsoft recast the principles for Store apps. They are a useful second lens on the same ideas:</p>
       <div class="cards">
-        <div class="card" data-enter><h3>1 &middot; Clean, Light, Open, Fast</h3><p>Fierce reduction of anything that isn't content. Generous whitespace, a full-bleed canvas, and an interface that feels fast and focused on the primary task.</p></div>
-        <div class="card" data-enter><h3>2 &middot; Celebrate typography</h3><p>Type is information, and type is beautiful. Big, light, confident text carries the hierarchy — in place of lines, boxes and shadows. Inspired by transit and airport wayfinding.</p></div>
-        <div class="card" data-enter><h3>3 &middot; Alive in motion</h3><p>Motion is a material, not decoration. Transitions between screens matter as much as the screens: turnstile, tilt, continuum. The UI feels physical and responsive to touch.</p></div>
-        <div class="card" data-enter><h3>4 &middot; Content, not chrome</h3><p>Reduce the persistent navigational chrome so the content itself becomes the interface. Let people focus on what they came for.</p></div>
-        <div class="card" data-enter><h3>5 &middot; Authentically digital</h3><p>We live in a digital world, so the interface should look digital — crisp type, vivid flat color, modern minimalism — rather than imitating real-world materials.</p></div>
-        <div class="card" data-enter style="border-left-color:#fff"><h3>+ &middot; Honest &amp; usable</h3><p>Metropolis's own addition: content-before-chrome never means hidden. Keep affordances visible, targets obvious, contrast sufficient and motion optional. The lesson from where Metro went too far.</p></div>
+        <div class="card"><h3>Show pride in craftsmanship</h3><p>Attend to every detail; design with care end to end.</p></div>
+        <div class="card"><h3>Be fast and fluid</h3><p>Alive in motion, responsive to touch, focused on the task.</p></div>
+        <div class="card"><h3>Be authentically digital</h3><p>Bold color, clean type, no fake materials.</p></div>
+        <div class="card"><h3>Do more with less</h3><p>Be great at one thing, content before chrome, inspire confidence.</p></div>
+        <div class="card"><h3>Win as one</h3><p>Fit the whole system; feel like part of something larger.</p></div>
       </div>
-    </div>
+    </section>
 
-    <div class="section">
-      <h2 class="section-head">The test</h2>
-      <p class="prose">Does it feel glanceable, typographic, alive and unmistakably itself — while staying consistent, discoverable and accessible? If a choice sacrifices the second half to reach the first, it's wrong for Metropolis.</p>
-    </div>
+    <section class="section">
+      <h2 class="section-head">Our one addition</h2>
+      <p class="prose">Metropolis adds a single rule, kept deliberately minimal at this stage: <b>honest and usable</b>. Content before chrome never means hidden. Keep affordances visible, targets obvious, contrast sufficient, and motion optional. It is the correction for exactly where Metro went too far on the Windows 8 desktop, when removing chrome also removed the signposts people needed.</p>
+      <p class="prose" style="margin-top:18px"><b>The test.</b> Does it feel glanceable, typographic, alive and unmistakably itself, while staying consistent, discoverable and accessible? If a choice sacrifices the second half to reach the first, it is wrong for Metropolis.</p>
+    </section>
+
+    <section class="sources">
+      <h2>Sources</h2>
+      <ul>
+        <li><a href="https://tableless.github.io/exemplos/pdf/guidelines-interface-mobiles/UI%20Design%20and%20Interaction%20Guide%20for%20Windows%20Phone%207%20v2.0.pdf">UI Design and Interaction Guide for Windows Phone 7 v2.0</a> <span>Microsoft, 2010</span></li>
+        <li><a href="https://davidvkimball.com/posts/everything-we-know-about-microsofts-metro-design-language">Everything We Know About Microsoft's Metro Design Language</a> <span>David V. Kimball</span></li>
+        <li><a href="https://blogs.windows.com/windowsdeveloper/2011/02/17/from-transportation-to-pixels/">From Transportation to Pixels</a> <span>Windows Phone Design Team, 2011</span></li>
+      </ul>
+    </section>
   </main>
 
   <footer class="footer">
-    <div>Designed &amp; built by <a href="https://github.com/rohanpaldesign">Rohan Pal</a> &middot; open-source, MIT.</div>
+    <div>Designed and built by <a href="https://github.com/rohanpaldesign">Rohan Pal</a> &middot; open-source, MIT.</div>
     <div class="note">Inspired by Microsoft's Metro. Not affiliated with or endorsed by Microsoft.</div>
   </footer>
   <script src="js/metropolis.js"></script>
