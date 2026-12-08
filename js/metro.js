@@ -1,0 +1,214 @@
+/* ============================================================
+   Metropolis — Metro interactions
+   Faithful reconstructions of the Windows Phone / Windows 8
+   motion vocabulary, built to the documented specs.
+   ============================================================ */
+(() => {
+  "use strict";
+  const $  = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const reduce = () => document.documentElement.dataset.motion === "off";
+
+  const EASE_OUT   = "cubic-bezier(0.1, 0.9, 0.2, 1)";   // ~ ExponentialEase EaseOut
+  const EASE_INOUT = "cubic-bezier(0.4, 0, 0.2, 1)";     // ~ QuadraticEase EaseInOut
+
+  /* ---------- clock ---------- */
+  const tickClock = () => {
+    const d = new Date();
+    const el = $("#clock");
+    if (el) el.textContent = d.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+  };
+  tickClock(); setInterval(tickClock, 15000);
+
+  /* ============================================================
+     TILT ON PRESS
+     Press rotates the element toward the contact point via a 3D
+     projection; release returns it (~200ms), matching the
+     Windows Phone Toolkit tilt effect.
+     ============================================================ */
+  const TILT_MAX = 10;   // degrees
+  function bindTilt(el) {
+    el.addEventListener("pointerdown", e => {
+      if (reduce()) return;
+      const r = el.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width  - 0.5;   // -0.5 .. 0.5
+      const py = (e.clientY - r.top)  / r.height - 0.5;
+      el.style.transition = `transform ${100}ms ${EASE_OUT}`;
+      el.style.transform =
+        `perspective(800px) rotateX(${(-py * TILT_MAX).toFixed(2)}deg) ` +
+        `rotateY(${(px * TILT_MAX).toFixed(2)}deg) scale(0.985)`;
+      const release = () => {
+        el.style.transition = `transform 200ms ${EASE_OUT}`;   // ~200ms return
+        el.style.transform = "perspective(800px) rotateX(0) rotateY(0) scale(1)";
+        window.removeEventListener("pointerup", release);
+        window.removeEventListener("pointercancel", release);
+      };
+      window.addEventListener("pointerup", release);
+      window.addEventListener("pointercancel", release);
+    });
+  }
+  const rebindTilt = () => $$("[data-tilt]").forEach(el => {
+    if (!el.__tilt) { el.__tilt = true; bindTilt(el); }
+  });
+  rebindTilt();
+
+  /* ============================================================
+     TURNSTILE PAGE NAVIGATION
+     Children rotate about the left edge in staggered succession:
+     out 0 -> 80deg, in -80 -> 0, with a decelerating ease.
+     ============================================================ */
+  const DUR = 350, STAGGER = 45;
+  const turnChildren = page => {
+    const scope = $(".start-scroll, .panorama, .pivot, .about-body", page) || page;
+    const kids = [...scope.children].filter(n => n.nodeType === 1);
+    return kids.length ? kids : [page];
+  };
+
+  function turnstileOut(page, back, done) {
+    if (reduce()) { done(); return; }
+    const kids = turnChildren(page);
+    let last = 0;
+    kids.forEach((k, i) => {
+      k.style.transformOrigin = back ? "right center" : "left center";
+      const a = k.animate(
+        [{ transform: "rotateY(0deg)", opacity: 1 },
+         { transform: `rotateY(${back ? -80 : 80}deg)`, opacity: 0 }],
+        { duration: DUR, delay: i * STAGGER, easing: EASE_INOUT, fill: "forwards" });
+      last = i * STAGGER + DUR;
+    });
+    setTimeout(() => { kids.forEach(k => k.getAnimations().forEach(x => x.cancel())); done(); }, last + 20);
+  }
+
+  function turnstileIn(page, back) {
+    if (reduce()) return;
+    const kids = turnChildren(page);
+    kids.forEach((k, i) => {
+      k.style.transformOrigin = back ? "right center" : "left center";
+      k.animate(
+        [{ transform: `rotateY(${back ? 80 : -80}deg)`, opacity: 0 },
+         { transform: "rotateY(0deg)", opacity: 1 }],
+        { duration: DUR, delay: i * STAGGER, easing: EASE_OUT, fill: "backwards" });
+    });
+  }
+
+  const stack = ["start"];
+  let animating = false;
+  function go(id, back = false) {
+    if (animating) return;
+    const cur = $(".page.is-active");
+    const next = document.getElementById(id);
+    if (!next || next === cur) return;
+    animating = true;
+    turnstileOut(cur, back, () => {
+      cur.classList.remove("is-active"); cur.hidden = true;
+      next.hidden = false; next.classList.add("is-active");
+      // reset inline transforms left by tilt
+      turnChildren(next).forEach(k => { k.style.transform = ""; });
+      turnstileIn(next, back);
+      animating = false;
+      if (id === "people") initPanorama(next);
+    });
+  }
+
+  $$("[data-nav]").forEach(el => el.addEventListener("click", () => {
+    if (!el.__pressedMoved) { stack.push(el.dataset.nav); go(el.dataset.nav, false); }
+  }));
+  $("#backBtn").addEventListener("click", () => {
+    if (stack.length > 1) { stack.pop(); go(stack[stack.length - 1], true); }
+  });
+
+  /* ============================================================
+     LIVE TILE FLIP
+     Flip tiles rotate front/back on a slow, staggered cadence.
+     ============================================================ */
+  $$(".tile.flip").forEach((t, i) => {
+    setInterval(() => { if (!reduce() && t.closest(".page").classList.contains("is-active")) t.classList.toggle("flipped"); },
+      5200 + i * 1700);
+  });
+
+  /* ============================================================
+     PANORAMA — horizontal drag with background parallax
+     The background pans at ~0.3x the content, the title at ~0.5x.
+     ============================================================ */
+  function initPanorama(page) {
+    const pano = $("[data-panorama]", page);
+    if (!pano || pano.__init) return; pano.__init = true;
+    const track = $("[data-pano-track]", pano);
+    const bg = $("[data-pano-bg]", pano);
+    const title = $(".pano-title", pano);
+    let x = 0, startX = 0, base = 0, dragging = false, max = 0;
+    const measure = () => { max = Math.max(0, track.scrollWidth - pano.clientWidth + 40); };
+    const apply = () => {
+      track.style.transform = `translateX(${-x}px)`;
+      if (bg) bg.style.transform = `translateX(${-x * 0.30}px)`;
+      if (title) title.style.transform = `translateX(${-x * 0.50}px)`;
+    };
+    measure(); apply();
+    pano.addEventListener("pointerdown", e => { dragging = true; startX = e.clientX; base = x; track.style.transition = "none"; pano.setPointerCapture(e.pointerId); });
+    pano.addEventListener("pointermove", e => {
+      if (!dragging) return;
+      x = Math.min(max, Math.max(0, base - (e.clientX - startX)));
+      apply();
+    });
+    const end = () => { if (!dragging) return; dragging = false; track.style.transition = `transform ${DUR}ms ${EASE_OUT}`; };
+    pano.addEventListener("pointerup", end);
+    pano.addEventListener("pointercancel", end);
+  }
+
+  /* ============================================================
+     PIVOT — tab headers + swipe between panels
+     ============================================================ */
+  (() => {
+    const pivot = $("[data-pivot]"); if (!pivot) return;
+    const track = $("[data-pivot-track]", pivot);
+    const heads = $$(".pivot-head", pivot);
+    let i = 0;
+    const set = n => {
+      i = Math.min(heads.length - 1, Math.max(0, n));
+      track.style.transform = `translateX(${-i * 100}%)`;
+      heads.forEach((h, k) => h.classList.toggle("is-active", k === i));
+    };
+    heads.forEach(h => h.addEventListener("click", () => set(+h.dataset.i)));
+    let sx = 0, active = false;
+    pivot.addEventListener("pointerdown", e => { sx = e.clientX; active = true; });
+    pivot.addEventListener("pointerup", e => {
+      if (!active) return; active = false;
+      const dx = e.clientX - sx;
+      if (Math.abs(dx) > 40) set(i + (dx < 0 ? 1 : -1));
+    });
+    set(0);
+  })();
+
+  /* ============================================================
+     CONTROLS — accent + theme + motion
+     ============================================================ */
+  const ACCENTS = [
+    ["cyan","#1ba1e2"],["cobalt","#0050ef"],["lime","#a4c400"],["emerald","#008a00"],
+    ["magenta","#d80073"],["red","#e51400"],["orange","#fa6800"],["violet","#aa00ff"],
+    ["indigo","#6a00ff"],["teal","#00aba9"]
+  ];
+  const sw = $("#swatches");
+  ACCENTS.forEach(([name, hex], k) => {
+    const b = document.createElement("button");
+    b.className = "swatch"; b.style.background = hex; b.title = name;
+    b.setAttribute("aria-pressed", k === 0 ? "true" : "false");
+    b.addEventListener("click", () => {
+      document.documentElement.style.setProperty("--accent", hex);
+      $$(".swatch").forEach(s => s.setAttribute("aria-pressed", "false"));
+      b.setAttribute("aria-pressed", "true");
+    });
+    sw.appendChild(b);
+  });
+  const themeBtn = $("#themeToggle");
+  themeBtn.addEventListener("click", () => {
+    const light = document.documentElement.dataset.theme === "light";
+    document.documentElement.dataset.theme = light ? "dark" : "light";
+    themeBtn.textContent = light ? "dark" : "light";
+  });
+  const motionBtn = $("#motionToggle");
+  motionBtn.addEventListener("click", () => {
+    const off = document.documentElement.dataset.motion === "off";
+    document.documentElement.dataset.motion = off ? "on" : "off";
+    motionBtn.textContent = off ? "on" : "off";
+  });
+})();
