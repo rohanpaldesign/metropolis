@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Link button, Metropolis</title>
+<meta name="description" content="The link button in Metropolis: accent-coloured text with no box, for a low-weight action or a jump.">
+<link rel="stylesheet" href="css/metropolis.css?v=25">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html"><span class="brand-word">metropolis</span></a>
+    <nav class="pivot-nav">
+      <a href="index.html">overview</a>
+      <a href="principles.html">principles</a>
+      <a href="foundations.html">foundations</a>
+      <a href="components.html" aria-current="page">components</a>
+      <a href="demo/">demo</a>
+    </nav>
+    <button class="theme-toggle" aria-label="Switch theme" title="Switch theme"></button>
+  </header>
+
+  <div class="withtoc">
+  <main class="page">
+    <p class="crumb"><a href="components.html">components</a> / link button</p>
+    <h1 class="page-title" data-enter style="margin-top:10px">link button</h1>
+    <p class="lead" data-enter>The lightest control in the set: accent-coloured text with no box around it. It is for a low-weight action or a jump, the kind of thing a full <a href="buttons.html">button</a> would over-dress: "forgot password", "see all", "terms of service". The accent is the only signal that it is tappable.</p>
+
+    <section class="section" data-enter>
+      <h2 class="section-head">The control</h2>
+      <p class="prose muted">Just text, set in the accent. No border, no fill, no underline until you hover. It sits inline in a sentence or stands alone under a form, carrying no more weight than it needs.</p>
+      <div class="demo-row" style="flex-direction:column;align-items:flex-start;gap:14px">
+        <button class="c-link" type="button">forgot password?</button>
+        <button class="c-link" type="button">see all 48 results</button>
+        <button class="c-link" type="button">terms of service</button>
+      </div>
+    </section>
+
+    <section class="section" data-enter>
+      <h2 class="section-head">Anatomy</h2>
+      <p class="prose muted">The whole control is its label. It takes the accent as its colour, matching every other tappable accent in the app, and gains an underline on hover or focus so a pointer and keyboard both get feedback the flat text alone cannot give. Nothing else is drawn.</p>
+      <div class="code">fill:     none
+border:   none
+colour:   the accent
+hover:    underline appears
+weight:   lower than a bordered button</div>
+    </section>
+
+    <section class="section" data-enter>
+      <h2 class="section-head">Link or button</h2>
+      <p class="prose muted">Weight is the whole decision. A <a href="buttons.html">bordered or accent button</a> is for an action you want noticed, the primary thing on a surface. A link button is for an action you want available but quiet, secondary to everything around it. If two actions sit together and one clearly matters more, make that one a button and the other a link.</p>
+    </section>
+
+    <section class="section" data-enter>
+      <div class="ctx">
+        <div class="ctx-tabs" role="tablist" aria-label="Platform">
+          <button class="ctx-tab" role="tab" aria-selected="true" data-ctx="mobile">mobile</button>
+          <button class="ctx-tab" role="tab" aria-selected="false" data-ctx="web">web</button>
+        </div>
+        <div class="ctx-panel" role="tabpanel" data-ctx="mobile">
+          <p class="prose muted">On a phone a link still needs a real tap target even though it looks like plain text, so give it room above and below and keep it clear of other tappable things. Accent colour alone carries the meaning, since there is no hover to reveal the underline.</p>
+          <ul class="anatomy">
+            <li><b>Target</b>: pad the tap area past the text; keep links apart.</li>
+            <li><b>Colour</b>: the accent is the only cue, so keep contrast high.</li>
+            <li><b>Placement</b>: under a form or inline, never as the main action.</li>
+            <li><b>Wrap</b>: let a long link wrap rather than truncating it.</li>
+          </ul>
+        </div>
+        <div class="ctx-panel" role="tabpanel" data-ctx="web" hidden>
+          <p class="prose muted">With a pointer and keyboard the link gets the states flat text cannot: an underline on hover, a visible ring on focus, and activation by Enter. Inline in prose it behaves like any hyperlink; standing alone it reads as a quiet action.</p>
+          <ul class="anatomy">
+            <li><b>Hover</b>: an underline appears under the pointer.</li>
+            <li><b>Focus</b>: a visible ring; Enter activates.</li>
+            <li><b>Inline</b>: within text it reads as an ordinary link.</li>
+            <li><b>Visited</b>: for navigation links, a visited state can help.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" data-enter>
+      <h2 class="section-head">Using it</h2>
+      <div class="dd">
+        <div class="do">
+          <h4>Do</h4>
+          <ul>
+            <li>Use it for low-weight, secondary actions and jumps.</li>
+            <li>Colour it with the one accent.</li>
+            <li>Give it a real tap target on touch.</li>
+            <li>Add an underline on hover and focus.</li>
+          </ul>
+        </div>
+        <div class="dont">
+          <h4>Don't</h4>
+          <ul>
+            <li>Use a link for the primary action on a surface.</li>
+            <li>Colour it like ordinary body text.</li>
+            <li>Pack several links so tight a thumb hits two.</li>
+            <li>Give it a border or a fill; that makes it a button.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="sources">
+      <h2>Sources</h2>
+      <ul>
+        <li><a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/ff402557(v=vs.105)">Themes for Windows Phone</a> <span>Microsoft</span></li>
+        <li><a href="https://tableless.github.io/exemplos/pdf/guidelines-interface-mobiles/UI%20Design%20and%20Interaction%20Guide%20for%20Windows%20Phone%207%20v2.0.pdf">UI Design and Interaction Guide for Windows Phone 7 v2.0</a> <span>Microsoft, 2010</span></li>
+      </ul>
+    </section>
+  </main>
+  <aside class="toc">
+    <p class="toc-head">On this page</p>
+    <nav class="toc-sections" id="onthispage"></nav>
+    <p class="toc-head">Components</p>
+    <select class="toc-select" id="compSelect" aria-label="Go to a component"></select>
+  </aside>
+  </div>
+
+  <footer class="footer">
+    <div>Designed and built by <a href="https://github.com/rohanpaldesign">Rohan Pal</a> &middot; open-source, MIT.</div>
+    <div class="note">Inspired by Microsoft's Metro. Not affiliated with or endorsed by Microsoft.</div>
+  </footer>
+  <script src="js/metropolis.js?v=25"></script>
+</body>
+</html>

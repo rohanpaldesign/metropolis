@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Badge, Metropolis</title>
+<meta name="description" content="The badge in Metropolis: a small count on a tile or an icon that reports how much is waiting.">
+<link rel="stylesheet" href="css/metropolis.css?v=25">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html"><span class="brand-word">metropolis</span></a>
+    <nav class="pivot-nav">
+      <a href="index.html">overview</a>
+      <a href="principles.html">principles</a>
+      <a href="foundations.html">foundations</a>
+      <a href="components.html" aria-current="page">components</a>
+      <a href="demo/">demo</a>
+    </nav>
+    <button class="theme-toggle" aria-label="Switch theme" title="Switch theme"></button>
+  </header>
+
+  <div class="withtoc">
+  <main class="page">
+    <p class="crumb"><a href="components.html">components</a> / badge</p>
+    <h1 class="page-title" data-enter style="margin-top:10px">badge</h1>
+    <p class="lead" data-enter>A small count that rides on a <a href="tiles.html">tile</a> or an icon to report how much is waiting: unread mail, missed calls, updates ready. It is the quietest kind of notification, a single number that lets an app speak from the start screen without a sound or an interruption.</p>
+
+    <section class="section" data-enter>
+      <h2 class="section-head">The control</h2>
+      <p class="prose muted">On a tile the count sits in the top corner; on a smaller icon it rides the edge. The number is the whole message. When the count drops to zero, the badge disappears entirely rather than showing a nought.</p>
+      <div class="c-badge-row">
+        <div class="c-badge-tile">mail<span class="c-badge">4</span></div>
+        <div class="c-badge-glyph">
+          <svg viewBox="0 0 24 24"><path d="M3 5h18v14H3z"/><path d="M3 5l9 7 9-7"/></svg>
+          <span class="c-badge">12</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" data-enter>
+      <h2 class="section-head">Anatomy</h2>
+      <p class="prose muted">A compact number in a circle, placed at a corner so it reads against whatever is behind it. On the accent tile it inverts to read clearly; on a plain icon it carries the accent edge. It counts up to a sensible ceiling, then shows "99+" rather than growing without limit. No icon inside, no label, just the number.</p>
+      <div class="code">content:  a count, nothing else
+place:    top corner of a tile, edge of an icon
+zero:     the badge vanishes, never shows 0
+ceiling:  caps at 99+
+contrast: inverts on the accent, edged on plain</div>
+    </section>
+
+    <section class="section" data-enter>
+      <h2 class="section-head">Badge or toast</h2>
+      <p class="prose muted">A badge is <b>ambient</b>: it waits on the tile until the person chooses to look. A <a href="dialogs.html">toast</a> is <b>active</b>: it slides in to interrupt, briefly, right now. Use a badge for a count that can wait, a toast for the one thing that cannot. Most notifications are badges; toasts are rare by design.</p>
+    </section>
+
+    <section class="section" data-enter>
+      <div class="ctx">
+        <div class="ctx-tabs" role="tablist" aria-label="Platform">
+          <button class="ctx-tab" role="tab" aria-selected="true" data-ctx="mobile">mobile</button>
+          <button class="ctx-tab" role="tab" aria-selected="false" data-ctx="web">web</button>
+        </div>
+        <div class="ctx-panel" role="tabpanel" data-ctx="mobile">
+          <p class="prose muted">On a phone the badge lives on the start screen tile and on the lock screen, where a row of icons with counts is the glanceable summary of the day. It updates from a push even when the app is closed, so the number is current without the app ever opening.</p>
+          <ul class="anatomy">
+            <li><b>Tile</b>: the count sits in the tile's top corner.</li>
+            <li><b>Lock screen</b>: a few chosen apps show an icon and a count.</li>
+            <li><b>Push</b>: updates arrive while the app is closed.</li>
+            <li><b>Clear</b>: opening the app resets its count.</li>
+          </ul>
+        </div>
+        <div class="ctx-panel" role="tabpanel" data-ctx="web" hidden>
+          <p class="prose muted">On the web the same idea rides a nav icon or a browser tab: a count on the bell or the inbox. Keep it small and let assistive tech read it as "twelve unread", not as a loose number floating beside an icon.</p>
+          <ul class="anatomy">
+            <li><b>Nav</b>: a count on a bell, inbox or avatar.</li>
+            <li><b>Tab</b>: the figure can ride the page title or favicon.</li>
+            <li><b>Label</b>: expose "12 unread" for assistive tech.</li>
+            <li><b>Live</b>: announce a change politely, not on every tick.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" data-enter>
+      <h2 class="section-head">Using it</h2>
+      <div class="dd">
+        <div class="do">
+          <h4>Do</h4>
+          <ul>
+            <li>Use a badge for a count that can wait.</li>
+            <li>Hide it entirely when the count is zero.</li>
+            <li>Cap a large count at 99+.</li>
+            <li>Keep enough contrast to read at a glance.</li>
+          </ul>
+        </div>
+        <div class="dont">
+          <h4>Don't</h4>
+          <ul>
+            <li>Show a badge of 0.</li>
+            <li>Put an icon or words inside the badge.</li>
+            <li>Let the number grow without a ceiling.</li>
+            <li>Use a badge for something that needs a toast.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="sources">
+      <h2>Sources</h2>
+      <ul>
+        <li><a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh202948(v=vs.105)">Tiles for Windows Phone</a> <span>Microsoft</span></li>
+        <li><a href="https://tableless.github.io/exemplos/pdf/guidelines-interface-mobiles/UI%20Design%20and%20Interaction%20Guide%20for%20Windows%20Phone%207%20v2.0.pdf">UI Design and Interaction Guide for Windows Phone 7 v2.0</a> <span>Microsoft, 2010</span></li>
+      </ul>
+    </section>
+  </main>
+  <aside class="toc">
+    <p class="toc-head">On this page</p>
+    <nav class="toc-sections" id="onthispage"></nav>
+    <p class="toc-head">Components</p>
+    <select class="toc-select" id="compSelect" aria-label="Go to a component"></select>
+  </aside>
+  </div>
+
+  <footer class="footer">
+    <div>Designed and built by <a href="https://github.com/rohanpaldesign">Rohan Pal</a> &middot; open-source, MIT.</div>
+    <div class="note">Inspired by Microsoft's Metro. Not affiliated with or endorsed by Microsoft.</div>
+  </footer>
+  <script src="js/metropolis.js?v=25"></script>
+</body>
+</html>

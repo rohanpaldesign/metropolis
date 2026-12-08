@@ -176,15 +176,20 @@ var COMPONENTS = [
   ["radio.html", "Radio buttons"],
   ["slider.html", "Slider"],
   ["rating.html", "Rating"],
+  ["linkbutton.html", "Link button"],
   ["inputs.html", "Text input"],
+  ["password.html", "Password box"],
   ["autosuggest.html", "Autosuggest"],
   ["picker.html", "List picker"],
   ["datetime.html", "Date & time"],
-  ["pivot.html", "Pivot & panorama"],
+  ["expander.html", "Expander"],
+  ["pivot.html", "Pivot"],
+  ["panorama.html", "Panorama"],
   ["appbar.html", "App bar"],
   ["menu.html", "Context menu"],
   ["transport.html", "Media controls"],
   ["progress.html", "Progress"],
+  ["badge.html", "Badge"],
   ["dialogs.html", "Dialogs & toasts"]
 ];
 (function () {
@@ -197,6 +202,32 @@ var COMPONENTS = [
   }).join("");
   s.addEventListener("change", function () {
     if (s.value && s.value !== cur) location.href = s.value;
+  });
+})();
+
+/* ---- expander / accordion ---- */
+(function () {
+  document.querySelectorAll(".c-exp-head").forEach(function (h) {
+    var body = document.getElementById(h.getAttribute("aria-controls"));
+    if (!body) return;
+    h.addEventListener("click", function () {
+      var open = h.getAttribute("aria-expanded") === "true";
+      h.setAttribute("aria-expanded", open ? "false" : "true");
+      body.hidden = open;
+    });
+  });
+})();
+
+/* ---- password reveal ---- */
+(function () {
+  document.querySelectorAll(".c-pass .reveal").forEach(function (btn) {
+    var inp = btn.parentNode.querySelector(".c-input");
+    if (!inp) return;
+    btn.addEventListener("click", function () {
+      var show = inp.type === "password";
+      inp.type = show ? "text" : "password";
+      btn.textContent = show ? "hide" : "show";
+    });
   });
 })();
 

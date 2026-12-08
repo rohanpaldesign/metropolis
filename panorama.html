@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panorama, Metropolis</title>
+<meta name="description" content="The panorama in Metropolis: one canvas wider than the screen that you pan across, with a parallax title.">
+<link rel="stylesheet" href="css/metropolis.css?v=25">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html"><span class="brand-word">metropolis</span></a>
+    <nav class="pivot-nav">
+      <a href="index.html">overview</a>
+      <a href="principles.html">principles</a>
+      <a href="foundations.html">foundations</a>
+      <a href="components.html" aria-current="page">components</a>
+      <a href="demo/">demo</a>
+    </nav>
+    <button class="theme-toggle" aria-label="Switch theme" title="Switch theme"></button>
+  </header>
+
+  <div class="withtoc">
+  <main class="page">
+    <p class="crumb"><a href="components.html">components</a> / panorama</p>
+    <h1 class="page-title" data-enter style="margin-top:10px">panorama</h1>
+    <p class="lead" data-enter>One canvas wider than the screen, panned sideways. The title runs off the right edge, the sections sit side by side, and the next one peeks in so you know to keep going. It is the signature Metro surface: a branded front door to explore, not a place to get work done.</p>
+
+    <section class="section" data-enter>
+      <h2 class="section-head">The surface</h2>
+      <p class="prose muted">Drag it sideways. The screen shows a slice at a time; the oversized title spans the whole canvas and drifts behind the content, and the edge of the next section invites the swipe.</p>
+      <div class="c-pano">
+        <div class="c-pano-track">
+          <div class="c-pano-sec" style="width:auto"><div class="c-pano-title">people</div></div>
+          <div class="c-pano-sec">
+            <h4>all</h4>
+            <ul class="c-list">
+              <li><span class="ava" style="--tile:#1ba1e2">AS</span><span><span class="pri">Albert Shum</span><span class="sec">design lead</span></span></li>
+              <li><span class="ava" style="--tile:#e51400">JF</span><span><span class="pri">Jeff Fong</span><span class="sec">wp design</span></span></li>
+            </ul>
+          </div>
+          <div class="c-pano-sec"><h4>what's new</h4><p>The background pans at a slower rate than the content, so the canvas feels deep rather than flat.</p></div>
+          <div class="c-pano-sec"><h4>recent</h4><p>Each section is its own width; the next one peeks in to invite the swipe.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" data-enter>
+      <h2 class="section-head">Anatomy</h2>
+      <p class="prose muted">A panorama is a background, a title, and a run of sections laid out in one horizontal strip. The title is set large and light and bleeds past the right edge. Sections are loosely grouped and vary in width to fit what they hold; between them there is nothing, no divider, no box, just space.</p>
+      <div class="code">canvas:   one wide horizontal strip
+title:    oversized, light, runs off the edge
+sections: varied widths, loosely grouped
+peek:     the next section shows at the edge
+parallax: background drifts slower than content</div>
+    </section>
+
+    <section class="section" data-enter>
+      <h2 class="section-head">Panorama, hub, pivot</h2>
+      <p class="prose muted">The panorama is the <b>control</b>: the wide panning canvas with the parallax title. The <a href="hub.html">hub</a> is the <b>pattern</b> it most often carries, an app's home that gathers everything it does. The <a href="pivot.html">pivot</a> is the other model entirely: fixed tabs over filtered views of one kind of thing. Panorama invites wandering; pivot switches between known views. Never nest one in the other.</p>
+    </section>
+
+    <section class="section" data-enter>
+      <div class="ctx">
+        <div class="ctx-tabs" role="tablist" aria-label="Platform">
+          <button class="ctx-tab" role="tab" aria-selected="true" data-ctx="mobile">mobile</button>
+          <button class="ctx-tab" role="tab" aria-selected="false" data-ctx="web">web</button>
+        </div>
+        <div class="ctx-panel" role="tabpanel" data-ctx="mobile">
+          <p class="prose muted">The panorama was made for the phone. A sideways drag is a natural thumb gesture, the peeking edge teaches it with no label, and the parallax title gives a small screen the sense of a much larger space behind it.</p>
+          <ul class="anatomy">
+            <li><b>Pan</b>: a horizontal drag moves across the canvas.</li>
+            <li><b>Peek</b>: always show a sliver of the next section.</li>
+            <li><b>Parallax</b>: the title and background drift slower than content.</li>
+            <li><b>Landing</b>: use it as a front door, not a working screen.</li>
+          </ul>
+        </div>
+        <div class="ctx-panel" role="tabpanel" data-ctx="web" hidden>
+          <p class="prose muted">On a wide screen more of the canvas shows at once, and the horizontal pan can feel unusual against the web's vertical habit. Keep the panning model but make it drivable by wheel, drag and arrow keys, and let the layout wrap when horizontal is the wrong fit.</p>
+          <ul class="anatomy">
+            <li><b>Width</b>: more sections show at once; keep the peek.</li>
+            <li><b>Input</b>: support wheel, drag and arrow-key panning.</li>
+            <li><b>Fallback</b>: wrap to a vertical layout when needed.</li>
+            <li><b>Reach</b>: every section reachable without a swipe.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" data-enter>
+      <h2 class="section-head">Using it</h2>
+      <div class="dd">
+        <div class="do">
+          <h4>Do</h4>
+          <ul>
+            <li>Use it as a branded hub to land and explore.</li>
+            <li>Let the oversized title bleed past the edge.</li>
+            <li>Show a peek of the next section.</li>
+            <li>Vary section widths to fit their content.</li>
+          </ul>
+        </div>
+        <div class="dont">
+          <h4>Don't</h4>
+          <ul>
+            <li>Use a panorama to get real work done.</li>
+            <li>Nest a pivot inside a panorama.</li>
+            <li>Add borders or boxes around the sections.</li>
+            <li>Hide that the canvas continues past the edge.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="sources">
+      <h2>Sources</h2>
+      <ul>
+        <li><a href="https://tableless.github.io/exemplos/pdf/guidelines-interface-mobiles/UI%20Design%20and%20Interaction%20Guide%20for%20Windows%20Phone%207%20v2.0.pdf">UI Design and Interaction Guide for Windows Phone 7 v2.0</a> <span>Microsoft, 2010</span></li>
+        <li><a href="https://blogs.windows.com/windowsdeveloper/2011/02/17/from-transportation-to-pixels/">From Transportation to Pixels</a> <span>Windows Phone Design Team, 2011</span></li>
+      </ul>
+    </section>
+  </main>
+  <aside class="toc">
+    <p class="toc-head">On this page</p>
+    <nav class="toc-sections" id="onthispage"></nav>
+    <p class="toc-head">Components</p>
+    <select class="toc-select" id="compSelect" aria-label="Go to a component"></select>
+  </aside>
+  </div>
+
+  <footer class="footer">
+    <div>Designed and built by <a href="https://github.com/rohanpaldesign">Rohan Pal</a> &middot; open-source, MIT.</div>
+    <div class="note">Inspired by Microsoft's Metro. Not affiliated with or endorsed by Microsoft.</div>
+  </footer>
+  <script src="js/metropolis.js?v=25"></script>
+</body>
+</html>

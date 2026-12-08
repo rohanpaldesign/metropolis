@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pivot &amp; panorama, Metropolis</title>
-<meta name="description" content="Metro's two navigation models: the tabbed pivot and the wide panoramic canvas.">
-<link rel="stylesheet" href="css/metropolis.css?v=24">
+<title>Pivot, Metropolis</title>
+<meta name="description" content="The pivot in Metropolis: a set of views you flick between, each a filter or facet of the same content.">
+<link rel="stylesheet" href="css/metropolis.css?v=25">
 </head>
 <body>
   <header class="topbar">
@@ -22,12 +22,12 @@
 
   <div class="withtoc">
   <main class="page">
-    <p class="crumb"><a href="components.html">components</a> / pivot &amp; panorama</p>
-    <h1 class="page-title" data-enter style="margin-top:10px">pivot &amp; panorama</h1>
-    <p class="lead" data-enter>Two ways to move through an app without heavy chrome. A <b>pivot</b> is a set of views you flick between, each a filter or facet of the same content. A <b>panorama</b> is a single canvas wider than the screen that you pan across, with the title and the next section bleeding past the edge to invite the swipe.</p>
+    <p class="crumb"><a href="components.html">components</a> / pivot</p>
+    <h1 class="page-title" data-enter style="margin-top:10px">pivot</h1>
+    <p class="lead" data-enter>A way to move through an app without heavy chrome. A pivot is a set of views you flick between, each a filter or facet of the same content: all, unread, flagged. Headers in large light type, the active one full strength, the next peeking in from the right. Its wide cousin is the <a href="panorama.html">panorama</a>.</p>
 
     <section class="section" data-enter>
-      <h2 class="section-head">Pivot</h2>
+      <h2 class="section-head">The control</h2>
       <p class="prose muted">Headers sit in large light type across the top; the active one is full strength, the rest recede, and the next peeks in from the right. Tap a header (or flick the content) to move between views. Use it for a few related lists, not for unrelated destinations.</p>
       <div class="c-pivot" data-panels="pivotPanels" style="margin-top:16px">
         <button aria-current="true">inbox</button>
@@ -56,27 +56,18 @@
     </section>
 
     <section class="section" data-enter>
-      <h2 class="section-head">Panorama</h2>
-      <p class="prose muted">One long horizontal canvas. The title runs off the right edge, sections sit side by side, and the next one peeks in so you know to keep panning. It is a branded hub, a place to land and explore, not a place to get work done. Drag it sideways.</p>
-      <div class="c-pano">
-        <div class="c-pano-track">
-          <div class="c-pano-sec" style="width:auto"><div class="c-pano-title">people</div></div>
-          <div class="c-pano-sec">
-            <h4>all</h4>
-            <ul class="c-list">
-              <li><span class="ava" style="--tile:#1ba1e2">AS</span><span><span class="pri">Albert Shum</span><span class="sec">design lead</span></span></li>
-              <li><span class="ava" style="--tile:#e51400">JF</span><span><span class="pri">Jeff Fong</span><span class="sec">wp design</span></span></li>
-            </ul>
-          </div>
-          <div class="c-pano-sec"><h4>what's new</h4><p>The background pans at a slower rate than the content, so the canvas feels deep rather than flat.</p></div>
-          <div class="c-pano-sec"><h4>recent</h4><p>Each section is its own width; the next one peeks in to invite the swipe.</p></div>
-        </div>
-      </div>
+      <h2 class="section-head">Anatomy</h2>
+      <p class="prose muted">A row of headers in light type, then the content for the active one. The header is the only chrome; there is no tab bar, no underline rule, no box. The active header is full strength, its neighbours recede, and a sliver of the next one shows at the edge so the swipe is discoverable.</p>
+      <div class="code">headers:  light type, active full strength
+peek:     the next header shows at the edge
+move:     tap a header, or flick the content
+views:    a few facets of one kind of content
+chrome:   none; type and space do the work</div>
     </section>
 
     <section class="section" data-enter>
-      <h2 class="section-head">Which to use</h2>
-      <p class="prose muted">Reach for a <b>pivot</b> when the views are the same kind of thing seen different ways: all, unread, flagged. Reach for a <b>panorama</b> when you want a wide, magazine-like front door to a hub that mixes content types and invites browsing. Never nest one inside the other.</p>
+      <h2 class="section-head">Pivot or panorama</h2>
+      <p class="prose muted">Reach for a <b>pivot</b> when the views are the same kind of thing seen different ways: all, unread, flagged. Reach for a <a href="panorama.html"><b>panorama</b></a> when you want a wide, magazine-like front door to a hub that mixes content types and invites browsing. Never nest one inside the other.</p>
     </section>
 
     <section class="section" data-enter>
@@ -86,20 +77,20 @@
           <button class="ctx-tab" role="tab" aria-selected="false" data-ctx="web">web</button>
         </div>
         <div class="ctx-panel" role="tabpanel" data-ctx="mobile">
-          <p class="prose muted">On a phone both models are driven by the thumb: flick left and right between pivot headers, pan the panorama sideways. The peek of the next section is the main affordance, since there is no room for tabs or arrows.</p>
+          <p class="prose muted">On a phone the pivot is driven by the thumb: flick left and right to change view, or tap a header. The peek of the next header is the main affordance, since there is no room for a tab bar or arrows.</p>
           <ul class="anatomy">
-            <li><b>Flick</b>: swipe the content to change pivot view, not only the header.</li>
-            <li><b>Peek</b>: always show a sliver of the next header or section.</li>
-            <li><b>Few views</b>: three or four pivot headers; more becomes a scroll.</li>
-            <li><b>Panorama as hub</b>: the app's landing, not a working screen.</li>
+            <li><b>Flick</b>: swipe the content to change view, not only the header.</li>
+            <li><b>Peek</b>: always show a sliver of the next header.</li>
+            <li><b>Few views</b>: three or four headers; more becomes a scroll.</li>
+            <li><b>Loop</b>: headers can wrap around so the flick never dead-ends.</li>
           </ul>
         </div>
         <div class="ctx-panel" role="tabpanel" data-ctx="web" hidden>
-          <p class="prose muted">With a pointer, the pivot becomes a row of clickable tabs and the panorama a wide horizontally scrolling canvas with visible scroll affordances. Keyboard users move between tabs with the arrow keys, and each view is focusable.</p>
+          <p class="prose muted">With a pointer the pivot becomes a row of clickable tabs; the content can still scroll. Keyboard users move between headers with the arrow keys, and each view is focusable in turn.</p>
           <ul class="anatomy">
             <li><b>Click</b>: headers are tabs; the content can still scroll.</li>
-            <li><b>Keyboard</b>: arrow keys move between pivot headers.</li>
-            <li><b>Width</b>: a panorama can show more sections at once; keep the peek.</li>
+            <li><b>Keyboard</b>: arrow keys move between headers.</li>
+            <li><b>Focus</b>: each view is reachable and focusable.</li>
             <li><b>Restraint</b>: don't turn a pivot into a full top menu bar.</li>
           </ul>
         </div>
@@ -112,9 +103,9 @@
         <div class="do">
           <h4>Do</h4>
           <ul>
-            <li>Keep pivot headers to a few related views.</li>
-            <li>Let the next header or section peek in.</li>
-            <li>Use a panorama as a branded hub to explore.</li>
+            <li>Keep headers to a few related views.</li>
+            <li>Let the next header peek in from the edge.</li>
+            <li>Use it for facets of one kind of content.</li>
             <li>Let type and space carry the structure.</li>
           </ul>
         </div>
@@ -159,6 +150,6 @@
     <div>Designed and built by <a href="https://github.com/rohanpaldesign">Rohan Pal</a> &middot; open-source, MIT.</div>
     <div class="note">Inspired by Microsoft's Metro. Not affiliated with or endorsed by Microsoft.</div>
   </footer>
-  <script src="js/metropolis.js?v=24"></script>
+  <script src="js/metropolis.js?v=25"></script>
 </body>
 </html>
