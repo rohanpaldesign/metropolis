@@ -249,16 +249,15 @@
     });
     sw.appendChild(b);
   });
-  const themeBtn = $("#themeToggle");
-  themeBtn.addEventListener("click", () => {
-    const light = document.documentElement.dataset.theme === "light";
-    document.documentElement.dataset.theme = light ? "dark" : "light";
-    themeBtn.textContent = light ? "dark" : "light";
-  });
-  const motionBtn = $("#motionToggle");
-  motionBtn.addEventListener("click", () => {
-    const off = document.documentElement.dataset.motion === "off";
-    document.documentElement.dataset.motion = off ? "on" : "off";
-    motionBtn.textContent = off ? "on" : "off";
-  });
+  function initSeg(id, attr, apply) {
+    const seg = document.getElementById(id);
+    if (!seg) return;
+    const opts = seg.querySelectorAll(".seg-opt");
+    opts.forEach(opt => opt.addEventListener("click", () => {
+      opts.forEach(o => { const on = o === opt; o.classList.toggle("is-active", on); o.setAttribute("aria-selected", String(on)); });
+      apply(opt.dataset[attr]);
+    }));
+  }
+  initSeg("themeSeg", "theme", v => { document.documentElement.dataset.theme = v; });
+  initSeg("motionSeg", "motion", v => { document.documentElement.dataset.motion = v; });
 })();
