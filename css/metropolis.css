@@ -326,8 +326,18 @@ a.toc-link:hover { color: var(--fg); }
 @media (max-width: 1040px) { .withtoc { display: block; } .toc { display: none; } }
 
 /* ---- component rail: dropdown nav ---- */
-.toc-select { width: 100%; background: var(--chrome); color: var(--fg); border: 0; border-left: 3px solid var(--accent); font-family: inherit; font-size: var(--t-body); padding: 9px 10px; cursor: pointer; border-radius: 0; }
+.toc-select {
+  -webkit-appearance: none; -moz-appearance: none; appearance: none;
+  width: 100%; color: var(--fg); border: 0; border-left: 3px solid var(--accent);
+  font-family: inherit; font-size: var(--t-body); padding: 10px 38px 10px 12px;
+  cursor: pointer; border-radius: 0; line-height: 1.2;
+  background-color: var(--chrome);
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238a8a8a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M6 9l6 6 6-6'/></svg>");
+  background-repeat: no-repeat; background-position: right 14px center;
+}
+.toc-select:hover { background-color: color-mix(in srgb, var(--accent) 12%, var(--chrome)); }
 .toc-select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.toc-select option { background: var(--chrome); color: var(--fg); }
 
 /* ---- pivot demo: headers that switch panels ---- */
 .c-pivot-panel { display: none; padding-top: 14px; }
