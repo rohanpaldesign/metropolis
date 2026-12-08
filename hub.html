@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hub, Metropolis</title>
+<meta name="description" content="The hub in Metropolis: a wide, horizontally panning surface that gathers related content under one title.">
+<link rel="stylesheet" href="css/metropolis.css?v=24">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html"><span class="brand-word">metropolis</span></a>
+    <nav class="pivot-nav">
+      <a href="index.html">overview</a>
+      <a href="principles.html">principles</a>
+      <a href="foundations.html">foundations</a>
+      <a href="components.html" aria-current="page">components</a>
+      <a href="demo/">demo</a>
+    </nav>
+    <button class="theme-toggle" aria-label="Switch theme" title="Switch theme"></button>
+  </header>
+
+  <div class="withtoc">
+  <main class="page">
+    <p class="crumb"><a href="components.html">components</a> / hub</p>
+    <h1 class="page-title" data-enter style="margin-top:10px">hub</h1>
+    <p class="lead" data-enter>The front page of an app, and the idea Metro is built around. A hub is one wide canvas, far wider than the screen, that you pan across sideways. It gathers everything an app is about into sections under a single oversized title, so the content, not a menu, is the first thing you meet.</p>
+
+    <section class="section" data-enter>
+      <h2 class="section-head">The surface</h2>
+      <p class="prose muted">Drag sideways to move across it. The screen shows a slice at a time; the next section peeks in at the edge to say there is more. The big, faint title spans the whole canvas and scrolls at its own pace behind the content.</p>
+      <div class="c-hub">
+        <div class="c-hub-title">music</div>
+        <div class="c-hub-inner">
+          <div class="sec">
+            <h4>history</h4>
+            <div class="item accent">now playing</div>
+            <div class="item">recently played</div>
+            <div class="item">last week</div>
+          </div>
+          <div class="sec">
+            <h4>new</h4>
+            <div class="item wide">featured album</div>
+            <div class="item">new releases</div>
+          </div>
+          <div class="sec">
+            <h4>apps</h4>
+            <div class="item">radio</div>
+            <div class="item">podcasts</div>
+            <div class="item">marketplace</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" data-enter>
+      <h2 class="section-head">Anatomy</h2>
+      <p class="prose muted">A hub is a title, a background, and a run of sections. The title is set large and light and may bleed off the edge. Each section is a loose group of content, not a rigid column; sections vary in width to fit what they hold. The whole thing is a single horizontal scroll, with no tabs and no chrome between the sections.</p>
+      <div class="code">canvas:   one wide horizontal scroll
+title:    oversized, light, spans the canvas
+sections: loosely grouped, varied widths
+peek:     next section shows at the edge
+depth:    title and content pan at different rates</div>
+    </section>
+
+    <section class="section" data-enter>
+      <h2 class="section-head">Hub, panorama, pivot</h2>
+      <p class="prose muted">The hub is the content pattern; the <a href="pivot.html">panorama</a> is the mechanism it rides on, the wide panning canvas with the parallax title. A <a href="pivot.html">pivot</a> is the other model entirely: fixed tabs over filtered views of one kind of thing. Reach for a hub as an app's home, where the job is to show breadth and invite exploration; reach for a pivot deeper in, where the job is to switch between a few known views.</p>
+    </section>
+
+    <section class="section" data-enter>
+      <div class="ctx">
+        <div class="ctx-tabs" role="tablist" aria-label="Platform">
+          <button class="ctx-tab" role="tab" aria-selected="true" data-ctx="mobile">mobile</button>
+          <button class="ctx-tab" role="tab" aria-selected="false" data-ctx="web">web</button>
+        </div>
+        <div class="ctx-panel" role="tabpanel" data-ctx="mobile">
+          <p class="prose muted">The hub was born on the phone, and this is its home. A horizontal drag is a natural thumb gesture, the peeking edge teaches it without a word, and the parallax title gives the small screen a sense of a much larger space behind it.</p>
+          <ul class="anatomy">
+            <li><b>Pan</b>: a horizontal drag moves across the canvas.</li>
+            <li><b>Peek</b>: the next section's edge invites the gesture.</li>
+            <li><b>Parallax</b>: the title drifts slower than the content.</li>
+            <li><b>Home</b>: use it as the app's landing surface.</li>
+          </ul>
+        </div>
+        <div class="ctx-panel" role="tabpanel" data-ctx="web" hidden>
+          <p class="prose muted">On a wide screen more of the canvas is visible at once, so the horizontal pan can feel unusual against the web's vertical habit. Keep the panning model, but make it drivable by wheel, drag and arrow keys, and ensure every section is reachable without a horizontal swipe for those who cannot.</p>
+          <ul class="anatomy">
+            <li><b>Width</b>: more sections show at once; keep the peek.</li>
+            <li><b>Input</b>: support wheel, drag and arrow-key panning.</li>
+            <li><b>Fallback</b>: let the layout wrap when horizontal is wrong.</li>
+            <li><b>Reach</b>: every section reachable without a swipe.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" data-enter>
+      <h2 class="section-head">Using it</h2>
+      <div class="dd">
+        <div class="do">
+          <h4>Do</h4>
+          <ul>
+            <li>Use it as an app's home, to show breadth.</li>
+            <li>Let the oversized title set the mood.</li>
+            <li>Show a peek of the next section at the edge.</li>
+            <li>Group content loosely; vary section widths.</li>
+          </ul>
+        </div>
+        <div class="dont">
+          <h4>Don't</h4>
+          <ul>
+            <li>Use a hub where a pivot's fixed tabs fit better.</li>
+            <li>Force every section into an identical column.</li>
+            <li>Hide that the canvas continues past the edge.</li>
+            <li>Add chrome or dividers between sections.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="sources">
+      <h2>Sources</h2>
+      <ul>
+        <li><a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/ff402557(v=vs.105)">Themes for Windows Phone</a> <span>Microsoft</span></li>
+        <li><a href="https://tableless.github.io/exemplos/pdf/guidelines-interface-mobiles/UI%20Design%20and%20Interaction%20Guide%20for%20Windows%20Phone%207%20v2.0.pdf">UI Design and Interaction Guide for Windows Phone 7 v2.0</a> <span>Microsoft, 2010</span></li>
+      </ul>
+    </section>
+  </main>
+  <aside class="toc">
+    <p class="toc-head">On this page</p>
+    <nav class="toc-sections" id="onthispage"></nav>
+    <p class="toc-head">Components</p>
+    <select class="toc-select" id="compSelect" aria-label="Go to a component"></select>
+  </aside>
+  </div>
+
+  <footer class="footer">
+    <div>Designed and built by <a href="https://github.com/rohanpaldesign">Rohan Pal</a> &middot; open-source, MIT.</div>
+    <div class="note">Inspired by Microsoft's Metro. Not affiliated with or endorsed by Microsoft.</div>
+  </footer>
+  <script src="js/metropolis.js?v=24"></script>
+</body>
+</html>

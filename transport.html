@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Media controls, Metropolis</title>
+<meta name="description" content="Media transport controls in Metropolis: circular play, skip and scrub controls for anything that plays.">
+<link rel="stylesheet" href="css/metropolis.css?v=24">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html"><span class="brand-word">metropolis</span></a>
+    <nav class="pivot-nav">
+      <a href="index.html">overview</a>
+      <a href="principles.html">principles</a>
+      <a href="foundations.html">foundations</a>
+      <a href="components.html" aria-current="page">components</a>
+      <a href="demo/">demo</a>
+    </nav>
+    <button class="theme-toggle" aria-label="Switch theme" title="Switch theme"></button>
+  </header>
+
+  <div class="withtoc">
+  <main class="page">
+    <p class="crumb"><a href="components.html">components</a> / media controls</p>
+    <h1 class="page-title" data-enter style="margin-top:10px">media controls</h1>
+    <p class="lead" data-enter>The controls for anything that plays: music, video, a podcast. They borrow the <a href="appbar.html">app bar</a>'s circular icon buttons and add a scrubber for position. Flat, round, drawn glyphs, with the one thing you reach for most, play, set a little larger.</p>
+
+    <section class="section" data-enter>
+      <h2 class="section-head">The controls</h2>
+      <p class="prose muted">Previous, play or pause, next. Tap play to toggle it to pause and back. The circle is just an outline until you hover; the glyph inside is drawn, not a font icon, so it stays crisp.</p>
+      <div class="c-transport">
+        <div class="ctrls">
+          <button class="c-circ" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M7 5h2v14H7zM20 5v14L9 12z"/></svg></button>
+          <button class="c-circ big playing" id="playBtn" aria-label="Pause">
+            <span class="i-play" hidden><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+            <span class="i-pause"><svg viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></span>
+          </button>
+          <button class="c-circ" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M4 5l11 7L4 19zM16 5h2v14h-2z"/></svg></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" data-enter>
+      <h2 class="section-head">Scrubber</h2>
+      <p class="prose muted">Position runs along a thin track: the part played is filled with the accent, and a square knob marks the point, draggable to seek. The elapsed and remaining times sit under the ends, quiet and plain.</p>
+      <div class="c-transport">
+        <div class="scrub" role="slider" aria-label="Playback position" aria-valuenow="38" aria-valuemin="0" aria-valuemax="100"><div class="fill"></div><div class="knob"></div></div>
+        <div class="times"><span>1:12</span><span>-1:57</span></div>
+      </div>
+    </section>
+
+    <section class="section" data-enter>
+      <h2 class="section-head">Anatomy</h2>
+      <p class="prose muted">The buttons are the app bar's circles: a 2px ring, a drawn glyph, no fill until pressed. Play is the one promoted size, because it is the default action; the rest stay even. The scrubber is the determinate <a href="progress.html">progress</a> bar made interactive, with a knob added so it can be grabbed.</p>
+      <div class="code">buttons:  circular, 2px ring, drawn glyph
+play:     the one larger, promoted control
+scrub:    accent fill to the knob, square knob
+times:    elapsed left, remaining right, faint
+toggle:   play and pause are one button</div>
+    </section>
+
+    <section class="section" data-enter>
+      <div class="ctx">
+        <div class="ctx-tabs" role="tablist" aria-label="Platform">
+          <button class="ctx-tab" role="tab" aria-selected="true" data-ctx="mobile">mobile</button>
+          <button class="ctx-tab" role="tab" aria-selected="false" data-ctx="web">web</button>
+        </div>
+        <div class="ctx-panel" role="tabpanel" data-ctx="mobile">
+          <p class="prose muted">On a phone the controls are large and centred for the thumb, and they reach beyond the app: the same transport appears on the lock screen and above the volume control, so playback can be managed without opening the app at all.</p>
+          <ul class="anatomy">
+            <li><b>Size</b>: big, centred circles; play largest.</li>
+            <li><b>Lock screen</b>: the transport surfaces outside the app.</li>
+            <li><b>Volume</b>: hardware volume shows the now-playing strip.</li>
+            <li><b>Scrub</b>: a generous knob and track for a thumb drag.</li>
+          </ul>
+        </div>
+        <div class="ctx-panel" role="tabpanel" data-ctx="web" hidden>
+          <p class="prose muted">With a pointer the controls can be smaller and gain more of them, volume, shuffle, repeat, in a single bar. The keyboard matters here: Space toggles play, arrows seek and change volume, and media keys drive it when the tab is in the background.</p>
+          <ul class="anatomy">
+            <li><b>Bar</b>: a denser row with volume, shuffle, repeat.</li>
+            <li><b>Keyboard</b>: Space plays; arrows seek and set volume.</li>
+            <li><b>Media keys</b>: honour the hardware transport keys.</li>
+            <li><b>Hover</b>: the scrubber shows a time at the pointer.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" data-enter>
+      <h2 class="section-head">Using it</h2>
+      <div class="dd">
+        <div class="do">
+          <h4>Do</h4>
+          <ul>
+            <li>Use the app bar's circular buttons and drawn glyphs.</li>
+            <li>Make play one toggle, larger than the rest.</li>
+            <li>Fill the scrubber to the knob in the accent.</li>
+            <li>Surface the transport on the lock screen on mobile.</li>
+          </ul>
+        </div>
+        <div class="dont">
+          <h4>Don't</h4>
+          <ul>
+            <li>Split play and pause into two separate buttons.</li>
+            <li>Use glossy, skeuomorphic media buttons.</li>
+            <li>Crowd the bar with every option at equal weight.</li>
+            <li>Hide the current time and the remaining time.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="sources">
+      <h2>Sources</h2>
+      <ul>
+        <li><a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/ff431806(v=vs.105)">App bar icon buttons for Windows Phone</a> <span>Microsoft</span></li>
+        <li><a href="https://tableless.github.io/exemplos/pdf/guidelines-interface-mobiles/UI%20Design%20and%20Interaction%20Guide%20for%20Windows%20Phone%207%20v2.0.pdf">UI Design and Interaction Guide for Windows Phone 7 v2.0</a> <span>Microsoft, 2010</span></li>
+      </ul>
+    </section>
+  </main>
+  <aside class="toc">
+    <p class="toc-head">On this page</p>
+    <nav class="toc-sections" id="onthispage"></nav>
+    <p class="toc-head">Components</p>
+    <select class="toc-select" id="compSelect" aria-label="Go to a component"></select>
+  </aside>
+  </div>
+
+  <footer class="footer">
+    <div>Designed and built by <a href="https://github.com/rohanpaldesign">Rohan Pal</a> &middot; open-source, MIT.</div>
+    <div class="note">Inspired by Microsoft's Metro. Not affiliated with or endorsed by Microsoft.</div>
+  </footer>
+  <script src="js/metropolis.js?v=24"></script>
+</body>
+</html>

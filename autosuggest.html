@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Autosuggest, Metropolis</title>
+<meta name="description" content="The autosuggest box in Metropolis: a flat search field that drops a short list of matches as you type.">
+<link rel="stylesheet" href="css/metropolis.css?v=24">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html"><span class="brand-word">metropolis</span></a>
+    <nav class="pivot-nav">
+      <a href="index.html">overview</a>
+      <a href="principles.html">principles</a>
+      <a href="foundations.html">foundations</a>
+      <a href="components.html" aria-current="page">components</a>
+      <a href="demo/">demo</a>
+    </nav>
+    <button class="theme-toggle" aria-label="Switch theme" title="Switch theme"></button>
+  </header>
+
+  <div class="withtoc">
+  <main class="page">
+    <p class="crumb"><a href="components.html">components</a> / autosuggest</p>
+    <h1 class="page-title" data-enter style="margin-top:10px">autosuggest</h1>
+    <p class="lead" data-enter>A <a href="inputs.html">text field</a> that helps as you type. Each keystroke narrows a short list of matches below it, so a long value can be found in two or three letters instead of typed in full. It is a search box with a memory.</p>
+
+    <section class="section" data-enter>
+      <h2 class="section-head">The control</h2>
+      <p class="prose muted">Start typing a city, "sa" or "se", and the matches appear below. Tap one to fill the field. The list is live: it shrinks as the query grows and vanishes when nothing matches.</p>
+      <div class="c-suggest">
+        <input class="c-input" id="suggInput" type="text" placeholder="search a city" autocomplete="off" aria-label="Search a city">
+        <div class="c-menu" id="suggList" hidden></div>
+      </div>
+    </section>
+
+    <section class="section" data-enter>
+      <h2 class="section-head">Anatomy</h2>
+      <p class="prose muted">The field is the plain Metro text input: flat, square, an accent edge on focus. The suggestion list is a flat panel directly beneath it, one match per row in plain type. No icons in the rows, no shadow; the list simply sits under the field until a choice or a blur dismisses it.</p>
+      <div class="code">field:     the standard text input
+list:      flat panel under the field
+rows:      one match each, plain type
+trigger:   updates on every keystroke
+dismiss:   pick a row, or blur the field</div>
+    </section>
+
+    <section class="section" data-enter>
+      <h2 class="section-head">What to suggest</h2>
+      <p class="prose muted">Match from the start of the value, not the middle, so the list stays predictable. Keep it to about five rows; a longer list is noise. When nothing matches, hide the list rather than showing an empty box, and let the typed text stand as the answer if free text is allowed.</p>
+    </section>
+
+    <section class="section" data-enter>
+      <div class="ctx">
+        <div class="ctx-tabs" role="tablist" aria-label="Platform">
+          <button class="ctx-tab" role="tab" aria-selected="true" data-ctx="mobile">mobile</button>
+          <button class="ctx-tab" role="tab" aria-selected="false" data-ctx="web">web</button>
+        </div>
+        <div class="ctx-panel" role="tabpanel" data-ctx="mobile">
+          <p class="prose muted">On a phone the on-screen keyboard eats half the screen, so the field sits near the top and the matches fall into the space above the keys. Rows are tall enough to tap, and a result is one tap away rather than a long type on a cramped keyboard.</p>
+          <ul class="anatomy">
+            <li><b>Placement</b>: field high on the screen, list below it.</li>
+            <li><b>Rows</b>: tall tap targets, one match each.</li>
+            <li><b>Keyboard</b>: the suggestion list sits clear of the keys.</li>
+            <li><b>Value</b>: one tap beats typing a long value in full.</li>
+          </ul>
+        </div>
+        <div class="ctx-panel" role="tabpanel" data-ctx="web" hidden>
+          <p class="prose muted">With a pointer and keyboard the list becomes navigable: the down arrow moves into it, arrows walk the matches, Enter accepts, Esc closes and returns to the typed text. A match can preview what it will insert on hover.</p>
+          <ul class="anatomy">
+            <li><b>Keyboard</b>: down enters the list; arrows move; Enter accepts.</li>
+            <li><b>Escape</b>: closes the list, keeps the typed text.</li>
+            <li><b>Hover</b>: highlights the row the pointer is over.</li>
+            <li><b>Debounce</b>: wait a beat before querying a remote source.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" data-enter>
+      <h2 class="section-head">Using it</h2>
+      <div class="dd">
+        <div class="do">
+          <h4>Do</h4>
+          <ul>
+            <li>Match from the start of the value.</li>
+            <li>Keep the list to about five rows.</li>
+            <li>Hide the list when nothing matches.</li>
+            <li>Let typed free text stand when it is allowed.</li>
+          </ul>
+        </div>
+        <div class="dont">
+          <h4>Don't</h4>
+          <ul>
+            <li>Show a long, scrolling wall of guesses.</li>
+            <li>Leave an empty panel hanging under the field.</li>
+            <li>Put icons or dividers in the match rows.</li>
+            <li>Fire a remote query on every single keystroke.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="sources">
+      <h2>Sources</h2>
+      <ul>
+        <li><a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/ff402557(v=vs.105)">Themes for Windows Phone</a> <span>Microsoft</span></li>
+        <li><a href="https://tableless.github.io/exemplos/pdf/guidelines-interface-mobiles/UI%20Design%20and%20Interaction%20Guide%20for%20Windows%20Phone%207%20v2.0.pdf">UI Design and Interaction Guide for Windows Phone 7 v2.0</a> <span>Microsoft, 2010</span></li>
+      </ul>
+    </section>
+  </main>
+  <aside class="toc">
+    <p class="toc-head">On this page</p>
+    <nav class="toc-sections" id="onthispage"></nav>
+    <p class="toc-head">Components</p>
+    <select class="toc-select" id="compSelect" aria-label="Go to a component"></select>
+  </aside>
+  </div>
+
+  <footer class="footer">
+    <div>Designed and built by <a href="https://github.com/rohanpaldesign">Rohan Pal</a> &middot; open-source, MIT.</div>
+    <div class="note">Inspired by Microsoft's Metro. Not affiliated with or endorsed by Microsoft.</div>
+  </footer>
+  <script src="js/metropolis.js?v=24"></script>
+</body>
+</html>

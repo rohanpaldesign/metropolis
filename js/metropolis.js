@@ -168,17 +168,22 @@
 /* add a component in ONE place and every page's dropdown updates */
 var COMPONENTS = [
   ["tiles.html", "Live tiles"],
+  ["lists.html", "Lists"],
+  ["hub.html", "Hub"],
+  ["map.html", "Map"],
   ["buttons.html", "Buttons & toggles"],
   ["checkbox.html", "Checkbox"],
   ["radio.html", "Radio buttons"],
   ["slider.html", "Slider"],
+  ["rating.html", "Rating"],
   ["inputs.html", "Text input"],
+  ["autosuggest.html", "Autosuggest"],
   ["picker.html", "List picker"],
   ["datetime.html", "Date & time"],
   ["pivot.html", "Pivot & panorama"],
   ["appbar.html", "App bar"],
   ["menu.html", "Context menu"],
-  ["lists.html", "Lists"],
+  ["transport.html", "Media controls"],
   ["progress.html", "Progress"],
   ["dialogs.html", "Dialogs & toasts"]
 ];
@@ -192,6 +197,39 @@ var COMPONENTS = [
   }).join("");
   s.addEventListener("change", function () {
     if (s.value && s.value !== cur) location.href = s.value;
+  });
+})();
+
+/* ---- autosuggest demo ---- */
+(function () {
+  var inp = document.getElementById("suggInput");
+  var list = document.getElementById("suggList");
+  if (!inp || !list) return;
+  var DATA = ["Seattle", "San Francisco", "San Diego", "Sacramento", "Santa Fe",
+    "Austin", "Atlanta", "Boston", "Chicago", "Denver", "Portland", "Phoenix"];
+  function render(q) {
+    q = q.trim().toLowerCase();
+    if (!q) { list.hidden = true; list.innerHTML = ""; return; }
+    var m = DATA.filter(function (d) { return d.toLowerCase().indexOf(q) === 0; }).slice(0, 5);
+    if (!m.length) { list.hidden = true; return; }
+    list.innerHTML = m.map(function (d) { return '<button type="button">' + d + "</button>"; }).join("");
+    list.hidden = false;
+  }
+  inp.addEventListener("input", function () { render(inp.value); });
+  list.addEventListener("click", function (e) {
+    if (e.target.tagName === "BUTTON") { inp.value = e.target.textContent; list.hidden = true; }
+  });
+})();
+
+/* ---- media transport: play / pause toggle ---- */
+(function () {
+  var pb = document.getElementById("playBtn");
+  if (!pb) return;
+  pb.addEventListener("click", function () {
+    var playing = pb.classList.toggle("playing");
+    pb.querySelector(".i-play").hidden = playing;
+    pb.querySelector(".i-pause").hidden = !playing;
+    pb.setAttribute("aria-label", playing ? "Pause" : "Play");
   });
 })();
 

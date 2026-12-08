@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Map, Metropolis</title>
+<meta name="description" content="The map control in Metropolis: a flat, chrome-free map surface marked with accent pushpins.">
+<link rel="stylesheet" href="css/metropolis.css?v=24">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html"><span class="brand-word">metropolis</span></a>
+    <nav class="pivot-nav">
+      <a href="index.html">overview</a>
+      <a href="principles.html">principles</a>
+      <a href="foundations.html">foundations</a>
+      <a href="components.html" aria-current="page">components</a>
+      <a href="demo/">demo</a>
+    </nav>
+    <button class="theme-toggle" aria-label="Switch theme" title="Switch theme"></button>
+  </header>
+
+  <div class="withtoc">
+  <main class="page">
+    <p class="crumb"><a href="components.html">components</a> / map</p>
+    <h1 class="page-title" data-enter style="margin-top:10px">map</h1>
+    <p class="lead" data-enter>A map is mostly someone else's pixels, so the system's job is restraint: let the map be the map, and add only what points at a place. Flat tiles, no chrome bolted on top, and accent pushpins that match everything else in the app.</p>
+
+    <section class="section" data-enter>
+      <h2 class="section-head">The control</h2>
+      <p class="prose muted">The surface below stands in for live map tiles. The marks on it are the system's contribution: a filled accent pushpin for each place, and a white pin for "you are here". The map fills its frame edge to edge, with no border drawn around it.</p>
+      <div class="c-map" role="img" aria-label="Map with three pins">
+        <div class="road" style="left:0;right:0;top:120px;height:8px"></div>
+        <div class="road" style="top:0;bottom:0;left:230px;width:8px"></div>
+        <div class="road" style="left:40px;right:120px;top:210px;height:6px"></div>
+        <div class="c-pin" style="left:234px;top:128px"><div class="head"></div><div class="stalk"></div></div>
+        <div class="c-pin" style="left:120px;top:214px"><div class="head"></div><div class="stalk"></div></div>
+        <div class="c-pin me" style="left:470px;top:90px"><div class="head"></div><div class="stalk"></div></div>
+      </div>
+    </section>
+
+    <section class="section" data-enter>
+      <h2 class="section-head">Anatomy</h2>
+      <p class="prose muted">The map tiles come from the platform's map service. Over them sit only the elements the app owns: pushpins, a route line in the accent, and the occasional label. Zoom and pan are gestures, not buttons; controls appear only when they must, and then as the same flat, square forms used elsewhere.</p>
+      <div class="code">tiles:   platform map service, full-bleed
+pin:     accent circle on a short stalk
+me:      a white pin for current location
+route:   a 3-4px accent line, square caps
+gesture: pinch to zoom, drag to pan</div>
+    </section>
+
+    <section class="section" data-enter>
+      <h2 class="section-head">Restraint</h2>
+      <p class="prose muted">The temptation with a map is to frame it: a toolbar, a legend, a border, a compass. Metro resists almost all of it. The map earns the whole frame; anything the app adds competes with the geography, so it must point at a real place or get out of the way. One accent, used for pins and routes, keeps the app's marks legible against any map style.</p>
+    </section>
+
+    <section class="section" data-enter>
+      <div class="ctx">
+        <div class="ctx-tabs" role="tablist" aria-label="Platform">
+          <button class="ctx-tab" role="tab" aria-selected="true" data-ctx="mobile">mobile</button>
+          <button class="ctx-tab" role="tab" aria-selected="false" data-ctx="web">web</button>
+        </div>
+        <div class="ctx-panel" role="tabpanel" data-ctx="mobile">
+          <p class="prose muted">On a phone the map usually takes the whole screen and is driven entirely by touch: pinch to zoom, drag to pan, tap a pin to raise its detail. Any fixed control, a recentre button, say, sits in a corner clear of the thumb's resting path.</p>
+          <ul class="anatomy">
+            <li><b>Full screen</b>: the map owns the viewport; chrome is minimal.</li>
+            <li><b>Gestures</b>: pinch, drag and double-tap do the work.</li>
+            <li><b>Pin detail</b>: tapping a pin raises a card or a label.</li>
+            <li><b>Recentre</b>: a single corner control, out of the thumb's way.</li>
+          </ul>
+        </div>
+        <div class="ctx-panel" role="tabpanel" data-ctx="web" hidden>
+          <p class="prose muted">With a pointer the map gains a scroll-wheel zoom and can sit embedded in a page beside other content rather than filling the screen. A pin shows a hover state, and clusters of pins can collapse to a count that opens on click.</p>
+          <ul class="anatomy">
+            <li><b>Zoom</b>: scroll wheel zooms toward the pointer.</li>
+            <li><b>Embed</b>: the map can be a panel within a larger layout.</li>
+            <li><b>Hover</b>: a pin previews its label before a click.</li>
+            <li><b>Clusters</b>: dense pins collapse to a count that expands.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" data-enter>
+      <h2 class="section-head">Using it</h2>
+      <div class="dd">
+        <div class="do">
+          <h4>Do</h4>
+          <ul>
+            <li>Let the map fill its frame with no border.</li>
+            <li>Use the accent for pins and routes.</li>
+            <li>Drive it with gestures first, controls last.</li>
+            <li>Mark current location with a distinct white pin.</li>
+          </ul>
+        </div>
+        <div class="dont">
+          <h4>Don't</h4>
+          <ul>
+            <li>Wrap the map in toolbars and legends.</li>
+            <li>Scatter pins that do not point at a real place.</li>
+            <li>Use several colours of pin without a reason.</li>
+            <li>Bolt a skeuomorphic compass onto a flat map.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="sources">
+      <h2>Sources</h2>
+      <ul>
+        <li><a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/ff402557(v=vs.105)">Themes for Windows Phone</a> <span>Microsoft</span></li>
+        <li><a href="https://tableless.github.io/exemplos/pdf/guidelines-interface-mobiles/UI%20Design%20and%20Interaction%20Guide%20for%20Windows%20Phone%207%20v2.0.pdf">UI Design and Interaction Guide for Windows Phone 7 v2.0</a> <span>Microsoft, 2010</span></li>
+      </ul>
+    </section>
+  </main>
+  <aside class="toc">
+    <p class="toc-head">On this page</p>
+    <nav class="toc-sections" id="onthispage"></nav>
+    <p class="toc-head">Components</p>
+    <select class="toc-select" id="compSelect" aria-label="Go to a component"></select>
+  </aside>
+  </div>
+
+  <footer class="footer">
+    <div>Designed and built by <a href="https://github.com/rohanpaldesign">Rohan Pal</a> &middot; open-source, MIT.</div>
+    <div class="note">Inspired by Microsoft's Metro. Not affiliated with or endorsed by Microsoft.</div>
+  </footer>
+  <script src="js/metropolis.js?v=24"></script>
+</body>
+</html>

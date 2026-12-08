@@ -423,3 +423,45 @@ a.toc-link:hover { color: var(--fg); }
 /* component hub: group headings */
 .hub-group { font-size: var(--t-sub); font-weight: 300; color: var(--faint); text-transform: lowercase; letter-spacing: .04em; margin: 46px 0 16px; }
 .hub-group:first-of-type { margin-top: 30px; }
+
+/* ======== more components: rating, autosuggest, map, hub, transport ======== */
+/* rating (drawn stars; filled = accent) */
+.c-rate { display: inline-flex; gap: 8px; margin-top: 16px; }
+.c-rate svg { width: 30px; height: 30px; display: block; }
+.c-rate .on { fill: var(--accent); }
+.c-rate .off { fill: none; stroke: var(--faint); stroke-width: 2; }
+
+/* autosuggest (reuses .c-input for the field, .c-menu for the list) */
+.c-suggest { max-width: 360px; }
+.c-suggest .c-input { width: 100%; }
+.c-suggest .c-menu { margin-top: 2px; min-width: 0; width: 100%; max-width: 360px; }
+
+/* map control (flat surface, grid, accent pushpins) */
+.c-map { position: relative; height: 300px; margin-top: 16px; background-color: var(--chrome); overflow: hidden; background-image: repeating-linear-gradient(0deg, transparent 0 47px, color-mix(in srgb, var(--fg) 7%, transparent) 47px 48px), repeating-linear-gradient(90deg, transparent 0 47px, color-mix(in srgb, var(--fg) 7%, transparent) 47px 48px); }
+.c-map .road { position: absolute; background: color-mix(in srgb, var(--fg) 12%, transparent); }
+.c-pin { position: absolute; transform: translate(-50%, -100%); }
+.c-pin .head { width: 20px; height: 20px; border-radius: 50%; background: var(--accent); border: 3px solid var(--bg); margin: 0 auto; }
+.c-pin .stalk { width: 2px; height: 10px; background: var(--accent); margin: 0 auto; }
+.c-pin.me .head { background: #fff; }
+
+/* hub (wide, horizontally panning content surface) */
+.c-hub { margin-top: 16px; overflow-x: auto; position: relative; }
+.c-hub-title { font-size: 44px; font-weight: 200; letter-spacing: -0.01em; color: color-mix(in srgb, var(--fg) 55%, transparent); padding: 4px 0 14px; }
+.c-hub-inner { display: flex; gap: 44px; min-width: min-content; padding-bottom: 14px; }
+.c-hub .sec { min-width: 210px; }
+.c-hub .sec h4 { font-size: var(--t-sub); font-weight: 300; color: var(--faint); margin: 0 0 12px; text-transform: lowercase; }
+.c-hub .item { background: var(--chrome); height: 64px; margin-bottom: 8px; display: flex; align-items: center; padding: 0 14px; font-weight: 300; color: var(--fg); }
+.c-hub .item.wide { height: 132px; align-items: flex-end; }
+.c-hub .item.accent { background: var(--accent); color: #fff; }
+
+/* media transport controls (circular buttons + scrubber) */
+.c-circ { width: 52px; height: 52px; border-radius: 50%; border: 2px solid var(--fg); background: 0; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; padding: 0; transition: border-color .12s; }
+.c-circ:hover { border-color: var(--accent); }
+.c-circ svg { width: 22px; height: 22px; fill: var(--fg); display: block; }
+.c-circ.big { width: 66px; height: 66px; }
+.c-circ.big svg { width: 28px; height: 28px; }
+.c-transport .ctrls { display: flex; gap: 20px; align-items: center; margin-top: 18px; }
+.c-transport .scrub { height: 4px; background: var(--chrome); position: relative; max-width: 420px; margin-top: 6px; }
+.c-transport .scrub .fill { position: absolute; left: 0; top: 0; bottom: 0; width: 38%; background: var(--accent); }
+.c-transport .scrub .knob { position: absolute; left: 38%; top: 50%; width: 6px; height: 18px; background: var(--accent); transform: translate(-50%, -50%); }
+.c-transport .times { display: flex; justify-content: space-between; max-width: 420px; color: var(--faint); font-size: var(--t-body); margin-top: 8px; }
