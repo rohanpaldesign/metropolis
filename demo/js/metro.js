@@ -131,7 +131,6 @@
      DEVICE FRAME: mobile (WP7) / web selector + hardware keys
      ============================================================ */
   const device = document.getElementById("device");
-  const deviceSelect = document.getElementById("deviceSelect");
   const DEV_WF = { htc: 0.71922, lumia: 0.81060 };   // screen-width fraction per shell
   function fitWp7() {
     const phone = document.getElementById("phone");
@@ -145,11 +144,10 @@
     const mobile = tab.dataset.mode === "mobile";
     device.classList.toggle("m-mobile", mobile);
     device.classList.toggle("m-web", !mobile);
-    if (deviceSelect) deviceSelect.style.display = mobile ? "flex" : "none";
     fitWp7();
   }));
-  $$(".dev-tab").forEach(tab => tab.addEventListener("click", () => {
-    $$(".dev-tab").forEach(t => { const on = t === tab; t.classList.toggle("is-active", on); t.setAttribute("aria-selected", String(on)); });
+  $$("#deviceSelect .seg-opt").forEach(tab => tab.addEventListener("click", () => {
+    $$("#deviceSelect .seg-opt").forEach(t => { const on = t === tab; t.classList.toggle("is-active", on); t.setAttribute("aria-selected", String(on)); });
     const lumia = tab.dataset.dev === "lumia";
     device.classList.toggle("d-lumia", lumia);
     device.classList.toggle("d-htc", !lumia);

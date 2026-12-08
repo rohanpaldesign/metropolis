@@ -58,22 +58,22 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* site nav (matches the rest of the website) */
+/* site nav (fixed light on the gray chrome, independent of the phone theme) */
 .site-topbar { display: flex; align-items: center; gap: 10px 26px; flex-wrap: wrap; padding: 18px 32px 4px; }
-.site-brand { text-decoration: none; color: var(--fg); }
+.site-brand { text-decoration: none; color: #fff; }
 .site-brand-word { font-size: 16px; font-weight: 400; letter-spacing: .2px; }
 .site-nav { display: flex; gap: 22px; flex-wrap: wrap; }
-.site-nav a { text-decoration: none; color: var(--subtle); font-size: 16px; font-weight: 300; letter-spacing: .2px; }
-.site-nav a:hover, .site-nav a[aria-current] { color: var(--fg); }
+.site-nav a { text-decoration: none; color: rgba(255,255,255,.55); font-size: 16px; font-weight: 300; letter-spacing: .2px; }
+.site-nav a:hover, .site-nav a[aria-current] { color: #fff; }
 
-.stage { display: flex; gap: 40px; align-items: flex-start; flex-wrap: wrap; justify-content: flex-start; padding: 24px 32px 48px; }
+.stage { display: flex; gap: 40px; align-items: flex-start; flex-wrap: wrap; justify-content: center; padding: 24px 32px 48px; }
 
-/* segmented control (theme / motion), Metro style */
-.seg { display: inline-flex; border: 2px solid var(--chrome); }
-.seg-opt { background: 0; border: 0; font-family: inherit; font-size: 13px; color: var(--subtle); padding: 7px 16px; cursor: pointer; transition: background var(--dur-fast,.12s) var(--ease-out), color var(--dur-fast,.12s); }
-.seg-opt + .seg-opt { border-left: 2px solid var(--chrome); }
+/* segmented control (device / theme / motion): fixed light on the gray chrome */
+.seg { display: inline-flex; border: 2px solid rgba(255,255,255,.22); }
+.seg-opt { background: 0; border: 0; font-family: inherit; font-size: 13px; color: rgba(255,255,255,.62); padding: 7px 16px; cursor: pointer; transition: background var(--dur-fast,.12s) var(--ease-out), color var(--dur-fast,.12s); }
+.seg-opt + .seg-opt { border-left: 2px solid rgba(255,255,255,.22); }
 .seg-opt.is-active { background: var(--accent); color: #fff; }
-.seg-opt:not(.is-active):hover { color: var(--fg); }
+.seg-opt:not(.is-active):hover { color: #fff; }
 
 /* ---------- phone frame ---------- */
 .phone {
@@ -243,22 +243,16 @@ html[data-theme="light"] .pano-bg { background:
 /* ============================================================
    DEVICE FRAMES: mobile (Windows Phone 7) and web (browser)
    ============================================================ */
-.viewer { display: flex; flex-direction: column; align-items: flex-start; gap: 22px; }
+.viewer { display: flex; flex-direction: column; align-items: center; gap: 22px; }
 
 .mode-select { display: flex; gap: 26px; }
 .mode-tab { background: 0; border: 0; font-family: inherit; cursor: pointer; font-size: 20px; font-weight: 300; letter-spacing: .3px; color: var(--subtle); padding: 0 0 4px; transition: color var(--dur-fast,.12s) var(--ease-out); }
 .mode-tab.is-active, .mode-tab:hover { color: var(--fg); }
 
-/* device picker: a vertical list beside the phone */
-.viewer-row { display: flex; align-items: flex-start; gap: 30px; }
-.device-select { display: flex; flex-direction: column; gap: 14px; padding-top: 30px; }
-.dev-tab { background: 0; border: 0; font-family: inherit; cursor: pointer; font-size: 15px; font-weight: 300; letter-spacing: .3px; color: var(--subtle); padding: 0; text-align: left; white-space: nowrap; transition: color var(--dur-fast,.12s) var(--ease-out); }
-.dev-tab.is-active { color: var(--accent); }
-.dev-tab:hover { color: var(--fg); }
-@media (max-width: 640px) {
-  .viewer-row { flex-direction: column; align-items: center; gap: 16px; }
-  .device-select { flex-direction: row; padding-top: 0; }
-}
+/* stacked segmented control (device picker in the options panel) */
+.seg-col { flex-direction: column; align-items: stretch; }
+.seg-col .seg-opt { text-align: left; white-space: nowrap; }
+.seg-col .seg-opt + .seg-opt { border-left: 0; border-top: 2px solid rgba(255,255,255,.22); }
 
 .device { position: relative; }
 
