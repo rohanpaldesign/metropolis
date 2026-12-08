@@ -178,13 +178,15 @@
 
   /* App-bar circle variant: the glyph centred inside a thin ring, as Metro's
      Windows Phone app-bar buttons drew it. The glyph is scaled to ~half the
-     ring, with its stroke-width pre-divided by the scale so it still renders
-     at the normal weight after scaling. */
+     ring; its stroke is rendered finer than the standalone icon (and finer
+     than the ring) so it sits lightly inside the circle. stroke-width is
+     pre-divided by the scale so the target weight survives scaling. */
   function circleInner(ic) {
     const scale = 0.5;
+    const glyphWeight = 1.0; /* effective inner-glyph stroke, finer than the 1.1 ring */
     const glyph = ic.f
       ? 'fill="currentColor" stroke="none"'
-      : 'fill="none" stroke="currentColor" stroke-width="' + (1.6 / scale).toFixed(2) + '" stroke-linejoin="round" stroke-linecap="round"';
+      : 'fill="none" stroke="currentColor" stroke-width="' + (glyphWeight / scale).toFixed(2) + '" stroke-linejoin="round" stroke-linecap="round"';
     return '<circle cx="12" cy="12" r="11" fill="none" stroke="currentColor" stroke-width="1.1"/>' +
       '<g transform="translate(12 12) scale(' + scale + ') translate(-12 -12)" ' + glyph + '>' + ic.s + '</g>';
   }
