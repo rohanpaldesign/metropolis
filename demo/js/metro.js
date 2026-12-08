@@ -121,12 +121,22 @@
      DEVICE FRAME: mobile (WP7) / web selector + hardware keys
      ============================================================ */
   const device = document.getElementById("device");
+  function fitWp7() {
+    const phone = document.getElementById("phone");
+    if (!phone || !device) return;
+    phone.style.transform = device.classList.contains("m-mobile")
+      ? "scale(" + (device.clientWidth * 0.71772 / 360) + ")"
+      : "";
+  }
   $$(".mode-tab").forEach(tab => tab.addEventListener("click", () => {
     $$(".mode-tab").forEach(t => { const on = t === tab; t.classList.toggle("is-active", on); t.setAttribute("aria-selected", String(on)); });
     const mobile = tab.dataset.mode === "mobile";
     device.classList.toggle("m-mobile", mobile);
     device.classList.toggle("m-web", !mobile);
+    fitWp7();
   }));
+  fitWp7();
+  window.addEventListener("resize", fitWp7);
 
   const wp7Back = $(".wp7-key.back");
   if (wp7Back) { bindTilt(wp7Back); wp7Back.addEventListener("click", () => $("#backBtn").click()); }

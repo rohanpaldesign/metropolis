@@ -240,31 +240,38 @@ html[data-theme="light"] .pano-bg { background:
 /* ---- shared chrome, hidden by default ---- */
 .web-bar, .wp7-top, .wp7-keys { display: none; }
 
-/* ---- Windows Phone 7 body (HTC-style glossy slab) ---- */
+/* ---- Windows Phone 7: exact shell PNG with the live screen behind the cutout ---- */
 .device.m-mobile {
-  padding: 32px 14px 16px;
-  /* tight corners, long straight sides, slightly squarer bottom */
-  border-radius: 34px 34px 24px 24px;
-  background:
-    /* thin bright metal edge on each straight side */
-    linear-gradient(90deg, rgba(205,212,219,.65), rgba(205,212,219,0) 6px) left center / 7px 82% no-repeat,
-    linear-gradient(270deg, rgba(205,212,219,.65), rgba(205,212,219,0) 6px) right center / 7px 82% no-repeat,
-    /* glossy black face, lit from the top */
-    linear-gradient(172deg, #2b2f34 0%, #15181c 16%, #0a0c0e 48%, #050506 100%);
-  box-shadow:
-    inset 0 0 0 1px rgba(255,255,255,.06),
-    inset 0 3px 2px rgba(255,255,255,.18),
-    inset 0 -4px 4px rgba(0,0,0,.7),
-    0 46px 120px rgba(0,0,0,.66);
+  width: 360px;
+  max-width: 92vw;
+  aspect-ratio: 666 / 1200;
+  background: url("../img/wp7-shell.png") center / 100% 100% no-repeat;
+  filter: drop-shadow(0 34px 60px rgba(0,0,0,.5));
 }
-.device.m-mobile .wp7-top { display: flex; justify-content: center; align-items: center; height: 32px; }
-.wp7-speaker { width: 60px; height: 5px; border-radius: 3px; background: linear-gradient(#000, #16191c); box-shadow: inset 0 1px 1px rgba(0,0,0,.9), 0 1px 0 rgba(255,255,255,.06); }
-.device.m-mobile .phone { border-radius: 3px; box-shadow: 0 0 0 2px #000, 0 0 0 3px rgba(255,255,255,.05), inset 0 0 22px rgba(0,0,0,.45); }
-.device.m-mobile .wp7-keys { display: flex; align-items: center; justify-content: space-around; height: 60px; margin-top: 8px; }
-.wp7-key { background: 0; border: 0; cursor: pointer; color: #8f9397; display: grid; place-items: center; width: 76px; height: 48px; will-change: transform; transition: color .12s; }
-.wp7-key:hover { color: #c6c9cc; }
-.wp7-key svg { width: 27px; height: 27px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.wp7-key.start svg { width: 25px; height: 25px; fill: currentColor; stroke: none; }
+.device.m-mobile .web-bar, .device.m-mobile .wp7-top { display: none; }
+.device.m-mobile .phone {
+  position: absolute;
+  left: 14.114%;
+  top: 10.5%;
+  width: 360px;
+  height: 718px;
+  transform: scale(0.71772);        /* JS refines this to the actual device width */
+  transform-origin: top left;
+  border-radius: 0;
+  background: var(--bg);
+  box-shadow: 0 0 0 4px #000;        /* guard any edge sliver; bleeds onto the black bezel */
+}
+/* capacitive keys: invisible hit areas over the shell's printed buttons */
+.device.m-mobile .wp7-keys {
+  display: flex; align-items: center; justify-content: space-around;
+  position: absolute; left: 12%; right: 12%; top: 90.2%; height: 6.6%; margin: 0;
+}
+.device.m-mobile .wp7-key { width: 32%; height: 100%; background: transparent; border: 0; cursor: pointer; padding: 0; }
+.device.m-mobile .wp7-key svg { display: none; }
+
+/* no scrollbars inside the phone screen */
+.phone ::-webkit-scrollbar { width: 0; height: 0; display: none; }
+.start-scroll, .pivot-track, .pano-track, .pivot-panel, .about-body { scrollbar-width: none; -ms-overflow-style: none; }
 
 /* ---- web browser window ---- */
 .device.m-web {
@@ -279,8 +286,5 @@ html[data-theme="light"] .pano-bg { background:
 .web-url { color: #9a9a9a; font-size: 13px; background: #161616; padding: 5px 16px; border-radius: 5px; }
 .device.m-web .phone { border-radius: 0; box-shadow: none; }
 
-/* ---- fit smaller screens ---- */
-@media (max-width: 460px) {
-  .device { transform: scale(.82); transform-origin: top center; }
-  .viewer { margin-bottom: -110px; }
-}
+/* web window fits smaller screens too */
+.device.m-web { width: 360px; max-width: 92vw; }
