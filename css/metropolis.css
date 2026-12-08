@@ -246,3 +246,14 @@ th { color: var(--subtle); font-weight: 400; }
 .icon-appbar .btn { width: 48px; height: 48px; border-radius: 50%; border: 2px solid var(--fg); display: grid; place-items: center; }
 .icon-appbar .btn .ic { width: 22px; height: 22px; }
 .icon-appbar .btn.accent { border-color: var(--accent); background: var(--accent); color: #fff; }
+
+/* ---- refinements: links, buttons, Metro pivot nav ---- */
+a { text-decoration: none; }
+.prose a, .lead a, .pbody a, .card p a, .dd li a { color: var(--accent); }
+.c-btn { padding: 8px 16px; text-decoration: none; display: inline-block; }
+.brand { flex: none; }
+.topbar { flex-wrap: nowrap; }
+.pivot-nav { flex: 1 1 auto; min-width: 0; flex-wrap: nowrap; overflow-x: auto; white-space: nowrap; scrollbar-width: none; -ms-overflow-style: none; }
+.pivot-nav::-webkit-scrollbar { display: none; }
+.pivot-nav a { flex: none; }
+.theme-toggle { flex: none; }

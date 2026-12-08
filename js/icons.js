@@ -96,7 +96,42 @@
     { n: "chart-pie", k: "analytics graph stats report", s: '<path d="M12 12V4a8 8 0 1 1-8 8z"/><path d="M12 12h8a8 8 0 0 0-8-8"/>' },
     { n: "warning", k: "alert caution error", s: '<path d="M12 4l9 16H3z"/><path d="M12 10v5M12 17.5v.1"/>' },
     { n: "info", k: "information help about", s: '<circle cx="12" cy="12" r="8"/><path d="M12 11v5M12 8v.1"/>' },
-    { n: "help", k: "question support faq", s: '<circle cx="12" cy="12" r="8"/><path d="M9.6 9.5a2.5 2.5 0 0 1 4 2c0 1.5-2 2-2 3.5M12 17.2v.1"/>' }
+    { n: "help", k: "question support faq", s: '<circle cx="12" cy="12" r="8"/><path d="M9.6 9.5a2.5 2.5 0 0 1 4 2c0 1.5-2 2-2 3.5M12 17.2v.1"/>' },
+    // editing
+    { n: "bold", k: "text format weight editor", s: '<path d="M7 4h6a3.5 3.5 0 0 1 0 7H7z"/><path d="M7 11h7a4 4 0 0 1 0 8H7z"/>' },
+    { n: "italic", k: "text format slant editor", s: '<path d="M10 4h7M7 20h7M14 4l-4 16"/>' },
+    { n: "underline", k: "text format editor", s: '<path d="M7 4v7a5 5 0 0 0 10 0V4"/><path d="M5 20h14"/>' },
+    { n: "align-left", k: "text paragraph format", s: '<path d="M4 6h16M4 10h10M4 14h16M4 18h10"/>' },
+    { n: "align-center", k: "text paragraph format", s: '<path d="M4 6h16M7 10h10M4 14h16M7 18h10"/>' },
+    { n: "list-ordered", k: "numbered list editor", s: '<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 4l1.2-.6V9M4 9h2.4"/>' },
+    { n: "undo", k: "back revert history", s: '<path d="M9 7L5 11l4 4"/><path d="M5 11h9a5 5 0 0 1 0 10h-3"/>' },
+    { n: "redo", k: "forward history", s: '<path d="M15 7l4 4-4 4"/><path d="M19 11h-9a5 5 0 0 0 0 10h3"/>' },
+    // developer
+    { n: "code", k: "developer brackets html", s: '<path d="M9 8l-4 4 4 4M15 8l4 4-4 4"/>' },
+    { n: "terminal", k: "console command developer", s: '<path d="M4 5h16v14H4z"/><path d="M7 9l3 3-3 3M13 15h4"/>' },
+    { n: "bug", k: "debug issue developer", s: '<path d="M9 8a3 3 0 0 1 6 0"/><path d="M7 11a5 5 0 0 1 10 0v3a5 5 0 0 1-10 0z"/><path d="M4 11h3M17 11h3M4 16h3M17 16h3M12 8v11"/>' },
+    { n: "branch", k: "git version merge developer", s: '<circle cx="7" cy="6" r="2"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="8" r="2"/><path d="M7 8v8M7 13a6 6 0 0 0 10-4"/>' },
+    { n: "external-link", k: "open new window out", s: '<path d="M14 5h5v5"/><path d="M19 5l-8 8"/><path d="M19 13v6H5V5h6"/>' },
+    { n: "qr", k: "code scan barcode", s: '<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4z"/><path d="M14 14h3v3h-3zM19 19v.1M17 19v.1M19 14v3"/>' },
+    { n: "scan", k: "frame capture qr", s: '<path d="M4 8V4h4M20 8V4h-4M4 16v4h4M20 16v4h-4"/><path d="M4 12h16"/>' },
+    { n: "cast", k: "screen stream connect", s: '<path d="M4 6h16v12h-5"/><path d="M4 14a6 6 0 0 1 6 6M4 17a3 3 0 0 1 3 3"/><path d="M4 20v.1"/>' },
+    // commerce
+    { n: "credit-card", k: "payment pay money bank", s: '<path d="M3 6h18v12H3z"/><path d="M3 10h18M6 15h4"/>' },
+    { n: "wallet", k: "money payment cash", s: '<path d="M4 7h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4z"/><path d="M4 7V5h12"/><circle cx="16" cy="13" r="1.3"/>' },
+    { n: "gift", k: "present reward box", s: '<path d="M4 9h16v4H4z"/><path d="M5 13h14v7H5z"/><path d="M12 9v11"/><path d="M12 9S9 4 7 6s3 3 5 3M12 9s3-5 5-3-3 3-5 3"/>' },
+    { n: "trophy", k: "award win achievement", s: '<path d="M8 4h8v4a4 4 0 0 1-8 0z"/><path d="M8 5H5v2a3 3 0 0 0 3 3M16 5h3v2a3 3 0 0 1-3 3"/><path d="M12 12v4M9 20h6M10 20l1-4h2l1 4"/>' },
+    // weather
+    { n: "rain", k: "weather shower storm", s: '<path d="M7 14h10a4 4 0 0 0 .4-8 6 6 0 0 0-11.5 1.2A3.6 3.6 0 0 0 7 14z"/><path d="M8 18l-1 2M12 18l-1 2M16 18l-1 2"/>' },
+    { n: "snow", k: "weather winter cold", s: '<path d="M7 13h10a4 4 0 0 0 .4-8 6 6 0 0 0-11.5 1.2A3.6 3.6 0 0 0 7 13z"/><path d="M9 18v.1M13 18v.1M11 20v.1M15 20v.1"/>' },
+    { n: "wind", k: "weather breeze air", s: '<path d="M4 9h10a2.5 2.5 0 1 0-2.5-2.5"/><path d="M4 14h13a2.5 2.5 0 1 1-2.5 2.5"/>' },
+    { n: "thermometer", k: "temperature weather heat", s: '<path d="M12 4a2 2 0 0 1 2 2v8a4 4 0 1 1-4 0V6a2 2 0 0 1 2-2z"/><path d="M12 10v6"/>' },
+    // misc
+    { n: "at", k: "email mention username", s: '<circle cx="12" cy="12" r="4"/><path d="M16 8v5a2 2 0 0 0 4 0 8 8 0 1 0-3 6"/>' },
+    { n: "idea", k: "bulb lightbulb tip hint", s: '<path d="M9 17a5 5 0 1 1 6 0c-.7.5-1 1.2-1 2h-4c0-.8-.3-1.5-1-2z"/><path d="M10 21h4"/>' },
+    { n: "rocket", k: "launch startup ship fast", s: '<path d="M12 3c3 2 5 6 5 10l-3 3h-4l-3-3c0-4 2-8 5-10z"/><circle cx="12" cy="10" r="1.6"/><path d="M9 16l-2 4 4-2M15 16l2 4-4-2"/>' },
+    { n: "thumbs-up", k: "like approve good", s: '<path d="M7 11v8H4v-8z"/><path d="M7 11l4-7a2 2 0 0 1 3 2l-1 4h5a2 2 0 0 1 2 2.4l-1.2 5A2 2 0 0 1 16 19H7"/>' },
+    { n: "thumbs-down", k: "dislike reject bad", s: '<path d="M17 13V5h3v8z"/><path d="M17 13l-4 7a2 2 0 0 1-3-2l1-4H6a2 2 0 0 1-2-2.4l1.2-5A2 2 0 0 1 8 5h9"/>' },
+    { n: "calendar-check", k: "date done scheduled confirm", s: '<path d="M4 6h16v14H4z"/><path d="M4 10h16M8 3v4M16 3v4"/><path d="M9 15l2 2 4-4"/>' }
   ];
 
   function svgInline(ic) {
