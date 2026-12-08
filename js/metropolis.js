@@ -136,3 +136,30 @@
   else setupNav();
   window.addEventListener("resize", setupNav);
 })();
+
+/* ---- component pages: build "On this page" ToC + scrollspy ---- */
+(function () {
+  var host = document.getElementById("onthispage");
+  if (!host) return;
+  var heads = [].slice.call(document.querySelectorAll("main.page .section-head"));
+  if (!heads.length) return;
+  var links = {};
+  heads.forEach(function (h) {
+    if (!h.id) h.id = h.textContent.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    var a = document.createElement("a");
+    a.href = "#" + h.id;
+    a.className = "toc-link";
+    a.textContent = h.textContent;
+    host.appendChild(a);
+    links[h.id] = a;
+  });
+  if (!("IntersectionObserver" in window)) return;
+  var obs = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      Object.keys(links).forEach(function (k) { links[k].classList.remove("active"); });
+      if (links[e.target.id]) links[e.target.id].classList.add("active");
+    });
+  }, { rootMargin: "0px 0px -72% 0px", threshold: 0 });
+  heads.forEach(function (h) { obs.observe(h); });
+})();
