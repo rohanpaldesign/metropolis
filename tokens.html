@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tokens, Metropolis</title>
+<meta name="description" content="The Metropolis design tokens: colours, type ramp, spacing and motion as CSS variables you can drop into your own project.">
+<link rel="stylesheet" href="css/metropolis.css?v=34">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html"><span class="brand-word">metropolis</span></a>
+    <nav class="pivot-nav">
+      <a href="index.html">overview</a>
+      <a href="principles.html">principles</a>
+      <a href="foundations.html" aria-current="page">foundations</a>
+      <a href="components.html">components</a>
+      <a href="demo/">demo</a>
+    </nav>
+    <button class="theme-toggle" aria-label="Switch theme" title="Switch theme"></button>
+  </header>
+
+  <main class="page">
+    <p class="crumb"><a href="foundations.html">foundations</a> / tokens</p>
+    <h1 class="page-title" data-enter style="margin-top:10px">tokens</h1>
+    <p class="lead" data-enter>Metropolis is small enough to adopt by hand. It is a set of CSS custom properties and a few rules, not a framework. Copy the tokens below into your <code>:root</code>, keep the square edges and the single accent, and your project speaks the same language. Everything is open, MIT-licensed.</p>
+
+    <section class="section" data-enter>
+      <h2 class="section-head">Colour</h2>
+      <p class="prose muted">One accent over a dark or light base. Surfaces are a near-flat chrome; lines are barely-there. The accent is the only colour that carries meaning, so everything else stays neutral.</p>
+      <div class="code">:root {
+  --accent:  #1ba1e2;                    /* any WP accent, below */
+  --bg:      #000;    --fg:      #fff;
+  --chrome:  #1a1a1a; --line:    rgba(255,255,255,.12);
+  --subtle:  rgba(255,255,255,.55);
+  --faint:   rgba(255,255,255,.30);
+}
+[data-theme="light"] {
+  --bg:      #fff;    --fg:      #000;
+  --chrome:  #f0f0f0; --line:    rgba(0,0,0,.12);
+  --subtle:  rgba(0,0,0,.55);
+  --faint:   rgba(0,0,0,.30);
+}</div>
+    </section>
+
+    <section class="section" data-enter>
+      <h2 class="section-head">Accents</h2>
+      <p class="prose muted">The ten Windows Phone accents. Pick one as <code>--accent</code>; the whole system recolours. Use exactly one per surface.</p>
+      <div class="demo-row" style="flex-wrap:wrap;gap:10px;margin-top:4px">
+        <span style="width:34px;height:34px;background:#1ba1e2" title="blue"></span>
+        <span style="width:34px;height:34px;background:#00aba9" title="teal"></span>
+        <span style="width:34px;height:34px;background:#60a917" title="green"></span>
+        <span style="width:34px;height:34px;background:#a4cc00" title="lime"></span>
+        <span style="width:34px;height:34px;background:#f09609" title="orange"></span>
+        <span style="width:34px;height:34px;background:#e51400" title="red"></span>
+        <span style="width:34px;height:34px;background:#d80073" title="magenta"></span>
+        <span style="width:34px;height:34px;background:#e671b8" title="pink"></span>
+        <span style="width:34px;height:34px;background:#a200ff" title="purple"></span>
+        <span style="width:34px;height:34px;background:#a05000" title="brown"></span>
+      </div>
+      <div class="code">blue    #1ba1e2      teal     #00aba9
+green   #60a917      lime     #a4cc00
+orange  #f09609      red      #e51400
+magenta #d80073      pink     #e671b8
+purple  #a200ff      brown    #a05000</div>
+    </section>
+
+    <section class="section" data-enter>
+      <h2 class="section-head">Type</h2>
+      <p class="prose muted">Segoe, with the open Selawik as a legal fallback. Six weights; the largest text uses the lightest weight. The ramp is a small set of fluid sizes.</p>
+      <div class="code">--font: "Segoe UI", Selawik, system-ui, sans-serif;
+
+--t-caption:  13px;
+--t-body:     clamp(15px, 1.6vw, 16px);
+--t-sub:      clamp(18px, 2.4vw, 20px);
+--t-title:    clamp(24px, 5vw, 32px);
+--t-header:   clamp(30px, 7vw, 42px);
+--t-display:  clamp(44px, 11vw, 72px);
+
+weights:  300 light (large text) · 400 body · 600 emphasis</div>
+    </section>
+
+    <section class="section" data-enter>
+      <h2 class="section-head">Space &amp; shape</h2>
+      <p class="prose muted">A 20px unit with a 5px sub-step, a fluid page gutter, and square corners everywhere. Borders are hairline-thin; touch targets stay generous.</p>
+      <div class="code">--unit:    20px;                 /* spacing step */
+--sub:      5px;                 /* fine step */
+--margin:  clamp(16px, 4vw, 40px);   /* page gutter */
+--radius:   0;                   /* square, always */
+
+border:   2px (a 3px accent edge on inputs)
+target:   ~34px minimum touch size, body text >= 15px</div>
+    </section>
+
+    <section class="section" data-enter>
+      <h2 class="section-head">Motion</h2>
+      <p class="prose muted">Quick, decelerating motion. These two easings and three durations cover the system; always honour a reduced-motion preference.</p>
+      <div class="code">--d-fast:    167ms;
+--d-normal:  250ms;
+--d-page:    350ms;
+--ease-out:    cubic-bezier(.1, .9, .2, 1);
+--ease-inout:  cubic-bezier(.4, 0, .2, 1);</div>
+    </section>
+
+    <section class="section" data-enter>
+      <h2 class="section-head">Drop-in starter</h2>
+      <p class="prose muted">The smallest useful starting point: the tokens, a flat reset, and the type defaults. Paste it, set your accent, and build.</p>
+      <div class="code">:root {
+  --accent: #1ba1e2;
+  --bg: #000; --fg: #fff; --chrome: #1a1a1a;
+  --line: rgba(255,255,255,.12);
+  --subtle: rgba(255,255,255,.55); --faint: rgba(255,255,255,.30);
+  --font: "Segoe UI", Selawik, system-ui, sans-serif;
+  --margin: clamp(16px, 4vw, 40px);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; border-radius: 0; }
+body {
+  background: var(--bg); color: var(--fg);
+  font-family: var(--font); font-weight: 300;
+  font-size: clamp(15px, 1.6vw, 16px); line-height: 1.5;
+}
+h1 { font-weight: 300; font-size: clamp(44px, 11vw, 72px); }
+a { color: var(--accent); }</div>
+    </section>
+
+    <section class="section" data-enter>
+      <h2 class="section-head">Using it</h2>
+      <p class="prose muted">With the tokens in place, the <a href="components.html">components</a> are just markup styled by these variables. Change <code>--accent</code> or flip <code>data-theme</code> and everything follows. Keep to the <a href="principles.html">principles</a>: content before chrome, type carries the hierarchy, one accent, and square, flat surfaces.</p>
+    </section>
+
+    <section class="sources">
+      <h2>Sources</h2>
+      <ul>
+        <li><a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/ff402557(v=vs.105)">Themes for Windows Phone</a> <span>Microsoft</span></li>
+        <li><a href="https://tableless.github.io/exemplos/pdf/guidelines-interface-mobiles/UI%20Design%20and%20Interaction%20Guide%20for%20Windows%20Phone%207%20v2.0.pdf">UI Design and Interaction Guide for Windows Phone 7 v2.0</a> <span>Microsoft, 2010</span></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div>Designed and built by <a href="https://github.com/rohanpaldesign">Rohan Pal</a> &middot; open-source, MIT.</div>
+    <div class="note">Inspired by Microsoft's Metro. Not affiliated with or endorsed by Microsoft. Segoe UI is a Microsoft typeface and is not redistributed here.</div>
+  </footer>
+  <script src="js/metropolis.js?v=34"></script>
+</body>
+</html>
