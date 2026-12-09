@@ -135,7 +135,8 @@ function board(name, title, desc) {
 }
 function ex(root, title, desc, fn) { const c = card(title, desc, 1120); try { const content = fn(); if (content) c.appendChild(content); } catch (e) { c.appendChild(text("(demo failed: " + (e && e.message || e) + ")", { size: 12, color: RED })); } root.appendChild(c); }
 function demo(node, caption) { const col = frame({ mode: "VERTICAL", gap: 10, align: "MIN" }); col.appendChild(node); if (caption) col.appendChild(text(caption, { size: 12, color: FAINT })); return col; }
-function demoRow(items, gap) { const r = frame({ mode: "HORIZONTAL", gap: gap == null ? 44 : gap, align: "MIN", wrap: true }); items.forEach((n) => r.appendChild(n)); return r; }
+function demoRow(items, gap, w) { const r = frame({ mode: "HORIZONTAL", gap: gap == null ? 44 : gap, align: "MIN", wrap: true }); width(r, w || 1060); items.forEach((n) => r.appendChild(n)); return r; }
+function bulletList(lines, w) { const c = frame({ mode: "VERTICAL", gap: 9 }); lines.forEach((l) => c.appendChild(text("·  " + l, { size: 13.5, color: SUB, lh: 150, w: w || 300 }))); return c; }
 function stack(items, gap) { const c = frame({ mode: "VERTICAL", gap: gap == null ? 18 : gap }); items.forEach((n) => c.appendChild(n)); return c; }
 function labelCol(label, sub, o) { o = o || {}; const c = frame({ mode: "VERTICAL", gap: 3 }); c.appendChild(text(label, { size: 16, color: o.ink || INK })); if (sub) c.appendChild(text(sub, { size: 13, color: o.sub || SUB, lh: 145, w: o.w || 460 })); return c; }
 function optionRow(control, label, sub, o) { o = o || {}; const r = frame({ mode: "HORIZONTAL", gap: 14, align: sub ? "MIN" : "CENTER" }); r.appendChild(control); r.appendChild(labelCol(label, sub, o)); return r; }
@@ -156,6 +157,18 @@ function statesTable(colLabels, rowLabels, cellFn, colW) {
   return table;
 }
 function makeComponent(name, node) { const c = figma.createComponent(); c.name = name; c.layoutMode = "HORIZONTAL"; c.primaryAxisSizingMode = "AUTO"; c.counterAxisSizingMode = "AUTO"; c.fills = []; c.appendChild(node); return c; }
+/* brand mark: an accent tile (square or circle) with a light M, optionally rotated */
+function makeLogo(size, o) {
+  o = o || {};
+  const t = box(size, size, { fill: o.bg || ACC }); t.layoutMode = "NONE"; t.clipsContent = true;
+  if (o.shape === "circle") t.cornerRadius = size / 2;
+  const m = text(o.letter || "M", { size: Math.round(size * (o.scale || 0.66)), weight: "light", color: o.fg || "#ffffff" });
+  m.textAutoResize = "NONE"; m.textAlignHorizontal = "CENTER"; m.textAlignVertical = "CENTER"; m.resize(size, size); m.x = 0; m.y = 0;
+  if (o.rotate) m.rotation = o.rotate;
+  t.appendChild(m);
+  return t;
+}
+function logoCircle(size) { return makeLogo(size, { shape: "circle", letter: "m", scale: 0.72, rotate: 8 }); }
 
 /* ---------- settings panel (dark) ---------- */
 function panel(w) { const p = frame({ mode: "VERTICAL", gap: 0, fill: DBG }); width(p, w || 440); return p; }
@@ -275,7 +288,8 @@ function buildCover(pg) {
   const rootH = box(1280, 720, { fill: "#000000" }); rootH.layoutMode = "HORIZONTAL"; rootH.name = "Cover";
   const bar = frame({ fill: ACC }); bar.resize(16, 720); bar.layoutAlign = "STRETCH"; rootH.appendChild(bar);
   const content = grow(frame({ mode: "VERTICAL", gap: 0, pad: 96, justify: "SPACE_BETWEEN" })); content.layoutAlign = "STRETCH"; content.primaryAxisSizingMode = "FIXED";
-  const top = frame({ mode: "VERTICAL", gap: 14 });
+  const top = frame({ mode: "VERTICAL", gap: 20 });
+  top.appendChild(makeLogo(104));
   top.appendChild(eyebrow("design system"));
   top.appendChild(text("metropolis", { size: 148, weight: "light", color: "#ffffff" }));
   top.appendChild(text("inspired by Metro. flat, square, one accent, type that leads.", { size: 22, color: "#cfcfcf" }));
@@ -311,6 +325,32 @@ function buildFoundations(pg) {
   const tCol = frame({ mode: "VERTICAL", gap: 22 });
   ramp.forEach(([name, size, weight, use]) => { try { const ts = figma.createTextStyle(); ts.name = "Type/" + name; ts.fontName = FONTS[weight]; ts.fontSize = size; } catch (e) {} const r = frame({ mode: "HORIZONTAL", gap: 32, align: "CENTER", justify: "SPACE_BETWEEN" }); width(r, 1060); r.appendChild(text("Metropolis", { size: size, weight: weight })); const spec = frame({ mode: "VERTICAL", gap: 2, align: "MAX" }); spec.appendChild(text(name + " / " + size + "px / " + weight, { size: 13, weight: "semibold", color: SUB })); spec.appendChild(text(use, { size: 12, color: FAINT })); r.appendChild(spec); tCol.appendChild(r); });
   tCard.appendChild(tCol); root.appendChild(tCard);
+
+  // brand mark
+  const bCard = card("brand mark", "Two options to compare: a solid accent square with a light M, or a circle with a lowercase m tilted a touch counterclockwise. Both stay flat and one-accent. Tell me which to lock in and I will put it on the cover.", 1120);
+  const onDark = (node) => { const d = box(150, 150, { fill: "#000000" }); d.layoutMode = "HORIZONTAL"; d.primaryAxisAlignItems = "CENTER"; d.counterAxisAlignItems = "CENTER"; d.appendChild(node); return d; };
+  const optCol = (title, big, small1, small2) => { const c = frame({ mode: "VERTICAL", gap: 12, align: "MIN" }); c.appendChild(text(title, { size: 13, weight: "semibold", color: SUB })); const r = frame({ mode: "HORIZONTAL", gap: 20, align: "CENTER" }); r.appendChild(big); r.appendChild(demo(small1, "56")); r.appendChild(demo(small2, "32")); c.appendChild(r); return c; };
+  const row = frame({ mode: "HORIZONTAL", gap: 48, align: "MIN" }); width(row, 1060);
+  row.appendChild(optCol("option A / square", onDark(makeComponent("brand/logo-square", makeLogo(96))), makeLogo(56), makeLogo(32)));
+  row.appendChild(optCol("option B / circle, rotated", onDark(makeComponent("brand/logo-circle", logoCircle(96))), logoCircle(56), logoCircle(32)));
+  bCard.appendChild(row); root.appendChild(bCard);
+
+  // platforms
+  const pCard = card("designing for mobile, web and desktop", "One system, three input models. The look and the tokens never change; what changes is target size, density, and which states you design.", 1120);
+  const cols = frame({ mode: "HORIZONTAL", gap: 28, align: "MIN" }); width(cols, 1060);
+  const platCol = (title, lines) => { const c = frame({ mode: "VERTICAL", gap: 12 }); width(c, 334); c.appendChild(text(title, { size: 16, weight: "semibold" })); c.appendChild(bulletList(lines, 300)); return c; };
+  cols.appendChild(platCol("mobile (touch)", ["Touch first: targets at least 44px, generous spacing.", "No hover. Press gives the feedback: buttons invert, tiles tilt.", "One column, a bottom app bar, the system back button.", "Navigate with pivot and panorama; swipe between sections."]));
+  cols.appendChild(platCol("web (pointer + keyboard)", ["Design hover, focus and pressed, not just rest.", "Denser is fine, but keep controls at least 32px.", "Multi-column layouts; reflow to width, never stretch.", "A keyboard focus ring on every control; mind tab order."]));
+  cols.appendChild(platCol("desktop (windowed)", ["Pointer, keyboard and window chrome; right-click menus.", "Highest density; tooltips and a status bar carry detail.", "Resizable windows: set min widths and reflow points.", "Respect OS conventions for menus, shortcuts and back."]));
+  pCard.appendChild(cols);
+  pCard.appendChild(note("Shared across all three: one accent, flat square surfaces, type-led hierarchy, and the same tokens. Scale type and spacing up on a larger canvas rather than stretching the components themselves."));
+  const exRow = frame({ mode: "HORIZONTAL", gap: 40, align: "MIN" }); width(exRow, 1060);
+  const touch = frame({ mode: "HORIZONTAL", justify: "CENTER", align: "CENTER", pad: [16, 26], fill: ACC }); touch.appendChild(text("save", { size: 16, color: "#fff" }));
+  const pointer = frame({ mode: "HORIZONTAL", justify: "CENTER", align: "CENTER", pad: [8, 16], fill: ACC }); pointer.appendChild(text("save", { size: 15, color: "#fff" }));
+  exRow.appendChild(demo(touch, "touch target, about 52px tall")); exRow.appendChild(demo(pointer, "pointer, about 34px is fine")); exRow.appendChild(demo(wToggle(true), "hover and focus: web and desktop only"));
+  pCard.appendChild(exRow);
+  root.appendChild(pCard);
+
   pg.appendChild(root);
 }
 
@@ -378,17 +418,17 @@ function buildButton(pg) {
   const types = [["primary", "save", null], ["primary", "add", "add"], ["secondary", "cancel", null], ["secondary", "done", "check"], ["link", "learn more", null]];
   const headers = ["primary", "primary + icon", "secondary", "secondary + icon", "link"];
   const states = ["default", "hover", "pressed", "disabled"];
-  const colW = (i) => (i === 4 ? 150 : 190);
+  const colW = (i) => (i === 4 ? 140 : 180);
 
   ex(root, "types and states", "Every type across every state. Hover and pressed are web and desktop states; see the note below for touch.", () => {
     const table = frame({ mode: "VERTICAL", gap: 20 });
     const hr = frame({ mode: "HORIZONTAL", gap: 16, align: "CENTER" });
-    hr.appendChild(cell(110, text("", { size: 12 })));
+    hr.appendChild(cell(100, text("", { size: 12 })));
     headers.forEach((h, i) => hr.appendChild(cell(colW(i), text(h, { size: 12, weight: "semibold", color: FAINT, ls: 3 }))));
     table.appendChild(hr);
     states.forEach((st) => {
       const r = frame({ mode: "HORIZONTAL", gap: 16, align: "CENTER" });
-      r.appendChild(cell(110, text(st, { size: 13, weight: "semibold", color: SUB })));
+      r.appendChild(cell(100, text(st, { size: 13, weight: "semibold", color: SUB })));
       types.forEach(([v, lbl, ic], i) => r.appendChild(cell(colW(i), btn(lbl, { variant: v, state: st, icon: ic }))));
       table.appendChild(r);
     });
