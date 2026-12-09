@@ -272,4 +272,46 @@
     npPlay.querySelector(".i-pause").hidden = !playing;
     npPlay.setAttribute("aria-label", playing ? "pause" : "play");
   });
+
+  /* ============================================================
+     BOOT
+     The screen stays dark until the device shell image has loaded,
+     so the content never flashes outside the frame. Once the shell
+     is ready the Start tiles cascade in, the way a Windows Phone
+     app's tiles turnstiled on launch.
+     ============================================================ */
+  function bootEntrance() {
+    const start = document.getElementById("start");
+    if (!start || reduce()) return;
+    const head = start.querySelector(".page-head");
+    if (head) head.animate(
+      [{ opacity: 0, transform: "translateY(10px)" }, { opacity: 1, transform: "none" }],
+      { duration: 280, easing: EASE_OUT, fill: "backwards" });
+    const tiles = $$(".tilegrid > .tile", start);
+    tiles.forEach((t, i) => {
+      t.style.transformOrigin = "left center";
+      const a = t.animate(
+        [{ transform: "rotateY(-78deg)", opacity: 0 }, { transform: "rotateY(0deg)", opacity: 1 }],
+        { duration: 360, delay: 110 + i * 55, easing: EASE_OUT, fill: "backwards" });
+      if (i === tiles.length - 1) a.addEventListener("finish", () => tiles.forEach(x => { x.style.transformOrigin = ""; }));
+    });
+  }
+  function boot() {
+    if (!device) return;
+    fitWp7();
+    let done = false;
+    const reveal = () => {
+      if (done) return; done = true;
+      device.classList.add("booted");
+      bootEntrance();
+    };
+    const shell = device.classList.contains("d-lumia") ? "img/lumia-1020.png" : "img/wp7-shell.png";
+    const img = new Image();
+    img.addEventListener("load", reveal);
+    img.addEventListener("error", reveal);
+    img.src = shell;
+    if (img.complete) reveal();          // already cached
+    setTimeout(reveal, 1400);            // safety: never leave the screen dark
+  }
+  boot();
 })();

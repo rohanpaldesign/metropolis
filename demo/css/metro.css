@@ -88,6 +88,12 @@ body {
   perspective: 1000px;            /* enables 3D turnstile/tilt */
   transition: background var(--dur-normal) var(--ease-out);
 }
+/* The screen stays dark until the device shell has loaded, so the content
+   never flashes outside the frame; JS adds .booted once the shell is ready. */
+.device .phone > :not(.status-bar) { opacity: 0; }
+.device.booted .phone > :not(.status-bar) { opacity: 1; }
+.status-bar { opacity: 0; transition: opacity var(--dur-normal) var(--ease-out); }
+.device.booted .status-bar { opacity: 1; }
 
 .status-bar {
   height: 32px;                    /* 32px system tray, portrait */

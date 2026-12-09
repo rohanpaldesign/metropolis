@@ -163,7 +163,11 @@
     // maps
     { n: "directions", k: "navigate route turn maps", s: '<path d="M3 12l9-9 9 9-9 9z"/><path d="M10 15v-3a2 2 0 0 1 2-2h3"/><path d="M13 7l3 3-3 3"/>' },
     { n: "compass", k: "navigate direction explore", s: '<circle cx="12" cy="12" r="8"/><path d="M15 9l-2 5-4 1 2-5z"/>' },
-    { n: "locate", k: "gps location crosshair position", s: '<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>' }
+    { n: "locate", k: "gps location crosshair position", s: '<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>' },
+    // design system
+    { n: "type", k: "text typography font letters aa", s: '<path d="M5 20L12 4l7 16"/><path d="M8.2 14.5h7.6"/>' },
+    { n: "palette", k: "colour color paint swatch theme", s: '<path d="M12 3a9 9 0 1 0 0 18 1.7 1.7 0 0 0 1.4-2.7 1.7 1.7 0 0 1 1.4-2.7H17a4 4 0 0 0 4-4C21 6.3 17 3 12 3z"/><circle cx="7.6" cy="12.4" r="1"/><circle cx="10" cy="8.2" r="1"/><circle cx="14.4" cy="8.2" r="1"/>' },
+    { n: "smartphone", k: "phone device mobile screen demo", s: '<path d="M7 3h10v18H7z"/><path d="M10.5 18.5h3"/>' }
   ];
 
   function svgInline(ic) {

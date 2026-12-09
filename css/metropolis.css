@@ -430,6 +430,11 @@ a.toc-link:hover { color: var(--fg); }
 .c-rate svg { width: 30px; height: 30px; display: block; }
 .c-rate .on { fill: var(--accent); }
 .c-rate .off { fill: none; stroke: var(--faint); stroke-width: 2; }
+.c-rate-set button { background: none; border: 0; padding: 0; margin: 0; line-height: 0; cursor: pointer; color: inherit; }
+.c-rate-set button svg { transition: transform .1s var(--ease-out); }
+.c-rate-set button:hover svg { transform: scale(1.08); }
+.c-rate-set button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.tile-glyph .ic { width: 28px; height: 28px; }
 
 /* autosuggest (reuses .c-input for the field, .c-menu for the list) */
 .c-suggest { max-width: 360px; }

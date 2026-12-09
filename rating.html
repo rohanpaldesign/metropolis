@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rating, Metropolis</title>
 <meta name="description" content="The rating control in Metropolis: a short row of drawn stars, filled with the accent to show a score.">
-<link rel="stylesheet" href="css/metropolis.css?v=42">
+<link rel="stylesheet" href="css/metropolis.css?v=43">
 </head>
 <body>
   <header class="topbar">
@@ -38,13 +38,13 @@
       <div class="ppanel" role="tabpanel" data-tab="guidelines">
         <section class="section">
           <h2 class="section-head">The control</h2>
-          <p class="prose muted">Four of five here. The filled stars are solid accent, the empty ones a thin faint outline, so the score is the difference between fill and no fill, not a change of colour.</p>
-          <div class="c-rate" role="img" aria-label="Rated 4 out of 5">
-            <svg viewBox="0 0 24 24"><path class="on" d="M12 2l2.9 6.2 6.8.8-5 4.6 1.3 6.7L12 17.8 5.9 21l1.3-6.7-5-4.6 6.8-.8z"/></svg>
-            <svg viewBox="0 0 24 24"><path class="on" d="M12 2l2.9 6.2 6.8.8-5 4.6 1.3 6.7L12 17.8 5.9 21l1.3-6.7-5-4.6 6.8-.8z"/></svg>
-            <svg viewBox="0 0 24 24"><path class="on" d="M12 2l2.9 6.2 6.8.8-5 4.6 1.3 6.7L12 17.8 5.9 21l1.3-6.7-5-4.6 6.8-.8z"/></svg>
-            <svg viewBox="0 0 24 24"><path class="on" d="M12 2l2.9 6.2 6.8.8-5 4.6 1.3 6.7L12 17.8 5.9 21l1.3-6.7-5-4.6 6.8-.8z"/></svg>
-            <svg viewBox="0 0 24 24"><path class="off" d="M12 2l2.9 6.2 6.8.8-5 4.6 1.3 6.7L12 17.8 5.9 21l1.3-6.7-5-4.6 6.8-.8z"/></svg>
+          <p class="prose muted">Four of five here, and live: tap a star to set the score, or focus one and use the arrow keys. The filled stars are solid accent, the empty ones a thin faint outline, so the score is the difference between fill and no fill, not a change of colour.</p>
+          <div class="c-rate c-rate-set" role="radiogroup" aria-label="Rated 4 out of 5" data-set data-value="4">
+            <button type="button" role="radio" aria-label="1 star"><svg viewBox="0 0 24 24"><path class="on" d="M12 2l2.9 6.2 6.8.8-5 4.6 1.3 6.7L12 17.8 5.9 21l1.3-6.7-5-4.6 6.8-.8z"/></svg></button>
+            <button type="button" role="radio" aria-label="2 stars"><svg viewBox="0 0 24 24"><path class="on" d="M12 2l2.9 6.2 6.8.8-5 4.6 1.3 6.7L12 17.8 5.9 21l1.3-6.7-5-4.6 6.8-.8z"/></svg></button>
+            <button type="button" role="radio" aria-label="3 stars"><svg viewBox="0 0 24 24"><path class="on" d="M12 2l2.9 6.2 6.8.8-5 4.6 1.3 6.7L12 17.8 5.9 21l1.3-6.7-5-4.6 6.8-.8z"/></svg></button>
+            <button type="button" role="radio" aria-label="4 stars"><svg viewBox="0 0 24 24"><path class="on" d="M12 2l2.9 6.2 6.8.8-5 4.6 1.3 6.7L12 17.8 5.9 21l1.3-6.7-5-4.6 6.8-.8z"/></svg></button>
+            <button type="button" role="radio" aria-label="5 stars"><svg viewBox="0 0 24 24"><path class="off" d="M12 2l2.9 6.2 6.8.8-5 4.6 1.3 6.7L12 17.8 5.9 21l1.3-6.7-5-4.6 6.8-.8z"/></svg></button>
           </div>
         </section>
 
@@ -196,6 +196,6 @@ halves:   fine for display, whole stars to set</div>
     <div>Designed and built by <a href="https://github.com/rohanpaldesign">Rohan Pal</a> &middot; open-source, MIT.</div>
     <div class="note">Inspired by Microsoft's Metro. Not affiliated with or endorsed by Microsoft.</div>
   </footer>
-  <script src="js/metropolis.js?v=42"></script>
+  <script src="js/metropolis.js?v=43"></script>
 </body>
 </html>

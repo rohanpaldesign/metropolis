@@ -215,6 +215,44 @@
   });
 })();
 
+/* ---- interactive rating: click, hover-preview or arrow-key to set a score ---- */
+(function () {
+  document.querySelectorAll(".c-rate[data-set]").forEach(function (rate) {
+    var stars = [].slice.call(rate.querySelectorAll("button"));
+    if (!stars.length) return;
+    var value = parseInt(rate.getAttribute("data-value"), 10) || 0;
+    function paint(n) {
+      stars.forEach(function (b, i) {
+        var p = b.querySelector("path");
+        if (p) p.setAttribute("class", i < n ? "on" : "off");
+      });
+    }
+    function roving() {
+      var focusIndex = value ? value - 1 : 0;
+      stars.forEach(function (b, i) {
+        b.setAttribute("aria-checked", String(i + 1 === value));
+        b.tabIndex = i === focusIndex ? 0 : -1;
+      });
+    }
+    function label() {
+      rate.setAttribute("aria-label", value ? "Rated " + value + " out of 5" : "Not yet rated");
+    }
+    function setValue(n) { value = Math.min(5, Math.max(1, n)); paint(value); roving(); label(); }
+    stars.forEach(function (b, i) {
+      b.addEventListener("click", function () { setValue(i + 1); });
+      b.addEventListener("mouseenter", function () { paint(i + 1); });
+      b.addEventListener("focus", function () { paint(i + 1); });
+      b.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowRight" || e.key === "ArrowUp") { e.preventDefault(); setValue((value || 0) + 1); stars[value - 1].focus(); }
+        else if (e.key === "ArrowLeft" || e.key === "ArrowDown") { e.preventDefault(); setValue((value || 1) - 1); stars[value - 1].focus(); }
+      });
+    });
+    rate.addEventListener("mouseleave", function () { paint(value); });
+    rate.addEventListener("focusout", function () { paint(value); });
+    paint(value); roving(); label();
+  });
+})();
+
 /* ---- responsive pivot nav: its own sticky bar on small screens ---- */
 (function () {
   function setupNav() {
