@@ -33,23 +33,26 @@
         </div>
 
         <div class="ctx-panel" role="tabpanel" data-ctx="designers">
-          <p class="prose muted">There is no separate tool to install; the live site is the reference. You design with Metropolis the way you design with any system, to its tokens and its rules.</p>
+          <p class="prose muted">There is no separate tool to install; the live site is the reference. Set up a Metropolis base in your design tool once, from the steps below, then design to it like any system.</p>
           <ul class="anatomy">
-            <li><b>Design to the foundations</b>: the Segoe type ramp, the 20px grid, one accent over dark or light. See <a href="tokens.html">tokens</a>, <a href="type.html">type</a>, <a href="grid.html">grid</a> and <a href="color.html">colour</a>.</li>
-            <li><b>Use the gallery as your palette</b>: every <a href="components.html">component</a> is shown live, with its states, do and don't, and how it differs on mobile and web.</li>
-            <li><b>Hold to the principles</b>: content before chrome, type carries the hierarchy, motion informs. See <a href="principles.html">principles</a>.</li>
-            <li><b>Feel the motion</b>: the <a href="demo/">demo</a> reconstructs the real interactions on a phone, so you can feel the turnstile, tilt and panorama before you spec them.</li>
+            <li><b>Set the canvas and accent</b>: one base, dark or light, and a single accent. Make colour styles from the ten accents and the neutrals, bg, fg, chrome, line, subtle, faint, on the <a href="tokens.html">tokens</a> page. Use exactly one accent per surface.</li>
+            <li><b>Build text styles from the ramp</b>: caption 13, body 15&ndash;16, sub 18&ndash;20, title 24&ndash;32, header 30&ndash;42, display 44&ndash;72. Three weights: 300 light for large text, 400 body, 600 emphasis. Set them in Segoe UI with the open <a href="https://github.com/microsoft/Selawik">Selawik</a> as the fallback. See <a href="type.html">type</a>.</li>
+            <li><b>Lay the grid</b>: a 20px unit with a 5px sub-step, generous page margins, and square corners, radius 0, everywhere. See <a href="grid.html">grid</a>.</li>
+            <li><b>Design from the live specs</b>: every <a href="components.html">component</a> and <a href="patterns.html">pattern</a> shows its states, do and don't, and how it differs on mobile and web. Use them as your palette and your layouts.</li>
+            <li><b>Hold to the principles and feel the motion</b>: content before chrome, type carries the hierarchy (<a href="principles.html">principles</a>); the <a href="demo/">demo</a> reconstructs the real turnstile, tilt and panorama so you can spec the timing.</li>
+            <li><b>Skip the hand-entry</b>: import <a href="tokens/dist/metropolis.tokens.json" download>metropolis.tokens.json</a> into a design-tokens plugin to pull every value in at once.</li>
           </ul>
-          <p class="prose muted">A Figma library is on the roadmap but not available yet, so design from the live specs and the tokens for now.</p>
+          <p class="prose muted">A full Figma library is on the roadmap but not available yet, so build the base from the tokens and design from the live specs for now.</p>
         </div>
 
         <div class="ctx-panel" role="tabpanel" data-ctx="engineers" hidden>
-          <p class="prose muted step"><b>Add the files.</b> It is plain markup styled by one CSS file, so it drops into any stack, static pages or a framework. In React, Vue, Svelte or anything that renders HTML, you apply the same class names. The small script is optional and adds the interactions (press tilt, toggles, flip tiles, expanders, menus).</p>
+          <p class="prose muted step"><b>Add the files.</b> It is plain markup styled by one CSS file, so it drops into any stack, static pages or a framework. In React, Vue, Svelte or anything that renders HTML, you apply the same class names. Two scripts are optional: <code>icons.js</code> draws the Metro glyph set wherever you use <code>data-icon</code>, and <code>metropolis.js</code> adds the interactions (press tilt, toggles, flip tiles, expanders, menus). Add <code>icons.js</code> before <code>metropolis.js</code>.</p>
           <div class="code">&lt;link rel="stylesheet"
       href="https://rohanpaldesign.github.io/metropolis/css/metropolis.css"&gt;
-&lt;script defer
-      src="https://rohanpaldesign.github.io/metropolis/js/metropolis.js"&gt;&lt;/script&gt;</div>
-          <p class="prose muted step"><b>Set up the page.</b> Set a theme on the <code>&lt;html&gt;</code> element, <code>dark</code> or <code>light</code>; that one attribute drives every colour. Prefer to self-host? Copy the two files from the <a href="https://github.com/rohanpaldesign/metropolis">repository</a>. No other assets are needed; the type uses a system font stack.</p>
+
+&lt;script defer src="https://rohanpaldesign.github.io/metropolis/js/icons.js"&gt;&lt;/script&gt;
+&lt;script defer src="https://rohanpaldesign.github.io/metropolis/js/metropolis.js"&gt;&lt;/script&gt;</div>
+          <p class="prose muted step"><b>Set up the page.</b> Set a theme on the <code>&lt;html&gt;</code> element, <code>dark</code> or <code>light</code>; that one attribute drives every colour. Prefer to self-host? Copy <code>css/metropolis.css</code>, <code>js/metropolis.js</code> and (for glyphs) <code>js/icons.js</code> from the <a href="https://github.com/rohanpaldesign/metropolis">repository</a>. No other assets are needed; the type uses a system font stack. The link above tracks the latest, so self-host, or copy a tagged release, to pin a version.</p>
           <div class="code">&lt;!DOCTYPE html&gt;
 &lt;html lang="en" data-theme="dark"&gt;
   &lt;head&gt;
@@ -87,7 +90,8 @@
           <div class="code">/* CSS */       @import "metropolis.tokens.css";
 /* Sass */      @use "metropolis.tokens" as mp;        /* mp.$mp-accent, mp.$mp-type … */
 /* JavaScript */ import tokens from "./metropolis.tokens.js";  /* tokens.color.accent */</div>
-          <p class="prose muted">Then browse the <a href="components.html">components</a>; every example on those pages is real markup you can copy.</p>
+          <p class="prose muted step"><b>Keep it accessible.</b> Both themes ship meeting WCAG AA, and every animation honours <code>prefers-reduced-motion</code>, so you get that for free. Keep the real elements and labels as you compose, and check the per-component notes. See <a href="accessibility.html">accessibility</a>.</p>
+          <p class="prose muted">Then browse the <a href="components.html">components</a> and <a href="patterns.html">patterns</a>; every example on those pages is real markup you can copy.</p>
         </div>
       </div>
     </section>
