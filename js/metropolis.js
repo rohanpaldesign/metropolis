@@ -215,6 +215,33 @@
   });
 })();
 
+/* ---- component hub: filter the cards as you type ---- */
+(function () {
+  var input = document.getElementById("compFilter");
+  if (!input) return;
+  var cards = [].slice.call(document.querySelectorAll(".hub-card"));
+  var groups = [].slice.call(document.querySelectorAll(".hub-group"));
+  var empty = document.getElementById("compEmpty");
+  function apply() {
+    var q = input.value.trim().toLowerCase();
+    var any = false;
+    cards.forEach(function (c) {
+      var hit = !q || c.textContent.toLowerCase().indexOf(q) !== -1;
+      c.hidden = !hit; if (hit) any = true;
+    });
+    groups.forEach(function (g) {
+      var grid = g.nextElementSibling;
+      var visible = grid ? [].slice.call(grid.querySelectorAll(".hub-card")).some(function (c) { return !c.hidden; }) : false;
+      g.hidden = !visible; if (grid) grid.hidden = !visible;
+    });
+    if (empty) {
+      empty.hidden = any;
+      var b = empty.querySelector("b"); if (b) b.textContent = '"' + input.value.trim() + '"';
+    }
+  }
+  input.addEventListener("input", apply);
+})();
+
 /* ---- interactive rating: click, hover-preview or arrow-key to set a score ---- */
 (function () {
   document.querySelectorAll(".c-rate[data-set]").forEach(function (rate) {

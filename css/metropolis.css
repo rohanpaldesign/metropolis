@@ -406,6 +406,13 @@ a.toc-link:hover { color: var(--fg); }
 /* list picker (reuse the Metro select look) */
 .c-picker { -webkit-appearance: none; -moz-appearance: none; appearance: none; min-width: 240px; max-width: 360px; color: var(--fg); border: 0; border-left: 3px solid var(--accent); font-family: inherit; font-size: var(--t-sub); padding: 11px 38px 11px 14px; cursor: pointer; border-radius: 0; margin-top: 16px; background-color: var(--chrome); background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238a8a8a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M6 9l6 6 6-6'/></svg>"); background-repeat: no-repeat; background-position: right 14px center; }
 .c-picker option { background: var(--chrome); color: var(--fg); }
+.c-picker option:checked { background: var(--accent); color: #fff; }
+/* Tint native controls (the open select list, checkbox, radio, range, progress)
+   with the one accent, and track the accent switcher. */
+html { accent-color: var(--accent); }
+.comp-search { margin: 6px 0 2px; }
+.comp-search .c-input { max-width: 360px; width: 100%; }
+.comp-search-empty { color: var(--subtle); margin-top: 16px; }
 
 /* date/time wheels (static representation of the spinning picker) */
 .c-wheels { display: flex; gap: 8px; margin-top: 18px; }
