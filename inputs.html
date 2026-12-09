@@ -26,89 +26,168 @@
     <h1 class="page-title" data-enter style="margin-top:10px">text input</h1>
     <p class="lead" data-enter>Text fields are as flat as everything else in the system: a square box with a hairline border and a quiet lowercase label above it. The content you type is the point, so the field stays plain until you are in it, when the border takes the accent and the fill drops away.</p>
 
-    <section class="section" data-enter>
-      <h2 class="section-head">Fields</h2>
-      <p class="prose muted">A label sits above each field in small muted type. The box is square with a 2px border, no rounding and no shadow. Click into one to see the focus state.</p>
-      <div style="margin-top:16px">
-        <label class="c-field"><span class="c-flabel">name</span><input class="c-input" type="text" placeholder="Albert Shum"></label>
-        <label class="c-field"><span class="c-flabel">email</span><input class="c-input" type="email" placeholder="you@example.com"></label>
-        <label class="c-field"><span class="c-flabel">message</span><textarea class="c-textarea" rows="3" placeholder="Say something"></textarea></label>
+    <div class="ptabs" data-enter>
+      <div class="ptabs-bar" role="tablist" aria-label="Section">
+        <button class="ptab" role="tab" aria-selected="true" data-tab="guidelines">guidelines</button>
+        <button class="ptab" role="tab" aria-selected="false" data-tab="specs">specs</button>
+        <button class="ptab" role="tab" aria-selected="false" data-tab="code">code</button>
+        <button class="ptab" role="tab" aria-selected="false" data-tab="a11y">accessibility</button>
       </div>
-    </section>
 
-    <section class="section" data-enter>
-      <h2 class="section-head">Focus</h2>
-      <p class="prose muted">On focus the border turns the one accent and the background clears to the page color, so the active field stands out without a glow or a drop shadow. The placeholder is faint and disappears as you type; there is no floating-label animation, just plain text and a clear edge.</p>
-    </section>
-
-    <section class="section" data-enter>
-      <h2 class="section-head">Field types</h2>
-      <p class="prose muted">The field is one control; what it holds changes its keyboard and its behaviour, not its look. Email and URL fields summon the right keys, a numeric field restricts to digits, and a <b>password</b> field masks each character as a dot and adds a quiet reveal so you can check what you typed without a second confirm field.</p>
-      <div class="c-pass">
-        <input class="c-input" type="password" value="metropolis" aria-label="Password">
-        <button class="reveal" type="button">show</button>
-      </div>
-      <p class="prose muted" style="margin-top:16px">Masking guards against a shoulder but it also hides your own typos, so the reveal is the honest answer: let people see what they wrote rather than enter it twice. Keep a password field masked by default, allow paste and password managers, and turn off autocorrect and suggestions.</p>
-    </section>
-
-    <section class="section" data-enter>
-      <div class="ctx">
-        <div class="ctx-tabs" role="tablist" aria-label="Platform">
-          <button class="ctx-tab" role="tab" aria-selected="true" data-ctx="mobile">mobile</button>
-          <button class="ctx-tab" role="tab" aria-selected="false" data-ctx="web">web</button>
-        </div>
-        <div class="ctx-panel" role="tabpanel" data-ctx="mobile">
-          <p class="prose muted">On a phone fields are full-width and tall enough to tap, and focusing one brings up the keyboard, so the field scrolls to sit above it. The accent border confirms which field has the keyboard.</p>
-          <ul class="anatomy">
-            <li><b>Full width</b>: fields span the content width.</li>
-            <li><b>Tall targets</b>: comfortable to tap and read.</li>
-            <li><b>Keyboard</b>: the focused field stays visible above it.</li>
-            <li><b>One accent</b>: the active border is the only highlight.</li>
-          </ul>
-          <div class="ctx-ex">
-            <p class="ctx-ex-label">example: a full-width field, label above, on a form</p>
-            <div class="ctx-frame phone"><label class="c-field"><span class="c-flabel">email</span><input class="c-input" type="email" placeholder="you@example.com"></label></div>
+      <!-- ===================== GUIDELINES ===================== -->
+      <div class="ppanel" role="tabpanel" data-tab="guidelines">
+        <section class="section">
+          <h2 class="section-head">Fields</h2>
+          <p class="prose muted">A label sits above each field in small muted type. The box is square with a 2px border, no rounding and no shadow. Click into one to see the focus state.</p>
+          <div style="margin-top:16px">
+            <label class="c-field"><span class="c-flabel">name</span><input class="c-input" type="text" placeholder="Albert Shum"></label>
+            <label class="c-field"><span class="c-flabel">email</span><input class="c-input" type="email" placeholder="you@example.com"></label>
+            <label class="c-field"><span class="c-flabel">message</span><textarea class="c-textarea" rows="3" placeholder="Say something"></textarea></label>
           </div>
-        </div>
-        <div class="ctx-panel" role="tabpanel" data-ctx="web" hidden>
-          <p class="prose muted">With a pointer and keyboard, fields can sit in denser forms and tab order matters. Hover gives a subtle border shift; focus takes the accent and a visible focus ring for keyboard users. Validation text sits quietly below the field.</p>
-          <ul class="anatomy">
-            <li><b>Tab order</b>: fields follow a sensible sequence.</li>
-            <li><b>Focus ring</b>: visible for keyboard users, not just color.</li>
-            <li><b>Density</b>: shorter fields and multi-column forms are fine.</li>
-            <li><b>Inline help</b>: hints and errors below, in muted or accent text.</li>
-          </ul>
-          <div class="ctx-ex">
-            <p class="ctx-ex-label">example: a denser two-column form row</p>
-            <div class="ctx-frame"><div class="row" style="align-items:flex-end"><label class="c-field" style="flex:1;margin:0"><span class="c-flabel">first name</span><input class="c-input" placeholder="Albert"></label><label class="c-field" style="flex:1;margin:0"><span class="c-flabel">last name</span><input class="c-input" placeholder="Shum"></label></div></div>
-          </div>
-        </div>
-      </div>
-    </section>
+        </section>
 
-    <section class="section" data-enter>
-      <h2 class="section-head">Using it</h2>
-      <div class="dd">
-        <div class="do">
-          <h4>Do</h4>
-          <ul>
-            <li>Keep the box square with a hairline border.</li>
-            <li>Label every field in quiet type above it.</li>
-            <li>Use the accent only for the focused border.</li>
-            <li>Show hints and errors in plain text below.</li>
-          </ul>
-        </div>
-        <div class="dont">
-          <h4>Don't</h4>
-          <ul>
-            <li>Round the corners or add inner shadows.</li>
-            <li>Rely on a placeholder as the only label.</li>
-            <li>Add glows or animated floating labels.</li>
-            <li>Color a field red before it is even touched.</li>
-          </ul>
-        </div>
+        <section class="section">
+          <h2 class="section-head">Focus</h2>
+          <p class="prose muted">On focus the border turns the one accent and the background clears to the page color, so the active field stands out without a glow or a drop shadow. The placeholder is faint and disappears as you type; there is no floating-label animation, just plain text and a clear edge.</p>
+        </section>
+
+        <section class="section">
+          <h2 class="section-head">Field types</h2>
+          <p class="prose muted">The field is one control; what it holds changes its keyboard and its behaviour, not its look. Email and URL fields summon the right keys, a numeric field restricts to digits, and a <b>password</b> field masks each character as a dot and adds a quiet reveal so you can check what you typed without a second confirm field.</p>
+          <div class="c-pass">
+            <input class="c-input" type="password" value="metropolis" aria-label="Password">
+            <button class="reveal" type="button">show</button>
+          </div>
+          <p class="prose muted" style="margin-top:16px">Masking guards against a shoulder but it also hides your own typos, so the reveal is the honest answer: let people see what they wrote rather than enter it twice. Keep a password field masked by default, allow paste and password managers, and turn off autocorrect and suggestions.</p>
+        </section>
+
+        <section class="section">
+          <div class="ctx">
+            <div class="ctx-tabs" role="tablist" aria-label="Platform">
+              <button class="ctx-tab" role="tab" aria-selected="true" data-ctx="mobile">mobile</button>
+              <button class="ctx-tab" role="tab" aria-selected="false" data-ctx="web">web</button>
+            </div>
+            <div class="ctx-panel" role="tabpanel" data-ctx="mobile">
+              <p class="prose muted">On a phone fields are full-width and tall enough to tap, and focusing one brings up the keyboard, so the field scrolls to sit above it. The accent border confirms which field has the keyboard.</p>
+              <ul class="anatomy">
+                <li><b>Full width</b>: fields span the content width.</li>
+                <li><b>Tall targets</b>: comfortable to tap and read.</li>
+                <li><b>Keyboard</b>: the focused field stays visible above it.</li>
+                <li><b>One accent</b>: the active border is the only highlight.</li>
+              </ul>
+              <div class="ctx-ex">
+                <p class="ctx-ex-label">example: a full-width field, label above, on a form</p>
+                <div class="ctx-frame phone"><label class="c-field"><span class="c-flabel">email</span><input class="c-input" type="email" placeholder="you@example.com"></label></div>
+              </div>
+            </div>
+            <div class="ctx-panel" role="tabpanel" data-ctx="web" hidden>
+              <p class="prose muted">With a pointer and keyboard, fields can sit in denser forms and tab order matters. Hover gives a subtle border shift; focus takes the accent and a visible focus ring for keyboard users. Validation text sits quietly below the field.</p>
+              <ul class="anatomy">
+                <li><b>Tab order</b>: fields follow a sensible sequence.</li>
+                <li><b>Focus ring</b>: visible for keyboard users, not just color.</li>
+                <li><b>Density</b>: shorter fields and multi-column forms are fine.</li>
+                <li><b>Inline help</b>: hints and errors below, in muted or accent text.</li>
+              </ul>
+              <div class="ctx-ex">
+                <p class="ctx-ex-label">example: a denser two-column form row</p>
+                <div class="ctx-frame"><div class="row" style="align-items:flex-end"><label class="c-field" style="flex:1;margin:0"><span class="c-flabel">first name</span><input class="c-input" placeholder="Albert"></label><label class="c-field" style="flex:1;margin:0"><span class="c-flabel">last name</span><input class="c-input" placeholder="Shum"></label></div></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2 class="section-head">Using it</h2>
+          <div class="dd">
+            <div class="do">
+              <h4>Do</h4>
+              <ul>
+                <li>Keep the box square with a hairline border.</li>
+                <li>Label every field in quiet type above it.</li>
+                <li>Use the accent only for the focused border.</li>
+                <li>Show hints and errors in plain text below.</li>
+              </ul>
+            </div>
+            <div class="dont">
+              <h4>Don't</h4>
+              <ul>
+                <li>Round the corners or add inner shadows.</li>
+                <li>Rely on a placeholder as the only label.</li>
+                <li>Add glows or animated floating labels.</li>
+                <li>Color a field red before it is even touched.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
       </div>
-    </section>
+
+      <!-- ===================== SPECS ===================== -->
+      <div class="ppanel" role="tabpanel" data-tab="specs" hidden>
+        <section class="section">
+          <h2 class="section-head">Anatomy</h2>
+          <p class="prose muted">A square box with a 2px border and a small muted label above it. Nothing is rounded and nothing is filled until you are in the field. The focus state is the one place the accent appears.</p>
+          <div class="code">field:     square box, 2px border, radius 0
+label:     above the field, small muted type
+padding:   ~10px 12px
+focus:     border -> accent, fill -> page colour
+types:     text, email, url, tel, number, password
+password:  masked dots + a quiet reveal toggle</div>
+        </section>
+      </div>
+
+      <!-- ===================== CODE ===================== -->
+      <div class="ppanel" role="tabpanel" data-tab="code" hidden>
+        <section class="section">
+          <h2 class="section-head">Fields</h2>
+          <p class="prose muted">A real <code>&lt;input&gt;</code> or <code>&lt;textarea&gt;</code> wrapped in a <code>.c-field</code> label, with the label text in a <code>.c-flabel</code> span above it. Set the <code>type</code> to summon the right keyboard.</p>
+          <div class="code">&lt;label class="c-field"&gt;
+  &lt;span class="c-flabel"&gt;email&lt;/span&gt;
+  &lt;input class="c-input" type="email" placeholder="you@example.com"&gt;
+&lt;/label&gt;
+
+&lt;label class="c-field"&gt;
+  &lt;span class="c-flabel"&gt;message&lt;/span&gt;
+  &lt;textarea class="c-textarea" rows="3"&gt;&lt;/textarea&gt;
+&lt;/label&gt;</div>
+        </section>
+
+        <section class="section">
+          <h2 class="section-head">Password</h2>
+          <p class="prose muted">A password field is the same input with <code>type="password"</code>, wrapped with a reveal button; the script flips the type between <code>password</code> and <code>text</code>.</p>
+          <div class="code">&lt;div class="c-pass"&gt;
+  &lt;input class="c-input" type="password" aria-label="Password"&gt;
+  &lt;button class="reveal" type="button"&gt;show&lt;/button&gt;
+&lt;/div&gt;</div>
+        </section>
+
+        <section class="section">
+          <h2 class="section-head">Classes</h2>
+          <ul class="anatomy" style="max-width:52ch">
+            <li><b>.c-field</b>: the label and field stacked together.</li>
+            <li><b>.c-flabel</b>: the small, muted label above the field.</li>
+            <li><b>.c-input</b>: the flat, square text field.</li>
+            <li><b>.c-textarea</b>: the multi-line variant.</li>
+            <li><b>.c-pass</b> / <b>.reveal</b>: the password wrapper and its reveal toggle.</li>
+          </ul>
+        </section>
+      </div>
+
+      <!-- ===================== ACCESSIBILITY ===================== -->
+      <div class="ppanel" role="tabpanel" data-tab="a11y" hidden>
+        <section class="section">
+          <h2 class="section-head">Accessibility</h2>
+          <p class="prose muted">Fields are real form controls, so most of the behaviour is already correct; the work is naming them and not leaning on the placeholder.</p>
+          <ul class="anatomy" style="max-width:56ch">
+            <li><b>Label</b>: wrap each control in its <code>&lt;label&gt;</code>, or tie them with <code>for</code> and <code>id</code>; the label is the accessible name.</li>
+            <li><b>Placeholder</b>: never the only label; it disappears as you type and its contrast is low. Keep the visible label above.</li>
+            <li><b>Type and inputmode</b>: set <code>type</code> (email, url, tel, number) and <code>inputmode</code> so the right keyboard and validation appear.</li>
+            <li><b>Focus</b>: the accent border is paired with a visible focus ring; never signal focus by colour alone.</li>
+            <li><b>Password</b>: keep it masked by default, let the reveal toggle switch to text, allow paste and password managers, and expose the reveal state with <code>aria-pressed</code>.</li>
+            <li><b>Errors</b>: tie a hint or error to the field with <code>aria-describedby</code> and mark it <code>aria-invalid</code>; don't rely on red alone.</li>
+          </ul>
+        </section>
+      </div>
+    </div>
 
     <section class="sources">
       <h2>Sources</h2>
@@ -119,19 +198,8 @@
     </section>
   </main>
   <aside class="toc">
-    <p class="toc-head">On this page</p>
-    <nav class="toc-sections" id="onthispage"></nav>
     <p class="toc-head">Components</p>
-    <select class="toc-select" id="compSelect" aria-label="Go to a component">
-      <option value="tiles.html">Live tiles</option>
-      <option value="buttons.html">Buttons &amp; toggles</option>
-      <option value="pivot.html">Pivot &amp; panorama</option>
-      <option value="appbar.html">App bar</option>
-      <option value="lists.html">Lists</option>
-      <option value="inputs.html" selected>Text input</option>
-      <option value="progress.html">Progress</option>
-      <option value="dialogs.html">Dialogs &amp; toasts</option>
-    </select>
+    <select class="toc-select" id="compSelect" aria-label="Go to a component"></select>
   </aside>
   </div>
 

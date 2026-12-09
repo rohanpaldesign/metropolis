@@ -26,88 +26,146 @@
     <h1 class="page-title" data-enter style="margin-top:10px">autosuggest</h1>
     <p class="lead" data-enter>A <a href="inputs.html">text field</a> that helps as you type. Each keystroke narrows a short list of matches below it, so a long value can be found in two or three letters instead of typed in full. It is a search box with a memory.</p>
 
-    <section class="section" data-enter>
-      <h2 class="section-head">The control</h2>
-      <p class="prose muted">Start typing a city, "sa" or "se", and the matches appear below. Tap one to fill the field. The list is live: it shrinks as the query grows and vanishes when nothing matches.</p>
-      <div class="c-suggest">
-        <input class="c-input" id="suggInput" type="text" placeholder="search a city" autocomplete="off" aria-label="Search a city">
-        <div class="c-menu" id="suggList" hidden></div>
+    <div class="ptabs" data-enter>
+      <div class="ptabs-bar" role="tablist" aria-label="Section">
+        <button class="ptab" role="tab" aria-selected="true" data-tab="guidelines">guidelines</button>
+        <button class="ptab" role="tab" aria-selected="false" data-tab="specs">specs</button>
+        <button class="ptab" role="tab" aria-selected="false" data-tab="code">code</button>
+        <button class="ptab" role="tab" aria-selected="false" data-tab="a11y">accessibility</button>
       </div>
-    </section>
 
-    <section class="section" data-enter>
-      <h2 class="section-head">Anatomy</h2>
-      <p class="prose muted">The field is the plain Metro text input: flat, square, an accent edge on focus. The suggestion list is a flat panel directly beneath it, one match per row in plain type. No icons in the rows, no shadow; the list simply sits under the field until a choice or a blur dismisses it.</p>
-      <div class="code">field:     the standard text input
+      <!-- ===================== GUIDELINES ===================== -->
+      <div class="ppanel" role="tabpanel" data-tab="guidelines">
+        <section class="section">
+          <h2 class="section-head">The control</h2>
+          <p class="prose muted">Start typing a city, "sa" or "se", and the matches appear below. Tap one to fill the field. The list is live: it shrinks as the query grows and vanishes when nothing matches.</p>
+          <div class="c-suggest">
+            <input class="c-input" id="suggInput" type="text" placeholder="search a city" autocomplete="off" aria-label="Search a city">
+            <div class="c-menu" id="suggList" hidden></div>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2 class="section-head">What to suggest</h2>
+          <p class="prose muted">Match from the start of the value, not the middle, so the list stays predictable. Keep it to about five rows; a longer list is noise. When nothing matches, hide the list rather than showing an empty box, and let the typed text stand as the answer if free text is allowed.</p>
+        </section>
+
+        <section class="section">
+          <div class="ctx">
+            <div class="ctx-tabs" role="tablist" aria-label="Platform">
+              <button class="ctx-tab" role="tab" aria-selected="true" data-ctx="mobile">mobile</button>
+              <button class="ctx-tab" role="tab" aria-selected="false" data-ctx="web">web</button>
+            </div>
+            <div class="ctx-panel" role="tabpanel" data-ctx="mobile">
+              <p class="prose muted">On a phone the on-screen keyboard eats half the screen, so the field sits near the top and the matches fall into the space above the keys. Rows are tall enough to tap, and a result is one tap away rather than a long type on a cramped keyboard.</p>
+              <ul class="anatomy">
+                <li><b>Placement</b>: field high on the screen, list below it.</li>
+                <li><b>Rows</b>: tall tap targets, one match each.</li>
+                <li><b>Keyboard</b>: the suggestion list sits clear of the keys.</li>
+                <li><b>Value</b>: one tap beats typing a long value in full.</li>
+              </ul>
+              <div class="ctx-ex">
+                <p class="ctx-ex-label">example: matches drop in below the field as you type</p>
+                <div class="ctx-frame phone"><div class="c-suggest"><input class="c-input" value="sa" aria-label="Search a city"><div class="c-menu"><button type="button">San Francisco</button><button type="button">San Diego</button><button type="button">Sacramento</button></div></div></div>
+              </div>
+            </div>
+            <div class="ctx-panel" role="tabpanel" data-ctx="web" hidden>
+              <p class="prose muted">With a pointer and keyboard the list becomes navigable: the down arrow moves into it, arrows walk the matches, Enter accepts, Esc closes and returns to the typed text. A match can preview what it will insert on hover.</p>
+              <ul class="anatomy">
+                <li><b>Keyboard</b>: down enters the list; arrows move; Enter accepts.</li>
+                <li><b>Escape</b>: closes the list, keeps the typed text.</li>
+                <li><b>Hover</b>: highlights the row the pointer is over.</li>
+                <li><b>Debounce</b>: wait a beat before querying a remote source.</li>
+              </ul>
+              <div class="ctx-ex">
+                <p class="ctx-ex-label">example: the match list anchored under the field</p>
+                <div class="ctx-frame"><div class="c-suggest"><input class="c-input" value="sa" aria-label="Search a city"><div class="c-menu"><button type="button">San Francisco</button><button type="button">San Diego</button><button type="button">Sacramento</button></div></div></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2 class="section-head">Using it</h2>
+          <div class="dd">
+            <div class="do">
+              <h4>Do</h4>
+              <ul>
+                <li>Match from the start of the value.</li>
+                <li>Keep the list to about five rows.</li>
+                <li>Hide the list when nothing matches.</li>
+                <li>Let typed free text stand when it is allowed.</li>
+              </ul>
+            </div>
+            <div class="dont">
+              <h4>Don't</h4>
+              <ul>
+                <li>Show a long, scrolling wall of guesses.</li>
+                <li>Leave an empty panel hanging under the field.</li>
+                <li>Put icons or dividers in the match rows.</li>
+                <li>Fire a remote query on every single keystroke.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ===================== SPECS ===================== -->
+      <div class="ppanel" role="tabpanel" data-tab="specs" hidden>
+        <section class="section">
+          <h2 class="section-head">Anatomy</h2>
+          <p class="prose muted">The field is the plain Metro text input: flat, square, an accent edge on focus. The suggestion list is a flat panel directly beneath it, one match per row in plain type. No icons in the rows, no shadow; the list simply sits under the field until a choice or a blur dismisses it.</p>
+          <div class="code">field:     the standard text input
 list:      flat panel under the field
 rows:      one match each, plain type
 trigger:   updates on every keystroke
 dismiss:   pick a row, or blur the field</div>
-    </section>
-
-    <section class="section" data-enter>
-      <h2 class="section-head">What to suggest</h2>
-      <p class="prose muted">Match from the start of the value, not the middle, so the list stays predictable. Keep it to about five rows; a longer list is noise. When nothing matches, hide the list rather than showing an empty box, and let the typed text stand as the answer if free text is allowed.</p>
-    </section>
-
-    <section class="section" data-enter>
-      <div class="ctx">
-        <div class="ctx-tabs" role="tablist" aria-label="Platform">
-          <button class="ctx-tab" role="tab" aria-selected="true" data-ctx="mobile">mobile</button>
-          <button class="ctx-tab" role="tab" aria-selected="false" data-ctx="web">web</button>
-        </div>
-        <div class="ctx-panel" role="tabpanel" data-ctx="mobile">
-          <p class="prose muted">On a phone the on-screen keyboard eats half the screen, so the field sits near the top and the matches fall into the space above the keys. Rows are tall enough to tap, and a result is one tap away rather than a long type on a cramped keyboard.</p>
-          <ul class="anatomy">
-            <li><b>Placement</b>: field high on the screen, list below it.</li>
-            <li><b>Rows</b>: tall tap targets, one match each.</li>
-            <li><b>Keyboard</b>: the suggestion list sits clear of the keys.</li>
-            <li><b>Value</b>: one tap beats typing a long value in full.</li>
-          </ul>
-          <div class="ctx-ex">
-            <p class="ctx-ex-label">example: matches drop in below the field as you type</p>
-            <div class="ctx-frame phone"><div class="c-suggest"><input class="c-input" value="sa" aria-label="Search a city"><div class="c-menu"><button type="button">San Francisco</button><button type="button">San Diego</button><button type="button">Sacramento</button></div></div></div>
-          </div>
-        </div>
-        <div class="ctx-panel" role="tabpanel" data-ctx="web" hidden>
-          <p class="prose muted">With a pointer and keyboard the list becomes navigable: the down arrow moves into it, arrows walk the matches, Enter accepts, Esc closes and returns to the typed text. A match can preview what it will insert on hover.</p>
-          <ul class="anatomy">
-            <li><b>Keyboard</b>: down enters the list; arrows move; Enter accepts.</li>
-            <li><b>Escape</b>: closes the list, keeps the typed text.</li>
-            <li><b>Hover</b>: highlights the row the pointer is over.</li>
-            <li><b>Debounce</b>: wait a beat before querying a remote source.</li>
-          </ul>
-          <div class="ctx-ex">
-            <p class="ctx-ex-label">example: the match list anchored under the field</p>
-            <div class="ctx-frame"><div class="c-suggest"><input class="c-input" value="sa" aria-label="Search a city"><div class="c-menu"><button type="button">San Francisco</button><button type="button">San Diego</button><button type="button">Sacramento</button></div></div></div>
-          </div>
-        </div>
+        </section>
       </div>
-    </section>
 
-    <section class="section" data-enter>
-      <h2 class="section-head">Using it</h2>
-      <div class="dd">
-        <div class="do">
-          <h4>Do</h4>
-          <ul>
-            <li>Match from the start of the value.</li>
-            <li>Keep the list to about five rows.</li>
-            <li>Hide the list when nothing matches.</li>
-            <li>Let typed free text stand when it is allowed.</li>
+      <!-- ===================== CODE ===================== -->
+      <div class="ppanel" role="tabpanel" data-tab="code" hidden>
+        <section class="section">
+          <h2 class="section-head">Markup</h2>
+          <p class="prose muted">A text input and a flat <code>.c-menu</code> panel inside a <code>.c-suggest</code> wrapper. Wire it as a combobox: the input owns the list through <code>aria-controls</code>, and each match is a real <code>&lt;button&gt;</code>. The script fills and hides the list as you type.</p>
+          <div class="code">&lt;div class="c-suggest"&gt;
+  &lt;input class="c-input" type="text" autocomplete="off"
+         role="combobox" aria-expanded="false"
+         aria-controls="suggList" aria-label="Search a city"&gt;
+  &lt;div class="c-menu" id="suggList" role="listbox" hidden&gt;
+    &lt;button type="button" role="option"&gt;San Francisco&lt;/button&gt;
+    &lt;button type="button" role="option"&gt;San Diego&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</div>
+        </section>
+
+        <section class="section">
+          <h2 class="section-head">Classes</h2>
+          <ul class="anatomy" style="max-width:52ch">
+            <li><b>.c-suggest</b>: the wrapper that anchors the list under the field.</li>
+            <li><b>.c-input</b>: the standard flat text field.</li>
+            <li><b>.c-menu</b>: the flat panel of matches; <code>hidden</code> when empty.</li>
+            <li><b>button</b>: one match per row, a real button for touch and pointer.</li>
           </ul>
-        </div>
-        <div class="dont">
-          <h4>Don't</h4>
-          <ul>
-            <li>Show a long, scrolling wall of guesses.</li>
-            <li>Leave an empty panel hanging under the field.</li>
-            <li>Put icons or dividers in the match rows.</li>
-            <li>Fire a remote query on every single keystroke.</li>
-          </ul>
-        </div>
+        </section>
       </div>
-    </section>
+
+      <!-- ===================== ACCESSIBILITY ===================== -->
+      <div class="ppanel" role="tabpanel" data-tab="a11y" hidden>
+        <section class="section">
+          <h2 class="section-head">Accessibility</h2>
+          <p class="prose muted">Follow the combobox pattern so the live list is announced and reachable, and never leave the typed text stranded behind a mouse-only menu.</p>
+          <ul class="anatomy" style="max-width:56ch">
+            <li><b>Roles</b>: <code>role="combobox"</code> on the input with <code>aria-expanded</code> and <code>aria-controls</code>; the panel is <code>role="listbox"</code> and each row <code>role="option"</code>.</li>
+            <li><b>Keyboard</b>: Down enters the list, arrows move, Enter accepts, Esc closes and keeps the typed text.</li>
+            <li><b>Active option</b>: point <code>aria-activedescendant</code> at the highlighted row so screen readers follow without focus leaving the input.</li>
+            <li><b>Count</b>: announce the number of matches through a polite <code>aria-live</code> region as the list updates.</li>
+            <li><b>Free text</b>: the typed value must stay usable if nothing is chosen; the list assists, it does not gate.</li>
+            <li><b>Rows</b>: real buttons, so touch, pointer and keyboard all reach them.</li>
+          </ul>
+        </section>
+      </div>
+    </div>
 
     <section class="sources">
       <h2>Sources</h2>
@@ -118,8 +176,6 @@ dismiss:   pick a row, or blur the field</div>
     </section>
   </main>
   <aside class="toc">
-    <p class="toc-head">On this page</p>
-    <nav class="toc-sections" id="onthispage"></nav>
     <p class="toc-head">Components</p>
     <select class="toc-select" id="compSelect" aria-label="Go to a component"></select>
   </aside>

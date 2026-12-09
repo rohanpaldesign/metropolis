@@ -26,95 +26,153 @@
     <h1 class="page-title" data-enter style="margin-top:10px">date &amp; time</h1>
     <p class="lead" data-enter>Setting a date or a time is a special kind of picking: the values are ordered and they loop. Metro answers it with wheels, one column per part, that you flick up and down. The value in the centre, in the accent, is the one that is set.</p>
 
-    <section class="section" data-enter>
-      <h2 class="section-head">The control</h2>
-      <p class="prose muted">Three columns for a date: month, day, year. Each is a wheel; the dimmed values above and below are the neighbours you would reach by flicking. The accent value in the middle row is the current setting.</p>
-      <div class="c-wheels" aria-hidden="true">
-        <div class="c-wheel"><span class="dim">May</span><span class="now">Jun</span><span class="dim">Jul</span></div>
-        <div class="c-wheel"><span class="dim">20</span><span class="now">21</span><span class="dim">22</span></div>
-        <div class="c-wheel"><span class="dim">2010</span><span class="now">2011</span><span class="dim">2012</span></div>
+    <div class="ptabs" data-enter>
+      <div class="ptabs-bar" role="tablist" aria-label="Section">
+        <button class="ptab" role="tab" aria-selected="true" data-tab="guidelines">guidelines</button>
+        <button class="ptab" role="tab" aria-selected="false" data-tab="specs">specs</button>
+        <button class="ptab" role="tab" aria-selected="false" data-tab="code">code</button>
+        <button class="ptab" role="tab" aria-selected="false" data-tab="a11y">accessibility</button>
       </div>
-      <p class="prose muted" style="margin-top:18px">A time picker is the same idea with fewer columns: hour, minute, and an am or pm wheel.</p>
-      <div class="c-wheels" aria-hidden="true">
-        <div class="c-wheel"><span class="dim">8</span><span class="now">9</span><span class="dim">10</span></div>
-        <div class="c-wheel"><span class="dim">44</span><span class="now">45</span><span class="dim">46</span></div>
-        <div class="c-wheel"><span class="dim">am</span><span class="now">pm</span><span class="dim">am</span></div>
-      </div>
-    </section>
 
-    <section class="section" data-enter>
-      <h2 class="section-head">Anatomy</h2>
-      <p class="prose muted">Each column is a looping list: flick past December and January comes round again. Only the selected row is in the accent; its neighbours are faint, which both shows where you are and hints that there is more in each direction. Columns are ordered the way the locale writes the value.</p>
-      <div class="code">columns:  one per part (month / day / year)
+      <!-- ===================== GUIDELINES ===================== -->
+      <div class="ppanel" role="tabpanel" data-tab="guidelines">
+        <section class="section">
+          <h2 class="section-head">The control</h2>
+          <p class="prose muted">Three columns for a date: month, day, year. Each is a wheel; the dimmed values above and below are the neighbours you would reach by flicking. The accent value in the middle row is the current setting.</p>
+          <div class="c-wheels" aria-hidden="true">
+            <div class="c-wheel"><span class="dim">May</span><span class="now">Jun</span><span class="dim">Jul</span></div>
+            <div class="c-wheel"><span class="dim">20</span><span class="now">21</span><span class="dim">22</span></div>
+            <div class="c-wheel"><span class="dim">2010</span><span class="now">2011</span><span class="dim">2012</span></div>
+          </div>
+          <p class="prose muted" style="margin-top:18px">A time picker is the same idea with fewer columns: hour, minute, and an am or pm wheel.</p>
+          <div class="c-wheels" aria-hidden="true">
+            <div class="c-wheel"><span class="dim">8</span><span class="now">9</span><span class="dim">10</span></div>
+            <div class="c-wheel"><span class="dim">44</span><span class="now">45</span><span class="dim">46</span></div>
+            <div class="c-wheel"><span class="dim">am</span><span class="now">pm</span><span class="dim">am</span></div>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2 class="section-head">Why wheels</h2>
+          <p class="prose muted">A calendar grid is better for "sometime next month"; wheels are better for a known value you can dial straight to. Metro favours wheels because they are fast with a thumb, they fit one part per column, and they carry no chrome. For picking a range or browsing a month, a flat calendar surface is the better tool.</p>
+        </section>
+
+        <section class="section">
+          <div class="ctx">
+            <div class="ctx-tabs" role="tablist" aria-label="Platform">
+              <button class="ctx-tab" role="tab" aria-selected="true" data-ctx="mobile">mobile</button>
+              <button class="ctx-tab" role="tab" aria-selected="false" data-ctx="web">web</button>
+            </div>
+            <div class="ctx-panel" role="tabpanel" data-ctx="mobile">
+              <p class="prose muted">On a phone the wheels are the native gesture: a field shows the set value, and tapping it opens a full screen of columns you flick, with a tick to confirm. This is where the control is at its best.</p>
+              <ul class="anatomy">
+                <li><b>Open</b>: tapping the field opens a full-screen set of wheels.</li>
+                <li><b>Flick</b>: each column spins under the thumb and settles on a row.</li>
+                <li><b>Confirm</b>: a tick accepts, a back gesture cancels.</li>
+                <li><b>Momentum</b>: a hard flick spins further, then eases to rest.</li>
+              </ul>
+              <div class="ctx-ex">
+                <p class="ctx-ex-label">example: spin the wheels to set a date</p>
+                <div class="ctx-frame phone"><div class="c-wheels" style="margin-top:0"><div class="c-wheel"><span class="dim">May</span><span class="now">Jun</span><span class="dim">Jul</span></div><div class="c-wheel"><span class="dim">20</span><span class="now">21</span><span class="dim">22</span></div><div class="c-wheel"><span class="dim">2010</span><span class="now">2011</span><span class="dim">2012</span></div></div></div>
+              </div>
+            </div>
+            <div class="ctx-panel" role="tabpanel" data-ctx="web" hidden>
+              <p class="prose muted">With a pointer and keyboard, typing is often faster than spinning. Offer a plain text field in the locale's format alongside the wheels, and let a scroll or the arrow keys drive a column when the pointer is over it.</p>
+              <ul class="anatomy">
+                <li><b>Type</b>: a text field in the locale format, for quick entry.</li>
+                <li><b>Scroll</b>: the wheel under the pointer responds to the wheel gesture.</li>
+                <li><b>Keyboard</b>: arrows move a focused column; Enter confirms.</li>
+                <li><b>Calendar</b>: offer a grid when browsing beats dialling.</li>
+              </ul>
+              <div class="ctx-ex">
+                <p class="ctx-ex-label">example: type the date, or pick with the wheels</p>
+                <div class="ctx-frame"><div class="row" style="align-items:flex-start;gap:18px"><label class="c-field" style="margin:0"><span class="c-flabel">date</span><input class="c-input" value="2011-06-21" style="max-width:150px"></label><div class="c-wheels" style="margin-top:0"><div class="c-wheel"><span class="dim">May</span><span class="now">Jun</span><span class="dim">Jul</span></div><div class="c-wheel"><span class="dim">20</span><span class="now">21</span><span class="dim">22</span></div><div class="c-wheel"><span class="dim">2010</span><span class="now">2011</span><span class="dim">2012</span></div></div></div></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2 class="section-head">Using it</h2>
+          <div class="dd">
+            <div class="do">
+              <h4>Do</h4>
+              <ul>
+                <li>Use wheels for a known date or time to dial straight to.</li>
+                <li>Put the selected value in the centre, in the accent.</li>
+                <li>Order the columns to match the locale.</li>
+                <li>Let each wheel loop around.</li>
+              </ul>
+            </div>
+            <div class="dont">
+              <h4>Don't</h4>
+              <ul>
+                <li>Use wheels for browsing a month; use a calendar grid.</li>
+                <li>Colour every row; only the selected one is accent.</li>
+                <li>Force a US order on a locale that writes day first.</li>
+                <li>Dead-end the ends of a wheel instead of looping.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ===================== SPECS ===================== -->
+      <div class="ppanel" role="tabpanel" data-tab="specs" hidden>
+        <section class="section">
+          <h2 class="section-head">Anatomy</h2>
+          <p class="prose muted">Each column is a looping list: flick past December and January comes round again. Only the selected row is in the accent; its neighbours are faint, which both shows where you are and hints that there is more in each direction. Columns are ordered the way the locale writes the value.</p>
+          <div class="code">columns:  one per part (month / day / year)
 selected: centre row, accent colour
 loop:     each wheel wraps around
 faint:    neighbours dimmed, as a preview
 order:    follows the locale's date format</div>
-    </section>
-
-    <section class="section" data-enter>
-      <h2 class="section-head">Why wheels</h2>
-      <p class="prose muted">A calendar grid is better for "sometime next month"; wheels are better for a known value you can dial straight to. Metro favours wheels because they are fast with a thumb, they fit one part per column, and they carry no chrome. For picking a range or browsing a month, a flat calendar surface is the better tool.</p>
-    </section>
-
-    <section class="section" data-enter>
-      <div class="ctx">
-        <div class="ctx-tabs" role="tablist" aria-label="Platform">
-          <button class="ctx-tab" role="tab" aria-selected="true" data-ctx="mobile">mobile</button>
-          <button class="ctx-tab" role="tab" aria-selected="false" data-ctx="web">web</button>
-        </div>
-        <div class="ctx-panel" role="tabpanel" data-ctx="mobile">
-          <p class="prose muted">On a phone the wheels are the native gesture: a field shows the set value, and tapping it opens a full screen of columns you flick, with a tick to confirm. This is where the control is at its best.</p>
-          <ul class="anatomy">
-            <li><b>Open</b>: tapping the field opens a full-screen set of wheels.</li>
-            <li><b>Flick</b>: each column spins under the thumb and settles on a row.</li>
-            <li><b>Confirm</b>: a tick accepts, a back gesture cancels.</li>
-            <li><b>Momentum</b>: a hard flick spins further, then eases to rest.</li>
-          </ul>
-          <div class="ctx-ex">
-            <p class="ctx-ex-label">example: spin the wheels to set a date</p>
-            <div class="ctx-frame phone"><div class="c-wheels" style="margin-top:0"><div class="c-wheel"><span class="dim">May</span><span class="now">Jun</span><span class="dim">Jul</span></div><div class="c-wheel"><span class="dim">20</span><span class="now">21</span><span class="dim">22</span></div><div class="c-wheel"><span class="dim">2010</span><span class="now">2011</span><span class="dim">2012</span></div></div></div>
-          </div>
-        </div>
-        <div class="ctx-panel" role="tabpanel" data-ctx="web" hidden>
-          <p class="prose muted">With a pointer and keyboard, typing is often faster than spinning. Offer a plain text field in the locale's format alongside the wheels, and let a scroll or the arrow keys drive a column when the pointer is over it.</p>
-          <ul class="anatomy">
-            <li><b>Type</b>: a text field in the locale format, for quick entry.</li>
-            <li><b>Scroll</b>: the wheel under the pointer responds to the wheel gesture.</li>
-            <li><b>Keyboard</b>: arrows move a focused column; Enter confirms.</li>
-            <li><b>Calendar</b>: offer a grid when browsing beats dialling.</li>
-          </ul>
-          <div class="ctx-ex">
-            <p class="ctx-ex-label">example: type the date, or pick with the wheels</p>
-            <div class="ctx-frame"><div class="row" style="align-items:flex-start;gap:18px"><label class="c-field" style="margin:0"><span class="c-flabel">date</span><input class="c-input" value="2011-06-21" style="max-width:150px"></label><div class="c-wheels" style="margin-top:0"><div class="c-wheel"><span class="dim">May</span><span class="now">Jun</span><span class="dim">Jul</span></div><div class="c-wheel"><span class="dim">20</span><span class="now">21</span><span class="dim">22</span></div><div class="c-wheel"><span class="dim">2010</span><span class="now">2011</span><span class="dim">2012</span></div></div></div></div>
-          </div>
-        </div>
+        </section>
       </div>
-    </section>
 
-    <section class="section" data-enter>
-      <h2 class="section-head">Using it</h2>
-      <div class="dd">
-        <div class="do">
-          <h4>Do</h4>
-          <ul>
-            <li>Use wheels for a known date or time to dial straight to.</li>
-            <li>Put the selected value in the centre, in the accent.</li>
-            <li>Order the columns to match the locale.</li>
-            <li>Let each wheel loop around.</li>
+      <!-- ===================== CODE ===================== -->
+      <div class="ppanel" role="tabpanel" data-tab="code" hidden>
+        <section class="section">
+          <h2 class="section-head">Markup</h2>
+          <p class="prose muted">The wheels are a row of <code>.c-wheel</code> columns inside a <code>.c-wheels</code> group. Each column holds its values; the centre one carries <code>now</code> and the neighbours <code>dim</code>. This is the mobile presentation; see accessibility for how to back it with a real control.</p>
+          <div class="code">&lt;div class="c-wheels"&gt;
+  &lt;div class="c-wheel"&gt;
+    &lt;span class="dim"&gt;May&lt;/span&gt;
+    &lt;span class="now"&gt;Jun&lt;/span&gt;
+    &lt;span class="dim"&gt;Jul&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;div class="c-wheel"&gt;&hellip;day&hellip;&lt;/div&gt;
+  &lt;div class="c-wheel"&gt;&hellip;year&hellip;&lt;/div&gt;
+&lt;/div&gt;</div>
+        </section>
+
+        <section class="section">
+          <h2 class="section-head">Classes</h2>
+          <ul class="anatomy" style="max-width:52ch">
+            <li><b>.c-wheels</b>: the row of columns.</li>
+            <li><b>.c-wheel</b>: one looping column (a part of the value).</li>
+            <li><b>.now</b>: the selected centre row, in the accent.</li>
+            <li><b>.dim</b>: the faint neighbour rows, a preview of the loop.</li>
           </ul>
-        </div>
-        <div class="dont">
-          <h4>Don't</h4>
-          <ul>
-            <li>Use wheels for browsing a month; use a calendar grid.</li>
-            <li>Colour every row; only the selected one is accent.</li>
-            <li>Force a US order on a locale that writes day first.</li>
-            <li>Dead-end the ends of a wheel instead of looping.</li>
-          </ul>
-        </div>
+        </section>
       </div>
-    </section>
+
+      <!-- ===================== ACCESSIBILITY ===================== -->
+      <div class="ppanel" role="tabpanel" data-tab="a11y" hidden>
+        <section class="section">
+          <h2 class="section-head">Accessibility</h2>
+          <p class="prose muted">The wheels are a visual presentation and are marked <code>aria-hidden</code> in the demo; the real value must come from a control that can be typed, announced and validated.</p>
+          <ul class="anatomy" style="max-width:56ch">
+            <li><b>Back it with a real control</b>: on the web, pair the wheels with <code>&lt;input type="date"&gt;</code> / <code>&lt;input type="time"&gt;</code>, or labelled selects per column, so the value is keyboard-entered and announced.</li>
+            <li><b>Label each column</b>: a custom wheel is a <code>spinbutton</code> or listbox with a name ("month", "day", "year") and arrow-key support; never ship a flick-only wheel with no keyboard path.</li>
+            <li><b>Announce the value</b>: expose the composed date or time, and update it when a column settles.</li>
+            <li><b>Locale</b>: order and names follow the user's locale, not a fixed US format.</li>
+            <li><b>Not colour alone</b>: the selected row is marked by its centre position and weight as well as the accent, so it holds up for colour-blind users.</li>
+            <li><b>Loop sensibly</b>: wrapping is a convenience; keep an obvious way to reach the ends with the keyboard.</li>
+          </ul>
+        </section>
+      </div>
+    </div>
 
     <section class="sources">
       <h2>Sources</h2>
@@ -125,8 +183,6 @@ order:    follows the locale's date format</div>
     </section>
   </main>
   <aside class="toc">
-    <p class="toc-head">On this page</p>
-    <nav class="toc-sections" id="onthispage"></nav>
     <p class="toc-head">Components</p>
     <select class="toc-select" id="compSelect" aria-label="Go to a component"></select>
   </aside>

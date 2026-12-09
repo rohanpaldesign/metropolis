@@ -26,94 +26,147 @@
     <h1 class="page-title" data-enter style="margin-top:10px">list picker</h1>
     <p class="lead" data-enter>When one choice is needed from too many to show as <a href="radio.html">radios</a>, the list picker collapses them to a single field. It shows the current value and an accent edge; opening it reveals the full list to pick from.</p>
 
-    <section class="section" data-enter>
-      <h2 class="section-head">The control</h2>
-      <p class="prose muted">A flat field with the chosen value and a quiet chevron. The left edge carries a bar of the accent so it reads as an input, not a label. Open it to choose.</p>
-      <div class="demo-row">
-        <select class="c-picker" aria-label="Country">
-          <option>United States</option>
-          <option>United Kingdom</option>
-          <option>India</option>
-          <option>Japan</option>
-          <option>Germany</option>
-          <option>Brazil</option>
-        </select>
+    <div class="ptabs" data-enter>
+      <div class="ptabs-bar" role="tablist" aria-label="Section">
+        <button class="ptab" role="tab" aria-selected="true" data-tab="guidelines">guidelines</button>
+        <button class="ptab" role="tab" aria-selected="false" data-tab="specs">specs</button>
+        <button class="ptab" role="tab" aria-selected="false" data-tab="code">code</button>
+        <button class="ptab" role="tab" aria-selected="false" data-tab="a11y">accessibility</button>
       </div>
-    </section>
 
-    <section class="section" data-enter>
-      <h2 class="section-head">Anatomy</h2>
-      <p class="prose muted">The closed field is type on chrome with a 3px accent bar down the left and a thin chevron on the right. The chevron is drawn, not a system arrow, so it matches the rest: square-cut strokes, no fill. Open, it becomes a plain list of values.</p>
-      <div class="code">field:    type on chrome, 3px accent left edge
+      <!-- ===================== GUIDELINES ===================== -->
+      <div class="ppanel" role="tabpanel" data-tab="guidelines">
+        <section class="section">
+          <h2 class="section-head">The control</h2>
+          <p class="prose muted">A flat field with the chosen value and a quiet chevron. The left edge carries a bar of the accent so it reads as an input, not a label. Open it to choose.</p>
+          <div class="demo-row">
+            <select class="c-picker" aria-label="Country">
+              <option>United States</option>
+              <option>United Kingdom</option>
+              <option>India</option>
+              <option>Japan</option>
+              <option>Germany</option>
+              <option>Brazil</option>
+            </select>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2 class="section-head">Picker or radios</h2>
+          <p class="prose muted">Below about five options, lay them out as <a href="radio.html">radio buttons</a> so the whole set is visible. At five or more, or when the list is long or scrolls, the picker keeps the form short and opens the full set only when asked.</p>
+        </section>
+
+        <section class="section">
+          <div class="ctx">
+            <div class="ctx-tabs" role="tablist" aria-label="Platform">
+              <button class="ctx-tab" role="tab" aria-selected="true" data-ctx="mobile">mobile</button>
+              <button class="ctx-tab" role="tab" aria-selected="false" data-ctx="web">web</button>
+            </div>
+            <div class="ctx-panel" role="tabpanel" data-ctx="mobile">
+              <p class="prose muted">On a phone a short picker opens in place; a long one takes over the whole screen as its own page of choices, then returns you to the form. A very long list gains an index or a search field at the top.</p>
+              <ul class="anatomy">
+                <li><b>Short list</b>: expands inline under the field.</li>
+                <li><b>Long list</b>: opens full-screen, one tappable row per value.</li>
+                <li><b>Find</b>: a search or alphabet index for very long lists.</li>
+                <li><b>Return</b>: picking a value closes the list and updates the field.</li>
+              </ul>
+              <div class="ctx-ex">
+                <p class="ctx-ex-label">example: full-width, opens the full list on tap</p>
+                <div class="ctx-frame phone"><select class="c-picker" style="width:100%;max-width:none" aria-label="Country"><option>United States</option><option>Japan</option><option>Germany</option></select></div>
+              </div>
+            </div>
+            <div class="ctx-panel" role="tabpanel" data-ctx="web" hidden>
+              <p class="prose muted">With a pointer the picker drops a menu below the field and the keyboard drives it: type to jump to a value, arrows to move, Enter to choose. It stays anchored to the field rather than taking the whole screen.</p>
+              <ul class="anatomy">
+                <li><b>Dropdown</b>: a menu anchored under the field.</li>
+                <li><b>Type-ahead</b>: typing jumps to the matching value.</li>
+                <li><b>Keyboard</b>: arrows move, Enter selects, Esc closes.</li>
+                <li><b>Scroll</b>: the open list scrolls; the field stays put.</li>
+              </ul>
+              <div class="ctx-ex">
+                <p class="ctx-ex-label">example: inline in a form, opens a dropdown</p>
+                <div class="ctx-frame"><div class="row"><span class="lbl" style="margin:0;min-width:64px">country</span><select class="c-picker" aria-label="Country"><option>United States</option><option>Japan</option><option>Germany</option></select></div></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2 class="section-head">Using it</h2>
+          <div class="dd">
+            <div class="do">
+              <h4>Do</h4>
+              <ul>
+                <li>Use it for one choice from five or more values.</li>
+                <li>Show the current value in the closed field.</li>
+                <li>Give long lists a search or an index.</li>
+                <li>Keep the accent edge and the drawn chevron.</li>
+              </ul>
+            </div>
+            <div class="dont">
+              <h4>Don't</h4>
+              <ul>
+                <li>Hide three options behind a picker; use radios.</li>
+                <li>Leave the field blank with no default or hint.</li>
+                <li>Swap the drawn chevron for a glossy system arrow.</li>
+                <li>Let a huge list open with no way to search it.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ===================== SPECS ===================== -->
+      <div class="ppanel" role="tabpanel" data-tab="specs" hidden>
+        <section class="section">
+          <h2 class="section-head">Anatomy</h2>
+          <p class="prose muted">The closed field is type on chrome with a 3px accent bar down the left and a thin chevron on the right. The chevron is drawn, not a system arrow, so it matches the rest: square-cut strokes, no fill. Open, it becomes a plain list of values.</p>
+          <div class="code">field:    type on chrome, 3px accent left edge
 chevron:  drawn, thin, accent-neutral
 open:     a flat list; the current value marked
 closed:   shows the chosen value only
 few:      5+ options; fewer should be radios</div>
-    </section>
-
-    <section class="section" data-enter>
-      <h2 class="section-head">Picker or radios</h2>
-      <p class="prose muted">Below about five options, lay them out as <a href="radio.html">radio buttons</a> so the whole set is visible. At five or more, or when the list is long or scrolls, the picker keeps the form short and opens the full set only when asked.</p>
-    </section>
-
-    <section class="section" data-enter>
-      <div class="ctx">
-        <div class="ctx-tabs" role="tablist" aria-label="Platform">
-          <button class="ctx-tab" role="tab" aria-selected="true" data-ctx="mobile">mobile</button>
-          <button class="ctx-tab" role="tab" aria-selected="false" data-ctx="web">web</button>
-        </div>
-        <div class="ctx-panel" role="tabpanel" data-ctx="mobile">
-          <p class="prose muted">On a phone a short picker opens in place; a long one takes over the whole screen as its own page of choices, then returns you to the form. A very long list gains an index or a search field at the top.</p>
-          <ul class="anatomy">
-            <li><b>Short list</b>: expands inline under the field.</li>
-            <li><b>Long list</b>: opens full-screen, one tappable row per value.</li>
-            <li><b>Find</b>: a search or alphabet index for very long lists.</li>
-            <li><b>Return</b>: picking a value closes the list and updates the field.</li>
-          </ul>
-          <div class="ctx-ex">
-            <p class="ctx-ex-label">example: full-width, opens the full list on tap</p>
-            <div class="ctx-frame phone"><select class="c-picker" style="width:100%;max-width:none" aria-label="Country"><option>United States</option><option>Japan</option><option>Germany</option></select></div>
-          </div>
-        </div>
-        <div class="ctx-panel" role="tabpanel" data-ctx="web" hidden>
-          <p class="prose muted">With a pointer the picker drops a menu below the field and the keyboard drives it: type to jump to a value, arrows to move, Enter to choose. It stays anchored to the field rather than taking the whole screen.</p>
-          <ul class="anatomy">
-            <li><b>Dropdown</b>: a menu anchored under the field.</li>
-            <li><b>Type-ahead</b>: typing jumps to the matching value.</li>
-            <li><b>Keyboard</b>: arrows move, Enter selects, Esc closes.</li>
-            <li><b>Scroll</b>: the open list scrolls; the field stays put.</li>
-          </ul>
-          <div class="ctx-ex">
-            <p class="ctx-ex-label">example: inline in a form, opens a dropdown</p>
-            <div class="ctx-frame"><div class="row"><span class="lbl" style="margin:0;min-width:64px">country</span><select class="c-picker" aria-label="Country"><option>United States</option><option>Japan</option><option>Germany</option></select></div></div>
-          </div>
-        </div>
+        </section>
       </div>
-    </section>
 
-    <section class="section" data-enter>
-      <h2 class="section-head">Using it</h2>
-      <div class="dd">
-        <div class="do">
-          <h4>Do</h4>
-          <ul>
-            <li>Use it for one choice from five or more values.</li>
-            <li>Show the current value in the closed field.</li>
-            <li>Give long lists a search or an index.</li>
-            <li>Keep the accent edge and the drawn chevron.</li>
+      <!-- ===================== CODE ===================== -->
+      <div class="ppanel" role="tabpanel" data-tab="code" hidden>
+        <section class="section">
+          <h2 class="section-head">Markup</h2>
+          <p class="prose muted">A native <code>&lt;select&gt;</code> with the <code>c-picker</code> class. The accent left edge and the drawn chevron are CSS on the native control, so the browser keeps the open list, type-ahead and keyboard. Give it a label.</p>
+          <div class="code">&lt;select class="c-picker" aria-label="Country"&gt;
+  &lt;option&gt;United States&lt;/option&gt;
+  &lt;option&gt;Japan&lt;/option&gt;
+  &lt;option&gt;Germany&lt;/option&gt;
+&lt;/select&gt;</div>
+        </section>
+
+        <section class="section">
+          <h2 class="section-head">Classes</h2>
+          <ul class="anatomy" style="max-width:52ch">
+            <li><b>.c-picker</b>: the styled native select; accent left bar and drawn chevron.</li>
+            <li><b>option</b>: one value each; the selected one shows in the closed field.</li>
+            <li><b>aria-label</b> / <b>&lt;label&gt;</b>: names the field, since the closed state shows only the value.</li>
           </ul>
-        </div>
-        <div class="dont">
-          <h4>Don't</h4>
-          <ul>
-            <li>Hide three options behind a picker; use radios.</li>
-            <li>Leave the field blank with no default or hint.</li>
-            <li>Swap the drawn chevron for a glossy system arrow.</li>
-            <li>Let a huge list open with no way to search it.</li>
-          </ul>
-        </div>
+        </section>
       </div>
-    </section>
+
+      <!-- ===================== ACCESSIBILITY ===================== -->
+      <div class="ppanel" role="tabpanel" data-tab="a11y" hidden>
+        <section class="section">
+          <h2 class="section-head">Accessibility</h2>
+          <p class="prose muted">Built on a native <code>&lt;select&gt;</code>, so opening, type-ahead, keyboard and the announced value all come from the browser. Keep the native element and style it; do not rebuild it from divs.</p>
+          <ul class="anatomy" style="max-width:56ch">
+            <li><b>Label</b>: give a real <code>&lt;label&gt;</code> or <code>aria-label</code>; the closed field shows the value but still needs a name.</li>
+            <li><b>Keyboard</b>: type-ahead jumps to a value, arrows move, Enter and Esc open and close, for free.</li>
+            <li><b>Native first</b>: style the real select rather than a <code>&lt;div&gt;</code> just to change the chevron; a custom menu must re-earn all of the above.</li>
+            <li><b>State</b>: selection is carried by the native value, not the accent edge, which is decoration.</li>
+            <li><b>Target</b>: a full-height field, comfortable to tap; on a phone the browser opens its own full-screen list.</li>
+            <li><b>Long lists</b>: a search or index keeps a huge list usable for everyone, not only pointer users.</li>
+          </ul>
+        </section>
+      </div>
+    </div>
 
     <section class="sources">
       <h2>Sources</h2>
@@ -124,8 +177,6 @@ few:      5+ options; fewer should be radios</div>
     </section>
   </main>
   <aside class="toc">
-    <p class="toc-head">On this page</p>
-    <nav class="toc-sections" id="onthispage"></nav>
     <p class="toc-head">Components</p>
     <select class="toc-select" id="compSelect" aria-label="Go to a component"></select>
   </aside>
