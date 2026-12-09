@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>App bar, Metropolis</title>
 <meta name="description" content="The Metro app bar: a bottom row of circular icon buttons with an overflow menu.">
-<link rel="stylesheet" href="css/metropolis.css?v=32">
+<link rel="stylesheet" href="css/metropolis.css?v=33">
 </head>
 <body>
   <header class="topbar">
@@ -28,9 +28,9 @@
 
     <section class="section" data-enter>
       <h2 class="section-head">The bar</h2>
-      <p class="prose muted">Up to four icon buttons, each a thin circle, sit along the bottom. The overflow dots open the rest as a labelled menu. Keep it to the actions that matter on this screen; everything else belongs in the menu.</p>
+      <p class="prose muted">Up to four icon buttons, each a thin circle, sit along the bottom. The overflow dots open the rest as a labelled menu. Keep it to the actions that matter on this screen; everything else belongs in the menu. There is no back button here: the phone's hardware Back key handles backward navigation, so the bar carries only this screen's own actions.</p>
       <div class="c-appbar" style="margin-top:16px">
-        <button data-tilt aria-label="back"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <button data-tilt aria-label="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4-4"/></svg></button>
         <button data-tilt aria-label="refresh"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v4h-4"/></svg></button>
         <button data-tilt aria-label="add"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
         <button class="more" data-tilt aria-label="more">&middot;&middot;&middot;</button>
@@ -63,7 +63,7 @@
           </ul>
           <div class="ctx-ex">
             <p class="ctx-ex-label">example: the bar sits at the bottom, within thumb reach</p>
-            <div class="ctx-frame bare phone"><div class="c-appbar"><button data-tilt aria-label="back"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><button data-tilt aria-label="add"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button data-tilt aria-label="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4-4"/></svg></button><button class="more" data-tilt aria-label="more">&middot;&middot;&middot;</button></div></div>
+            <div class="ctx-frame bare phone"><div class="c-appbar"><button data-tilt aria-label="add"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button data-tilt aria-label="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4-4"/></svg></button><button class="more" data-tilt aria-label="more">&middot;&middot;&middot;</button></div></div>
           </div>
         </div>
         <div class="ctx-panel" role="tabpanel" data-ctx="web" hidden>
@@ -76,7 +76,7 @@
           </ul>
           <div class="ctx-ex">
             <p class="ctx-ex-label">example: the same actions as a top toolbar</p>
-            <div class="ctx-frame bare"><div class="c-appbar"><button data-tilt aria-label="back"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><button data-tilt aria-label="add"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button data-tilt aria-label="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4-4"/></svg></button><button class="more" data-tilt aria-label="more">&middot;&middot;&middot;</button></div></div>
+            <div class="ctx-frame bare"><div class="c-appbar"><button data-tilt aria-label="add"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button data-tilt aria-label="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4-4"/></svg></button><button class="more" data-tilt aria-label="more">&middot;&middot;&middot;</button></div></div>
           </div>
         </div>
       </div>
@@ -100,6 +100,7 @@
             <li>Crowd more than four icons on the bar.</li>
             <li>Fill the circles or add shadows.</li>
             <li>Use obscure glyphs with no label anywhere.</li>
+            <li>Add a back button; both phones have a hardware Back key.</li>
             <li>Duplicate navigation that belongs elsewhere.</li>
           </ul>
         </div>
@@ -135,6 +136,6 @@
     <div>Designed and built by <a href="https://github.com/rohanpaldesign">Rohan Pal</a> &middot; open-source, MIT.</div>
     <div class="note">Inspired by Microsoft's Metro. Not affiliated with or endorsed by Microsoft.</div>
   </footer>
-  <script src="js/metropolis.js?v=32"></script>
+  <script src="js/metropolis.js?v=33"></script>
 </body>
 </html>

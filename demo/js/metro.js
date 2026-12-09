@@ -114,9 +114,9 @@
   $$("[data-nav]").forEach(el => el.addEventListener("click", () => {
     if (!el.__pressedMoved) { stack.push(el.dataset.nav); go(el.dataset.nav, false); }
   }));
-  $("#backBtn").addEventListener("click", () => {
+  function goBack() {
     if (stack.length > 1) { stack.pop(); go(stack[stack.length - 1], true); }
-  });
+  }
 
   function setAppbar(id) {
     const hidden = id === "start";
@@ -157,7 +157,7 @@
   window.addEventListener("resize", fitWp7);
 
   const wp7Back = $(".wp7-key.back");
-  if (wp7Back) { bindTilt(wp7Back); wp7Back.addEventListener("click", () => $("#backBtn").click()); }
+  if (wp7Back) { bindTilt(wp7Back); wp7Back.addEventListener("click", goBack); }
   const wp7Start = $(".wp7-key.start");
   if (wp7Start) { bindTilt(wp7Start); wp7Start.addEventListener("click", () => {
     if ($(".page.is-active").id !== "start") { stack.splice(0, stack.length, "start"); go("start", true); }
