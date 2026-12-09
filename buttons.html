@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Buttons &amp; toggles, Metropolis</title>
 <meta name="description" content="Buttons and the toggle switch in Metropolis: flat, square, outlined or filled with the accent, with a press tilt.">
-<link rel="stylesheet" href="css/metropolis.css?v=38">
+<link rel="stylesheet" href="css/metropolis.css?v=39">
 </head>
 <body>
   <header class="topbar">
@@ -26,110 +26,176 @@
     <h1 class="page-title" data-enter style="margin-top:10px">buttons &amp; toggles</h1>
     <p class="lead" data-enter>The plainest controls in the system, and the ones that set its tone. A button is a flat, square outline, or a solid block of the accent when it is the one thing to do. A toggle is an honest on or off. No gradients, no bevels, no rounded corners.</p>
 
-    <section class="section" data-enter>
-      <h2 class="section-head">Buttons</h2>
-      <p class="prose muted">Two weights. The <b>outline</b> button is the default: a 2px border, nothing filled, for ordinary actions. The <b>accent</b> button fills with the one accent and is reserved for the primary action on a surface, used sparingly so it keeps its meaning. Press one to feel the tilt.</p>
-      <div class="demo-row">
-        <button class="c-btn" data-tilt>button</button>
-        <button class="c-btn accent" data-tilt>accent</button>
+    <div class="ptabs" data-enter>
+      <div class="ptabs-bar" role="tablist" aria-label="Section">
+        <button class="ptab" role="tab" aria-selected="true" data-tab="guidelines">guidelines</button>
+        <button class="ptab" role="tab" aria-selected="false" data-tab="specs">specs</button>
+        <button class="ptab" role="tab" aria-selected="false" data-tab="code">code</button>
+        <button class="ptab" role="tab" aria-selected="false" data-tab="a11y">accessibility</button>
       </div>
-    </section>
 
-    <section class="section" data-enter>
-      <h2 class="section-head">Anatomy</h2>
-      <p class="prose muted">A button is type with a border around it. The label is lowercase and light, the border is a hairline-thin 2px, and the corners are square. Padding gives the label room without turning it into a pill.</p>
-      <div class="code">border:   2px solid (fg, or accent)
+      <!-- ===================== GUIDELINES ===================== -->
+      <div class="ppanel" role="tabpanel" data-tab="guidelines">
+        <section class="section">
+          <h2 class="section-head">Buttons</h2>
+          <p class="prose muted">Two weights. The <b>outline</b> button is the default: a 2px border, nothing filled, for ordinary actions. The <b>accent</b> button fills with the one accent and is reserved for the primary action on a surface, used sparingly so it keeps its meaning. Press one to feel the tilt.</p>
+          <div class="demo-row">
+            <button class="c-btn" data-tilt>button</button>
+            <button class="c-btn accent" data-tilt>accent</button>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2 class="section-head">Toggle switch</h2>
+          <p class="prose muted">For a single on/off setting. The track is an outline when off and fills with the accent when on, and the thumb slides across; the word beside it names the state plainly. Tap it to switch.</p>
+          <div class="demo-row">
+            <div class="c-toggle on"><span class="track"><span class="thumb"></span></span><span class="state">on</span></div>
+            <div class="c-toggle"><span class="track"><span class="thumb"></span></span><span class="state">off</span></div>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2 class="section-head">Feedback</h2>
+          <p class="prose muted">Both controls answer a press the Metro way: the surface tilts in three dimensions toward the finger and settles back, rather than lighting up or dropping a shadow. It is the same tilt the tiles use. See <a href="motion.html">motion</a> for the timing.</p>
+        </section>
+
+        <section class="section">
+          <div class="ctx">
+            <div class="ctx-tabs" role="tablist" aria-label="Platform">
+              <button class="ctx-tab" role="tab" aria-selected="true" data-ctx="mobile">mobile</button>
+              <button class="ctx-tab" role="tab" aria-selected="false" data-ctx="web">web</button>
+            </div>
+            <div class="ctx-panel" role="tabpanel" data-ctx="mobile">
+              <p class="prose muted">On a phone a button is something you hit with a thumb, so the target matters more than the border. Primary actions go big and low, within easy reach, and icon actions move into the app bar rather than crowding the content.</p>
+              <ul class="anatomy">
+                <li><b>Target</b>: at least ~44px tall with room around it; the tap area can exceed the visible border.</li>
+                <li><b>Primary action</b>: one accent button, often full-width at the bottom of a form or sheet.</li>
+                <li><b>Icon actions</b>: belong in the app bar as circular buttons, not as text buttons inline.</li>
+                <li><b>Feedback</b>: the press tilt stands in for hover, which does not exist on touch.</li>
+              </ul>
+              <div class="ctx-ex">
+                <p class="ctx-ex-label">example: a form's primary action, full width at the foot of the sheet</p>
+                <div class="ctx-frame phone">
+                  <button class="c-btn accent fw" type="button" data-tilt>save changes</button>
+                  <button class="c-link" type="button">cancel</button>
+                </div>
+              </div>
+            </div>
+            <div class="ctx-panel" role="tabpanel" data-ctx="web" hidden>
+              <p class="prose muted">With a pointer and a keyboard the same button can be smaller and denser, and it gains states that touch never had. Dialog and form actions sit inline, usually right-aligned, with the accent button marking the one default action.</p>
+              <ul class="anatomy">
+                <li><b>Hover</b>: a quiet accent shift on hover; never hide the label or its meaning behind it.</li>
+                <li><b>Focus</b>: a visible focus ring for keyboard users; Enter or Space activates.</li>
+                <li><b>Placement</b>: inline in toolbars and dialog footers, the primary action last and accented.</li>
+                <li><b>Density</b>: smaller targets are fine; the toggle switch can shrink in a dense settings list.</li>
+              </ul>
+              <div class="ctx-ex">
+                <p class="ctx-ex-label">example: a dialog footer, actions inline and right-aligned</p>
+                <div class="ctx-frame">
+                  <div class="row end">
+                    <button class="c-btn" type="button" data-tilt>cancel</button>
+                    <button class="c-btn accent" type="button" data-tilt>save</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2 class="section-head">Using it</h2>
+          <div class="dd">
+            <div class="do">
+              <h4>Do</h4>
+              <ul>
+                <li>Keep one accent button per surface, for the primary action.</li>
+                <li>Use the outline button for everything else.</li>
+                <li>Keep labels short, lowercase and in plain words.</li>
+                <li>Let the tilt be the press feedback.</li>
+              </ul>
+            </div>
+            <div class="dont">
+              <h4>Don't</h4>
+              <ul>
+                <li>Fill several buttons with the accent at once.</li>
+                <li>Add gradients, bevels, shadows or rounded corners.</li>
+                <li>Write shouting, all-caps labels.</li>
+                <li>Pad a button out into a soft pill shape.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ===================== SPECS ===================== -->
+      <div class="ppanel" role="tabpanel" data-tab="specs" hidden>
+        <section class="section">
+          <h2 class="section-head">Button</h2>
+          <p class="prose muted">A button is type with a border around it. The label is lowercase and light, the border is a hairline-thin 2px, and the corners are square. Padding gives the label room without turning it into a pill.</p>
+          <div class="code">border:   2px solid (fg, or accent)
 fill:     none, or solid accent
 radius:   0                 /* square */
 padding:  8px 16px
 label:    body size, weight 300, lowercase
 press:    3D tilt toward contact, ~200ms settle</div>
-    </section>
+        </section>
 
-    <section class="section" data-enter>
-      <h2 class="section-head">Toggle switch</h2>
-      <p class="prose muted">For a single on/off setting. The track is an outline when off and fills with the accent when on, and the thumb slides across; the word beside it names the state plainly. Tap it to switch.</p>
-      <div class="demo-row">
-        <div class="c-toggle on"><span class="track"><span class="thumb"></span></span><span class="state">on</span></div>
-        <div class="c-toggle"><span class="track"><span class="thumb"></span></span><span class="state">off</span></div>
-      </div>
-      <div class="code">track:  54 x 24, 2px border (accent when on)
+        <section class="section">
+          <h2 class="section-head">Toggle switch</h2>
+          <div class="code">track:  54 x 24, 2px border (accent when on)
 thumb:  14 x 14, slides left to right
 state:  a plain word, "on" or "off"
 motion: thumb slides, ~167ms, ease-out</div>
-    </section>
-
-    <section class="section" data-enter>
-      <h2 class="section-head">Feedback</h2>
-      <p class="prose muted">Both controls answer a press the Metro way: the surface tilts in three dimensions toward the finger and settles back, rather than lighting up or dropping a shadow. It is the same tilt the tiles use. See <a href="motion.html">motion</a> for the timing.</p>
-    </section>
-
-    <section class="section" data-enter>
-      <div class="ctx">
-        <div class="ctx-tabs" role="tablist" aria-label="Platform">
-          <button class="ctx-tab" role="tab" aria-selected="true" data-ctx="mobile">mobile</button>
-          <button class="ctx-tab" role="tab" aria-selected="false" data-ctx="web">web</button>
-        </div>
-        <div class="ctx-panel" role="tabpanel" data-ctx="mobile">
-          <p class="prose muted">On a phone a button is something you hit with a thumb, so the target matters more than the border. Primary actions go big and low, within easy reach, and icon actions move into the app bar rather than crowding the content.</p>
-          <ul class="anatomy">
-            <li><b>Target</b>: at least ~44px tall with room around it; the tap area can exceed the visible border.</li>
-            <li><b>Primary action</b>: one accent button, often full-width at the bottom of a form or sheet.</li>
-            <li><b>Icon actions</b>: belong in the app bar as circular buttons, not as text buttons inline.</li>
-            <li><b>Feedback</b>: the press tilt stands in for hover, which does not exist on touch.</li>
-          </ul>
-          <div class="ctx-ex">
-            <p class="ctx-ex-label">example: a form's primary action, full width at the foot of the sheet</p>
-            <div class="ctx-frame phone">
-              <button class="c-btn accent fw" type="button" data-tilt>save changes</button>
-              <button class="c-link" type="button">cancel</button>
-            </div>
-          </div>
-        </div>
-        <div class="ctx-panel" role="tabpanel" data-ctx="web" hidden>
-          <p class="prose muted">With a pointer and a keyboard the same button can be smaller and denser, and it gains states that touch never had. Dialog and form actions sit inline, usually right-aligned, with the accent button marking the one default action.</p>
-          <ul class="anatomy">
-            <li><b>Hover</b>: a quiet accent shift on hover; never hide the label or its meaning behind it.</li>
-            <li><b>Focus</b>: a visible focus ring for keyboard users; Enter or Space activates.</li>
-            <li><b>Placement</b>: inline in toolbars and dialog footers, the primary action last and accented.</li>
-            <li><b>Density</b>: smaller targets are fine; the toggle switch can shrink in a dense settings list.</li>
-          </ul>
-          <div class="ctx-ex">
-            <p class="ctx-ex-label">example: a dialog footer, actions inline and right-aligned</p>
-            <div class="ctx-frame">
-              <div class="row end">
-                <button class="c-btn" type="button" data-tilt>cancel</button>
-                <button class="c-btn accent" type="button" data-tilt>save</button>
-              </div>
-            </div>
-          </div>
-        </div>
+        </section>
       </div>
-    </section>
 
-    <section class="section" data-enter>
-      <h2 class="section-head">Using it</h2>
-      <div class="dd">
-        <div class="do">
-          <h4>Do</h4>
-          <ul>
-            <li>Keep one accent button per surface, for the primary action.</li>
-            <li>Use the outline button for everything else.</li>
-            <li>Keep labels short, lowercase and in plain words.</li>
-            <li>Let the tilt be the press feedback.</li>
+      <!-- ===================== CODE ===================== -->
+      <div class="ppanel" role="tabpanel" data-tab="code" hidden>
+        <section class="section">
+          <h2 class="section-head">Buttons</h2>
+          <p class="prose muted">A real <code>&lt;button&gt;</code> with one class. Add <code>accent</code> for the primary action and <code>data-tilt</code> for the press feedback (the script wires that up).</p>
+          <div class="code">&lt;button class="c-btn" data-tilt&gt;button&lt;/button&gt;
+&lt;button class="c-btn accent" data-tilt&gt;accent&lt;/button&gt;</div>
+        </section>
+
+        <section class="section">
+          <h2 class="section-head">Toggle switch</h2>
+          <p class="prose muted">The script toggles the <code>on</code> class and the state word when the control is pressed.</p>
+          <div class="code">&lt;div class="c-toggle on"&gt;
+  &lt;span class="track"&gt;&lt;span class="thumb"&gt;&lt;/span&gt;&lt;/span&gt;
+  &lt;span class="state"&gt;on&lt;/span&gt;
+&lt;/div&gt;</div>
+        </section>
+
+        <section class="section">
+          <h2 class="section-head">Classes</h2>
+          <ul class="anatomy" style="max-width:52ch">
+            <li><b>.c-btn</b>: outline button, the default.</li>
+            <li><b>.c-btn.accent</b>: the one filled, primary button on a surface.</li>
+            <li><b>.c-link</b>: a text-only, low-weight button (no box).</li>
+            <li><b>data-tilt</b>: adds the 3D press tilt; needs <code>metropolis.js</code>.</li>
+            <li><b>.c-toggle</b> / <b>.c-toggle.on</b>: the switch, off and on.</li>
           </ul>
-        </div>
-        <div class="dont">
-          <h4>Don't</h4>
-          <ul>
-            <li>Fill several buttons with the accent at once.</li>
-            <li>Add gradients, bevels, shadows or rounded corners.</li>
-            <li>Write shouting, all-caps labels.</li>
-            <li>Pad a button out into a soft pill shape.</li>
-          </ul>
-        </div>
+        </section>
       </div>
-    </section>
+
+      <!-- ===================== ACCESSIBILITY ===================== -->
+      <div class="ppanel" role="tabpanel" data-tab="a11y" hidden>
+        <section class="section">
+          <h2 class="section-head">Accessibility</h2>
+          <p class="prose muted">Buttons are built from the real <code>&lt;button&gt;</code> element, so they are focusable and keyboard-operable by default. Keep them that way.</p>
+          <ul class="anatomy" style="max-width:56ch">
+            <li><b>Keyboard</b>: a real button is reached by Tab and fired by Enter or Space, for free. Do not rebuild one from a <code>&lt;div&gt;</code>.</li>
+            <li><b>Focus</b>: keep a visible focus ring for keyboard users; if you restyle the outline, replace it, never remove it.</li>
+            <li><b>Label</b>: give every button plain text; an icon-only button (in the app bar) needs an <code>aria-label</code>.</li>
+            <li><b>Contrast</b>: the accent button meets WCAG AA on both themes; the outline button leans on its border, so keep the border visible, and re-check any custom accent in light mode.</li>
+            <li><b>Target</b>: at least ~34px (9mm), with space between adjacent buttons.</li>
+            <li><b>Toggle state</b>: expose on/off to assistive tech with a real checkbox or <code>role="switch"</code> and <code>aria-checked</code>; the visible state word helps everyone, not only screen readers.</li>
+            <li><b>Motion</b>: the press tilt is decorative and honours <code>prefers-reduced-motion</code>; nothing depends on it.</li>
+          </ul>
+        </section>
+      </div>
+    </div>
 
     <section class="sources">
       <h2>Sources</h2>
@@ -141,19 +207,8 @@ motion: thumb slides, ~167ms, ease-out</div>
     </section>
   </main>
   <aside class="toc">
-    <p class="toc-head">On this page</p>
-    <nav class="toc-sections" id="onthispage"></nav>
     <p class="toc-head">Components</p>
-    <select class="toc-select" id="compSelect" aria-label="Go to a component">
-      <option value="tiles.html">Live tiles</option>
-      <option value="buttons.html" selected>Buttons &amp; toggles</option>
-      <option value="pivot.html">Pivot &amp; panorama</option>
-      <option value="appbar.html">App bar</option>
-      <option value="lists.html">Lists</option>
-      <option value="inputs.html">Text input</option>
-      <option value="progress.html">Progress</option>
-      <option value="dialogs.html">Dialogs &amp; toasts</option>
-    </select>
+    <select class="toc-select" id="compSelect" aria-label="Go to a component"></select>
   </aside>
   </div>
 
@@ -161,6 +216,6 @@ motion: thumb slides, ~167ms, ease-out</div>
     <div>Designed and built by <a href="https://github.com/rohanpaldesign">Rohan Pal</a> &middot; open-source, MIT.</div>
     <div class="note">Inspired by Microsoft's Metro. Not affiliated with or endorsed by Microsoft.</div>
   </footer>
-  <script src="js/metropolis.js?v=38"></script>
+  <script src="js/metropolis.js?v=39"></script>
 </body>
 </html>

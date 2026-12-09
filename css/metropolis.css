@@ -536,3 +536,18 @@ a.toc-link:hover { color: var(--fg); }
 /* get-started guide: even vertical rhythm inside the tab panels */
 .guide .ctx-panel > * + * { margin-top: 18px; }
 .guide .ctx-panel > * + .step { margin-top: 32px; }
+
+/* ======== one-click copy on code blocks ======== */
+.code { position: relative; }
+.code-copy { position: absolute; top: 8px; right: 8px; background: color-mix(in srgb, var(--fg) 12%, transparent); color: var(--fg); border: 0; border-radius: 0; font-family: var(--font); font-size: 12px; line-height: 1; padding: 6px 10px; cursor: pointer; transition: background .12s, color .12s; }
+.code-copy:hover, .code-copy:focus-visible { background: var(--accent); color: #fff; outline: 0; }
+
+/* ======== page tabs: guidelines / specs / code / accessibility ======== */
+.ptabs { margin-top: 22px; }
+.ptabs-bar { display: flex; gap: 24px; flex-wrap: wrap; align-items: baseline; }
+.ptab { background: none; border: 0; padding: 0 0 2px; font-family: inherit; cursor: pointer; font-size: var(--t-sub); font-weight: 300; letter-spacing: .2px; color: var(--faint); transition: color .12s var(--ease-out); }
+.ptab[aria-selected="true"] { color: var(--fg); }
+.ptab:hover { color: var(--fg); }
+.ppanel { margin-top: 10px; }
+.ppanel[hidden] { display: none; }
+.ppanel > .section:first-child { margin-top: 28px; }

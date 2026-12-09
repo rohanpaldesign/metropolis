@@ -180,6 +180,41 @@
   document.addEventListener("accentchange", function (e) { mark((e.detail || "").toLowerCase()); });
 })();
 
+/* ---- one-click copy on every code block ---- */
+(function () {
+  document.querySelectorAll(".code").forEach(function (block) {
+    if (block.querySelector(".code-copy")) return;
+    var text = block.textContent;
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "code-copy";
+    btn.textContent = "copy";
+    btn.setAttribute("aria-label", "Copy code");
+    btn.addEventListener("click", function () {
+      if (!navigator.clipboard) return;
+      navigator.clipboard.writeText(text).then(function () {
+        btn.textContent = "copied";
+        setTimeout(function () { btn.textContent = "copy"; }, 1500);
+      }).catch(function () {});
+    });
+    block.appendChild(btn);
+  });
+})();
+
+/* ---- page tabs: guidelines / specs / code / accessibility ---- */
+(function () {
+  document.querySelectorAll(".ptabs").forEach(function (pt) {
+    var tabs = [].slice.call(pt.querySelectorAll(".ptabs-bar .ptab"));
+    var panels = [].slice.call(pt.children).filter(function (c) { return c.classList.contains("ppanel"); });
+    tabs.forEach(function (tab) {
+      tab.addEventListener("click", function () {
+        tabs.forEach(function (t) { t.setAttribute("aria-selected", String(t === tab)); });
+        panels.forEach(function (p) { p.hidden = p.dataset.tab !== tab.dataset.tab; });
+      });
+    });
+  });
+})();
+
 /* ---- responsive pivot nav: its own sticky bar on small screens ---- */
 (function () {
   function setupNav() {
