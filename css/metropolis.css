@@ -304,9 +304,9 @@ a { text-decoration: none; }
 
 /* ---- context selector: mobile / web, sub-page style (pivot) ---- */
 .ctx { margin-top: 20px; }
-.ctx-tabs { display: flex; gap: 28px; align-items: baseline; flex-wrap: wrap; }
-.ctx-tab { background: none; border: 0; padding: 0 0 4px; font-family: inherit; cursor: pointer; font-size: var(--t-title); font-weight: 300; letter-spacing: .2px; color: var(--faint); transition: color .12s var(--ease-out); }
-.ctx-tab[aria-selected="true"] { color: var(--fg); }
+.ctx-tabs { display: flex; gap: 28px; align-items: baseline; flex-wrap: wrap; border-bottom: 1px solid var(--line); }
+.ctx-tab { background: none; border: 0; border-bottom: 3px solid transparent; margin-bottom: -1px; padding: 0 0 10px; font-family: inherit; cursor: pointer; font-size: var(--t-title); font-weight: 300; letter-spacing: .2px; color: var(--faint); transition: color .12s var(--ease-out), border-color .12s var(--ease-out); }
+.ctx-tab[aria-selected="true"] { color: var(--fg); border-bottom-color: var(--accent); }
 .ctx-tab:hover { color: var(--fg); }
 .ctx-panel { margin-top: 18px; }
 .ctx-panel[hidden] { display: none; }
@@ -544,9 +544,9 @@ a.toc-link:hover { color: var(--fg); }
 
 /* ======== page tabs: guidelines / specs / code / accessibility ======== */
 .ptabs { margin-top: 22px; }
-.ptabs-bar { display: flex; gap: 24px; flex-wrap: wrap; align-items: baseline; }
-.ptab { background: none; border: 0; padding: 0 0 2px; font-family: inherit; cursor: pointer; font-size: var(--t-sub); font-weight: 300; letter-spacing: .2px; color: var(--faint); transition: color .12s var(--ease-out); }
-.ptab[aria-selected="true"] { color: var(--fg); }
+.ptabs-bar { display: flex; gap: 26px; flex-wrap: wrap; align-items: baseline; border-bottom: 1px solid var(--line); }
+.ptab { background: none; border: 0; border-bottom: 3px solid transparent; margin-bottom: -1px; padding: 0 0 10px; font-family: inherit; cursor: pointer; font-size: var(--t-sub); font-weight: 400; letter-spacing: .2px; color: var(--faint); transition: color .12s var(--ease-out), border-color .12s var(--ease-out); }
+.ptab[aria-selected="true"] { color: var(--fg); border-bottom-color: var(--accent); }
 .ptab:hover { color: var(--fg); }
 .ppanel { margin-top: 10px; }
 .ppanel[hidden] { display: none; }
