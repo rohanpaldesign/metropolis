@@ -26,98 +26,166 @@
     <h1 class="page-title" data-enter style="margin-top:10px">media controls</h1>
     <p class="lead" data-enter>The controls for anything that plays: music, video, a podcast. They borrow the <a href="appbar.html">app bar</a>'s circular icon buttons and add a scrubber for position. Flat, round, drawn glyphs, with the one thing you reach for most, play, set a little larger.</p>
 
-    <section class="section" data-enter>
-      <h2 class="section-head">The controls</h2>
-      <p class="prose muted">Previous, play or pause, next. Tap play to toggle it to pause and back. The circle is just an outline until you hover; the glyph inside is drawn, not a font icon, so it stays crisp.</p>
-      <div class="c-transport">
-        <div class="ctrls">
-          <button class="c-circ" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M7 5h2v14H7zM20 5v14L9 12z"/></svg></button>
-          <button class="c-circ big playing" id="playBtn" aria-label="Pause">
-            <span class="i-play" hidden><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
-            <span class="i-pause"><svg viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></span>
-          </button>
-          <button class="c-circ" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M4 5l11 7L4 19zM16 5h2v14h-2z"/></svg></button>
-        </div>
+    <div class="ptabs" data-enter>
+      <div class="ptabs-bar" role="tablist" aria-label="Section">
+        <button class="ptab" role="tab" aria-selected="true" data-tab="guidelines">guidelines</button>
+        <button class="ptab" role="tab" aria-selected="false" data-tab="specs">specs</button>
+        <button class="ptab" role="tab" aria-selected="false" data-tab="code">code</button>
+        <button class="ptab" role="tab" aria-selected="false" data-tab="a11y">accessibility</button>
       </div>
-    </section>
 
-    <section class="section" data-enter>
-      <h2 class="section-head">Scrubber</h2>
-      <p class="prose muted">Position runs along a thin track: the part played is filled with the accent, and a square knob marks the point, draggable to seek. The elapsed and remaining times sit under the ends, quiet and plain.</p>
-      <div class="c-transport">
-        <div class="scrub" role="slider" aria-label="Playback position" aria-valuenow="38" aria-valuemin="0" aria-valuemax="100"><div class="fill"></div><div class="knob"></div></div>
-        <div class="times"><span>1:12</span><span>-1:57</span></div>
+      <!-- ===================== GUIDELINES ===================== -->
+      <div class="ppanel" role="tabpanel" data-tab="guidelines">
+        <section class="section">
+          <h2 class="section-head">The controls</h2>
+          <p class="prose muted">Previous, play or pause, next. Tap play to toggle it to pause and back. The circle is just an outline until you hover; the glyph inside is drawn, not a font icon, so it stays crisp.</p>
+          <div class="c-transport">
+            <div class="ctrls">
+              <button class="c-circ" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M7 5h2v14H7zM20 5v14L9 12z"/></svg></button>
+              <button class="c-circ big playing" id="playBtn" aria-label="Pause">
+                <span class="i-play" hidden><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+                <span class="i-pause"><svg viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></span>
+              </button>
+              <button class="c-circ" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M4 5l11 7L4 19zM16 5h2v14h-2z"/></svg></button>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2 class="section-head">Scrubber</h2>
+          <p class="prose muted">Position runs along a thin track: the part played is filled with the accent, and a square knob marks the point, draggable to seek. The elapsed and remaining times sit under the ends, quiet and plain.</p>
+          <div class="c-transport">
+            <div class="scrub" role="slider" aria-label="Playback position" aria-valuenow="38" aria-valuemin="0" aria-valuemax="100"><div class="fill"></div><div class="knob"></div></div>
+            <div class="times"><span>1:12</span><span>-1:57</span></div>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="ctx">
+            <div class="ctx-tabs" role="tablist" aria-label="Platform">
+              <button class="ctx-tab" role="tab" aria-selected="true" data-ctx="mobile">mobile</button>
+              <button class="ctx-tab" role="tab" aria-selected="false" data-ctx="web">web</button>
+            </div>
+            <div class="ctx-panel" role="tabpanel" data-ctx="mobile">
+              <p class="prose muted">On a phone the controls are large and centred for the thumb, and they reach beyond the app: the same transport appears on the lock screen and above the volume control, so playback can be managed without opening the app at all.</p>
+              <ul class="anatomy">
+                <li><b>Size</b>: big, centred circles; play largest.</li>
+                <li><b>Lock screen</b>: the transport surfaces outside the app.</li>
+                <li><b>Volume</b>: hardware volume shows the now-playing strip.</li>
+                <li><b>Scrub</b>: a generous knob and track for a thumb drag.</li>
+              </ul>
+              <div class="ctx-ex">
+                <p class="ctx-ex-label">example: large, centred controls for the thumb</p>
+                <div class="ctx-frame bare phone"><div class="c-transport"><div class="ctrls" style="justify-content:center;margin-top:0"><button class="c-circ" aria-label="previous"><svg viewBox="0 0 24 24"><path d="M7 5h2v14H7zM20 5v14L9 12z"/></svg></button><button class="c-circ big" aria-label="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button><button class="c-circ" aria-label="next"><svg viewBox="0 0 24 24"><path d="M4 5l11 7L4 19zM16 5h2v14h-2z"/></svg></button></div></div></div>
+              </div>
+            </div>
+            <div class="ctx-panel" role="tabpanel" data-ctx="web" hidden>
+              <p class="prose muted">With a pointer the controls can be smaller and gain more of them, volume, shuffle, repeat, in a single bar. The keyboard matters here: Space toggles play, arrows seek and change volume, and media keys drive it when the tab is in the background.</p>
+              <ul class="anatomy">
+                <li><b>Bar</b>: a denser row with volume, shuffle, repeat.</li>
+                <li><b>Keyboard</b>: Space plays; arrows seek and set volume.</li>
+                <li><b>Media keys</b>: honour the hardware transport keys.</li>
+                <li><b>Hover</b>: the scrubber shows a time at the pointer.</li>
+              </ul>
+              <div class="ctx-ex">
+                <p class="ctx-ex-label">example: a compact bar with an inline scrubber</p>
+                <div class="ctx-frame bare"><div class="c-transport"><div class="ctrls" style="margin-top:0"><button class="c-circ" aria-label="previous"><svg viewBox="0 0 24 24"><path d="M7 5h2v14H7zM20 5v14L9 12z"/></svg></button><button class="c-circ" aria-label="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button><button class="c-circ" aria-label="next"><svg viewBox="0 0 24 24"><path d="M4 5l11 7L4 19zM16 5h2v14h-2z"/></svg></button><div class="scrub" style="flex:1"><div class="fill"></div><div class="knob"></div></div></div></div></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2 class="section-head">Using it</h2>
+          <div class="dd">
+            <div class="do">
+              <h4>Do</h4>
+              <ul>
+                <li>Use the app bar's circular buttons and drawn glyphs.</li>
+                <li>Make play one toggle, larger than the rest.</li>
+                <li>Fill the scrubber to the knob in the accent.</li>
+                <li>Surface the transport on the lock screen on mobile.</li>
+              </ul>
+            </div>
+            <div class="dont">
+              <h4>Don't</h4>
+              <ul>
+                <li>Split play and pause into two separate buttons.</li>
+                <li>Use glossy, skeuomorphic media buttons.</li>
+                <li>Crowd the bar with every option at equal weight.</li>
+                <li>Hide the current time and the remaining time.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
       </div>
-    </section>
 
-    <section class="section" data-enter>
-      <h2 class="section-head">Anatomy</h2>
-      <p class="prose muted">The buttons are the app bar's circles: a 2px ring, a drawn glyph, no fill until pressed. Play is the one promoted size, because it is the default action; the rest stay even. The scrubber is the determinate <a href="progress.html">progress</a> bar made interactive, with a knob added so it can be grabbed.</p>
-      <div class="code">buttons:  circular, 2px ring, drawn glyph
+      <!-- ===================== SPECS ===================== -->
+      <div class="ppanel" role="tabpanel" data-tab="specs" hidden>
+        <section class="section">
+          <h2 class="section-head">Anatomy</h2>
+          <p class="prose muted">The buttons are the app bar's circles: a 2px ring, a drawn glyph, no fill until pressed. Play is the one promoted size, because it is the default action; the rest stay even. The scrubber is the determinate <a href="progress.html">progress</a> bar made interactive, with a knob added so it can be grabbed.</p>
+          <div class="code">buttons:  circular, 2px ring, drawn glyph
 play:     the one larger, promoted control
 scrub:    accent fill to the knob, square knob
 times:    elapsed left, remaining right, faint
 toggle:   play and pause are one button</div>
-    </section>
-
-    <section class="section" data-enter>
-      <div class="ctx">
-        <div class="ctx-tabs" role="tablist" aria-label="Platform">
-          <button class="ctx-tab" role="tab" aria-selected="true" data-ctx="mobile">mobile</button>
-          <button class="ctx-tab" role="tab" aria-selected="false" data-ctx="web">web</button>
-        </div>
-        <div class="ctx-panel" role="tabpanel" data-ctx="mobile">
-          <p class="prose muted">On a phone the controls are large and centred for the thumb, and they reach beyond the app: the same transport appears on the lock screen and above the volume control, so playback can be managed without opening the app at all.</p>
-          <ul class="anatomy">
-            <li><b>Size</b>: big, centred circles; play largest.</li>
-            <li><b>Lock screen</b>: the transport surfaces outside the app.</li>
-            <li><b>Volume</b>: hardware volume shows the now-playing strip.</li>
-            <li><b>Scrub</b>: a generous knob and track for a thumb drag.</li>
-          </ul>
-          <div class="ctx-ex">
-            <p class="ctx-ex-label">example: large, centred controls for the thumb</p>
-            <div class="ctx-frame bare phone"><div class="c-transport"><div class="ctrls" style="justify-content:center;margin-top:0"><button class="c-circ" aria-label="previous"><svg viewBox="0 0 24 24"><path d="M7 5h2v14H7zM20 5v14L9 12z"/></svg></button><button class="c-circ big" aria-label="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button><button class="c-circ" aria-label="next"><svg viewBox="0 0 24 24"><path d="M4 5l11 7L4 19zM16 5h2v14h-2z"/></svg></button></div></div></div>
-          </div>
-        </div>
-        <div class="ctx-panel" role="tabpanel" data-ctx="web" hidden>
-          <p class="prose muted">With a pointer the controls can be smaller and gain more of them, volume, shuffle, repeat, in a single bar. The keyboard matters here: Space toggles play, arrows seek and change volume, and media keys drive it when the tab is in the background.</p>
-          <ul class="anatomy">
-            <li><b>Bar</b>: a denser row with volume, shuffle, repeat.</li>
-            <li><b>Keyboard</b>: Space plays; arrows seek and set volume.</li>
-            <li><b>Media keys</b>: honour the hardware transport keys.</li>
-            <li><b>Hover</b>: the scrubber shows a time at the pointer.</li>
-          </ul>
-          <div class="ctx-ex">
-            <p class="ctx-ex-label">example: a compact bar with an inline scrubber</p>
-            <div class="ctx-frame bare"><div class="c-transport"><div class="ctrls" style="margin-top:0"><button class="c-circ" aria-label="previous"><svg viewBox="0 0 24 24"><path d="M7 5h2v14H7zM20 5v14L9 12z"/></svg></button><button class="c-circ" aria-label="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button><button class="c-circ" aria-label="next"><svg viewBox="0 0 24 24"><path d="M4 5l11 7L4 19zM16 5h2v14h-2z"/></svg></button><div class="scrub" style="flex:1"><div class="fill"></div><div class="knob"></div></div></div></div></div>
-          </div>
-        </div>
+        </section>
       </div>
-    </section>
 
-    <section class="section" data-enter>
-      <h2 class="section-head">Using it</h2>
-      <div class="dd">
-        <div class="do">
-          <h4>Do</h4>
-          <ul>
-            <li>Use the app bar's circular buttons and drawn glyphs.</li>
-            <li>Make play one toggle, larger than the rest.</li>
-            <li>Fill the scrubber to the knob in the accent.</li>
-            <li>Surface the transport on the lock screen on mobile.</li>
+      <!-- ===================== CODE ===================== -->
+      <div class="ppanel" role="tabpanel" data-tab="code" hidden>
+        <section class="section">
+          <h2 class="section-head">Controls</h2>
+          <p class="prose muted">Circular <code>.c-circ</code> buttons in a <code>.ctrls</code> row; promote play with <code>big</code>. Play and pause are one button holding both glyphs (<code>.i-play</code> / <code>.i-pause</code>); the script swaps which is hidden and updates the label.</p>
+          <div class="code">&lt;div class="ctrls"&gt;
+  &lt;button class="c-circ" aria-label="Previous"&gt;&lt;svg&gt;&hellip;&lt;/svg&gt;&lt;/button&gt;
+  &lt;button class="c-circ big" id="playBtn" aria-label="Pause"&gt;
+    &lt;span class="i-play" hidden&gt;&lt;svg&gt;&hellip;&lt;/svg&gt;&lt;/span&gt;
+    &lt;span class="i-pause"&gt;&lt;svg&gt;&hellip;&lt;/svg&gt;&lt;/span&gt;
+  &lt;/button&gt;
+  &lt;button class="c-circ" aria-label="Next"&gt;&lt;svg&gt;&hellip;&lt;/svg&gt;&lt;/button&gt;
+&lt;/div&gt;</div>
+        </section>
+
+        <section class="section">
+          <h2 class="section-head">Scrubber</h2>
+          <p class="prose muted">A <code>.scrub</code> marked <code>role="slider"</code> with its value attributes, an accent <code>.fill</code> and a square <code>.knob</code>, with the times beneath.</p>
+          <div class="code">&lt;div class="scrub" role="slider" aria-label="Playback position"
+     aria-valuenow="38" aria-valuemin="0" aria-valuemax="100"&gt;
+  &lt;div class="fill"&gt;&lt;/div&gt;&lt;div class="knob"&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="times"&gt;&lt;span&gt;1:12&lt;/span&gt;&lt;span&gt;-1:57&lt;/span&gt;&lt;/div&gt;</div>
+        </section>
+
+        <section class="section">
+          <h2 class="section-head">Classes</h2>
+          <ul class="anatomy" style="max-width:52ch">
+            <li><b>.c-transport</b>: the controls group.</li>
+            <li><b>.ctrls</b> / <b>.c-circ</b>: the row and its circular icon buttons.</li>
+            <li><b>.c-circ.big</b>: the promoted play button.</li>
+            <li><b>.scrub</b> (<code>role="slider"</code>) + <b>.fill</b> / <b>.knob</b>: the seek bar.</li>
+            <li><b>.times</b>: the elapsed and remaining labels.</li>
           </ul>
-        </div>
-        <div class="dont">
-          <h4>Don't</h4>
-          <ul>
-            <li>Split play and pause into two separate buttons.</li>
-            <li>Use glossy, skeuomorphic media buttons.</li>
-            <li>Crowd the bar with every option at equal weight.</li>
-            <li>Hide the current time and the remaining time.</li>
-          </ul>
-        </div>
+        </section>
       </div>
-    </section>
+
+      <!-- ===================== ACCESSIBILITY ===================== -->
+      <div class="ppanel" role="tabpanel" data-tab="a11y" hidden>
+        <section class="section">
+          <h2 class="section-head">Accessibility</h2>
+          <p class="prose muted">Every control is icon-only, so names and state live in the markup, and the scrubber is a real slider to the assistive layer.</p>
+          <ul class="anatomy" style="max-width:56ch">
+            <li><b>Named buttons</b>: each is a real <code>&lt;button&gt;</code> with an <code>aria-label</code>; never the glyph alone.</li>
+            <li><b>Play toggle</b>: play and pause are one control, so update its <code>aria-label</code> (and <code>aria-pressed</code>) when the state flips.</li>
+            <li><b>Scrubber</b>: mark it <code>role="slider"</code> with <code>aria-valuenow</code> / <code>min</code> / <code>max</code> and a label; seek with the arrow keys, and give a spoken time with <code>aria-valuetext</code> ("1 minute 12 seconds").</li>
+            <li><b>Keyboard and media keys</b>: Space plays, arrows seek, and the hardware media keys are honoured.</li>
+            <li><b>Focus</b>: keep a visible ring; give the controls generous touch targets.</li>
+            <li><b>Not colour</b>: the scrubber's filled portion is also conveyed by its value, not the accent alone.</li>
+          </ul>
+        </section>
+      </div>
+    </div>
 
     <section class="sources">
       <h2>Sources</h2>
@@ -128,8 +196,6 @@ toggle:   play and pause are one button</div>
     </section>
   </main>
   <aside class="toc">
-    <p class="toc-head">On this page</p>
-    <nav class="toc-sections" id="onthispage"></nav>
     <p class="toc-head">Components</p>
     <select class="toc-select" id="compSelect" aria-label="Go to a component"></select>
   </aside>

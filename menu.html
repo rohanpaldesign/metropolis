@@ -26,92 +26,145 @@
     <h1 class="page-title" data-enter style="margin-top:10px">context menu</h1>
     <p class="lead" data-enter>A short list of actions for one item, raised by a press and hold. It is how Metro offers the secondary things, pin, share, delete, without a row of icons cluttering every list item. Hold an item, and its actions appear.</p>
 
-    <section class="section" data-enter>
-      <h2 class="section-head">The control</h2>
-      <p class="prose muted">Here the hold is stood in for by a button. Open it to see the flat list of actions; tap one, or tap away to dismiss. The menu is plain type on chrome, no icons, no dividers, no shadow of its own beyond a quiet darkening behind it.</p>
-      <div class="demo-row" style="flex-direction:column;align-items:flex-start">
-        <button class="c-btn" id="menuBtn" data-tilt>hold an item</button>
-        <div class="c-menu" id="menu" hidden>
-          <button>pin to start</button>
-          <button>share</button>
-          <button>delete</button>
-        </div>
+    <div class="ptabs" data-enter>
+      <div class="ptabs-bar" role="tablist" aria-label="Section">
+        <button class="ptab" role="tab" aria-selected="true" data-tab="guidelines">guidelines</button>
+        <button class="ptab" role="tab" aria-selected="false" data-tab="specs">specs</button>
+        <button class="ptab" role="tab" aria-selected="false" data-tab="code">code</button>
+        <button class="ptab" role="tab" aria-selected="false" data-tab="a11y">accessibility</button>
       </div>
-    </section>
 
-    <section class="section" data-enter>
-      <h2 class="section-head">Anatomy</h2>
-      <p class="prose muted">A single column of actions in plain words. It appears next to the item it acts on, so there is no doubt what it applies to. Keep it to a handful of verbs; this is not a place for a whole menu system. Destructive actions sit last.</p>
-      <div class="code">trigger:  press and hold on an item
+      <!-- ===================== GUIDELINES ===================== -->
+      <div class="ppanel" role="tabpanel" data-tab="guidelines">
+        <section class="section">
+          <h2 class="section-head">The control</h2>
+          <p class="prose muted">Here the hold is stood in for by a button. Open it to see the flat list of actions; tap one, or tap away to dismiss. The menu is plain type on chrome, no icons, no dividers, no shadow of its own beyond a quiet darkening behind it.</p>
+          <div class="demo-row" style="flex-direction:column;align-items:flex-start">
+            <button class="c-btn" id="menuBtn" data-tilt>hold an item</button>
+            <div class="c-menu" id="menu" hidden>
+              <button>pin to start</button>
+              <button>share</button>
+              <button>delete</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2 class="section-head">Menu or app bar</h2>
+          <p class="prose muted">The <a href="appbar.html">app bar</a> holds the actions for the whole screen; the context menu holds the actions for one item in it. If an action applies to everything on the page, it belongs in the app bar. If it applies to the thing under the finger, it belongs in the menu.</p>
+        </section>
+
+        <section class="section">
+          <div class="ctx">
+            <div class="ctx-tabs" role="tablist" aria-label="Platform">
+              <button class="ctx-tab" role="tab" aria-selected="true" data-ctx="mobile">mobile</button>
+              <button class="ctx-tab" role="tab" aria-selected="false" data-ctx="web">web</button>
+            </div>
+            <div class="ctx-panel" role="tabpanel" data-ctx="mobile">
+              <p class="prose muted">On a phone the trigger is a press and hold, and the rest of the screen dims so the menu stands forward. Because it is hold-to-open, every action in it must also be reachable another way for anyone who does not discover the gesture.</p>
+              <ul class="anatomy">
+                <li><b>Trigger</b>: press and hold on the item for a moment.</li>
+                <li><b>Dim</b>: the screen behind darkens to focus the menu.</li>
+                <li><b>Rows</b>: tall enough to tap cleanly, one verb each.</li>
+                <li><b>Backup</b>: never make hold the only path to an action.</li>
+              </ul>
+              <div class="ctx-ex">
+                <p class="ctx-ex-label">example: a press-and-hold flyout over the item</p>
+                <div class="ctx-frame bare phone"><div class="c-menu"><button type="button">pin to start</button><button type="button">share</button><button type="button">delete</button></div></div>
+              </div>
+            </div>
+            <div class="ctx-panel" role="tabpanel" data-ctx="web" hidden>
+              <p class="prose muted">With a pointer the same list opens on a right-click, anchored where the click landed, and the keyboard walks it: arrows move, Enter chooses, Esc closes. A context menu key or a long-standing convention makes it discoverable.</p>
+              <ul class="anatomy">
+                <li><b>Trigger</b>: right-click, anchored at the pointer.</li>
+                <li><b>Keyboard</b>: arrows move, Enter selects, Esc closes.</li>
+                <li><b>Focus</b>: the first item takes focus when it opens.</li>
+                <li><b>Backup</b>: mirror the actions in a visible toolbar too.</li>
+              </ul>
+              <div class="ctx-ex">
+                <p class="ctx-ex-label">example: the same list raised on a right-click</p>
+                <div class="ctx-frame bare"><div class="c-menu"><button type="button">pin to start</button><button type="button">share</button><button type="button">delete</button></div></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2 class="section-head">Using it</h2>
+          <div class="dd">
+            <div class="do">
+              <h4>Do</h4>
+              <ul>
+                <li>Use it for secondary actions on a single item.</li>
+                <li>Keep it to a few plain verbs, destructive last.</li>
+                <li>Anchor it to the item it affects.</li>
+                <li>Offer every action a second, visible way in.</li>
+              </ul>
+            </div>
+            <div class="dont">
+              <h4>Don't</h4>
+              <ul>
+                <li>Hide essential actions behind hold alone.</li>
+                <li>Build a deep, nested menu system here.</li>
+                <li>Add icons, dividers or a heavy drop shadow.</li>
+                <li>Put screen-wide actions in it; those are app bar.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ===================== SPECS ===================== -->
+      <div class="ppanel" role="tabpanel" data-tab="specs" hidden>
+        <section class="section">
+          <h2 class="section-head">Anatomy</h2>
+          <p class="prose muted">A single column of actions in plain words. It appears next to the item it acts on, so there is no doubt what it applies to. Keep it to a handful of verbs; this is not a place for a whole menu system. Destructive actions sit last.</p>
+          <div class="code">trigger:  press and hold on an item
 list:     verbs, one per row, lowercase
 anchor:   appears beside the held item
 length:   a few actions; not a full menu
 dismiss:  tap an action, or tap away</div>
-    </section>
-
-    <section class="section" data-enter>
-      <h2 class="section-head">Menu or app bar</h2>
-      <p class="prose muted">The <a href="appbar.html">app bar</a> holds the actions for the whole screen; the context menu holds the actions for one item in it. If an action applies to everything on the page, it belongs in the app bar. If it applies to the thing under the finger, it belongs in the menu.</p>
-    </section>
-
-    <section class="section" data-enter>
-      <div class="ctx">
-        <div class="ctx-tabs" role="tablist" aria-label="Platform">
-          <button class="ctx-tab" role="tab" aria-selected="true" data-ctx="mobile">mobile</button>
-          <button class="ctx-tab" role="tab" aria-selected="false" data-ctx="web">web</button>
-        </div>
-        <div class="ctx-panel" role="tabpanel" data-ctx="mobile">
-          <p class="prose muted">On a phone the trigger is a press and hold, and the rest of the screen dims so the menu stands forward. Because it is hold-to-open, every action in it must also be reachable another way for anyone who does not discover the gesture.</p>
-          <ul class="anatomy">
-            <li><b>Trigger</b>: press and hold on the item for a moment.</li>
-            <li><b>Dim</b>: the screen behind darkens to focus the menu.</li>
-            <li><b>Rows</b>: tall enough to tap cleanly, one verb each.</li>
-            <li><b>Backup</b>: never make hold the only path to an action.</li>
-          </ul>
-          <div class="ctx-ex">
-            <p class="ctx-ex-label">example: a press-and-hold flyout over the item</p>
-            <div class="ctx-frame bare phone"><div class="c-menu"><button type="button">pin to start</button><button type="button">share</button><button type="button">delete</button></div></div>
-          </div>
-        </div>
-        <div class="ctx-panel" role="tabpanel" data-ctx="web" hidden>
-          <p class="prose muted">With a pointer the same list opens on a right-click, anchored where the click landed, and the keyboard walks it: arrows move, Enter chooses, Esc closes. A context menu key or a long-standing convention makes it discoverable.</p>
-          <ul class="anatomy">
-            <li><b>Trigger</b>: right-click, anchored at the pointer.</li>
-            <li><b>Keyboard</b>: arrows move, Enter selects, Esc closes.</li>
-            <li><b>Focus</b>: the first item takes focus when it opens.</li>
-            <li><b>Backup</b>: mirror the actions in a visible toolbar too.</li>
-          </ul>
-          <div class="ctx-ex">
-            <p class="ctx-ex-label">example: the same list raised on a right-click</p>
-            <div class="ctx-frame bare"><div class="c-menu"><button type="button">pin to start</button><button type="button">share</button><button type="button">delete</button></div></div>
-          </div>
-        </div>
+        </section>
       </div>
-    </section>
 
-    <section class="section" data-enter>
-      <h2 class="section-head">Using it</h2>
-      <div class="dd">
-        <div class="do">
-          <h4>Do</h4>
-          <ul>
-            <li>Use it for secondary actions on a single item.</li>
-            <li>Keep it to a few plain verbs, destructive last.</li>
-            <li>Anchor it to the item it affects.</li>
-            <li>Offer every action a second, visible way in.</li>
+      <!-- ===================== CODE ===================== -->
+      <div class="ppanel" role="tabpanel" data-tab="code" hidden>
+        <section class="section">
+          <h2 class="section-head">Markup</h2>
+          <p class="prose muted">A trigger and a <code>.c-menu</code> flyout of real <code>&lt;button&gt;</code> actions. Mark the list <code>role="menu"</code> and each action <code>role="menuitem"</code>; the script opens it on hold or right-click and closes it on a choice or a tap away.</p>
+          <div class="code">&lt;div class="c-menu" role="menu" hidden&gt;
+  &lt;button role="menuitem"&gt;pin to start&lt;/button&gt;
+  &lt;button role="menuitem"&gt;share&lt;/button&gt;
+  &lt;button role="menuitem"&gt;delete&lt;/button&gt;
+&lt;/div&gt;</div>
+        </section>
+
+        <section class="section">
+          <h2 class="section-head">Classes</h2>
+          <ul class="anatomy" style="max-width:52ch">
+            <li><b>.c-menu</b>: the flat flyout list, anchored beside the item.</li>
+            <li><b>button</b>: one action per row, plain verbs, destructive last.</li>
+            <li><b>hidden</b>: the menu is hidden until the trigger opens it.</li>
           </ul>
-        </div>
-        <div class="dont">
-          <h4>Don't</h4>
-          <ul>
-            <li>Hide essential actions behind hold alone.</li>
-            <li>Build a deep, nested menu system here.</li>
-            <li>Add icons, dividers or a heavy drop shadow.</li>
-            <li>Put screen-wide actions in it; those are app bar.</li>
-          </ul>
-        </div>
+        </section>
       </div>
-    </section>
+
+      <!-- ===================== ACCESSIBILITY ===================== -->
+      <div class="ppanel" role="tabpanel" data-tab="a11y" hidden>
+        <section class="section">
+          <h2 class="section-head">Accessibility</h2>
+          <p class="prose muted">Because it opens on a hold or a right-click, the menu's actions must never be the only way to reach something, and the open menu must be fully keyboard-operable.</p>
+          <ul class="anatomy" style="max-width:56ch">
+            <li><b>Second path</b>: mirror each action somewhere visible (a toolbar or the app bar); hold and right-click are shortcuts, not the only route.</li>
+            <li><b>Menu roles</b>: the list is <code>role="menu"</code> and each action <code>role="menuitem"</code>.</li>
+            <li><b>Keyboard</b>: focus moves to the first item on open, arrows move, Enter chooses, Esc closes and returns focus to the trigger.</li>
+            <li><b>Anchor</b>: open it beside the item it acts on so its target is clear.</li>
+            <li><b>Destructive</b>: put a destructive action last, word it clearly, and confirm a delete.</li>
+            <li><b>Dim</b>: the darkening behind is decorative; keep the menu's own contrast strong.</li>
+          </ul>
+        </section>
+      </div>
+    </div>
 
     <section class="sources">
       <h2>Sources</h2>
@@ -122,8 +175,6 @@ dismiss:  tap an action, or tap away</div>
     </section>
   </main>
   <aside class="toc">
-    <p class="toc-head">On this page</p>
-    <nav class="toc-sections" id="onthispage"></nav>
     <p class="toc-head">Components</p>
     <select class="toc-select" id="compSelect" aria-label="Go to a component"></select>
   </aside>

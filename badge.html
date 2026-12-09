@@ -26,91 +26,146 @@
     <h1 class="page-title" data-enter style="margin-top:10px">badge</h1>
     <p class="lead" data-enter>A small count that rides on a <a href="tiles.html">tile</a> or an icon to report how much is waiting: unread mail, missed calls, updates ready. It is the quietest kind of notification, a single number that lets an app speak from the start screen without a sound or an interruption.</p>
 
-    <section class="section" data-enter>
-      <h2 class="section-head">The control</h2>
-      <p class="prose muted">On a tile the count sits in the top corner; on a smaller icon it rides the edge. The number is the whole message. When the count drops to zero, the badge disappears entirely rather than showing a nought.</p>
-      <div class="c-badge-row">
-        <div class="c-badge-tile">mail<span class="c-badge">4</span></div>
-        <div class="c-badge-glyph">
-          <svg viewBox="0 0 24 24"><path d="M3 5h18v14H3z"/><path d="M3 5l9 7 9-7"/></svg>
-          <span class="c-badge">12</span>
-        </div>
+    <div class="ptabs" data-enter>
+      <div class="ptabs-bar" role="tablist" aria-label="Section">
+        <button class="ptab" role="tab" aria-selected="true" data-tab="guidelines">guidelines</button>
+        <button class="ptab" role="tab" aria-selected="false" data-tab="specs">specs</button>
+        <button class="ptab" role="tab" aria-selected="false" data-tab="code">code</button>
+        <button class="ptab" role="tab" aria-selected="false" data-tab="a11y">accessibility</button>
       </div>
-    </section>
 
-    <section class="section" data-enter>
-      <h2 class="section-head">Anatomy</h2>
-      <p class="prose muted">A compact number in a circle, placed at a corner so it reads against whatever is behind it. On the accent tile it inverts to read clearly; on a plain icon it carries the accent edge. It counts up to a sensible ceiling, then shows "99+" rather than growing without limit. No icon inside, no label, just the number.</p>
-      <div class="code">content:  a count, nothing else
+      <!-- ===================== GUIDELINES ===================== -->
+      <div class="ppanel" role="tabpanel" data-tab="guidelines">
+        <section class="section">
+          <h2 class="section-head">The control</h2>
+          <p class="prose muted">On a tile the count sits in the top corner; on a smaller icon it rides the edge. The number is the whole message. When the count drops to zero, the badge disappears entirely rather than showing a nought.</p>
+          <div class="c-badge-row">
+            <div class="c-badge-tile">mail<span class="c-badge">4</span></div>
+            <div class="c-badge-glyph">
+              <svg viewBox="0 0 24 24"><path d="M3 5h18v14H3z"/><path d="M3 5l9 7 9-7"/></svg>
+              <span class="c-badge">12</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2 class="section-head">Badge or toast</h2>
+          <p class="prose muted">A badge is <b>ambient</b>: it waits on the tile until the person chooses to look. A <a href="dialogs.html">toast</a> is <b>active</b>: it slides in to interrupt, briefly, right now. Use a badge for a count that can wait, a toast for the one thing that cannot. Most notifications are badges; toasts are rare by design.</p>
+        </section>
+
+        <section class="section">
+          <div class="ctx">
+            <div class="ctx-tabs" role="tablist" aria-label="Platform">
+              <button class="ctx-tab" role="tab" aria-selected="true" data-ctx="mobile">mobile</button>
+              <button class="ctx-tab" role="tab" aria-selected="false" data-ctx="web">web</button>
+            </div>
+            <div class="ctx-panel" role="tabpanel" data-ctx="mobile">
+              <p class="prose muted">On a phone the badge lives on the start screen tile and on the lock screen, where a row of icons with counts is the glanceable summary of the day. It updates from a push even when the app is closed, so the number is current without the app ever opening.</p>
+              <ul class="anatomy">
+                <li><b>Tile</b>: the count sits in the tile's top corner.</li>
+                <li><b>Lock screen</b>: a few chosen apps show an icon and a count.</li>
+                <li><b>Push</b>: updates arrive while the app is closed.</li>
+                <li><b>Clear</b>: opening the app resets its count.</li>
+              </ul>
+              <div class="ctx-ex">
+                <p class="ctx-ex-label">example: a count on a Start tile</p>
+                <div class="ctx-frame bare phone"><div class="c-badge-tile">mail<span class="c-badge">4</span></div></div>
+              </div>
+            </div>
+            <div class="ctx-panel" role="tabpanel" data-ctx="web" hidden>
+              <p class="prose muted">On the web the same idea rides a nav icon or a browser tab: a count on the bell or the inbox. Keep it small and let assistive tech read it as "twelve unread", not as a loose number floating beside an icon.</p>
+              <ul class="anatomy">
+                <li><b>Nav</b>: a count on a bell, inbox or avatar.</li>
+                <li><b>Tab</b>: the figure can ride the page title or favicon.</li>
+                <li><b>Label</b>: expose "12 unread" for assistive tech.</li>
+                <li><b>Live</b>: announce a change politely, not on every tick.</li>
+              </ul>
+              <div class="ctx-ex">
+                <p class="ctx-ex-label">example: a count on a nav icon</p>
+                <div class="ctx-frame bare"><div class="c-badge-glyph"><svg viewBox="0 0 24 24"><path d="M3 5h18v14H3z"/><path d="M3 5l9 7 9-7"/></svg><span class="c-badge">12</span></div></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2 class="section-head">Using it</h2>
+          <div class="dd">
+            <div class="do">
+              <h4>Do</h4>
+              <ul>
+                <li>Use a badge for a count that can wait.</li>
+                <li>Hide it entirely when the count is zero.</li>
+                <li>Cap a large count at 99+.</li>
+                <li>Keep enough contrast to read at a glance.</li>
+              </ul>
+            </div>
+            <div class="dont">
+              <h4>Don't</h4>
+              <ul>
+                <li>Show a badge of 0.</li>
+                <li>Put an icon or words inside the badge.</li>
+                <li>Let the number grow without a ceiling.</li>
+                <li>Use a badge for something that needs a toast.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ===================== SPECS ===================== -->
+      <div class="ppanel" role="tabpanel" data-tab="specs" hidden>
+        <section class="section">
+          <h2 class="section-head">Anatomy</h2>
+          <p class="prose muted">A compact number in a circle, placed at a corner so it reads against whatever is behind it. On the accent tile it inverts to read clearly; on a plain icon it carries the accent edge. It counts up to a sensible ceiling, then shows "99+" rather than growing without limit. No icon inside, no label, just the number.</p>
+          <div class="code">content:  a count, nothing else
 place:    top corner of a tile, edge of an icon
 zero:     the badge vanishes, never shows 0
 ceiling:  caps at 99+
 contrast: inverts on the accent, edged on plain</div>
-    </section>
-
-    <section class="section" data-enter>
-      <h2 class="section-head">Badge or toast</h2>
-      <p class="prose muted">A badge is <b>ambient</b>: it waits on the tile until the person chooses to look. A <a href="dialogs.html">toast</a> is <b>active</b>: it slides in to interrupt, briefly, right now. Use a badge for a count that can wait, a toast for the one thing that cannot. Most notifications are badges; toasts are rare by design.</p>
-    </section>
-
-    <section class="section" data-enter>
-      <div class="ctx">
-        <div class="ctx-tabs" role="tablist" aria-label="Platform">
-          <button class="ctx-tab" role="tab" aria-selected="true" data-ctx="mobile">mobile</button>
-          <button class="ctx-tab" role="tab" aria-selected="false" data-ctx="web">web</button>
-        </div>
-        <div class="ctx-panel" role="tabpanel" data-ctx="mobile">
-          <p class="prose muted">On a phone the badge lives on the start screen tile and on the lock screen, where a row of icons with counts is the glanceable summary of the day. It updates from a push even when the app is closed, so the number is current without the app ever opening.</p>
-          <ul class="anatomy">
-            <li><b>Tile</b>: the count sits in the tile's top corner.</li>
-            <li><b>Lock screen</b>: a few chosen apps show an icon and a count.</li>
-            <li><b>Push</b>: updates arrive while the app is closed.</li>
-            <li><b>Clear</b>: opening the app resets its count.</li>
-          </ul>
-          <div class="ctx-ex">
-            <p class="ctx-ex-label">example: a count on a Start tile</p>
-            <div class="ctx-frame bare phone"><div class="c-badge-tile">mail<span class="c-badge">4</span></div></div>
-          </div>
-        </div>
-        <div class="ctx-panel" role="tabpanel" data-ctx="web" hidden>
-          <p class="prose muted">On the web the same idea rides a nav icon or a browser tab: a count on the bell or the inbox. Keep it small and let assistive tech read it as "twelve unread", not as a loose number floating beside an icon.</p>
-          <ul class="anatomy">
-            <li><b>Nav</b>: a count on a bell, inbox or avatar.</li>
-            <li><b>Tab</b>: the figure can ride the page title or favicon.</li>
-            <li><b>Label</b>: expose "12 unread" for assistive tech.</li>
-            <li><b>Live</b>: announce a change politely, not on every tick.</li>
-          </ul>
-          <div class="ctx-ex">
-            <p class="ctx-ex-label">example: a count on a nav icon</p>
-            <div class="ctx-frame bare"><div class="c-badge-glyph"><svg viewBox="0 0 24 24"><path d="M3 5h18v14H3z"/><path d="M3 5l9 7 9-7"/></svg><span class="c-badge">12</span></div></div>
-          </div>
-        </div>
+        </section>
       </div>
-    </section>
 
-    <section class="section" data-enter>
-      <h2 class="section-head">Using it</h2>
-      <div class="dd">
-        <div class="do">
-          <h4>Do</h4>
-          <ul>
-            <li>Use a badge for a count that can wait.</li>
-            <li>Hide it entirely when the count is zero.</li>
-            <li>Cap a large count at 99+.</li>
-            <li>Keep enough contrast to read at a glance.</li>
+      <!-- ===================== CODE ===================== -->
+      <div class="ppanel" role="tabpanel" data-tab="code" hidden>
+        <section class="section">
+          <h2 class="section-head">Markup</h2>
+          <p class="prose muted">A <code>.c-badge</code> span holding the number, placed in the corner of its host, a tile (<code>.c-badge-tile</code>) or an icon (<code>.c-badge-glyph</code>). Render the span only when the count is above zero.</p>
+          <div class="code">&lt;!-- on a tile --&gt;
+&lt;div class="c-badge-tile"&gt;mail&lt;span class="c-badge"&gt;4&lt;/span&gt;&lt;/div&gt;
+
+&lt;!-- on an icon --&gt;
+&lt;div class="c-badge-glyph"&gt;
+  &lt;svg&gt;&hellip;&lt;/svg&gt;
+  &lt;span class="c-badge"&gt;12&lt;/span&gt;
+&lt;/div&gt;</div>
+        </section>
+
+        <section class="section">
+          <h2 class="section-head">Classes</h2>
+          <ul class="anatomy" style="max-width:52ch">
+            <li><b>.c-badge</b>: the count itself; omit it entirely at zero.</li>
+            <li><b>.c-badge-tile</b>: a tile host; the badge sits in its top corner.</li>
+            <li><b>.c-badge-glyph</b>: an icon host; the badge rides the edge.</li>
           </ul>
-        </div>
-        <div class="dont">
-          <h4>Don't</h4>
-          <ul>
-            <li>Show a badge of 0.</li>
-            <li>Put an icon or words inside the badge.</li>
-            <li>Let the number grow without a ceiling.</li>
-            <li>Use a badge for something that needs a toast.</li>
-          </ul>
-        </div>
+        </section>
       </div>
-    </section>
+
+      <!-- ===================== ACCESSIBILITY ===================== -->
+      <div class="ppanel" role="tabpanel" data-tab="a11y" hidden>
+        <section class="section">
+          <h2 class="section-head">Accessibility</h2>
+          <p class="prose muted">A bare number beside an icon means nothing to a screen reader, so the count has to be tied to what it counts.</p>
+          <ul class="anatomy" style="max-width:56ch">
+            <li><b>Named</b>: fold the count into the host's accessible name or an <code>aria-label</code> ("mail, 12 unread"), not a loose figure.</li>
+            <li><b>Zero</b>: remove the badge rather than showing 0, and make sure assistive tech no longer announces a count.</li>
+            <li><b>Live</b>: announce a change with a polite <code>aria-live</code>, not on every tick.</li>
+            <li><b>Not colour</b>: the number carries the meaning; the inversion on the accent is only for contrast.</li>
+            <li><b>Ceiling</b>: cap the visible figure at "99+", and expose that same text to assistive tech.</li>
+          </ul>
+        </section>
+      </div>
+    </div>
 
     <section class="sources">
       <h2>Sources</h2>
@@ -121,8 +176,6 @@ contrast: inverts on the accent, edged on plain</div>
     </section>
   </main>
   <aside class="toc">
-    <p class="toc-head">On this page</p>
-    <nav class="toc-sections" id="onthispage"></nav>
     <p class="toc-head">Components</p>
     <select class="toc-select" id="compSelect" aria-label="Go to a component"></select>
   </aside>

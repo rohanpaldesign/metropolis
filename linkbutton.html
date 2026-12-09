@@ -26,89 +26,142 @@
     <h1 class="page-title" data-enter style="margin-top:10px">link button</h1>
     <p class="lead" data-enter>The lightest control in the set: accent-coloured text with no box around it. It is for a low-weight action or a jump, the kind of thing a full <a href="buttons.html">button</a> would over-dress: "forgot password", "see all", "terms of service". The accent is the only signal that it is tappable.</p>
 
-    <section class="section" data-enter>
-      <h2 class="section-head">The control</h2>
-      <p class="prose muted">Just text, set in the accent. No border, no fill, no underline until you hover. It sits inline in a sentence or stands alone under a form, carrying no more weight than it needs.</p>
-      <div class="demo-row" style="flex-direction:column;align-items:flex-start;gap:14px">
-        <button class="c-link" type="button">forgot password?</button>
-        <button class="c-link" type="button">see all 48 results</button>
-        <button class="c-link" type="button">terms of service</button>
+    <div class="ptabs" data-enter>
+      <div class="ptabs-bar" role="tablist" aria-label="Section">
+        <button class="ptab" role="tab" aria-selected="true" data-tab="guidelines">guidelines</button>
+        <button class="ptab" role="tab" aria-selected="false" data-tab="specs">specs</button>
+        <button class="ptab" role="tab" aria-selected="false" data-tab="code">code</button>
+        <button class="ptab" role="tab" aria-selected="false" data-tab="a11y">accessibility</button>
       </div>
-    </section>
 
-    <section class="section" data-enter>
-      <h2 class="section-head">Anatomy</h2>
-      <p class="prose muted">The whole control is its label. It takes the accent as its colour, matching every other tappable accent in the app, and gains an underline on hover or focus so a pointer and keyboard both get feedback the flat text alone cannot give. Nothing else is drawn.</p>
-      <div class="code">fill:     none
+      <!-- ===================== GUIDELINES ===================== -->
+      <div class="ppanel" role="tabpanel" data-tab="guidelines">
+        <section class="section">
+          <h2 class="section-head">The control</h2>
+          <p class="prose muted">Just text, set in the accent. No border, no fill, no underline until you hover. It sits inline in a sentence or stands alone under a form, carrying no more weight than it needs.</p>
+          <div class="demo-row" style="flex-direction:column;align-items:flex-start;gap:14px">
+            <button class="c-link" type="button">forgot password?</button>
+            <button class="c-link" type="button">see all 48 results</button>
+            <button class="c-link" type="button">terms of service</button>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2 class="section-head">Link or button</h2>
+          <p class="prose muted">Weight is the whole decision. A <a href="buttons.html">bordered or accent button</a> is for an action you want noticed, the primary thing on a surface. A link button is for an action you want available but quiet, secondary to everything around it. If two actions sit together and one clearly matters more, make that one a button and the other a link.</p>
+        </section>
+
+        <section class="section">
+          <div class="ctx">
+            <div class="ctx-tabs" role="tablist" aria-label="Platform">
+              <button class="ctx-tab" role="tab" aria-selected="true" data-ctx="mobile">mobile</button>
+              <button class="ctx-tab" role="tab" aria-selected="false" data-ctx="web">web</button>
+            </div>
+            <div class="ctx-panel" role="tabpanel" data-ctx="mobile">
+              <p class="prose muted">On a phone a link still needs a real tap target even though it looks like plain text, so give it room above and below and keep it clear of other tappable things. Accent colour alone carries the meaning, since there is no hover to reveal the underline.</p>
+              <ul class="anatomy">
+                <li><b>Target</b>: pad the tap area past the text; keep links apart.</li>
+                <li><b>Colour</b>: the accent is the only cue, so keep contrast high.</li>
+                <li><b>Placement</b>: under a form or inline, never as the main action.</li>
+                <li><b>Wrap</b>: let a long link wrap rather than truncating it.</li>
+              </ul>
+              <div class="ctx-ex">
+                <p class="ctx-ex-label">example: low-weight actions stacked under a form</p>
+                <div class="ctx-frame phone"><button class="c-link" type="button" style="display:block;margin:0">forgot password?</button><button class="c-link" type="button" style="display:block;margin-top:12px">create an account</button></div>
+              </div>
+            </div>
+            <div class="ctx-panel" role="tabpanel" data-ctx="web" hidden>
+              <p class="prose muted">With a pointer and keyboard the link gets the states flat text cannot: an underline on hover, a visible ring on focus, and activation by Enter. Inline in prose it behaves like any hyperlink; standing alone it reads as a quiet action.</p>
+              <ul class="anatomy">
+                <li><b>Hover</b>: an underline appears under the pointer.</li>
+                <li><b>Focus</b>: a visible ring; Enter activates.</li>
+                <li><b>Inline</b>: within text it reads as an ordinary link.</li>
+                <li><b>Visited</b>: for navigation links, a visited state can help.</li>
+              </ul>
+              <div class="ctx-ex">
+                <p class="ctx-ex-label">example: inline links within a sentence</p>
+                <div class="ctx-frame"><p class="prose muted" style="margin:0">Need a hand? <button class="c-link" type="button" style="margin:0">contact support</button> or <button class="c-link" type="button" style="margin:0">read the FAQ</button>.</p></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2 class="section-head">Using it</h2>
+          <div class="dd">
+            <div class="do">
+              <h4>Do</h4>
+              <ul>
+                <li>Use it for low-weight, secondary actions and jumps.</li>
+                <li>Colour it with the one accent.</li>
+                <li>Give it a real tap target on touch.</li>
+                <li>Add an underline on hover and focus.</li>
+              </ul>
+            </div>
+            <div class="dont">
+              <h4>Don't</h4>
+              <ul>
+                <li>Use a link for the primary action on a surface.</li>
+                <li>Colour it like ordinary body text.</li>
+                <li>Pack several links so tight a thumb hits two.</li>
+                <li>Give it a border or a fill; that makes it a button.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ===================== SPECS ===================== -->
+      <div class="ppanel" role="tabpanel" data-tab="specs" hidden>
+        <section class="section">
+          <h2 class="section-head">Anatomy</h2>
+          <p class="prose muted">The whole control is its label. It takes the accent as its colour, matching every other tappable accent in the app, and gains an underline on hover or focus so a pointer and keyboard both get feedback the flat text alone cannot give. Nothing else is drawn.</p>
+          <div class="code">fill:     none
 border:   none
 colour:   the accent
 hover:    underline appears
 weight:   lower than a bordered button</div>
-    </section>
-
-    <section class="section" data-enter>
-      <h2 class="section-head">Link or button</h2>
-      <p class="prose muted">Weight is the whole decision. A <a href="buttons.html">bordered or accent button</a> is for an action you want noticed, the primary thing on a surface. A link button is for an action you want available but quiet, secondary to everything around it. If two actions sit together and one clearly matters more, make that one a button and the other a link.</p>
-    </section>
-
-    <section class="section" data-enter>
-      <div class="ctx">
-        <div class="ctx-tabs" role="tablist" aria-label="Platform">
-          <button class="ctx-tab" role="tab" aria-selected="true" data-ctx="mobile">mobile</button>
-          <button class="ctx-tab" role="tab" aria-selected="false" data-ctx="web">web</button>
-        </div>
-        <div class="ctx-panel" role="tabpanel" data-ctx="mobile">
-          <p class="prose muted">On a phone a link still needs a real tap target even though it looks like plain text, so give it room above and below and keep it clear of other tappable things. Accent colour alone carries the meaning, since there is no hover to reveal the underline.</p>
-          <ul class="anatomy">
-            <li><b>Target</b>: pad the tap area past the text; keep links apart.</li>
-            <li><b>Colour</b>: the accent is the only cue, so keep contrast high.</li>
-            <li><b>Placement</b>: under a form or inline, never as the main action.</li>
-            <li><b>Wrap</b>: let a long link wrap rather than truncating it.</li>
-          </ul>
-          <div class="ctx-ex">
-            <p class="ctx-ex-label">example: low-weight actions stacked under a form</p>
-            <div class="ctx-frame phone"><button class="c-link" type="button" style="display:block;margin:0">forgot password?</button><button class="c-link" type="button" style="display:block;margin-top:12px">create an account</button></div>
-          </div>
-        </div>
-        <div class="ctx-panel" role="tabpanel" data-ctx="web" hidden>
-          <p class="prose muted">With a pointer and keyboard the link gets the states flat text cannot: an underline on hover, a visible ring on focus, and activation by Enter. Inline in prose it behaves like any hyperlink; standing alone it reads as a quiet action.</p>
-          <ul class="anatomy">
-            <li><b>Hover</b>: an underline appears under the pointer.</li>
-            <li><b>Focus</b>: a visible ring; Enter activates.</li>
-            <li><b>Inline</b>: within text it reads as an ordinary link.</li>
-            <li><b>Visited</b>: for navigation links, a visited state can help.</li>
-          </ul>
-          <div class="ctx-ex">
-            <p class="ctx-ex-label">example: inline links within a sentence</p>
-            <div class="ctx-frame"><p class="prose muted" style="margin:0">Need a hand? <button class="c-link" type="button" style="margin:0">contact support</button> or <button class="c-link" type="button" style="margin:0">read the FAQ</button>.</p></div>
-          </div>
-        </div>
+        </section>
       </div>
-    </section>
 
-    <section class="section" data-enter>
-      <h2 class="section-head">Using it</h2>
-      <div class="dd">
-        <div class="do">
-          <h4>Do</h4>
-          <ul>
-            <li>Use it for low-weight, secondary actions and jumps.</li>
-            <li>Colour it with the one accent.</li>
-            <li>Give it a real tap target on touch.</li>
-            <li>Add an underline on hover and focus.</li>
+      <!-- ===================== CODE ===================== -->
+      <div class="ppanel" role="tabpanel" data-tab="code" hidden>
+        <section class="section">
+          <h2 class="section-head">Markup</h2>
+          <p class="prose muted">Pick the element by the job: a <code>&lt;button type="button"&gt;</code> for an in-page action, a real <code>&lt;a&gt;</code> for a navigation jump. Both take the <code>c-link</code> class for the accent text and the hover underline.</p>
+          <div class="code">&lt;!-- an action --&gt;
+&lt;button class="c-link" type="button"&gt;forgot password?&lt;/button&gt;
+
+&lt;!-- a navigation jump --&gt;
+&lt;a class="c-link" href="/terms"&gt;terms of service&lt;/a&gt;</div>
+        </section>
+
+        <section class="section">
+          <h2 class="section-head">Classes</h2>
+          <ul class="anatomy" style="max-width:52ch">
+            <li><b>.c-link</b>: accent text, no box; underline on hover and focus.</li>
+            <li><b>button[type=button]</b>: use for an action that does not navigate.</li>
+            <li><b>a[href]</b>: use for a link that goes somewhere.</li>
           </ul>
-        </div>
-        <div class="dont">
-          <h4>Don't</h4>
-          <ul>
-            <li>Use a link for the primary action on a surface.</li>
-            <li>Colour it like ordinary body text.</li>
-            <li>Pack several links so tight a thumb hits two.</li>
-            <li>Give it a border or a fill; that makes it a button.</li>
-          </ul>
-        </div>
+        </section>
       </div>
-    </section>
+
+      <!-- ===================== ACCESSIBILITY ===================== -->
+      <div class="ppanel" role="tabpanel" data-tab="a11y" hidden>
+        <section class="section">
+          <h2 class="section-head">Accessibility</h2>
+          <p class="prose muted">Because it looks like text, the link button has to earn its affordance in the markup and not lean on the accent colour alone.</p>
+          <ul class="anatomy" style="max-width:56ch">
+            <li><b>Right element</b>: a real <code>&lt;a&gt;</code> for navigation, a <code>&lt;button type="button"&gt;</code> for an action; never a styled <code>&lt;div&gt;</code>.</li>
+            <li><b>Not colour alone</b>: the hover and focus underline and a visible focus ring carry it for anyone who can't pick out the accent; inline in prose, keep the underline always on, since colour is the only other cue.</li>
+            <li><b>Name</b>: the visible text is the accessible name, so make it describe the destination or action, not "click here".</li>
+            <li><b>Keyboard</b>: Enter activates a link, Enter or Space a button, for free.</li>
+            <li><b>Target</b>: pad the hit area past the text on touch, and keep adjacent links apart.</li>
+            <li><b>Contrast</b>: the accent text meets WCAG AA on both themes; re-check a custom accent in light mode.</li>
+          </ul>
+        </section>
+      </div>
+    </div>
 
     <section class="sources">
       <h2>Sources</h2>
@@ -119,8 +172,6 @@ weight:   lower than a bordered button</div>
     </section>
   </main>
   <aside class="toc">
-    <p class="toc-head">On this page</p>
-    <nav class="toc-sections" id="onthispage"></nav>
     <p class="toc-head">Components</p>
     <select class="toc-select" id="compSelect" aria-label="Go to a component"></select>
   </aside>

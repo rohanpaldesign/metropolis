@@ -26,86 +26,142 @@
     <h1 class="page-title" data-enter style="margin-top:10px">status bar</h1>
     <p class="lead" data-enter>The thinnest strip on the screen, and the one the app owns least. The status bar, or system tray, reports what the phone itself is doing: signal, connection, battery and the time. It sits quietly above the app, in the app's foreground color, and gets out of the way the moment the content needs the room.</p>
 
-    <section class="section" data-enter>
-      <h2 class="section-head">The strip</h2>
-      <p class="prose muted">Signal on the left, the carrier beside it; battery and the clock on the right. The icons are drawn flat in the one foreground color, never in a tray of their own. Everything else is empty space.</p>
-      <div style="max-width:360px;background:var(--bg);border:1px solid var(--line);margin-top:16px">
-        <div class="c-statusbar">
-          <svg viewBox="0 0 20 14" aria-hidden="true"><rect x="0" y="9" width="3" height="5"/><rect x="5" y="6" width="3" height="8"/><rect x="10" y="3" width="3" height="11"/><rect x="15" y="0" width="3" height="14"/></svg>
-          <span class="sb-car">Metro</span>
-          <span class="sb-spacer"></span>
-          <svg viewBox="0 0 26 14" aria-hidden="true"><rect x="0.5" y="1.5" width="21" height="11" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="2.5" y="3.5" width="12" height="7"/><rect x="22" y="4.5" width="3" height="5"/></svg>
-          <span class="sb-time">9:42</span>
-        </div>
-        <div style="padding:16px 14px;color:#fff;font-size:30px;font-weight:200">people</div>
+    <div class="ptabs" data-enter>
+      <div class="ptabs-bar" role="tablist" aria-label="Section">
+        <button class="ptab" role="tab" aria-selected="true" data-tab="guidelines">guidelines</button>
+        <button class="ptab" role="tab" aria-selected="false" data-tab="specs">specs</button>
+        <button class="ptab" role="tab" aria-selected="false" data-tab="code">code</button>
+        <button class="ptab" role="tab" aria-selected="false" data-tab="a11y">accessibility</button>
       </div>
-    </section>
 
-    <section class="section" data-enter>
-      <h2 class="section-head">Anatomy</h2>
-      <p class="prose muted">A single row of flat glyphs and plain type, no background of its own, so it reads as part of the screen rather than a bar bolted on top. It is monochrome: the phone tints it to suit the light or dark theme, and it carries no accent, because none of it is the app's to act on.</p>
-      <div class="code">height:  one thin row, ~24-32px
+      <!-- ===================== GUIDELINES ===================== -->
+      <div class="ppanel" role="tabpanel" data-tab="guidelines">
+        <section class="section">
+          <h2 class="section-head">The strip</h2>
+          <p class="prose muted">Signal on the left, the carrier beside it; battery and the clock on the right. The icons are drawn flat in the one foreground color, never in a tray of their own. Everything else is empty space.</p>
+          <div style="max-width:360px;background:var(--bg);border:1px solid var(--line);margin-top:16px">
+            <div class="c-statusbar">
+              <svg viewBox="0 0 20 14" aria-hidden="true"><rect x="0" y="9" width="3" height="5"/><rect x="5" y="6" width="3" height="8"/><rect x="10" y="3" width="3" height="11"/><rect x="15" y="0" width="3" height="14"/></svg>
+              <span class="sb-car">Metro</span>
+              <span class="sb-spacer"></span>
+              <svg viewBox="0 0 26 14" aria-hidden="true"><rect x="0.5" y="1.5" width="21" height="11" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="2.5" y="3.5" width="12" height="7"/><rect x="22" y="4.5" width="3" height="5"/></svg>
+              <span class="sb-time">9:42</span>
+            </div>
+            <div style="padding:16px 14px;color:#fff;font-size:30px;font-weight:200">people</div>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2 class="section-head">Get out of the way</h2>
+          <p class="prose muted">The status bar is the first thing to go when the content wants the whole screen. It fades for a <a href="panorama.html">panorama</a>, a photo or a video, and a tap or a swipe from the top brings it back. The app never draws its own copy and never puts its own controls there; it belongs to the system, and borrowing it would break the one place a person always trusts.</p>
+        </section>
+
+        <section class="section">
+          <div class="ctx">
+            <div class="ctx-tabs" role="tablist" aria-label="Platform">
+              <button class="ctx-tab" role="tab" aria-selected="true" data-ctx="mobile">mobile</button>
+              <button class="ctx-tab" role="tab" aria-selected="false" data-ctx="web">web</button>
+            </div>
+            <div class="ctx-panel" role="tabpanel" data-ctx="mobile">
+              <p class="prose muted">On a phone this is the real thing: a strip the OS draws at the top of every screen. The app's job is only to leave room for it, to let it fade on immersive screens, and never to imitate it. Keep the top of a layout clear so the tray never sits on top of content.</p>
+              <ul class="anatomy">
+                <li><b>Owned by the OS</b>: the system draws it; the app just yields the space.</li>
+                <li><b>Immersive</b>: it fades for full-screen media, back on a tap from the top.</li>
+                <li><b>Clearance</b>: keep the top row of content clear of it.</li>
+                <li><b>No imitation</b>: never draw a fake tray or add app controls to it.</li>
+              </ul>
+            </div>
+            <div class="ctx-panel" role="tabpanel" data-ctx="web" hidden>
+              <p class="prose muted">On the desktop and the web there is no app status bar: the operating system already shows the clock, network and battery in its own tray, so an app that redraws them only duplicates and confuses. The app chrome simply starts below the OS, and any genuine app status goes in a quiet footer, not a fake tray.</p>
+              <ul class="anatomy">
+                <li><b>OS provides it</b>: the clock and tray belong to the desktop, not the app.</li>
+                <li><b>No duplication</b>: don't redraw the system clock or battery.</li>
+                <li><b>App status</b>: put real app status in a quiet footer bar instead.</li>
+                <li><b>Start below</b>: the app's own chrome begins under the OS.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2 class="section-head">Using it</h2>
+          <div class="dd">
+            <div class="do">
+              <h4>Do</h4>
+              <ul>
+                <li>Leave room for the system tray at the top.</li>
+                <li>Let it fade on immersive, full-screen content.</li>
+                <li>Keep it monochrome, in the theme foreground.</li>
+                <li>Trust the OS to own it.</li>
+              </ul>
+            </div>
+            <div class="dont">
+              <h4>Don't</h4>
+              <ul>
+                <li>Draw a fake status bar or duplicate the OS clock.</li>
+                <li>Put app actions or an accent into the tray.</li>
+                <li>Let content slide under it on a normal screen.</li>
+                <li>Give it a heavy background or a divider.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ===================== SPECS ===================== -->
+      <div class="ppanel" role="tabpanel" data-tab="specs" hidden>
+        <section class="section">
+          <h2 class="section-head">Anatomy</h2>
+          <p class="prose muted">A single row of flat glyphs and plain type, no background of its own, so it reads as part of the screen rather than a bar bolted on top. It is monochrome: the phone tints it to suit the light or dark theme, and it carries no accent, because none of it is the app's to act on.</p>
+          <div class="code">height:  one thin row, ~24-32px
 left:    signal, then the carrier name
 right:   battery, then the clock
 colour:  the theme foreground, monochrome
 chrome:  none; it sits on the screen, not in a tray</div>
-    </section>
-
-    <section class="section" data-enter>
-      <h2 class="section-head">Get out of the way</h2>
-      <p class="prose muted">The status bar is the first thing to go when the content wants the whole screen. It fades for a <a href="panorama.html">panorama</a>, a photo or a video, and a tap or a swipe from the top brings it back. The app never draws its own copy and never puts its own controls there; it belongs to the system, and borrowing it would break the one place a person always trusts.</p>
-    </section>
-
-    <section class="section" data-enter>
-      <div class="ctx">
-        <div class="ctx-tabs" role="tablist" aria-label="Platform">
-          <button class="ctx-tab" role="tab" aria-selected="true" data-ctx="mobile">mobile</button>
-          <button class="ctx-tab" role="tab" aria-selected="false" data-ctx="web">web</button>
-        </div>
-        <div class="ctx-panel" role="tabpanel" data-ctx="mobile">
-          <p class="prose muted">On a phone this is the real thing: a strip the OS draws at the top of every screen. The app's job is only to leave room for it, to let it fade on immersive screens, and never to imitate it. Keep the top of a layout clear so the tray never sits on top of content.</p>
-          <ul class="anatomy">
-            <li><b>Owned by the OS</b>: the system draws it; the app just yields the space.</li>
-            <li><b>Immersive</b>: it fades for full-screen media, back on a tap from the top.</li>
-            <li><b>Clearance</b>: keep the top row of content clear of it.</li>
-            <li><b>No imitation</b>: never draw a fake tray or add app controls to it.</li>
-          </ul>
-        </div>
-        <div class="ctx-panel" role="tabpanel" data-ctx="web" hidden>
-          <p class="prose muted">On the desktop and the web there is no app status bar: the operating system already shows the clock, network and battery in its own tray, so an app that redraws them only duplicates and confuses. The app chrome simply starts below the OS, and any genuine app status goes in a quiet footer, not a fake tray.</p>
-          <ul class="anatomy">
-            <li><b>OS provides it</b>: the clock and tray belong to the desktop, not the app.</li>
-            <li><b>No duplication</b>: don't redraw the system clock or battery.</li>
-            <li><b>App status</b>: put real app status in a quiet footer bar instead.</li>
-            <li><b>Start below</b>: the app's own chrome begins under the OS.</li>
-          </ul>
-        </div>
+        </section>
       </div>
-    </section>
 
-    <section class="section" data-enter>
-      <h2 class="section-head">Using it</h2>
-      <div class="dd">
-        <div class="do">
-          <h4>Do</h4>
-          <ul>
-            <li>Leave room for the system tray at the top.</li>
-            <li>Let it fade on immersive, full-screen content.</li>
-            <li>Keep it monochrome, in the theme foreground.</li>
-            <li>Trust the OS to own it.</li>
+      <!-- ===================== CODE ===================== -->
+      <div class="ppanel" role="tabpanel" data-tab="code" hidden>
+        <section class="section">
+          <h2 class="section-head">Markup</h2>
+          <p class="prose muted">On a phone the OS draws this; the markup below is for standing in for it (in a demo or a mock). A <code>.c-statusbar</code> row with signal and carrier at the left, a flexible <code>.sb-spacer</code>, then battery and the <code>.sb-time</code> clock. The glyphs are decorative SVG, marked <code>aria-hidden</code>.</p>
+          <div class="code">&lt;div class="c-statusbar"&gt;
+  &lt;svg aria-hidden="true"&gt;&hellip;signal&hellip;&lt;/svg&gt;
+  &lt;span class="sb-car"&gt;Metro&lt;/span&gt;
+  &lt;span class="sb-spacer"&gt;&lt;/span&gt;
+  &lt;svg aria-hidden="true"&gt;&hellip;battery&hellip;&lt;/svg&gt;
+  &lt;span class="sb-time"&gt;9:42&lt;/span&gt;
+&lt;/div&gt;</div>
+        </section>
+
+        <section class="section">
+          <h2 class="section-head">Classes</h2>
+          <ul class="anatomy" style="max-width:52ch">
+            <li><b>.c-statusbar</b>: the thin row, no background of its own.</li>
+            <li><b>.sb-car</b>: the carrier name beside the signal.</li>
+            <li><b>.sb-spacer</b>: the flexible gap that pushes battery and clock right.</li>
+            <li><b>.sb-time</b>: the clock at the right.</li>
           </ul>
-        </div>
-        <div class="dont">
-          <h4>Don't</h4>
-          <ul>
-            <li>Draw a fake status bar or duplicate the OS clock.</li>
-            <li>Put app actions or an accent into the tray.</li>
-            <li>Let content slide under it on a normal screen.</li>
-            <li>Give it a heavy background or a divider.</li>
-          </ul>
-        </div>
+        </section>
       </div>
-    </section>
+
+      <!-- ===================== ACCESSIBILITY ===================== -->
+      <div class="ppanel" role="tabpanel" data-tab="a11y" hidden>
+        <section class="section">
+          <h2 class="section-head">Accessibility</h2>
+          <p class="prose muted">The real status bar belongs to the OS, which already exposes it to assistive tech; an app should not reimplement it. If you must represent system status yourself, give it text, not decorative glyphs alone.</p>
+          <ul class="anatomy" style="max-width:56ch">
+            <li><b>Leave it to the OS</b>: don't rebuild the system tray; the platform announces signal, battery and time already.</li>
+            <li><b>Decorative glyphs</b>: in a mock, the SVG icons are <code>aria-hidden</code>; the real values (battery level, signal) come from the OS, not these pictures.</li>
+            <li><b>Not colour</b>: it is monochrome and adapts to the theme, so nothing in it depends on colour.</li>
+            <li><b>Not interactive</b>: keep it out of the tab order unless an item genuinely acts.</li>
+            <li><b>No duplication</b>: on desktop and web, don't redraw the OS clock or tray; put real app status in a labelled footer.</li>
+            <li><b>Clearance</b>: leave room so the tray never overlaps content a screen reader or a sighted user needs.</li>
+          </ul>
+        </section>
+      </div>
+    </div>
 
     <section class="sources">
       <h2>Sources</h2>
@@ -116,8 +172,6 @@ chrome:  none; it sits on the screen, not in a tray</div>
     </section>
   </main>
   <aside class="toc">
-    <p class="toc-head">On this page</p>
-    <nav class="toc-sections" id="onthispage"></nav>
     <p class="toc-head">Components</p>
     <select class="toc-select" id="compSelect" aria-label="Go to a component"></select>
   </aside>

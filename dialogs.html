@@ -26,88 +26,160 @@
     <h1 class="page-title" data-enter style="margin-top:10px">dialogs &amp; toasts</h1>
     <p class="lead" data-enter>When the app has to interrupt, it does so plainly. A <b>message dialog</b> takes over for a decision that cannot wait: a title, a line of explanation and a couple of clear actions. A <b>toast</b> slides in from the top for a brief notice and slides away on its own, blocking nothing.</p>
 
-    <section class="section" data-enter>
-      <h2 class="section-head">Message dialog</h2>
-      <p class="prose muted">For a choice that must be made before anything else. It is flat and square, titled in plain words, with the actions laid out as buttons rather than tiny links. Reserve it for real decisions, not for information you could show inline.</p>
-      <div class="c-dialog" style="margin-top:16px">
-        <h4>delete this tile?</h4>
-        <p>It will be removed from your Start screen. You can pin it again later.</p>
-        <div class="row">
-          <button class="c-btn accent" data-tilt>delete</button>
-          <button class="c-btn" data-tilt>cancel</button>
-        </div>
+    <div class="ptabs" data-enter>
+      <div class="ptabs-bar" role="tablist" aria-label="Section">
+        <button class="ptab" role="tab" aria-selected="true" data-tab="guidelines">guidelines</button>
+        <button class="ptab" role="tab" aria-selected="false" data-tab="specs">specs</button>
+        <button class="ptab" role="tab" aria-selected="false" data-tab="code">code</button>
+        <button class="ptab" role="tab" aria-selected="false" data-tab="a11y">accessibility</button>
       </div>
-    </section>
 
-    <section class="section" data-enter>
-      <h2 class="section-head">Toast</h2>
-      <p class="prose muted">For a brief, non-blocking notice: something saved, sent or arrived. It slides in from the top in the accent color, holds for a moment, and slides away without asking anything. Tap to show one.</p>
-      <button class="c-btn" id="toastBtn" data-tilt style="margin-top:16px">show a toast</button>
-    </section>
-
-    <section class="section" data-enter>
-      <h2 class="section-head">Which to use</h2>
-      <p class="prose muted">If the person must act before continuing, use a <b>dialog</b>. If you are only telling them something and the app can carry on, use a <b>toast</b>. A dialog demands an answer; a toast expects to be ignored. Never use a dialog for a message that a toast could carry.</p>
-    </section>
-
-    <section class="section" data-enter>
-      <div class="ctx">
-        <div class="ctx-tabs" role="tablist" aria-label="Platform">
-          <button class="ctx-tab" role="tab" aria-selected="true" data-ctx="mobile">mobile</button>
-          <button class="ctx-tab" role="tab" aria-selected="false" data-ctx="web">web</button>
-        </div>
-        <div class="ctx-panel" role="tabpanel" data-ctx="mobile">
-          <p class="prose muted">On a phone a dialog spans the full width and its actions are big enough to tap confidently; a toast drops from the top notification area and does not steal focus. Both keep the flat, square, accent-led look.</p>
-          <ul class="anatomy">
-            <li><b>Full width</b>: the dialog stretches edge to edge.</li>
-            <li><b>Big actions</b>: buttons sized for a thumb.</li>
-            <li><b>Top toast</b>: slides from the notification area, auto-dismisses.</li>
-            <li><b>No focus steal</b>: a toast never interrupts typing.</li>
-          </ul>
-          <div class="ctx-ex">
-            <p class="ctx-ex-label">example: a full-width dialog anchored to the screen</p>
-            <div class="ctx-frame bare phone"><div class="c-dialog" style="margin-top:0"><h4>delete this tile?</h4><p>It will be removed from your Start screen. You can pin it again later.</p><div class="row"><button class="c-btn accent" data-tilt>delete</button><button class="c-btn" data-tilt>cancel</button></div></div></div>
+      <!-- ===================== GUIDELINES ===================== -->
+      <div class="ppanel" role="tabpanel" data-tab="guidelines">
+        <section class="section">
+          <h2 class="section-head">Message dialog</h2>
+          <p class="prose muted">For a choice that must be made before anything else. It is flat and square, titled in plain words, with the actions laid out as buttons rather than tiny links. Reserve it for real decisions, not for information you could show inline.</p>
+          <div class="c-dialog" style="margin-top:16px">
+            <h4>delete this tile?</h4>
+            <p>It will be removed from your Start screen. You can pin it again later.</p>
+            <div class="row">
+              <button class="c-btn accent" data-tilt>delete</button>
+              <button class="c-btn" data-tilt>cancel</button>
+            </div>
           </div>
-        </div>
-        <div class="ctx-panel" role="tabpanel" data-ctx="web" hidden>
-          <p class="prose muted">On a larger screen a dialog is centered and constrained rather than full-bleed, with a dim behind it, and it traps focus until answered (Esc cancels). Toasts stack in a corner and each dismisses on its own or on click.</p>
-          <ul class="anatomy">
-            <li><b>Centered</b>: a constrained dialog over a dimmed page.</li>
-            <li><b>Focus trap</b>: keyboard stays in the dialog; Esc cancels.</li>
-            <li><b>Corner toasts</b>: stack and auto-dismiss, click to clear.</li>
-            <li><b>One default</b>: the primary action is the accent button.</li>
-          </ul>
-          <div class="ctx-ex">
-            <p class="ctx-ex-label">example: a centered modal over the page</p>
-            <div class="ctx-frame bare"><div style="max-width:340px;margin:0 auto"><div class="c-dialog" style="margin-top:0"><h4>delete this tile?</h4><p>It will be removed from your Start screen. You can pin it again later.</p><div class="row"><button class="c-btn accent" data-tilt>delete</button><button class="c-btn" data-tilt>cancel</button></div></div></div></div>
-          </div>
-        </div>
-      </div>
-    </section>
+        </section>
 
-    <section class="section" data-enter>
-      <h2 class="section-head">Using it</h2>
-      <div class="dd">
-        <div class="do">
-          <h4>Do</h4>
-          <ul>
-            <li>Use a dialog only for a real decision.</li>
-            <li>Title it in plain words and name the actions clearly.</li>
-            <li>Use a toast for brief, ignorable notices.</li>
-            <li>Let toasts dismiss themselves.</li>
-          </ul>
-        </div>
-        <div class="dont">
-          <h4>Don't</h4>
-          <ul>
-            <li>Interrupt with a dialog for mere information.</li>
-            <li>Label buttons "yes/no" for a destructive choice.</li>
-            <li>Make a toast demand a tap to continue.</li>
-            <li>Stack dialogs on top of each other.</li>
-          </ul>
-        </div>
+        <section class="section">
+          <h2 class="section-head">Toast</h2>
+          <p class="prose muted">For a brief, non-blocking notice: something saved, sent or arrived. It slides in from the top in the accent color, holds for a moment, and slides away without asking anything. Tap to show one.</p>
+          <button class="c-btn" id="toastBtn" data-tilt style="margin-top:16px">show a toast</button>
+        </section>
+
+        <section class="section">
+          <h2 class="section-head">Which to use</h2>
+          <p class="prose muted">If the person must act before continuing, use a <b>dialog</b>. If you are only telling them something and the app can carry on, use a <b>toast</b>. A dialog demands an answer; a toast expects to be ignored. Never use a dialog for a message that a toast could carry.</p>
+        </section>
+
+        <section class="section">
+          <div class="ctx">
+            <div class="ctx-tabs" role="tablist" aria-label="Platform">
+              <button class="ctx-tab" role="tab" aria-selected="true" data-ctx="mobile">mobile</button>
+              <button class="ctx-tab" role="tab" aria-selected="false" data-ctx="web">web</button>
+            </div>
+            <div class="ctx-panel" role="tabpanel" data-ctx="mobile">
+              <p class="prose muted">On a phone a dialog spans the full width and its actions are big enough to tap confidently; a toast drops from the top notification area and does not steal focus. Both keep the flat, square, accent-led look.</p>
+              <ul class="anatomy">
+                <li><b>Full width</b>: the dialog stretches edge to edge.</li>
+                <li><b>Big actions</b>: buttons sized for a thumb.</li>
+                <li><b>Top toast</b>: slides from the notification area, auto-dismisses.</li>
+                <li><b>No focus steal</b>: a toast never interrupts typing.</li>
+              </ul>
+              <div class="ctx-ex">
+                <p class="ctx-ex-label">example: a full-width dialog anchored to the screen</p>
+                <div class="ctx-frame bare phone"><div class="c-dialog" style="margin-top:0"><h4>delete this tile?</h4><p>It will be removed from your Start screen. You can pin it again later.</p><div class="row"><button class="c-btn accent" data-tilt>delete</button><button class="c-btn" data-tilt>cancel</button></div></div></div>
+              </div>
+            </div>
+            <div class="ctx-panel" role="tabpanel" data-ctx="web" hidden>
+              <p class="prose muted">On a larger screen a dialog is centered and constrained rather than full-bleed, with a dim behind it, and it traps focus until answered (Esc cancels). Toasts stack in a corner and each dismisses on its own or on click.</p>
+              <ul class="anatomy">
+                <li><b>Centered</b>: a constrained dialog over a dimmed page.</li>
+                <li><b>Focus trap</b>: keyboard stays in the dialog; Esc cancels.</li>
+                <li><b>Corner toasts</b>: stack and auto-dismiss, click to clear.</li>
+                <li><b>One default</b>: the primary action is the accent button.</li>
+              </ul>
+              <div class="ctx-ex">
+                <p class="ctx-ex-label">example: a centered modal over the page</p>
+                <div class="ctx-frame bare"><div style="max-width:340px;margin:0 auto"><div class="c-dialog" style="margin-top:0"><h4>delete this tile?</h4><p>It will be removed from your Start screen. You can pin it again later.</p><div class="row"><button class="c-btn accent" data-tilt>delete</button><button class="c-btn" data-tilt>cancel</button></div></div></div></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2 class="section-head">Using it</h2>
+          <div class="dd">
+            <div class="do">
+              <h4>Do</h4>
+              <ul>
+                <li>Use a dialog only for a real decision.</li>
+                <li>Title it in plain words and name the actions clearly.</li>
+                <li>Use a toast for brief, ignorable notices.</li>
+                <li>Let toasts dismiss themselves.</li>
+              </ul>
+            </div>
+            <div class="dont">
+              <h4>Don't</h4>
+              <ul>
+                <li>Interrupt with a dialog for mere information.</li>
+                <li>Label buttons "yes/no" for a destructive choice.</li>
+                <li>Make a toast demand a tap to continue.</li>
+                <li>Stack dialogs on top of each other.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
       </div>
-    </section>
+
+      <!-- ===================== SPECS ===================== -->
+      <div class="ppanel" role="tabpanel" data-tab="specs" hidden>
+        <section class="section">
+          <h2 class="section-head">Anatomy</h2>
+          <p class="prose muted">Two flat forms for interrupting. The dialog is square and titled, with real buttons and one accent default; it is full-width on a phone and a centered, focus-trapping modal on the web. The toast is an accent strip from the top that dismisses itself.</p>
+          <div class="code">dialog:   flat, square; title, body, actions
+actions:  real buttons; one accent default
+modal:    dims and traps on web; full-width on phone
+toast:    accent strip from the top, auto-dismiss
+rule:     dialog to decide, toast to inform</div>
+        </section>
+      </div>
+
+      <!-- ===================== CODE ===================== -->
+      <div class="ppanel" role="tabpanel" data-tab="code" hidden>
+        <section class="section">
+          <h2 class="section-head">Message dialog</h2>
+          <p class="prose muted">A <code>.c-dialog</code> with a title, a line of body text and a <code>.row</code> of real buttons; the primary action takes <code>accent</code>. Mark it as a modal dialog for assistive tech (see accessibility).</p>
+          <div class="code">&lt;div class="c-dialog"&gt;
+  &lt;h4&gt;delete this tile?&lt;/h4&gt;
+  &lt;p&gt;It will be removed from your Start screen.&lt;/p&gt;
+  &lt;div class="row"&gt;
+    &lt;button class="c-btn accent" data-tilt&gt;delete&lt;/button&gt;
+    &lt;button class="c-btn" data-tilt&gt;cancel&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</div>
+        </section>
+
+        <section class="section">
+          <h2 class="section-head">Toast</h2>
+          <p class="prose muted">A single <code>.c-toast</code> element the script slides in and then removes after a moment.</p>
+          <div class="code">&lt;div class="c-toast" id="toast"&gt;message sent&lt;/div&gt;</div>
+        </section>
+
+        <section class="section">
+          <h2 class="section-head">Classes</h2>
+          <ul class="anatomy" style="max-width:52ch">
+            <li><b>.c-dialog</b>: the flat, square message dialog (title, body, actions).</li>
+            <li><b>.row</b>: the action row; the primary button takes <code>accent</code>.</li>
+            <li><b>.c-toast</b>: the brief accent notice that slides in and auto-dismisses.</li>
+          </ul>
+        </section>
+      </div>
+
+      <!-- ===================== ACCESSIBILITY ===================== -->
+      <div class="ppanel" role="tabpanel" data-tab="a11y" hidden>
+        <section class="section">
+          <h2 class="section-head">Accessibility</h2>
+          <p class="prose muted">A dialog and a toast interrupt in opposite ways, so they take opposite treatments: the dialog captures focus, the toast must never steal it.</p>
+          <ul class="anatomy" style="max-width:56ch">
+            <li><b>Dialog roles</b>: <code>role="dialog"</code> with <code>aria-modal="true"</code>, labelled by its title with <code>aria-labelledby</code>.</li>
+            <li><b>Focus</b>: move focus into the dialog on open, trap it there, let Esc cancel, and return focus to the trigger on close.</li>
+            <li><b>Actions</b>: real buttons named by their verb ("delete", "cancel"), not "yes/no", especially for a destructive choice; the accent button is the one default.</li>
+            <li><b>Toast</b>: mark it <code>role="status"</code> / <code>aria-live="polite"</code> so it is announced without taking focus.</li>
+            <li><b>Never trap intent in a toast</b>: an action a person must take does not belong in something that dismisses itself.</li>
+            <li><b>One at a time</b>: don't stack dialogs; the dim behind is decorative.</li>
+          </ul>
+        </section>
+      </div>
+    </div>
 
     <section class="sources">
       <h2>Sources</h2>
@@ -118,19 +190,8 @@
     </section>
   </main>
   <aside class="toc">
-    <p class="toc-head">On this page</p>
-    <nav class="toc-sections" id="onthispage"></nav>
     <p class="toc-head">Components</p>
-    <select class="toc-select" id="compSelect" aria-label="Go to a component">
-      <option value="tiles.html">Live tiles</option>
-      <option value="buttons.html">Buttons &amp; toggles</option>
-      <option value="pivot.html">Pivot &amp; panorama</option>
-      <option value="appbar.html">App bar</option>
-      <option value="lists.html">Lists</option>
-      <option value="inputs.html">Text input</option>
-      <option value="progress.html">Progress</option>
-      <option value="dialogs.html" selected>Dialogs &amp; toasts</option>
-    </select>
+    <select class="toc-select" id="compSelect" aria-label="Go to a component"></select>
   </aside>
   </div>
 

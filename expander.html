@@ -26,96 +26,153 @@
     <h1 class="page-title" data-enter style="margin-top:10px">expander</h1>
     <p class="lead" data-enter>A header that opens to show its content and closes to hide it, so a long page collapses into a list of titles the reader opens on demand. It keeps a dense screen scannable: the shape of the whole is visible, and only the part in hand is expanded.</p>
 
-    <section class="section" data-enter>
-      <h2 class="section-head">The control</h2>
-      <p class="prose muted">Each header is a tappable row with a chevron that turns as it opens. The first is open here; tap any header to open or close it. Several can be open at once, unlike a set of tabs.</p>
-      <div class="c-exp">
-        <button class="c-exp-head" aria-expanded="true" aria-controls="exp1">shipping &amp; returns<svg class="chev" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        <div class="c-exp-body" id="exp1">Free standard shipping on orders over fifty. Returns are accepted within thirty days, unworn and with the tag attached. Refunds go back to the original payment method.</div>
+    <div class="ptabs" data-enter>
+      <div class="ptabs-bar" role="tablist" aria-label="Section">
+        <button class="ptab" role="tab" aria-selected="true" data-tab="guidelines">guidelines</button>
+        <button class="ptab" role="tab" aria-selected="false" data-tab="specs">specs</button>
+        <button class="ptab" role="tab" aria-selected="false" data-tab="code">code</button>
+        <button class="ptab" role="tab" aria-selected="false" data-tab="a11y">accessibility</button>
       </div>
-      <div class="c-exp">
-        <button class="c-exp-head" aria-expanded="false" aria-controls="exp2">sizing<svg class="chev" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        <div class="c-exp-body" id="exp2" hidden>Sizes run true. If you are between two, size up for a relaxed fit. A full size chart in centimetres and inches is on each product page.</div>
-      </div>
-      <div class="c-exp">
-        <button class="c-exp-head" aria-expanded="false" aria-controls="exp3">care<svg class="chev" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        <div class="c-exp-body" id="exp3" hidden>Machine wash cold, inside out, with like colours. Lay flat to dry. Do not bleach or tumble dry, and warm iron only if needed.</div>
-      </div>
-    </section>
 
-    <section class="section" data-enter>
-      <h2 class="section-head">Anatomy</h2>
-      <p class="prose muted">The header is type on chrome with an accent edge, the same language as a <a href="picker.html">list picker</a>; a chevron on the right rotates from down to up as it opens. The body sits directly beneath, flat, with no box drawn around it. The whole header row is the toggle.</p>
-      <div class="code">header:  type on chrome, accent left edge
+      <!-- ===================== GUIDELINES ===================== -->
+      <div class="ppanel" role="tabpanel" data-tab="guidelines">
+        <section class="section">
+          <h2 class="section-head">The control</h2>
+          <p class="prose muted">Each header is a tappable row with a chevron that turns as it opens. The first is open here; tap any header to open or close it. Several can be open at once, unlike a set of tabs.</p>
+          <div class="c-exp">
+            <button class="c-exp-head" aria-expanded="true" aria-controls="exp1">shipping &amp; returns<svg class="chev" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <div class="c-exp-body" id="exp1">Free standard shipping on orders over fifty. Returns are accepted within thirty days, unworn and with the tag attached. Refunds go back to the original payment method.</div>
+          </div>
+          <div class="c-exp">
+            <button class="c-exp-head" aria-expanded="false" aria-controls="exp2">sizing<svg class="chev" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <div class="c-exp-body" id="exp2" hidden>Sizes run true. If you are between two, size up for a relaxed fit. A full size chart in centimetres and inches is on each product page.</div>
+          </div>
+          <div class="c-exp">
+            <button class="c-exp-head" aria-expanded="false" aria-controls="exp3">care<svg class="chev" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <div class="c-exp-body" id="exp3" hidden>Machine wash cold, inside out, with like colours. Lay flat to dry. Do not bleach or tumble dry, and warm iron only if needed.</div>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2 class="section-head">Expander, pivot, list</h2>
+          <p class="prose muted">An expander shows many sections at once, each openable in place; a <a href="pivot.html">pivot</a> shows one view at a time and swaps it. Use an expander for reference content a reader dips into, an FAQ, a thread, a long form broken into steps. Use a plain <a href="lists.html">list</a> when the rows lead somewhere rather than open in place.</p>
+        </section>
+
+        <section class="section">
+          <div class="ctx">
+            <div class="ctx-tabs" role="tablist" aria-label="Platform">
+              <button class="ctx-tab" role="tab" aria-selected="true" data-ctx="mobile">mobile</button>
+              <button class="ctx-tab" role="tab" aria-selected="false" data-ctx="web">web</button>
+            </div>
+            <div class="ctx-panel" role="tabpanel" data-ctx="mobile">
+              <p class="prose muted">On a phone the expander earns its keep: screen space is scarce, so collapsing a long page to its headers lets a thumb scan the whole thing and open just the part it needs. Opening one can scroll it to the top so its content is not lost below the fold.</p>
+              <ul class="anatomy">
+                <li><b>Scan</b>: collapsed headers show the whole page at a glance.</li>
+                <li><b>Target</b>: the full header row is the tap area.</li>
+                <li><b>Scroll</b>: opening a section can bring its header into view.</li>
+                <li><b>Threads</b>: a natural fit for mail and comment threads.</li>
+              </ul>
+              <div class="ctx-ex">
+                <p class="ctx-ex-label">example: a long page collapsed to tappable headers</p>
+                <div class="ctx-frame phone"><div class="c-exp"><button class="c-exp-head" aria-expanded="true" aria-controls="exEm1">shipping<svg class="chev" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="c-exp-body" id="exEm1">Free over fifty. Returns within thirty days.</div></div><div class="c-exp"><button class="c-exp-head" aria-expanded="false" aria-controls="exEm2">sizing<svg class="chev" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="c-exp-body" id="exEm2" hidden>Runs true; size up for a relaxed fit.</div></div></div>
+              </div>
+            </div>
+            <div class="ctx-panel" role="tabpanel" data-ctx="web" hidden>
+              <p class="prose muted">With a pointer and keyboard the header behaves like a button: Enter or Space toggles it, and focus is visible. On a wide screen several sections open at once read fine, so there is less need to auto-close others; let the reader decide.</p>
+              <ul class="anatomy">
+                <li><b>Keyboard</b>: Enter or Space toggles the focused header.</li>
+                <li><b>Focus</b>: a visible ring on the header.</li>
+                <li><b>Multiple</b>: allow several open at once on a wide screen.</li>
+                <li><b>Deep link</b>: a link can open and scroll to a section.</li>
+              </ul>
+              <div class="ctx-ex">
+                <p class="ctx-ex-label">example: an FAQ entry open in place</p>
+                <div class="ctx-frame"><div class="c-exp"><button class="c-exp-head" aria-expanded="true" aria-controls="exEw1">is my data encrypted?<svg class="chev" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="c-exp-body" id="exEw1">Yes, in transit and at rest; keys rotate on a schedule.</div></div></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2 class="section-head">Using it</h2>
+          <div class="dd">
+            <div class="do">
+              <h4>Do</h4>
+              <ul>
+                <li>Use it to collapse a long page into scannable sections.</li>
+                <li>Turn the chevron to show open and closed.</li>
+                <li>Make the whole header row the toggle.</li>
+                <li>Allow more than one section open at once.</li>
+              </ul>
+            </div>
+            <div class="dont">
+              <h4>Don't</h4>
+              <ul>
+                <li>Hide essential content a reader must not miss.</li>
+                <li>Bury an expander three levels deep.</li>
+                <li>Box each section in its own border.</li>
+                <li>Use it where a pivot's one-at-a-time views fit.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ===================== SPECS ===================== -->
+      <div class="ppanel" role="tabpanel" data-tab="specs" hidden>
+        <section class="section">
+          <h2 class="section-head">Anatomy</h2>
+          <p class="prose muted">The header is type on chrome with an accent edge, the same language as a <a href="picker.html">list picker</a>; a chevron on the right rotates from down to up as it opens. The body sits directly beneath, flat, with no box drawn around it. The whole header row is the toggle.</p>
+          <div class="code">header:  type on chrome, accent left edge
 chevron: rotates 180 on open
 body:    flat, directly below, no box
 state:   several can be open at once
-toggle:  the whole header row</div>
-    </section>
-
-    <section class="section" data-enter>
-      <h2 class="section-head">Expander, pivot, list</h2>
-      <p class="prose muted">An expander shows many sections at once, each openable in place; a <a href="pivot.html">pivot</a> shows one view at a time and swaps it. Use an expander for reference content a reader dips into, an FAQ, a thread, a long form broken into steps. Use a plain <a href="lists.html">list</a> when the rows lead somewhere rather than open in place.</p>
-    </section>
-
-    <section class="section" data-enter>
-      <div class="ctx">
-        <div class="ctx-tabs" role="tablist" aria-label="Platform">
-          <button class="ctx-tab" role="tab" aria-selected="true" data-ctx="mobile">mobile</button>
-          <button class="ctx-tab" role="tab" aria-selected="false" data-ctx="web">web</button>
-        </div>
-        <div class="ctx-panel" role="tabpanel" data-ctx="mobile">
-          <p class="prose muted">On a phone the expander earns its keep: screen space is scarce, so collapsing a long page to its headers lets a thumb scan the whole thing and open just the part it needs. Opening one can scroll it to the top so its content is not lost below the fold.</p>
-          <ul class="anatomy">
-            <li><b>Scan</b>: collapsed headers show the whole page at a glance.</li>
-            <li><b>Target</b>: the full header row is the tap area.</li>
-            <li><b>Scroll</b>: opening a section can bring its header into view.</li>
-            <li><b>Threads</b>: a natural fit for mail and comment threads.</li>
-          </ul>
-          <div class="ctx-ex">
-            <p class="ctx-ex-label">example: a long page collapsed to tappable headers</p>
-            <div class="ctx-frame phone"><div class="c-exp"><button class="c-exp-head" aria-expanded="true" aria-controls="exEm1">shipping<svg class="chev" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="c-exp-body" id="exEm1">Free over fifty. Returns within thirty days.</div></div><div class="c-exp"><button class="c-exp-head" aria-expanded="false" aria-controls="exEm2">sizing<svg class="chev" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="c-exp-body" id="exEm2" hidden>Runs true; size up for a relaxed fit.</div></div></div>
-          </div>
-        </div>
-        <div class="ctx-panel" role="tabpanel" data-ctx="web" hidden>
-          <p class="prose muted">With a pointer and keyboard the header behaves like a button: Enter or Space toggles it, and focus is visible. On a wide screen several sections open at once read fine, so there is less need to auto-close others; let the reader decide.</p>
-          <ul class="anatomy">
-            <li><b>Keyboard</b>: Enter or Space toggles the focused header.</li>
-            <li><b>Focus</b>: a visible ring on the header.</li>
-            <li><b>Multiple</b>: allow several open at once on a wide screen.</li>
-            <li><b>Deep link</b>: a link can open and scroll to a section.</li>
-          </ul>
-          <div class="ctx-ex">
-            <p class="ctx-ex-label">example: an FAQ entry open in place</p>
-            <div class="ctx-frame"><div class="c-exp"><button class="c-exp-head" aria-expanded="true" aria-controls="exEw1">is my data encrypted?<svg class="chev" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="c-exp-body" id="exEw1">Yes, in transit and at rest; keys rotate on a schedule.</div></div></div>
-          </div>
-        </div>
+toggle:  the whole header row
+motion:  height animates, ~200ms; reduced-motion aware</div>
+        </section>
       </div>
-    </section>
 
-    <section class="section" data-enter>
-      <h2 class="section-head">Using it</h2>
-      <div class="dd">
-        <div class="do">
-          <h4>Do</h4>
-          <ul>
-            <li>Use it to collapse a long page into scannable sections.</li>
-            <li>Turn the chevron to show open and closed.</li>
-            <li>Make the whole header row the toggle.</li>
-            <li>Allow more than one section open at once.</li>
+      <!-- ===================== CODE ===================== -->
+      <div class="ppanel" role="tabpanel" data-tab="code" hidden>
+        <section class="section">
+          <h2 class="section-head">Markup</h2>
+          <p class="prose muted">Each section is a <code>.c-exp</code> holding a <code>.c-exp-head</code> button and a <code>.c-exp-body</code>. The button's <code>aria-expanded</code> reflects the state and <code>aria-controls</code> points at the body's <code>id</code>; the body carries <code>hidden</code> when closed. The script animates the height and keeps those attributes in step.</p>
+          <div class="code">&lt;div class="c-exp"&gt;
+  &lt;button class="c-exp-head" aria-expanded="true" aria-controls="exp1"&gt;
+    shipping &amp;amp; returns
+    &lt;svg class="chev"&gt;&hellip;&lt;/svg&gt;
+  &lt;/button&gt;
+  &lt;div class="c-exp-body" id="exp1"&gt; &hellip; &lt;/div&gt;
+&lt;/div&gt;</div>
+        </section>
+
+        <section class="section">
+          <h2 class="section-head">Classes</h2>
+          <ul class="anatomy" style="max-width:52ch">
+            <li><b>.c-exp</b>: one collapsible section.</li>
+            <li><b>.c-exp-head</b>: the toggle button; carries <code>aria-expanded</code> and <code>aria-controls</code>.</li>
+            <li><b>.chev</b>: the chevron that rotates on open.</li>
+            <li><b>.c-exp-body</b>: the content; <code>hidden</code> when closed, with its <code>id</code> matching <code>aria-controls</code>.</li>
           </ul>
-        </div>
-        <div class="dont">
-          <h4>Don't</h4>
-          <ul>
-            <li>Hide essential content a reader must not miss.</li>
-            <li>Bury an expander three levels deep.</li>
-            <li>Box each section in its own border.</li>
-            <li>Use it where a pivot's one-at-a-time views fit.</li>
-          </ul>
-        </div>
+        </section>
       </div>
-    </section>
+
+      <!-- ===================== ACCESSIBILITY ===================== -->
+      <div class="ppanel" role="tabpanel" data-tab="a11y" hidden>
+        <section class="section">
+          <h2 class="section-head">Accessibility</h2>
+          <p class="prose muted">The disclosure pattern is built in if the header is a real button and its state is reflected honestly in the markup.</p>
+          <ul class="anatomy" style="max-width:56ch">
+            <li><b>Button</b>: the header is a real <code>&lt;button&gt;</code> with <code>aria-expanded</code> tracking the state and <code>aria-controls</code> pointing at the body; the body's <code>hidden</code> matches.</li>
+            <li><b>Keyboard</b>: Enter or Space toggles it, for free, with a visible focus ring.</li>
+            <li><b>Whole row</b>: the entire header is the target, not just the chevron, which is decorative.</li>
+            <li><b>Motion</b>: the height animation honours <code>prefers-reduced-motion</code>, snapping open instead.</li>
+            <li><b>Don't hide essentials</b>: content a reader must not miss stays visible, not behind a collapsed section.</li>
+            <li><b>Deep link</b>: a link to a section opens it and moves focus there, rather than scrolling to something still collapsed.</li>
+          </ul>
+        </section>
+      </div>
+    </div>
 
     <section class="sources">
       <h2>Sources</h2>
@@ -126,8 +183,6 @@ toggle:  the whole header row</div>
     </section>
   </main>
   <aside class="toc">
-    <p class="toc-head">On this page</p>
-    <nav class="toc-sections" id="onthispage"></nav>
     <p class="toc-head">Components</p>
     <select class="toc-select" id="compSelect" aria-label="Go to a component"></select>
   </aside>

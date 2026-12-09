@@ -26,86 +26,151 @@
     <h1 class="page-title" data-enter style="margin-top:10px">app bar</h1>
     <p class="lead" data-enter>The app bar holds a screen's actions along the bottom: a short row of circular icon buttons for the few most-used commands, and an overflow menu for the rest. It stays quiet at the edge so the content keeps the screen, and comes forward only when there is something to do.</p>
 
-    <section class="section" data-enter>
-      <h2 class="section-head">The bar</h2>
-      <p class="prose muted">Up to four icon buttons, each a thin circle, sit along the bottom. The overflow dots open the rest as a labelled menu. Keep it to the actions that matter on this screen; everything else belongs in the menu. There is no back button here: the phone's hardware Back key handles backward navigation, so the bar carries only this screen's own actions.</p>
-      <div class="c-appbar" style="margin-top:16px">
-        <button data-tilt aria-label="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4-4"/></svg></button>
-        <button data-tilt aria-label="refresh"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v4h-4"/></svg></button>
-        <button data-tilt aria-label="add"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
-        <button class="more" data-tilt aria-label="more">&middot;&middot;&middot;</button>
+    <div class="ptabs" data-enter>
+      <div class="ptabs-bar" role="tablist" aria-label="Section">
+        <button class="ptab" role="tab" aria-selected="true" data-tab="guidelines">guidelines</button>
+        <button class="ptab" role="tab" aria-selected="false" data-tab="specs">specs</button>
+        <button class="ptab" role="tab" aria-selected="false" data-tab="code">code</button>
+        <button class="ptab" role="tab" aria-selected="false" data-tab="a11y">accessibility</button>
       </div>
-    </section>
 
-    <section class="section" data-enter>
-      <h2 class="section-head">Icons, not labels</h2>
-      <p class="prose muted">The buttons carry a single monochrome glyph, drawn from the <a href="iconography.html">icon set</a>, not text. A short label can appear under each icon when the bar is expanded, so the meaning is one tap away without crowding the resting state.</p>
-    </section>
-
-    <section class="section" data-enter>
-      <h2 class="section-head">Why circles</h2>
-      <p class="prose muted">The circle is the touch target and a consistent frame: every action reads as the same kind of thing regardless of the glyph inside, and the round outline gives a generous, thumb-friendly hit area while staying light and flat. It is the signature shape of Metro's command surface.</p>
-    </section>
-
-    <section class="section" data-enter>
-      <div class="ctx">
-        <div class="ctx-tabs" role="tablist" aria-label="Platform">
-          <button class="ctx-tab" role="tab" aria-selected="true" data-ctx="mobile">mobile</button>
-          <button class="ctx-tab" role="tab" aria-selected="false" data-ctx="web">web</button>
-        </div>
-        <div class="ctx-panel" role="tabpanel" data-ctx="mobile">
-          <p class="prose muted">On a phone the app bar lives at the bottom, within thumb reach, and the icon buttons replace inline text actions so the content stays uncluttered. Tapping the dots raises the labelled menu.</p>
-          <ul class="anatomy">
-            <li><b>Bottom</b>: anchored to the bottom edge, in reach of the thumb.</li>
-            <li><b>Four, then menu</b>: at most four icons; the rest in overflow.</li>
-            <li><b>Press tilt</b>: the circles tilt on press like every control.</li>
-            <li><b>Collapsed</b>: icons at rest, labels on expand.</li>
-          </ul>
-          <div class="ctx-ex">
-            <p class="ctx-ex-label">example: the bar sits at the bottom, within thumb reach</p>
-            <div class="ctx-frame bare phone"><div class="c-appbar"><button data-tilt aria-label="add"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button data-tilt aria-label="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4-4"/></svg></button><button class="more" data-tilt aria-label="more">&middot;&middot;&middot;</button></div></div>
+      <!-- ===================== GUIDELINES ===================== -->
+      <div class="ppanel" role="tabpanel" data-tab="guidelines">
+        <section class="section">
+          <h2 class="section-head">The bar</h2>
+          <p class="prose muted">Up to four icon buttons, each a thin circle, sit along the bottom. The overflow dots open the rest as a labelled menu. Keep it to the actions that matter on this screen; everything else belongs in the menu. There is no back button here: the phone's hardware Back key handles backward navigation, so the bar carries only this screen's own actions.</p>
+          <div class="c-appbar" style="margin-top:16px">
+            <button data-tilt aria-label="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4-4"/></svg></button>
+            <button data-tilt aria-label="refresh"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v4h-4"/></svg></button>
+            <button data-tilt aria-label="add"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+            <button class="more" data-tilt aria-label="more">&middot;&middot;&middot;</button>
           </div>
-        </div>
-        <div class="ctx-panel" role="tabpanel" data-ctx="web" hidden>
-          <p class="prose muted">On a larger screen the same actions can sit in a top command bar with labels beside the icons, and hover reveals a tooltip. The circular icon buttons still work for a compact toolbar, with the overflow menu for secondary actions.</p>
-          <ul class="anatomy">
-            <li><b>Top or bottom</b>: a command bar can move up on wide layouts.</li>
-            <li><b>Labels</b>: room to show text beside the icon.</li>
-            <li><b>Hover</b>: a tooltip names each icon button.</li>
-            <li><b>Keyboard</b>: buttons are focusable and in tab order.</li>
-          </ul>
-          <div class="ctx-ex">
-            <p class="ctx-ex-label">example: the same actions as a top toolbar</p>
-            <div class="ctx-frame bare"><div class="c-appbar"><button data-tilt aria-label="add"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button data-tilt aria-label="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4-4"/></svg></button><button class="more" data-tilt aria-label="more">&middot;&middot;&middot;</button></div></div>
-          </div>
-        </div>
-      </div>
-    </section>
+        </section>
 
-    <section class="section" data-enter>
-      <h2 class="section-head">Using it</h2>
-      <div class="dd">
-        <div class="do">
-          <h4>Do</h4>
-          <ul>
-            <li>Show only the screen's few key actions.</li>
-            <li>Use clear, single-meaning glyphs.</li>
-            <li>Put secondary actions in the overflow menu.</li>
-            <li>Keep the circles thin and flat.</li>
-          </ul>
-        </div>
-        <div class="dont">
-          <h4>Don't</h4>
-          <ul>
-            <li>Crowd more than four icons on the bar.</li>
-            <li>Fill the circles or add shadows.</li>
-            <li>Use obscure glyphs with no label anywhere.</li>
-            <li>Add a back button; both phones have a hardware Back key.</li>
-            <li>Duplicate navigation that belongs elsewhere.</li>
-          </ul>
-        </div>
+        <section class="section">
+          <h2 class="section-head">Icons, not labels</h2>
+          <p class="prose muted">The buttons carry a single monochrome glyph, drawn from the <a href="iconography.html">icon set</a>, not text. A short label can appear under each icon when the bar is expanded, so the meaning is one tap away without crowding the resting state.</p>
+        </section>
+
+        <section class="section">
+          <h2 class="section-head">Why circles</h2>
+          <p class="prose muted">The circle is the touch target and a consistent frame: every action reads as the same kind of thing regardless of the glyph inside, and the round outline gives a generous, thumb-friendly hit area while staying light and flat. It is the signature shape of Metro's command surface.</p>
+        </section>
+
+        <section class="section">
+          <div class="ctx">
+            <div class="ctx-tabs" role="tablist" aria-label="Platform">
+              <button class="ctx-tab" role="tab" aria-selected="true" data-ctx="mobile">mobile</button>
+              <button class="ctx-tab" role="tab" aria-selected="false" data-ctx="web">web</button>
+            </div>
+            <div class="ctx-panel" role="tabpanel" data-ctx="mobile">
+              <p class="prose muted">On a phone the app bar lives at the bottom, within thumb reach, and the icon buttons replace inline text actions so the content stays uncluttered. Tapping the dots raises the labelled menu.</p>
+              <ul class="anatomy">
+                <li><b>Bottom</b>: anchored to the bottom edge, in reach of the thumb.</li>
+                <li><b>Four, then menu</b>: at most four icons; the rest in overflow.</li>
+                <li><b>Press tilt</b>: the circles tilt on press like every control.</li>
+                <li><b>Collapsed</b>: icons at rest, labels on expand.</li>
+              </ul>
+              <div class="ctx-ex">
+                <p class="ctx-ex-label">example: the bar sits at the bottom, within thumb reach</p>
+                <div class="ctx-frame bare phone"><div class="c-appbar"><button data-tilt aria-label="add"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button data-tilt aria-label="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4-4"/></svg></button><button class="more" data-tilt aria-label="more">&middot;&middot;&middot;</button></div></div>
+              </div>
+            </div>
+            <div class="ctx-panel" role="tabpanel" data-ctx="web" hidden>
+              <p class="prose muted">On a larger screen the same actions can sit in a top command bar with labels beside the icons, and hover reveals a tooltip. The circular icon buttons still work for a compact toolbar, with the overflow menu for secondary actions.</p>
+              <ul class="anatomy">
+                <li><b>Top or bottom</b>: a command bar can move up on wide layouts.</li>
+                <li><b>Labels</b>: room to show text beside the icon.</li>
+                <li><b>Hover</b>: a tooltip names each icon button.</li>
+                <li><b>Keyboard</b>: buttons are focusable and in tab order.</li>
+              </ul>
+              <div class="ctx-ex">
+                <p class="ctx-ex-label">example: the same actions as a top toolbar</p>
+                <div class="ctx-frame bare"><div class="c-appbar"><button data-tilt aria-label="add"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button data-tilt aria-label="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4-4"/></svg></button><button class="more" data-tilt aria-label="more">&middot;&middot;&middot;</button></div></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2 class="section-head">Using it</h2>
+          <div class="dd">
+            <div class="do">
+              <h4>Do</h4>
+              <ul>
+                <li>Show only the screen's few key actions.</li>
+                <li>Use clear, single-meaning glyphs.</li>
+                <li>Put secondary actions in the overflow menu.</li>
+                <li>Keep the circles thin and flat.</li>
+              </ul>
+            </div>
+            <div class="dont">
+              <h4>Don't</h4>
+              <ul>
+                <li>Crowd more than four icons on the bar.</li>
+                <li>Fill the circles or add shadows.</li>
+                <li>Use obscure glyphs with no label anywhere.</li>
+                <li>Add a back button; both phones have a hardware Back key.</li>
+                <li>Duplicate navigation that belongs elsewhere.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
       </div>
-    </section>
+
+      <!-- ===================== SPECS ===================== -->
+      <div class="ppanel" role="tabpanel" data-tab="specs" hidden>
+        <section class="section">
+          <h2 class="section-head">Anatomy</h2>
+          <p class="prose muted">A quiet row at the bottom edge: up to four circular icon buttons and an overflow control, each a thin outline with one monochrome glyph. There is no back button, because the phone's hardware Back key owns backward navigation.</p>
+          <div class="code">bar:      bottom edge, up to 4 icon buttons
+button:   thin circle, flat, monochrome glyph
+icon:     48 x 48 button, ~26 x 26 drawn area
+overflow: a "..." button opens the labelled menu
+label:    none at rest; appears under the icon on expand
+back:     none; the hardware Back key handles it</div>
+        </section>
+      </div>
+
+      <!-- ===================== CODE ===================== -->
+      <div class="ppanel" role="tabpanel" data-tab="code" hidden>
+        <section class="section">
+          <h2 class="section-head">Markup</h2>
+          <p class="prose muted">A <code>.c-appbar</code> row of real <code>&lt;button&gt;</code>s, each carrying one SVG glyph and an <code>aria-label</code> (there is no visible text at rest). The overflow button takes <code>more</code>; <code>data-tilt</code> adds the press feedback.</p>
+          <div class="code">&lt;div class="c-appbar"&gt;
+  &lt;button data-tilt aria-label="search"&gt;&lt;svg&gt;&hellip;&lt;/svg&gt;&lt;/button&gt;
+  &lt;button data-tilt aria-label="add"&gt;&lt;svg&gt;&hellip;&lt;/svg&gt;&lt;/button&gt;
+  &lt;button class="more" data-tilt aria-label="more"&gt;&middot;&middot;&middot;&lt;/button&gt;
+&lt;/div&gt;</div>
+        </section>
+
+        <section class="section">
+          <h2 class="section-head">Classes</h2>
+          <ul class="anatomy" style="max-width:52ch">
+            <li><b>.c-appbar</b>: the row of actions at the bottom edge.</li>
+            <li><b>button[aria-label]</b>: one circular icon button; the label names the action.</li>
+            <li><b>.more</b>: the overflow button that opens the labelled menu.</li>
+            <li><b>data-tilt</b>: the press tilt; needs <code>metropolis.js</code>.</li>
+          </ul>
+        </section>
+      </div>
+
+      <!-- ===================== ACCESSIBILITY ===================== -->
+      <div class="ppanel" role="tabpanel" data-tab="a11y" hidden>
+        <section class="section">
+          <h2 class="section-head">Accessibility</h2>
+          <p class="prose muted">The bar is icon-only at rest, so every action's name has to be carried by the markup, not the picture.</p>
+          <ul class="anatomy" style="max-width:56ch">
+            <li><b>Named buttons</b>: each is a real <code>&lt;button&gt;</code> with an <code>aria-label</code>, since there is no visible text; keep them in tab order.</li>
+            <li><b>Overflow</b>: the "..." button sets <code>aria-haspopup</code> and <code>aria-expanded</code>, and the menu items it opens are labelled.</li>
+            <li><b>Not glyph alone</b>: the label on expand and the <code>aria-label</code> always name the action; never rely on the icon by itself.</li>
+            <li><b>Target</b>: the circle gives a generous ~44px touch target; keep a visible focus ring.</li>
+            <li><b>No duplicate back</b>: don't add a back button that repeats the hardware or browser Back.</li>
+            <li><b>Motion</b>: the press tilt honours <code>prefers-reduced-motion</code>.</li>
+          </ul>
+        </section>
+      </div>
+    </div>
 
     <section class="sources">
       <h2>Sources</h2>
@@ -116,19 +181,8 @@
     </section>
   </main>
   <aside class="toc">
-    <p class="toc-head">On this page</p>
-    <nav class="toc-sections" id="onthispage"></nav>
     <p class="toc-head">Components</p>
-    <select class="toc-select" id="compSelect" aria-label="Go to a component">
-      <option value="tiles.html">Live tiles</option>
-      <option value="buttons.html">Buttons &amp; toggles</option>
-      <option value="pivot.html">Pivot &amp; panorama</option>
-      <option value="appbar.html" selected>App bar</option>
-      <option value="lists.html">Lists</option>
-      <option value="inputs.html">Text input</option>
-      <option value="progress.html">Progress</option>
-      <option value="dialogs.html">Dialogs &amp; toasts</option>
-    </select>
+    <select class="toc-select" id="compSelect" aria-label="Go to a component"></select>
   </aside>
   </div>
 

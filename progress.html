@@ -26,82 +26,148 @@
     <h1 class="page-title" data-enter style="margin-top:10px">progress</h1>
     <p class="lead" data-enter>Metro shows waiting two ways. When it cannot tell how long, a short run of dots sweeps across the screen, light and almost playful. When it can, a thin bar fills from the left. Either way it stays a hairline on the content, never a heavy spinner in a box.</p>
 
-    <section class="section" data-enter>
-      <h2 class="section-head">Indeterminate</h2>
-      <p class="prose muted">Five small dots travel across together on a staggered cadence, the signature Metro loading animation. It says "working" without pretending to know how far along it is, and it takes almost no room.</p>
-      <div class="c-dots"><i></i><i></i><i></i><i></i><i></i></div>
-    </section>
-
-    <section class="section" data-enter>
-      <h2 class="section-head">Determinate</h2>
-      <p class="prose muted">When the length is known, a thin accent bar fills against a quiet track. No percentage label unless the number matters; the fill itself is the message.</p>
-      <div class="c-bar"><i></i></div>
-    </section>
-
-    <section class="section" data-enter>
-      <h2 class="section-head">A quiet ring</h2>
-      <p class="prose muted">For a compact, in-place wait (inside a tile or a button) a thin ring spins instead of the dot run. It keeps the same flat, hairline character: a single accent arc on a faint track, no drop shadow or gradient.</p>
-      <div class="c-ring"></div>
-    </section>
-
-    <section class="section" data-enter>
-      <div class="ctx">
-        <div class="ctx-tabs" role="tablist" aria-label="Platform">
-          <button class="ctx-tab" role="tab" aria-selected="true" data-ctx="mobile">mobile</button>
-          <button class="ctx-tab" role="tab" aria-selected="false" data-ctx="web">web</button>
-        </div>
-        <div class="ctx-panel" role="tabpanel" data-ctx="mobile">
-          <p class="prose muted">On a phone the dot run sits near the top of the screen or inside the surface that is loading, so the rest of the content can still be read. It respects reduced-motion: if the person has asked for less motion, it holds still or fades instead.</p>
-          <ul class="anatomy">
-            <li><b>Dots</b>: the default for an unknown wait.</li>
-            <li><b>In place</b>: load within the tile, list or page that is waiting.</li>
-            <li><b>Reduced motion</b>: fall back to a still or fading state.</li>
-            <li><b>No blocking box</b>: don't cover the screen with a spinner.</li>
-          </ul>
-          <div class="ctx-ex">
-            <p class="ctx-ex-label">example: the dot run while a page loads</p>
-            <div class="ctx-frame bare phone"><div class="c-dots"><i></i><i></i><i></i><i></i><i></i></div></div>
-          </div>
-        </div>
-        <div class="ctx-panel" role="tabpanel" data-ctx="web" hidden>
-          <p class="prose muted">On a larger screen a determinate bar can sit at the top of a panel or the page, and a ring works inside a button during a submit. Keep it to one indicator per region, and show a percentage only when the exact figure is useful.</p>
-          <ul class="anatomy">
-            <li><b>Top bar</b>: a determinate bar across a panel or page.</li>
-            <li><b>Inline ring</b>: a small ring in a button while it works.</li>
-            <li><b>One per region</b>: don't stack several indicators.</li>
-            <li><b>Percentage</b>: only when the number helps the decision.</li>
-          </ul>
-          <div class="ctx-ex">
-            <p class="ctx-ex-label">example: a determinate bar across the top of a panel</p>
-            <div class="ctx-frame bare"><div class="c-bar"><i></i></div></div>
-          </div>
-        </div>
+    <div class="ptabs" data-enter>
+      <div class="ptabs-bar" role="tablist" aria-label="Section">
+        <button class="ptab" role="tab" aria-selected="true" data-tab="guidelines">guidelines</button>
+        <button class="ptab" role="tab" aria-selected="false" data-tab="specs">specs</button>
+        <button class="ptab" role="tab" aria-selected="false" data-tab="code">code</button>
+        <button class="ptab" role="tab" aria-selected="false" data-tab="a11y">accessibility</button>
       </div>
-    </section>
 
-    <section class="section" data-enter>
-      <h2 class="section-head">Using it</h2>
-      <div class="dd">
-        <div class="do">
-          <h4>Do</h4>
-          <ul>
-            <li>Use the dot run for an unknown wait.</li>
-            <li>Use a thin bar when the length is known.</li>
-            <li>Keep indicators flat and hairline-thin.</li>
-            <li>Honor reduced-motion settings.</li>
-          </ul>
-        </div>
-        <div class="dont">
-          <h4>Don't</h4>
-          <ul>
-            <li>Drop a heavy spinner in a modal box.</li>
-            <li>Fake a determinate bar when you can't measure.</li>
-            <li>Add gradients, shadows or 3D to the indicator.</li>
-            <li>Stack multiple progress elements at once.</li>
-          </ul>
-        </div>
+      <!-- ===================== GUIDELINES ===================== -->
+      <div class="ppanel" role="tabpanel" data-tab="guidelines">
+        <section class="section">
+          <h2 class="section-head">Indeterminate</h2>
+          <p class="prose muted">Five small dots travel across together on a staggered cadence, the signature Metro loading animation. It says "working" without pretending to know how far along it is, and it takes almost no room.</p>
+          <div class="c-dots"><i></i><i></i><i></i><i></i><i></i></div>
+        </section>
+
+        <section class="section">
+          <h2 class="section-head">Determinate</h2>
+          <p class="prose muted">When the length is known, a thin accent bar fills against a quiet track. No percentage label unless the number matters; the fill itself is the message.</p>
+          <div class="c-bar"><i></i></div>
+        </section>
+
+        <section class="section">
+          <h2 class="section-head">A quiet ring</h2>
+          <p class="prose muted">For a compact, in-place wait (inside a tile or a button) a thin ring spins instead of the dot run. It keeps the same flat, hairline character: a single accent arc on a faint track, no drop shadow or gradient.</p>
+          <div class="c-ring"></div>
+        </section>
+
+        <section class="section">
+          <div class="ctx">
+            <div class="ctx-tabs" role="tablist" aria-label="Platform">
+              <button class="ctx-tab" role="tab" aria-selected="true" data-ctx="mobile">mobile</button>
+              <button class="ctx-tab" role="tab" aria-selected="false" data-ctx="web">web</button>
+            </div>
+            <div class="ctx-panel" role="tabpanel" data-ctx="mobile">
+              <p class="prose muted">On a phone the dot run sits near the top of the screen or inside the surface that is loading, so the rest of the content can still be read. It respects reduced-motion: if the person has asked for less motion, it holds still or fades instead.</p>
+              <ul class="anatomy">
+                <li><b>Dots</b>: the default for an unknown wait.</li>
+                <li><b>In place</b>: load within the tile, list or page that is waiting.</li>
+                <li><b>Reduced motion</b>: fall back to a still or fading state.</li>
+                <li><b>No blocking box</b>: don't cover the screen with a spinner.</li>
+              </ul>
+              <div class="ctx-ex">
+                <p class="ctx-ex-label">example: the dot run while a page loads</p>
+                <div class="ctx-frame bare phone"><div class="c-dots"><i></i><i></i><i></i><i></i><i></i></div></div>
+              </div>
+            </div>
+            <div class="ctx-panel" role="tabpanel" data-ctx="web" hidden>
+              <p class="prose muted">On a larger screen a determinate bar can sit at the top of a panel or the page, and a ring works inside a button during a submit. Keep it to one indicator per region, and show a percentage only when the exact figure is useful.</p>
+              <ul class="anatomy">
+                <li><b>Top bar</b>: a determinate bar across a panel or page.</li>
+                <li><b>Inline ring</b>: a small ring in a button while it works.</li>
+                <li><b>One per region</b>: don't stack several indicators.</li>
+                <li><b>Percentage</b>: only when the number helps the decision.</li>
+              </ul>
+              <div class="ctx-ex">
+                <p class="ctx-ex-label">example: a determinate bar across the top of a panel</p>
+                <div class="ctx-frame bare"><div class="c-bar"><i></i></div></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2 class="section-head">Using it</h2>
+          <div class="dd">
+            <div class="do">
+              <h4>Do</h4>
+              <ul>
+                <li>Use the dot run for an unknown wait.</li>
+                <li>Use a thin bar when the length is known.</li>
+                <li>Keep indicators flat and hairline-thin.</li>
+                <li>Honor reduced-motion settings.</li>
+              </ul>
+            </div>
+            <div class="dont">
+              <h4>Don't</h4>
+              <ul>
+                <li>Drop a heavy spinner in a modal box.</li>
+                <li>Fake a determinate bar when you can't measure.</li>
+                <li>Add gradients, shadows or 3D to the indicator.</li>
+                <li>Stack multiple progress elements at once.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
       </div>
-    </section>
+
+      <!-- ===================== SPECS ===================== -->
+      <div class="ppanel" role="tabpanel" data-tab="specs" hidden>
+        <section class="section">
+          <h2 class="section-head">Anatomy</h2>
+          <p class="prose muted">Three flat forms, each a hairline on the content: the dot run for an unknown wait, the bar for a known one, and the ring for a compact in-place wait. None of them is a boxed spinner.</p>
+          <div class="code">dots:   5 dots, staggered sweep (indeterminate)
+bar:    thin accent fill on a quiet track
+ring:   single accent arc on a faint track
+height: hairline; no box, no spinner chrome
+motion: respects prefers-reduced-motion</div>
+        </section>
+      </div>
+
+      <!-- ===================== CODE ===================== -->
+      <div class="ppanel" role="tabpanel" data-tab="code" hidden>
+        <section class="section">
+          <h2 class="section-head">Markup</h2>
+          <p class="prose muted">Each indicator is one element the CSS animates. The dot run is five <code>&lt;i&gt;</code> dots in a <code>.c-dots</code>; the determinate bar is a <code>.c-bar</code> with a fill <code>&lt;i&gt;</code>; the ring is a single <code>.c-ring</code>.</p>
+          <div class="code">&lt;!-- indeterminate --&gt;
+&lt;div class="c-dots"&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/div&gt;
+
+&lt;!-- determinate --&gt;
+&lt;div class="c-bar"&gt;&lt;i&gt;&lt;/i&gt;&lt;/div&gt;
+
+&lt;!-- compact ring --&gt;
+&lt;div class="c-ring"&gt;&lt;/div&gt;</div>
+        </section>
+
+        <section class="section">
+          <h2 class="section-head">Classes</h2>
+          <ul class="anatomy" style="max-width:52ch">
+            <li><b>.c-dots</b>: the indeterminate dot run (five <code>&lt;i&gt;</code> dots).</li>
+            <li><b>.c-bar</b>: the determinate track; its <code>&lt;i&gt;</code> is the accent fill.</li>
+            <li><b>.c-ring</b>: the compact spinning ring for an in-place wait.</li>
+          </ul>
+        </section>
+      </div>
+
+      <!-- ===================== ACCESSIBILITY ===================== -->
+      <div class="ppanel" role="tabpanel" data-tab="a11y" hidden>
+        <section class="section">
+          <h2 class="section-head">Accessibility</h2>
+          <p class="prose muted">A loading state has to reach people who cannot see the animation, and it must not depend on motion.</p>
+          <ul class="anatomy" style="max-width:56ch">
+            <li><b>Role</b>: give it <code>role="progressbar"</code>; for a determinate bar add <code>aria-valuenow</code> / <code>min</code> / <code>max</code>, and for the dot run use an <code>aria-label</code> ("loading") or <code>aria-busy</code> on the region.</li>
+            <li><b>Not motion alone</b>: the waiting state is conveyed to assistive tech, and the animation honours <code>prefers-reduced-motion</code>, falling back to a still or fading state.</li>
+            <li><b>Announce the end</b>: when the wait finishes, update the state so a screen reader learns it is done.</li>
+            <li><b>Contrast</b>: keep the fill or dots legible against the track in both themes.</li>
+            <li><b>One per region</b>: a single indicator per area, so the announcement is clear.</li>
+            <li><b>No trap</b>: don't block the whole screen with a modal spinner.</li>
+          </ul>
+        </section>
+      </div>
+    </div>
 
     <section class="sources">
       <h2>Sources</h2>
@@ -112,19 +178,8 @@
     </section>
   </main>
   <aside class="toc">
-    <p class="toc-head">On this page</p>
-    <nav class="toc-sections" id="onthispage"></nav>
     <p class="toc-head">Components</p>
-    <select class="toc-select" id="compSelect" aria-label="Go to a component">
-      <option value="tiles.html">Live tiles</option>
-      <option value="buttons.html">Buttons &amp; toggles</option>
-      <option value="pivot.html">Pivot &amp; panorama</option>
-      <option value="appbar.html">App bar</option>
-      <option value="lists.html">Lists</option>
-      <option value="inputs.html">Text input</option>
-      <option value="progress.html" selected>Progress</option>
-      <option value="dialogs.html">Dialogs &amp; toasts</option>
-    </select>
+    <select class="toc-select" id="compSelect" aria-label="Go to a component"></select>
   </aside>
   </div>
 
