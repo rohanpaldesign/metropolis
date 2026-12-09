@@ -29,6 +29,7 @@ export const tokens = {
       "faint": "rgba(0,0,0,0.30)",
       "chrome": "#f0f0f0",
       "line": "rgba(0,0,0,0.12)",
+      "accent-ink-fallback": "#0e5476",
       "accent-ink": "color-mix(in srgb, var(--accent) 52%, #000)"
     }
   },

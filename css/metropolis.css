@@ -45,7 +45,9 @@ html[data-theme="light"] {
   --subtle: rgba(0,0,0,0.55); --faint: rgba(0,0,0,0.30);
   --chrome: #f0f0f0; --line: rgba(0,0,0,0.12);
   /* a darkened accent for text and white-on-accent fills, so the one vivid
-     accent still meets WCAG AA on white; tracks the accent switcher */
+     accent still meets WCAG AA on white; tracks the accent switcher.
+     The first line is the fallback for browsers without color-mix(). */
+  --accent-ink: #0e5476;
   --accent-ink: color-mix(in srgb, var(--accent) 52%, #000);
 }
 

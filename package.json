@@ -10,10 +10,14 @@
   "scripts": {
     "tokens:build": "node tokens/build.mjs",
     "tokens:test": "node tokens/test.mjs",
+    "build:css": "esbuild css/metropolis.css --minify --outfile=dist/metropolis.min.css",
+    "build:js": "esbuild js/metropolis.js --minify --outfile=dist/metropolis.min.js && esbuild js/icons.js --minify --outfile=dist/icons.min.js",
+    "build": "npm run tokens:build && npm run build:css && npm run build:js",
     "test": "node tokens/test.mjs",
     "serve": "python3 -m http.server 8000"
   },
   "devDependencies": {
+    "esbuild": "^0.21.0",
     "sass": "^1.77.0"
   },
   "files": [

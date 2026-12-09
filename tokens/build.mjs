@@ -24,7 +24,13 @@ for (const [k, v] of Object.entries(src.type)) root.push([`--t-${k}`, v]);
 root.push(["--unit", src.space.unit], ["--sub", src.space.sub], ["--margin", src.space.margin]);
 for (const [k, v] of Object.entries(src.motion)) root.push([motionName[k], v]);
 root.push(["--radius", src.radius.base]);
-const light = Object.entries(src.color.light).map(([k, v]) => [`--${k}`, v]);
+const light = [];
+for (const [k, v] of Object.entries(src.color.light)) {
+  if (k.endsWith("-fallback")) continue;                       // used as a fallback, not its own var
+  const fb = src.color.light[`${k}-fallback`];
+  if (fb) light.push([`--${k}`, fb]);                          // emit the fallback line first
+  light.push([`--${k}`, v]);
+}
 
 /* ---- CSS ---- */
 const css =
@@ -39,7 +45,7 @@ writeFileSync(join(dist, "metropolis.tokens.css"), css);
    are left out of SCSS, which is compile-time; they live in the CSS/JS/JSON. */
 const isRuntime = (v) => /var\(|color-mix\(/.test(String(v));
 const scssMap = (obj) => "(\n" +
-  Object.entries(obj).filter(([, v]) => !isRuntime(v)).map(([k, v]) => `  "${k}": ${v}`).join(",\n") + "\n)";
+  Object.entries(obj).filter(([k, v]) => !isRuntime(v) && !k.endsWith("-fallback")).map(([k, v]) => `  "${k}": ${v}`).join(",\n") + "\n)";
 const scss =
   `// ${banner("SCSS variables")}\n\n` +
   `$mp-accent: ${src.color.accent};\n` +

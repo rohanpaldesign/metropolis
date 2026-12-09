@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Get started, Metropolis</title>
 <meta name="description" content="Start with Metropolis: tabbed tracks for designers and engineers, the tech stack, and how it ships to web, mobile and desktop.">
-<link rel="stylesheet" href="css/metropolis.css?v=46">
+<link rel="stylesheet" href="css/metropolis.css?v=47">
 </head>
 <body>
   <header class="topbar">
@@ -52,7 +52,10 @@
 
 &lt;script defer src="https://rohanpaldesign.github.io/metropolis/js/icons.js"&gt;&lt;/script&gt;
 &lt;script defer src="https://rohanpaldesign.github.io/metropolis/js/metropolis.js"&gt;&lt;/script&gt;</div>
-          <p class="prose muted step"><b>Set up the page.</b> Set a theme on the <code>&lt;html&gt;</code> element, <code>dark</code> or <code>light</code>; that one attribute drives every colour. Prefer to self-host? Copy <code>css/metropolis.css</code>, <code>js/metropolis.js</code> and (for glyphs) <code>js/icons.js</code> from the <a href="https://github.com/rohanpaldesign/metropolis">repository</a>. No other assets are needed; the type uses a system font stack. The link above tracks the latest, so self-host, or copy a tagged release, to pin a version.</p>
+          <p class="prose muted step"><b>Set up the page.</b> Set a theme on the <code>&lt;html&gt;</code> element, <code>dark</code> or <code>light</code>; that one attribute drives every colour. Prefer to self-host? Copy <code>css/metropolis.css</code>, <code>js/metropolis.js</code> and (for glyphs) <code>js/icons.js</code> from the <a href="https://github.com/rohanpaldesign/metropolis">repository</a>. No other assets are needed; the type uses a system font stack. The link above tracks the latest; to <b>pin a version</b> and ship the <b>minified build</b>, point jsDelivr at a release tag:</p>
+          <div class="code">&lt;link rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/rohanpaldesign/metropolis@v1.0.0/dist/metropolis.min.css"&gt;
+&lt;script defer src="https://cdn.jsdelivr.net/gh/rohanpaldesign/metropolis@v1.0.0/dist/metropolis.min.js"&gt;&lt;/script&gt;</div>
           <div class="code">&lt;!DOCTYPE html&gt;
 &lt;html lang="en" data-theme="dark"&gt;
   &lt;head&gt;
