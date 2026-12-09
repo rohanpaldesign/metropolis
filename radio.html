@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Radio buttons, Metropolis</title>
 <meta name="description" content="Radio buttons in Metropolis: a flat circular outline with an accent dot, for choosing one from a short set.">
-<link rel="stylesheet" href="css/metropolis.css?v=41">
+<link rel="stylesheet" href="css/metropolis.css?v=42">
 </head>
 <body>
   <header class="topbar">
@@ -26,81 +26,162 @@
     <h1 class="page-title" data-enter style="margin-top:10px">radio buttons</h1>
     <p class="lead" data-enter>For a short set where exactly one choice is allowed. Picking one clears the rest. The control is a circle, the one round form in a square system, so it reads instantly as single-select; a filled accent dot marks the choice.</p>
 
-    <section class="section" data-enter>
-      <h2 class="section-head">The control</h2>
-      <p class="prose muted">Choose a size. Only one can be on, so selecting another releases the one before it. Keep the set short enough to read at a glance; past five or six, reach for a <a href="picker.html">list picker</a>.</p>
-      <div class="c-choices">
-        <label class="c-radio"><input type="radio" name="size" checked><span class="dot"></span> small</label>
-        <label class="c-radio"><input type="radio" name="size"><span class="dot"></span> medium</label>
-        <label class="c-radio"><input type="radio" name="size"><span class="dot"></span> large</label>
+    <div class="ptabs" data-enter>
+      <div class="ptabs-bar" role="tablist" aria-label="Section">
+        <button class="ptab" role="tab" aria-selected="true" data-tab="guidelines">guidelines</button>
+        <button class="ptab" role="tab" aria-selected="false" data-tab="specs">specs</button>
+        <button class="ptab" role="tab" aria-selected="false" data-tab="code">code</button>
+        <button class="ptab" role="tab" aria-selected="false" data-tab="a11y">accessibility</button>
       </div>
-    </section>
 
-    <section class="section" data-enter>
-      <h2 class="section-head">Anatomy</h2>
-      <p class="prose muted">A 2px circular outline when unselected. Selecting it keeps the ring and drops a solid accent dot in the centre. The circle is deliberate: it is the one place the system breaks its own square rule, to say "pick one" without a word.</p>
-      <div class="code">ring:      20 x 20, 2px border, circular
+      <!-- ===================== GUIDELINES ===================== -->
+      <div class="ppanel" role="tabpanel" data-tab="guidelines">
+        <section class="section">
+          <h2 class="section-head">The control</h2>
+          <p class="prose muted">Choose a size. Only one can be on, so selecting another releases the one before it. Keep the set short enough to read at a glance; past five or six, reach for a <a href="picker.html">list picker</a>.</p>
+          <div class="c-choices">
+            <label class="c-radio"><input type="radio" name="size" checked><span class="dot"></span> small</label>
+            <label class="c-radio"><input type="radio" name="size"><span class="dot"></span> medium</label>
+            <label class="c-radio"><input type="radio" name="size"><span class="dot"></span> large</label>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2 class="section-head">Radio or checkbox</h2>
+          <p class="prose muted">Radios are for one-of-many; <a href="checkbox.html">checkboxes</a> are for any-of-many. If a user could reasonably want none or several, it is not a radio. And once selected, a radio group stays selected: there is no "unpick" back to nothing, so include an explicit option for that when it matters.</p>
+        </section>
+
+        <section class="section">
+          <div class="ctx">
+            <div class="ctx-tabs" role="tablist" aria-label="Platform">
+              <button class="ctx-tab" role="tab" aria-selected="true" data-ctx="mobile">mobile</button>
+              <button class="ctx-tab" role="tab" aria-selected="false" data-ctx="web">web</button>
+            </div>
+            <div class="ctx-panel" role="tabpanel" data-ctx="mobile">
+              <p class="prose muted">On a phone a short radio set works inline, but a longer one is better as a full-screen <a href="picker.html">list picker</a> that opens, lets you choose, and returns. Keep inline radios to a handful, stacked in one column.</p>
+              <ul class="anatomy">
+                <li><b>Count</b>: inline up to about five; beyond that, open a picker screen.</li>
+                <li><b>Target</b>: the whole row is the hit area, not just the ring.</li>
+                <li><b>Layout</b>: one per line; never a grid of radios on a narrow screen.</li>
+                <li><b>Default</b>: pre-select the safest or most common option.</li>
+              </ul>
+              <div class="ctx-ex">
+                <p class="ctx-ex-label">example: a single-select group, stacked, full-row tap</p>
+                <div class="ctx-frame phone">
+                  <div class="c-choices">
+                    <label class="c-radio"><input type="radio" name="ship" checked><span class="dot"></span> standard, 3&ndash;5 days</label>
+                    <label class="c-radio"><input type="radio" name="ship"><span class="dot"></span> express, next day</label>
+                    <label class="c-radio"><input type="radio" name="ship"><span class="dot"></span> pick up in store</label>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="ctx-panel" role="tabpanel" data-ctx="web" hidden>
+              <p class="prose muted">With a pointer and keyboard a radio group gains arrow-key navigation: the arrows move the selection within the set, and Tab moves between groups. Denser layouts are fine, including two short columns.</p>
+              <ul class="anatomy">
+                <li><b>Keyboard</b>: arrow keys move selection; Tab leaves the group.</li>
+                <li><b>Focus</b>: a visible ring on the selected or focused control.</li>
+                <li><b>Layout</b>: a second column is acceptable for a longer set.</li>
+                <li><b>Default</b>: always start with one option selected.</li>
+              </ul>
+              <div class="ctx-ex">
+                <p class="ctx-ex-label">example: an inline group with a pre-selected default</p>
+                <div class="ctx-frame">
+                  <div class="c-choices" style="gap:10px">
+                    <label class="c-radio"><input type="radio" name="plan" checked><span class="dot"></span> monthly</label>
+                    <label class="c-radio"><input type="radio" name="plan"><span class="dot"></span> yearly (save 20%)</label>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2 class="section-head">Using it</h2>
+          <div class="dd">
+            <div class="do">
+              <h4>Do</h4>
+              <ul>
+                <li>Use it when exactly one choice is allowed.</li>
+                <li>Keep the set short and pre-select a default.</li>
+                <li>Give every radio in a group the same name.</li>
+                <li>Mark the choice with the accent dot in the ring.</li>
+              </ul>
+            </div>
+            <div class="dont">
+              <h4>Don't</h4>
+              <ul>
+                <li>Use radios where several answers could be valid.</li>
+                <li>Leave a group with nothing selected on load.</li>
+                <li>Stack a dozen radios instead of opening a picker.</li>
+                <li>Square off the ring; the circle is the signal.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ===================== SPECS ===================== -->
+      <div class="ppanel" role="tabpanel" data-tab="specs" hidden>
+        <section class="section">
+          <h2 class="section-head">Anatomy</h2>
+          <p class="prose muted">A 2px circular outline when unselected. Selecting it keeps the ring and drops a solid accent dot in the centre. The circle is deliberate: it is the one place the system breaks its own square rule, to say "pick one" without a word.</p>
+          <div class="code">ring:      20 x 20, 2px border, circular
 selected:  accent ring + solid accent dot
 dot:       centred, ~8px
 label:     body size, weight 300, lowercase
 rule:      name every radio in a group the same</div>
-    </section>
-
-    <section class="section" data-enter>
-      <h2 class="section-head">Radio or checkbox</h2>
-      <p class="prose muted">Radios are for one-of-many; <a href="checkbox.html">checkboxes</a> are for any-of-many. If a user could reasonably want none or several, it is not a radio. And once selected, a radio group stays selected: there is no "unpick" back to nothing, so include an explicit option for that when it matters.</p>
-    </section>
-
-    <section class="section" data-enter>
-      <div class="ctx">
-        <div class="ctx-tabs" role="tablist" aria-label="Platform">
-          <button class="ctx-tab" role="tab" aria-selected="true" data-ctx="mobile">mobile</button>
-          <button class="ctx-tab" role="tab" aria-selected="false" data-ctx="web">web</button>
-        </div>
-        <div class="ctx-panel" role="tabpanel" data-ctx="mobile">
-          <p class="prose muted">On a phone a short radio set works inline, but a longer one is better as a full-screen <a href="picker.html">list picker</a> that opens, lets you choose, and returns. Keep inline radios to a handful, stacked in one column.</p>
-          <ul class="anatomy">
-            <li><b>Count</b>: inline up to about five; beyond that, open a picker screen.</li>
-            <li><b>Target</b>: the whole row is the hit area, not just the ring.</li>
-            <li><b>Layout</b>: one per line; never a grid of radios on a narrow screen.</li>
-            <li><b>Default</b>: pre-select the safest or most common option.</li>
-          </ul>
-        </div>
-        <div class="ctx-panel" role="tabpanel" data-ctx="web" hidden>
-          <p class="prose muted">With a pointer and keyboard a radio group gains arrow-key navigation: the arrows move the selection within the set, and Tab moves between groups. Denser layouts are fine, including two short columns.</p>
-          <ul class="anatomy">
-            <li><b>Keyboard</b>: arrow keys move selection; Tab leaves the group.</li>
-            <li><b>Focus</b>: a visible ring on the selected or focused control.</li>
-            <li><b>Layout</b>: a second column is acceptable for a longer set.</li>
-            <li><b>Default</b>: always start with one option selected.</li>
-          </ul>
-        </div>
+        </section>
       </div>
-    </section>
 
-    <section class="section" data-enter>
-      <h2 class="section-head">Using it</h2>
-      <div class="dd">
-        <div class="do">
-          <h4>Do</h4>
-          <ul>
-            <li>Use it when exactly one choice is allowed.</li>
-            <li>Keep the set short and pre-select a default.</li>
-            <li>Give every radio in a group the same name.</li>
-            <li>Mark the choice with the accent dot in the ring.</li>
+      <!-- ===================== CODE ===================== -->
+      <div class="ppanel" role="tabpanel" data-tab="code" hidden>
+        <section class="section">
+          <h2 class="section-head">Markup</h2>
+          <p class="prose muted">Real <code>&lt;input type="radio"&gt;</code> controls that share one <code>name</code>, so the browser treats them as a single group. The input is visually hidden; the <code>.dot</code> span is the ring and dot you see.</p>
+          <div class="code">&lt;div class="c-choices"&gt;
+  &lt;label class="c-radio"&gt;
+    &lt;input type="radio" name="size" checked&gt;
+    &lt;span class="dot"&gt;&lt;/span&gt;
+    small
+  &lt;/label&gt;
+  &lt;label class="c-radio"&gt;
+    &lt;input type="radio" name="size"&gt;
+    &lt;span class="dot"&gt;&lt;/span&gt;
+    medium
+  &lt;/label&gt;
+&lt;/div&gt;</div>
+        </section>
+
+        <section class="section">
+          <h2 class="section-head">Classes</h2>
+          <ul class="anatomy" style="max-width:52ch">
+            <li><b>.c-choices</b>: the stacked column of rows.</li>
+            <li><b>.c-radio</b>: one row; the label wraps the input and the ring.</li>
+            <li><b>.dot</b>: the circular ring; shows the accent dot when the input is selected.</li>
+            <li><b>name</b>: the shared attribute that binds the inputs into one group.</li>
           </ul>
-        </div>
-        <div class="dont">
-          <h4>Don't</h4>
-          <ul>
-            <li>Use radios where several answers could be valid.</li>
-            <li>Leave a group with nothing selected on load.</li>
-            <li>Stack a dozen radios instead of opening a picker.</li>
-            <li>Square off the ring; the circle is the signal.</li>
-          </ul>
-        </div>
+        </section>
       </div>
-    </section>
+
+      <!-- ===================== ACCESSIBILITY ===================== -->
+      <div class="ppanel" role="tabpanel" data-tab="a11y" hidden>
+        <section class="section">
+          <h2 class="section-head">Accessibility</h2>
+          <p class="prose muted">Built from real radio inputs that share a <code>name</code>, so the group behaviour, keyboard and state all come from the browser. Keep the inputs rather than styling a <code>&lt;div&gt;</code> to look like one.</p>
+          <ul class="anatomy" style="max-width:56ch">
+            <li><b>Grouping</b>: a shared <code>name</code> makes them one group; wrap the set in a <code>&lt;fieldset&gt;</code> with a <code>&lt;legend&gt;</code> so its purpose is announced.</li>
+            <li><b>Keyboard</b>: arrow keys move the selection within the group and Tab moves past it, for free.</li>
+            <li><b>Label</b>: the <code>&lt;label&gt;</code> wraps each input, so the text is the accessible name and the whole row is the hit area.</li>
+            <li><b>Focus</b>: the input is visually hidden, so carry its focus ring on the <code>.dot</code> with <code>:focus-visible</code>.</li>
+            <li><b>State</b>: selection is carried by the native input, not colour alone; the dot is a non-colour cue.</li>
+            <li><b>Default</b>: start with one option selected so the group is never empty.</li>
+            <li><b>Target</b>: the full row is at least ~34px (9mm), with space between rows on touch.</li>
+          </ul>
+        </section>
+      </div>
+    </div>
 
     <section class="sources">
       <h2>Sources</h2>
@@ -111,8 +192,6 @@ rule:      name every radio in a group the same</div>
     </section>
   </main>
   <aside class="toc">
-    <p class="toc-head">On this page</p>
-    <nav class="toc-sections" id="onthispage"></nav>
     <p class="toc-head">Components</p>
     <select class="toc-select" id="compSelect" aria-label="Go to a component"></select>
   </aside>
@@ -122,6 +201,6 @@ rule:      name every radio in a group the same</div>
     <div>Designed and built by <a href="https://github.com/rohanpaldesign">Rohan Pal</a> &middot; open-source, MIT.</div>
     <div class="note">Inspired by Microsoft's Metro. Not affiliated with or endorsed by Microsoft.</div>
   </footer>
-  <script src="js/metropolis.js?v=41"></script>
+  <script src="js/metropolis.js?v=42"></script>
 </body>
 </html>

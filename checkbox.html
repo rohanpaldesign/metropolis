@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Checkbox, Metropolis</title>
 <meta name="description" content="The checkbox in Metropolis: a flat, square box that fills with the accent and a white tick when checked.">
-<link rel="stylesheet" href="css/metropolis.css?v=41">
+<link rel="stylesheet" href="css/metropolis.css?v=42">
 </head>
 <body>
   <header class="topbar">
@@ -26,102 +26,158 @@
     <h1 class="page-title" data-enter style="margin-top:10px">checkbox</h1>
     <p class="lead" data-enter>For settings that are independent of one another, where any number can be on at once. The box is a flat, square outline that fills with the one accent and shows a white tick when checked. No rounded corners, no gradient, no drop shadow.</p>
 
-    <section class="section" data-enter>
-      <h2 class="section-head">The control</h2>
-      <p class="prose muted">Tick the ones you want. Each is its own yes or no; checking one says nothing about the others. The label sits to the right in plain, lowercase words.</p>
-      <div class="c-choices">
-        <label class="c-check"><input type="checkbox" checked><span class="box"></span> push notifications</label>
-        <label class="c-check"><input type="checkbox"><span class="box"></span> email me a weekly summary</label>
-        <label class="c-check"><input type="checkbox" checked><span class="box"></span> keep me signed in</label>
+    <div class="ptabs" data-enter>
+      <div class="ptabs-bar" role="tablist" aria-label="Section">
+        <button class="ptab" role="tab" aria-selected="true" data-tab="guidelines">guidelines</button>
+        <button class="ptab" role="tab" aria-selected="false" data-tab="specs">specs</button>
+        <button class="ptab" role="tab" aria-selected="false" data-tab="code">code</button>
+        <button class="ptab" role="tab" aria-selected="false" data-tab="a11y">accessibility</button>
       </div>
-    </section>
 
-    <section class="section" data-enter>
-      <h2 class="section-head">Anatomy</h2>
-      <p class="prose muted">A 2px square outline when empty. When checked it fills solid with the accent and a white tick is drawn inside, so the state reads from across the room. The whole row, box and label, is one tap target.</p>
-      <div class="code">box:      20 x 20, 2px border, radius 0
+      <!-- ===================== GUIDELINES ===================== -->
+      <div class="ppanel" role="tabpanel" data-tab="guidelines">
+        <section class="section">
+          <h2 class="section-head">The control</h2>
+          <p class="prose muted">Tick the ones you want. Each is its own yes or no; checking one says nothing about the others. The label sits to the right in plain, lowercase words.</p>
+          <div class="c-choices">
+            <label class="c-check"><input type="checkbox" checked><span class="box"></span> push notifications</label>
+            <label class="c-check"><input type="checkbox"><span class="box"></span> email me a weekly summary</label>
+            <label class="c-check"><input type="checkbox" checked><span class="box"></span> keep me signed in</label>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2 class="section-head">Checkbox or toggle</h2>
+          <p class="prose muted">Use a checkbox in a list of independent options, or where the change applies only when a form is submitted. Use the <a href="buttons.html">toggle switch</a> for a single setting that takes effect the instant it is flipped. One is for a set, the other for a switch.</p>
+        </section>
+
+        <section class="section">
+          <div class="ctx">
+            <div class="ctx-tabs" role="tablist" aria-label="Platform">
+              <button class="ctx-tab" role="tab" aria-selected="true" data-ctx="mobile">mobile</button>
+              <button class="ctx-tab" role="tab" aria-selected="false" data-ctx="web">web</button>
+            </div>
+            <div class="ctx-panel" role="tabpanel" data-ctx="mobile">
+              <p class="prose muted">On a phone the box is small but the tap area is not. The whole row reacts, so a thumb never has to find a 20px square. Checkboxes stack in a single column down the page rather than sitting side by side.</p>
+              <ul class="anatomy">
+                <li><b>Target</b>: the full row, at least ~44px tall, is the hit area.</li>
+                <li><b>Layout</b>: one per line, stacked; never two across on a narrow screen.</li>
+                <li><b>Feedback</b>: the box fills on tap with no hover state to stand in for.</li>
+                <li><b>Grouping</b>: a short heading above a set reads better than a box per word.</li>
+              </ul>
+              <div class="ctx-ex">
+                <p class="ctx-ex-label">example: a settings group, one per row, full-row tap</p>
+                <div class="ctx-frame phone">
+                  <div class="c-choices">
+                    <label class="c-check"><input type="checkbox" checked><span class="box"></span> wi-fi only downloads</label>
+                    <label class="c-check"><input type="checkbox"><span class="box"></span> auto-play next</label>
+                    <label class="c-check"><input type="checkbox" checked><span class="box"></span> save to library</label>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="ctx-panel" role="tabpanel" data-ctx="web" hidden>
+              <p class="prose muted">With a pointer the box can sit in denser forms and gains a hover and a focus state. Space toggles the focused box; a group of related boxes can carry a "select all" at the top.</p>
+              <ul class="anatomy">
+                <li><b>Hover</b>: the outline shifts to full strength on hover.</li>
+                <li><b>Focus</b>: a visible ring; Space checks and unchecks.</li>
+                <li><b>Density</b>: tighter rows are fine; keep the tick legible.</li>
+                <li><b>Select all</b>: offer one parent box for a long list.</li>
+              </ul>
+              <div class="ctx-ex">
+                <p class="ctx-ex-label">example: a filter list with a select-all parent</p>
+                <div class="ctx-frame">
+                  <div class="c-choices" style="gap:10px">
+                    <label class="c-check"><input type="checkbox" checked><span class="box"></span> all categories</label>
+                    <label class="c-check" style="margin-left:24px"><input type="checkbox" checked><span class="box"></span> articles</label>
+                    <label class="c-check" style="margin-left:24px"><input type="checkbox" checked><span class="box"></span> videos</label>
+                    <label class="c-check" style="margin-left:24px"><input type="checkbox"><span class="box"></span> podcasts</label>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2 class="section-head">Using it</h2>
+          <div class="dd">
+            <div class="do">
+              <h4>Do</h4>
+              <ul>
+                <li>Use it for independent options that can all be on.</li>
+                <li>Keep the whole row tappable.</li>
+                <li>Write a plain, lowercase label per box.</li>
+                <li>Fill with the accent and a white tick when checked.</li>
+              </ul>
+            </div>
+            <div class="dont">
+              <h4>Don't</h4>
+              <ul>
+                <li>Use a checkbox where only one choice is allowed; use a radio.</li>
+                <li>Round the corners or add a gradient to the box.</li>
+                <li>Rely on a tiny 20px square as the only tap target.</li>
+                <li>Mix checkboxes and radios in one unlabelled group.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ===================== SPECS ===================== -->
+      <div class="ppanel" role="tabpanel" data-tab="specs" hidden>
+        <section class="section">
+          <h2 class="section-head">Anatomy</h2>
+          <p class="prose muted">A 2px square outline when empty. When checked it fills solid with the accent and a white tick is drawn inside, so the state reads from across the room. The whole row, box and label, is one tap target.</p>
+          <div class="code">box:      20 x 20, 2px border, radius 0
 checked:  solid accent fill + white tick
 tick:     drawn, not a font glyph
 label:    body size, weight 300, lowercase
 target:   the full row is clickable</div>
-    </section>
-
-    <section class="section" data-enter>
-      <h2 class="section-head">Checkbox or toggle</h2>
-      <p class="prose muted">Use a checkbox in a list of independent options, or where the change applies only when a form is submitted. Use the <a href="buttons.html">toggle switch</a> for a single setting that takes effect the instant it is flipped. One is for a set, the other for a switch.</p>
-    </section>
-
-    <section class="section" data-enter>
-      <div class="ctx">
-        <div class="ctx-tabs" role="tablist" aria-label="Platform">
-          <button class="ctx-tab" role="tab" aria-selected="true" data-ctx="mobile">mobile</button>
-          <button class="ctx-tab" role="tab" aria-selected="false" data-ctx="web">web</button>
-        </div>
-        <div class="ctx-panel" role="tabpanel" data-ctx="mobile">
-          <p class="prose muted">On a phone the box is small but the tap area is not. The whole row reacts, so a thumb never has to find a 20px square. Checkboxes stack in a single column down the page rather than sitting side by side.</p>
-          <ul class="anatomy">
-            <li><b>Target</b>: the full row, at least ~44px tall, is the hit area.</li>
-            <li><b>Layout</b>: one per line, stacked; never two across on a narrow screen.</li>
-            <li><b>Feedback</b>: the box fills on tap with no hover state to stand in for.</li>
-            <li><b>Grouping</b>: a short heading above a set reads better than a box per word.</li>
-          </ul>
-          <div class="ctx-ex">
-            <p class="ctx-ex-label">example: a settings group, one per row, full-row tap</p>
-            <div class="ctx-frame phone">
-              <div class="c-choices">
-                <label class="c-check"><input type="checkbox" checked><span class="box"></span> wi-fi only downloads</label>
-                <label class="c-check"><input type="checkbox"><span class="box"></span> auto-play next</label>
-                <label class="c-check"><input type="checkbox" checked><span class="box"></span> save to library</label>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="ctx-panel" role="tabpanel" data-ctx="web" hidden>
-          <p class="prose muted">With a pointer the box can sit in denser forms and gains a hover and a focus state. Space toggles the focused box; a group of related boxes can carry a "select all" at the top.</p>
-          <ul class="anatomy">
-            <li><b>Hover</b>: the outline shifts to full strength on hover.</li>
-            <li><b>Focus</b>: a visible ring; Space checks and unchecks.</li>
-            <li><b>Density</b>: tighter rows are fine; keep the tick legible.</li>
-            <li><b>Select all</b>: offer one parent box for a long list.</li>
-          </ul>
-          <div class="ctx-ex">
-            <p class="ctx-ex-label">example: a filter list with a select-all parent</p>
-            <div class="ctx-frame">
-              <div class="c-choices" style="gap:10px">
-                <label class="c-check"><input type="checkbox" checked><span class="box"></span> all categories</label>
-                <label class="c-check" style="margin-left:24px"><input type="checkbox" checked><span class="box"></span> articles</label>
-                <label class="c-check" style="margin-left:24px"><input type="checkbox" checked><span class="box"></span> videos</label>
-                <label class="c-check" style="margin-left:24px"><input type="checkbox"><span class="box"></span> podcasts</label>
-              </div>
-            </div>
-          </div>
-        </div>
+        </section>
       </div>
-    </section>
 
-    <section class="section" data-enter>
-      <h2 class="section-head">Using it</h2>
-      <div class="dd">
-        <div class="do">
-          <h4>Do</h4>
-          <ul>
-            <li>Use it for independent options that can all be on.</li>
-            <li>Keep the whole row tappable.</li>
-            <li>Write a plain, lowercase label per box.</li>
-            <li>Fill with the accent and a white tick when checked.</li>
+      <!-- ===================== CODE ===================== -->
+      <div class="ppanel" role="tabpanel" data-tab="code" hidden>
+        <section class="section">
+          <h2 class="section-head">Markup</h2>
+          <p class="prose muted">A real <code>&lt;input type="checkbox"&gt;</code> wrapped in its <code>&lt;label&gt;</code>. The input is visually hidden; the <code>.box</code> span is the square you see and the tick is drawn in CSS. Stack a set in a <code>.c-choices</code> column.</p>
+          <div class="code">&lt;div class="c-choices"&gt;
+  &lt;label class="c-check"&gt;
+    &lt;input type="checkbox" checked&gt;
+    &lt;span class="box"&gt;&lt;/span&gt;
+    push notifications
+  &lt;/label&gt;
+&lt;/div&gt;</div>
+        </section>
+
+        <section class="section">
+          <h2 class="section-head">Classes</h2>
+          <ul class="anatomy" style="max-width:52ch">
+            <li><b>.c-choices</b>: the stacked column of rows.</li>
+            <li><b>.c-check</b>: one row; the label wraps the input and the box.</li>
+            <li><b>.box</b>: the drawn square; fills with the accent and shows the tick when the input is checked.</li>
+            <li><b>input</b>: a real checkbox, visually hidden but still focused and toggled.</li>
           </ul>
-        </div>
-        <div class="dont">
-          <h4>Don't</h4>
-          <ul>
-            <li>Use a checkbox where only one choice is allowed; use a radio.</li>
-            <li>Round the corners or add a gradient to the box.</li>
-            <li>Rely on a tiny 20px square as the only tap target.</li>
-            <li>Mix checkboxes and radios in one unlabelled group.</li>
-          </ul>
-        </div>
+        </section>
       </div>
-    </section>
+
+      <!-- ===================== ACCESSIBILITY ===================== -->
+      <div class="ppanel" role="tabpanel" data-tab="a11y" hidden>
+        <section class="section">
+          <h2 class="section-head">Accessibility</h2>
+          <p class="prose muted">The control is a real <code>&lt;input type="checkbox"&gt;</code> under a drawn box, so the state and keyboard behaviour come from the browser. Keep the input, do not swap it for a styled <code>&lt;div&gt;</code>.</p>
+          <ul class="anatomy" style="max-width:56ch">
+            <li><b>Keyboard</b>: the real input is reached by Tab and toggled with Space, for free.</li>
+            <li><b>Label</b>: the <code>&lt;label&gt;</code> wraps the input, so the text is the accessible name and the whole row is the hit area.</li>
+            <li><b>Focus</b>: the input is visually hidden, so carry its focus ring on the <code>.box</code> with <code>:focus-visible</code>; never remove it.</li>
+            <li><b>State</b>: checked is carried by the native input, not colour alone, so assistive tech announces it; the white tick is a second, non-colour cue.</li>
+            <li><b>Contrast</b>: the tick on the accent fill meets WCAG AA on both themes; re-check a custom accent in light mode.</li>
+            <li><b>Target</b>: the full row is at least ~34px (9mm), with space between rows on touch.</li>
+          </ul>
+        </section>
+      </div>
+    </div>
 
     <section class="sources">
       <h2>Sources</h2>
@@ -132,8 +188,6 @@ target:   the full row is clickable</div>
     </section>
   </main>
   <aside class="toc">
-    <p class="toc-head">On this page</p>
-    <nav class="toc-sections" id="onthispage"></nav>
     <p class="toc-head">Components</p>
     <select class="toc-select" id="compSelect" aria-label="Go to a component"></select>
   </aside>
@@ -143,6 +197,6 @@ target:   the full row is clickable</div>
     <div>Designed and built by <a href="https://github.com/rohanpaldesign">Rohan Pal</a> &middot; open-source, MIT.</div>
     <div class="note">Inspired by Microsoft's Metro. Not affiliated with or endorsed by Microsoft.</div>
   </footer>
-  <script src="js/metropolis.js?v=41"></script>
+  <script src="js/metropolis.js?v=42"></script>
 </body>
 </html>

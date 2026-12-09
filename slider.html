@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Slider, Metropolis</title>
 <meta name="description" content="The slider in Metropolis: a flat track that fills with the accent, dragged by a square thumb, for a value across a range.">
-<link rel="stylesheet" href="css/metropolis.css?v=41">
+<link rel="stylesheet" href="css/metropolis.css?v=42">
 </head>
 <body>
   <header class="topbar">
@@ -26,96 +26,148 @@
     <h1 class="page-title" data-enter style="margin-top:10px">slider</h1>
     <p class="lead" data-enter>For a value along a continuous range where the exact number matters less than the feel of more or less: volume, brightness, a filter. A flat track, a square accent thumb, nothing else. Drag it.</p>
 
-    <section class="section" data-enter>
-      <h2 class="section-head">The control</h2>
-      <p class="prose muted">A thin track with a square thumb. The part behind the thumb is unfilled chrome; the thumb itself is the one spot of accent. Drag to set the value.</p>
-      <div class="demo-row">
-        <input class="c-slider" type="range" min="0" max="100" value="60" aria-label="Volume">
+    <div class="ptabs" data-enter>
+      <div class="ptabs-bar" role="tablist" aria-label="Section">
+        <button class="ptab" role="tab" aria-selected="true" data-tab="guidelines">guidelines</button>
+        <button class="ptab" role="tab" aria-selected="false" data-tab="specs">specs</button>
+        <button class="ptab" role="tab" aria-selected="false" data-tab="code">code</button>
+        <button class="ptab" role="tab" aria-selected="false" data-tab="a11y">accessibility</button>
       </div>
-    </section>
 
-    <section class="section" data-enter>
-      <h2 class="section-head">Anatomy</h2>
-      <p class="prose muted">The track is a 4px line. The thumb is a tall, thin rectangle in the accent, square-cornered like everything else, big enough to grab with a thumb. There is no bulb, no shadow, no bevel.</p>
-      <div class="code">track:   4px tall, chrome colour
+      <!-- ===================== GUIDELINES ===================== -->
+      <div class="ppanel" role="tabpanel" data-tab="guidelines">
+        <section class="section">
+          <h2 class="section-head">The control</h2>
+          <p class="prose muted">A thin track with a square thumb. The part behind the thumb is unfilled chrome; the thumb itself is the one spot of accent. Drag to set the value.</p>
+          <div class="demo-row">
+            <input class="c-slider" type="range" min="0" max="100" value="60" aria-label="Volume">
+          </div>
+        </section>
+
+        <section class="section">
+          <h2 class="section-head">When a number matters</h2>
+          <p class="prose muted">A slider is for approximate, felt values. When the precise figure counts, show it live beside the track, or use a <a href="inputs.html">text input</a> or a <a href="picker.html">list picker</a> instead. Pair a slider with a readout only when seeing the number as you drag genuinely helps.</p>
+        </section>
+
+        <section class="section">
+          <div class="ctx">
+            <div class="ctx-tabs" role="tablist" aria-label="Platform">
+              <button class="ctx-tab" role="tab" aria-selected="true" data-ctx="mobile">mobile</button>
+              <button class="ctx-tab" role="tab" aria-selected="false" data-ctx="web">web</button>
+            </div>
+            <div class="ctx-panel" role="tabpanel" data-ctx="mobile">
+              <p class="prose muted">On a phone the thumb is dragged directly under the finger, which also covers it, so any live readout belongs above the track where it stays visible. Make the thumb and its hit area generous.</p>
+              <ul class="anatomy">
+                <li><b>Thumb</b>: large enough to grab; the hit area extends past the shape.</li>
+                <li><b>Readout</b>: place it above the track so the finger does not hide it.</li>
+                <li><b>Width</b>: the track runs nearly full-width for a usable throw.</li>
+                <li><b>Steps</b>: coarse steps are kinder than hunting for one exact pixel.</li>
+              </ul>
+              <div class="ctx-ex">
+                <p class="ctx-ex-label">example: the readout above the track, where the thumb won't hide it</p>
+                <div class="ctx-frame phone">
+                  <span class="lbl">brightness &middot; 72%</span>
+                  <input class="c-slider fw" type="range" min="0" max="100" value="72" aria-label="Brightness">
+                </div>
+              </div>
+            </div>
+            <div class="ctx-panel" role="tabpanel" data-ctx="web" hidden>
+              <p class="prose muted">With a pointer the thumb can be smaller, and the keyboard drives it precisely: arrow keys nudge by one step, Page Up and Down by a larger jump. A hover state and an inline readout both fit.</p>
+              <ul class="anatomy">
+                <li><b>Keyboard</b>: arrows step; Home and End jump to the ends.</li>
+                <li><b>Focus</b>: a visible ring on the thumb.</li>
+                <li><b>Readout</b>: inline beside the track reads well with a pointer.</li>
+                <li><b>Precision</b>: a paired text field lets users type an exact value.</li>
+              </ul>
+              <div class="ctx-ex">
+                <p class="ctx-ex-label">example: a labeled row with an inline value</p>
+                <div class="ctx-frame">
+                  <div class="row">
+                    <span class="lbl" style="margin:0;min-width:72px">volume</span>
+                    <input class="c-slider" type="range" min="0" max="100" value="60" aria-label="Volume" style="flex:1;max-width:none">
+                    <span class="lbl" style="margin:0;min-width:34px;text-align:right">60</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2 class="section-head">Using it</h2>
+          <div class="dd">
+            <div class="do">
+              <h4>Do</h4>
+              <ul>
+                <li>Use it for felt, continuous values like volume.</li>
+                <li>Keep one accent thumb on a plain track.</li>
+                <li>Show a live readout when the number helps.</li>
+                <li>Make the thumb easy to grab with a thumb.</li>
+              </ul>
+            </div>
+            <div class="dont">
+              <h4>Don't</h4>
+              <ul>
+                <li>Use a slider where an exact value is required.</li>
+                <li>Add a round bulb, a shadow or a gradient track.</li>
+                <li>Hide the readout under the dragging finger.</li>
+                <li>Make the throw so short it is hard to set.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ===================== SPECS ===================== -->
+      <div class="ppanel" role="tabpanel" data-tab="specs" hidden>
+        <section class="section">
+          <h2 class="section-head">Anatomy</h2>
+          <p class="prose muted">The track is a 4px line. The thumb is a tall, thin rectangle in the accent, square-cornered like everything else, big enough to grab with a thumb. There is no bulb, no shadow, no bevel.</p>
+          <div class="code">track:   4px tall, chrome colour
 thumb:   14 x 28 rectangle, accent, radius 0
 range:   min to max, optional step
 label:   name the value above or beside
 motion:  the thumb tracks the finger, no lag</div>
-    </section>
-
-    <section class="section" data-enter>
-      <h2 class="section-head">When a number matters</h2>
-      <p class="prose muted">A slider is for approximate, felt values. When the precise figure counts, show it live beside the track, or use a <a href="inputs.html">text input</a> or a <a href="picker.html">list picker</a> instead. Pair a slider with a readout only when seeing the number as you drag genuinely helps.</p>
-    </section>
-
-    <section class="section" data-enter>
-      <div class="ctx">
-        <div class="ctx-tabs" role="tablist" aria-label="Platform">
-          <button class="ctx-tab" role="tab" aria-selected="true" data-ctx="mobile">mobile</button>
-          <button class="ctx-tab" role="tab" aria-selected="false" data-ctx="web">web</button>
-        </div>
-        <div class="ctx-panel" role="tabpanel" data-ctx="mobile">
-          <p class="prose muted">On a phone the thumb is dragged directly under the finger, which also covers it, so any live readout belongs above the track where it stays visible. Make the thumb and its hit area generous.</p>
-          <ul class="anatomy">
-            <li><b>Thumb</b>: large enough to grab; the hit area extends past the shape.</li>
-            <li><b>Readout</b>: place it above the track so the finger does not hide it.</li>
-            <li><b>Width</b>: the track runs nearly full-width for a usable throw.</li>
-            <li><b>Steps</b>: coarse steps are kinder than hunting for one exact pixel.</li>
-          </ul>
-          <div class="ctx-ex">
-            <p class="ctx-ex-label">example: the readout above the track, where the thumb won't hide it</p>
-            <div class="ctx-frame phone">
-              <span class="lbl">brightness &middot; 72%</span>
-              <input class="c-slider fw" type="range" min="0" max="100" value="72" aria-label="Brightness">
-            </div>
-          </div>
-        </div>
-        <div class="ctx-panel" role="tabpanel" data-ctx="web" hidden>
-          <p class="prose muted">With a pointer the thumb can be smaller, and the keyboard drives it precisely: arrow keys nudge by one step, Page Up and Down by a larger jump. A hover state and an inline readout both fit.</p>
-          <ul class="anatomy">
-            <li><b>Keyboard</b>: arrows step; Home and End jump to the ends.</li>
-            <li><b>Focus</b>: a visible ring on the thumb.</li>
-            <li><b>Readout</b>: inline beside the track reads well with a pointer.</li>
-            <li><b>Precision</b>: a paired text field lets users type an exact value.</li>
-          </ul>
-          <div class="ctx-ex">
-            <p class="ctx-ex-label">example: a labeled row with an inline value</p>
-            <div class="ctx-frame">
-              <div class="row">
-                <span class="lbl" style="margin:0;min-width:72px">volume</span>
-                <input class="c-slider" type="range" min="0" max="100" value="60" aria-label="Volume" style="flex:1;max-width:none">
-                <span class="lbl" style="margin:0;min-width:34px;text-align:right">60</span>
-              </div>
-            </div>
-          </div>
-        </div>
+        </section>
       </div>
-    </section>
 
-    <section class="section" data-enter>
-      <h2 class="section-head">Using it</h2>
-      <div class="dd">
-        <div class="do">
-          <h4>Do</h4>
-          <ul>
-            <li>Use it for felt, continuous values like volume.</li>
-            <li>Keep one accent thumb on a plain track.</li>
-            <li>Show a live readout when the number helps.</li>
-            <li>Make the thumb easy to grab with a thumb.</li>
+      <!-- ===================== CODE ===================== -->
+      <div class="ppanel" role="tabpanel" data-tab="code" hidden>
+        <section class="section">
+          <h2 class="section-head">Markup</h2>
+          <p class="prose muted">A native <code>&lt;input type="range"&gt;</code>, styled flat. Set <code>min</code>, <code>max</code> and an optional <code>step</code>, and give it a label. Add <code>fw</code> to run it full-width on a phone.</p>
+          <div class="code">&lt;input class="c-slider" type="range"
+       min="0" max="100" value="60"
+       aria-label="Volume"&gt;</div>
+        </section>
+
+        <section class="section">
+          <h2 class="section-head">Classes</h2>
+          <ul class="anatomy" style="max-width:52ch">
+            <li><b>.c-slider</b>: the flat track and square accent thumb.</li>
+            <li><b>.c-slider.fw</b>: full-width, for a phone row.</li>
+            <li><b>min / max / step</b>: the range and granularity, on the native input.</li>
+            <li><b>aria-label</b>: names the value, since the track has no text of its own.</li>
           </ul>
-        </div>
-        <div class="dont">
-          <h4>Don't</h4>
-          <ul>
-            <li>Use a slider where an exact value is required.</li>
-            <li>Add a round bulb, a shadow or a gradient track.</li>
-            <li>Hide the readout under the dragging finger.</li>
-            <li>Make the throw so short it is hard to set.</li>
-          </ul>
-        </div>
+        </section>
       </div>
-    </section>
+
+      <!-- ===================== ACCESSIBILITY ===================== -->
+      <div class="ppanel" role="tabpanel" data-tab="a11y" hidden>
+        <section class="section">
+          <h2 class="section-head">Accessibility</h2>
+          <p class="prose muted">The slider is a native <code>&lt;input type="range"&gt;</code>, so focus, keyboard stepping and the announced value all come from the browser. Keep the native input under the flat styling.</p>
+          <ul class="anatomy" style="max-width:56ch">
+            <li><b>Keyboard</b>: arrow keys step by <code>step</code>, Page Up and Down jump, Home and End reach the ends, for free.</li>
+            <li><b>Label</b>: give an <code>aria-label</code> or a real <code>&lt;label&gt;</code>; the track carries no text itself.</li>
+            <li><b>Value</b>: the native control announces its number; if the value has units, add <code>aria-valuetext</code> (for example "72 percent").</li>
+            <li><b>Focus</b>: keep a visible ring on the thumb.</li>
+            <li><b>Readout</b>: a visible value helps everyone, not only screen readers; keep it in sync with the input.</li>
+            <li><b>Target</b>: give the thumb a generous hit area on touch, past its drawn shape.</li>
+          </ul>
+        </section>
+      </div>
+    </div>
 
     <section class="sources">
       <h2>Sources</h2>
@@ -126,8 +178,6 @@ motion:  the thumb tracks the finger, no lag</div>
     </section>
   </main>
   <aside class="toc">
-    <p class="toc-head">On this page</p>
-    <nav class="toc-sections" id="onthispage"></nav>
     <p class="toc-head">Components</p>
     <select class="toc-select" id="compSelect" aria-label="Go to a component"></select>
   </aside>
@@ -137,6 +187,6 @@ motion:  the thumb tracks the finger, no lag</div>
     <div>Designed and built by <a href="https://github.com/rohanpaldesign">Rohan Pal</a> &middot; open-source, MIT.</div>
     <div class="note">Inspired by Microsoft's Metro. Not affiliated with or endorsed by Microsoft.</div>
   </footer>
-  <script src="js/metropolis.js?v=41"></script>
+  <script src="js/metropolis.js?v=42"></script>
 </body>
 </html>

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rating, Metropolis</title>
 <meta name="description" content="The rating control in Metropolis: a short row of drawn stars, filled with the accent to show a score.">
-<link rel="stylesheet" href="css/metropolis.css?v=41">
+<link rel="stylesheet" href="css/metropolis.css?v=42">
 </head>
 <body>
   <header class="topbar">
@@ -26,91 +26,157 @@
     <h1 class="page-title" data-enter style="margin-top:10px">rating</h1>
     <p class="lead" data-enter>A compact way to show, or collect, a score out of five. A short row of drawn stars: filled with the one accent for the score, outlined for the rest. It reads at a glance and takes almost no room.</p>
 
-    <section class="section" data-enter>
-      <h2 class="section-head">The control</h2>
-      <p class="prose muted">Four of five here. The filled stars are solid accent, the empty ones a thin faint outline, so the score is the difference between fill and no fill, not a change of colour.</p>
-      <div class="c-rate" role="img" aria-label="Rated 4 out of 5">
-        <svg viewBox="0 0 24 24"><path class="on" d="M12 2l2.9 6.2 6.8.8-5 4.6 1.3 6.7L12 17.8 5.9 21l1.3-6.7-5-4.6 6.8-.8z"/></svg>
-        <svg viewBox="0 0 24 24"><path class="on" d="M12 2l2.9 6.2 6.8.8-5 4.6 1.3 6.7L12 17.8 5.9 21l1.3-6.7-5-4.6 6.8-.8z"/></svg>
-        <svg viewBox="0 0 24 24"><path class="on" d="M12 2l2.9 6.2 6.8.8-5 4.6 1.3 6.7L12 17.8 5.9 21l1.3-6.7-5-4.6 6.8-.8z"/></svg>
-        <svg viewBox="0 0 24 24"><path class="on" d="M12 2l2.9 6.2 6.8.8-5 4.6 1.3 6.7L12 17.8 5.9 21l1.3-6.7-5-4.6 6.8-.8z"/></svg>
-        <svg viewBox="0 0 24 24"><path class="off" d="M12 2l2.9 6.2 6.8.8-5 4.6 1.3 6.7L12 17.8 5.9 21l1.3-6.7-5-4.6 6.8-.8z"/></svg>
+    <div class="ptabs" data-enter>
+      <div class="ptabs-bar" role="tablist" aria-label="Section">
+        <button class="ptab" role="tab" aria-selected="true" data-tab="guidelines">guidelines</button>
+        <button class="ptab" role="tab" aria-selected="false" data-tab="specs">specs</button>
+        <button class="ptab" role="tab" aria-selected="false" data-tab="code">code</button>
+        <button class="ptab" role="tab" aria-selected="false" data-tab="a11y">accessibility</button>
       </div>
-    </section>
 
-    <section class="section" data-enter>
-      <h2 class="section-head">Anatomy</h2>
-      <p class="prose muted">Five stars, drawn as flat shapes rather than a font glyph so they stay crisp at any size and match the system. Filled stars carry the score; outlined stars mark the remainder. Half-steps are allowed for showing an average, but not for setting one.</p>
-      <div class="code">scale:    five stars
+      <!-- ===================== GUIDELINES ===================== -->
+      <div class="ppanel" role="tabpanel" data-tab="guidelines">
+        <section class="section">
+          <h2 class="section-head">The control</h2>
+          <p class="prose muted">Four of five here. The filled stars are solid accent, the empty ones a thin faint outline, so the score is the difference between fill and no fill, not a change of colour.</p>
+          <div class="c-rate" role="img" aria-label="Rated 4 out of 5">
+            <svg viewBox="0 0 24 24"><path class="on" d="M12 2l2.9 6.2 6.8.8-5 4.6 1.3 6.7L12 17.8 5.9 21l1.3-6.7-5-4.6 6.8-.8z"/></svg>
+            <svg viewBox="0 0 24 24"><path class="on" d="M12 2l2.9 6.2 6.8.8-5 4.6 1.3 6.7L12 17.8 5.9 21l1.3-6.7-5-4.6 6.8-.8z"/></svg>
+            <svg viewBox="0 0 24 24"><path class="on" d="M12 2l2.9 6.2 6.8.8-5 4.6 1.3 6.7L12 17.8 5.9 21l1.3-6.7-5-4.6 6.8-.8z"/></svg>
+            <svg viewBox="0 0 24 24"><path class="on" d="M12 2l2.9 6.2 6.8.8-5 4.6 1.3 6.7L12 17.8 5.9 21l1.3-6.7-5-4.6 6.8-.8z"/></svg>
+            <svg viewBox="0 0 24 24"><path class="off" d="M12 2l2.9 6.2 6.8.8-5 4.6 1.3 6.7L12 17.8 5.9 21l1.3-6.7-5-4.6 6.8-.8z"/></svg>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2 class="section-head">Show or set</h2>
+          <p class="prose muted">A rating does two jobs. As a <b>readout</b> it reports an average and may show a half star and a count beside it. As an <b>input</b> it lets a person tap a star to set their own score, in whole steps, with a clear way to change or clear it. Keep the two visually alike but make the interactive one obviously tappable.</p>
+        </section>
+
+        <section class="section">
+          <div class="ctx">
+            <div class="ctx-tabs" role="tablist" aria-label="Platform">
+              <button class="ctx-tab" role="tab" aria-selected="true" data-ctx="mobile">mobile</button>
+              <button class="ctx-tab" role="tab" aria-selected="false" data-ctx="web">web</button>
+            </div>
+            <div class="ctx-panel" role="tabpanel" data-ctx="mobile">
+              <p class="prose muted">On a phone the stars must be big enough to tap one without hitting its neighbour. Setting a score is a single tap on the target star, which fills it and everything to its left; a second tap on the same star is the natural way to clear back a step.</p>
+              <ul class="anatomy">
+                <li><b>Target</b>: large stars with space between them for a clean tap.</li>
+                <li><b>Set</b>: tap a star to fill it and all to its left.</li>
+                <li><b>Readout</b>: pair with a count, like "4.2, 318 ratings".</li>
+                <li><b>Clear</b>: offer an explicit way back to no rating.</li>
+              </ul>
+              <div class="ctx-ex">
+                <p class="ctx-ex-label">example: tap to rate, large stars with room to hit one</p>
+                <div class="ctx-frame phone"><div class="c-rate" role="img" aria-label="Rated 4 of 5"><svg viewBox="0 0 24 24" style="width:30px;height:30px"><path class="on" d="M12 2l2.9 6.2 6.8.8-5 4.6 1.3 6.7L12 17.8 5.9 21l1.3-6.7-5-4.6 6.8-.8z"/></svg><svg viewBox="0 0 24 24" style="width:30px;height:30px"><path class="on" d="M12 2l2.9 6.2 6.8.8-5 4.6 1.3 6.7L12 17.8 5.9 21l1.3-6.7-5-4.6 6.8-.8z"/></svg><svg viewBox="0 0 24 24" style="width:30px;height:30px"><path class="on" d="M12 2l2.9 6.2 6.8.8-5 4.6 1.3 6.7L12 17.8 5.9 21l1.3-6.7-5-4.6 6.8-.8z"/></svg><svg viewBox="0 0 24 24" style="width:30px;height:30px"><path class="on" d="M12 2l2.9 6.2 6.8.8-5 4.6 1.3 6.7L12 17.8 5.9 21l1.3-6.7-5-4.6 6.8-.8z"/></svg><svg viewBox="0 0 24 24" style="width:30px;height:30px"><path class="off" d="M12 2l2.9 6.2 6.8.8-5 4.6 1.3 6.7L12 17.8 5.9 21l1.3-6.7-5-4.6 6.8-.8z"/></svg></div></div>
+              </div>
+            </div>
+            <div class="ctx-panel" role="tabpanel" data-ctx="web" hidden>
+              <p class="prose muted">With a pointer the stars can be smaller, and hover previews the score before the click commits it. The keyboard treats the row like a slider: arrows raise and lower the score, and a number beside it can be read by assistive tech.</p>
+              <ul class="anatomy">
+                <li><b>Hover</b>: preview the score under the pointer before clicking.</li>
+                <li><b>Keyboard</b>: arrow keys raise and lower the score.</li>
+                <li><b>Density</b>: smaller stars suit a list of rated items.</li>
+                <li><b>Label</b>: expose the numeric value for assistive tech.</li>
+              </ul>
+              <div class="ctx-ex">
+                <p class="ctx-ex-label">example: a readout with the average and the count</p>
+                <div class="ctx-frame"><div style="display:flex;align-items:center;gap:12px"><div class="c-rate" style="gap:4px;margin-top:0"><svg viewBox="0 0 24 24" style="width:20px;height:20px"><path class="on" d="M12 2l2.9 6.2 6.8.8-5 4.6 1.3 6.7L12 17.8 5.9 21l1.3-6.7-5-4.6 6.8-.8z"/></svg><svg viewBox="0 0 24 24" style="width:20px;height:20px"><path class="on" d="M12 2l2.9 6.2 6.8.8-5 4.6 1.3 6.7L12 17.8 5.9 21l1.3-6.7-5-4.6 6.8-.8z"/></svg><svg viewBox="0 0 24 24" style="width:20px;height:20px"><path class="on" d="M12 2l2.9 6.2 6.8.8-5 4.6 1.3 6.7L12 17.8 5.9 21l1.3-6.7-5-4.6 6.8-.8z"/></svg><svg viewBox="0 0 24 24" style="width:20px;height:20px"><path class="on" d="M12 2l2.9 6.2 6.8.8-5 4.6 1.3 6.7L12 17.8 5.9 21l1.3-6.7-5-4.6 6.8-.8z"/></svg><svg viewBox="0 0 24 24" style="width:20px;height:20px"><path class="off" d="M12 2l2.9 6.2 6.8.8-5 4.6 1.3 6.7L12 17.8 5.9 21l1.3-6.7-5-4.6 6.8-.8z"/></svg></div><span class="lbl" style="margin:0">4.2 &middot; 318 ratings</span></div></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2 class="section-head">Using it</h2>
+          <div class="dd">
+            <div class="do">
+              <h4>Do</h4>
+              <ul>
+                <li>Use the accent fill to carry the score.</li>
+                <li>Pair a readout with the number and a count.</li>
+                <li>Make an input rating clearly tappable.</li>
+                <li>Offer a way to change or clear a set score.</li>
+              </ul>
+            </div>
+            <div class="dont">
+              <h4>Don't</h4>
+              <ul>
+                <li>Colour empty stars a different hue; outline them.</li>
+                <li>Allow half-star taps when setting a score.</li>
+                <li>Cram stars so tight a thumb hits two at once.</li>
+                <li>Use stars for a yes or no; that is a toggle.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ===================== SPECS ===================== -->
+      <div class="ppanel" role="tabpanel" data-tab="specs" hidden>
+        <section class="section">
+          <h2 class="section-head">Anatomy</h2>
+          <p class="prose muted">Five stars, drawn as flat shapes rather than a font glyph so they stay crisp at any size and match the system. Filled stars carry the score; outlined stars mark the remainder. Half-steps are allowed for showing an average, but not for setting one.</p>
+          <div class="code">scale:    five stars
 filled:   solid accent = the score
 empty:    thin faint outline
 shape:    drawn flat star, square-system crisp
 halves:   fine for display, whole stars to set</div>
-    </section>
-
-    <section class="section" data-enter>
-      <h2 class="section-head">Show or set</h2>
-      <p class="prose muted">A rating does two jobs. As a <b>readout</b> it reports an average and may show a half star and a count beside it. As an <b>input</b> it lets a person tap a star to set their own score, in whole steps, with a clear way to change or clear it. Keep the two visually alike but make the interactive one obviously tappable.</p>
-    </section>
-
-    <section class="section" data-enter>
-      <div class="ctx">
-        <div class="ctx-tabs" role="tablist" aria-label="Platform">
-          <button class="ctx-tab" role="tab" aria-selected="true" data-ctx="mobile">mobile</button>
-          <button class="ctx-tab" role="tab" aria-selected="false" data-ctx="web">web</button>
-        </div>
-        <div class="ctx-panel" role="tabpanel" data-ctx="mobile">
-          <p class="prose muted">On a phone the stars must be big enough to tap one without hitting its neighbour. Setting a score is a single tap on the target star, which fills it and everything to its left; a second tap on the same star is the natural way to clear back a step.</p>
-          <ul class="anatomy">
-            <li><b>Target</b>: large stars with space between them for a clean tap.</li>
-            <li><b>Set</b>: tap a star to fill it and all to its left.</li>
-            <li><b>Readout</b>: pair with a count, like "4.2, 318 ratings".</li>
-            <li><b>Clear</b>: offer an explicit way back to no rating.</li>
-          </ul>
-          <div class="ctx-ex">
-            <p class="ctx-ex-label">example: tap to rate, large stars with room to hit one</p>
-            <div class="ctx-frame phone"><div class="c-rate" role="img" aria-label="Rated 4 of 5"><svg viewBox="0 0 24 24" style="width:30px;height:30px"><path class="on" d="M12 2l2.9 6.2 6.8.8-5 4.6 1.3 6.7L12 17.8 5.9 21l1.3-6.7-5-4.6 6.8-.8z"/></svg><svg viewBox="0 0 24 24" style="width:30px;height:30px"><path class="on" d="M12 2l2.9 6.2 6.8.8-5 4.6 1.3 6.7L12 17.8 5.9 21l1.3-6.7-5-4.6 6.8-.8z"/></svg><svg viewBox="0 0 24 24" style="width:30px;height:30px"><path class="on" d="M12 2l2.9 6.2 6.8.8-5 4.6 1.3 6.7L12 17.8 5.9 21l1.3-6.7-5-4.6 6.8-.8z"/></svg><svg viewBox="0 0 24 24" style="width:30px;height:30px"><path class="on" d="M12 2l2.9 6.2 6.8.8-5 4.6 1.3 6.7L12 17.8 5.9 21l1.3-6.7-5-4.6 6.8-.8z"/></svg><svg viewBox="0 0 24 24" style="width:30px;height:30px"><path class="off" d="M12 2l2.9 6.2 6.8.8-5 4.6 1.3 6.7L12 17.8 5.9 21l1.3-6.7-5-4.6 6.8-.8z"/></svg></div></div>
-          </div>
-        </div>
-        <div class="ctx-panel" role="tabpanel" data-ctx="web" hidden>
-          <p class="prose muted">With a pointer the stars can be smaller, and hover previews the score before the click commits it. The keyboard treats the row like a slider: arrows raise and lower the score, and a number beside it can be read by assistive tech.</p>
-          <ul class="anatomy">
-            <li><b>Hover</b>: preview the score under the pointer before clicking.</li>
-            <li><b>Keyboard</b>: arrow keys raise and lower the score.</li>
-            <li><b>Density</b>: smaller stars suit a list of rated items.</li>
-            <li><b>Label</b>: expose the numeric value for assistive tech.</li>
-          </ul>
-          <div class="ctx-ex">
-            <p class="ctx-ex-label">example: a readout with the average and the count</p>
-            <div class="ctx-frame"><div style="display:flex;align-items:center;gap:12px"><div class="c-rate" style="gap:4px;margin-top:0"><svg viewBox="0 0 24 24" style="width:20px;height:20px"><path class="on" d="M12 2l2.9 6.2 6.8.8-5 4.6 1.3 6.7L12 17.8 5.9 21l1.3-6.7-5-4.6 6.8-.8z"/></svg><svg viewBox="0 0 24 24" style="width:20px;height:20px"><path class="on" d="M12 2l2.9 6.2 6.8.8-5 4.6 1.3 6.7L12 17.8 5.9 21l1.3-6.7-5-4.6 6.8-.8z"/></svg><svg viewBox="0 0 24 24" style="width:20px;height:20px"><path class="on" d="M12 2l2.9 6.2 6.8.8-5 4.6 1.3 6.7L12 17.8 5.9 21l1.3-6.7-5-4.6 6.8-.8z"/></svg><svg viewBox="0 0 24 24" style="width:20px;height:20px"><path class="on" d="M12 2l2.9 6.2 6.8.8-5 4.6 1.3 6.7L12 17.8 5.9 21l1.3-6.7-5-4.6 6.8-.8z"/></svg><svg viewBox="0 0 24 24" style="width:20px;height:20px"><path class="off" d="M12 2l2.9 6.2 6.8.8-5 4.6 1.3 6.7L12 17.8 5.9 21l1.3-6.7-5-4.6 6.8-.8z"/></svg></div><span class="lbl" style="margin:0">4.2 &middot; 318 ratings</span></div></div>
-          </div>
-        </div>
+        </section>
       </div>
-    </section>
 
-    <section class="section" data-enter>
-      <h2 class="section-head">Using it</h2>
-      <div class="dd">
-        <div class="do">
-          <h4>Do</h4>
-          <ul>
-            <li>Use the accent fill to carry the score.</li>
-            <li>Pair a readout with the number and a count.</li>
-            <li>Make an input rating clearly tappable.</li>
-            <li>Offer a way to change or clear a set score.</li>
+      <!-- ===================== CODE ===================== -->
+      <div class="ppanel" role="tabpanel" data-tab="code" hidden>
+        <section class="section">
+          <h2 class="section-head">Markup (readout)</h2>
+          <p class="prose muted">A row of drawn stars inside a <code>.c-rate</code>. Each star is one <code>&lt;svg&gt;</code>; the path carries <code>on</code> for a filled star or <code>off</code> for an outline. For a readout, wrap the row in <code>role="img"</code> with an <code>aria-label</code> that states the score in words.</p>
+          <div class="code">&lt;div class="c-rate" role="img" aria-label="Rated 4 out of 5"&gt;
+  &lt;svg viewBox="0 0 24 24"&gt;&lt;path class="on" d="..."/&gt;&lt;/svg&gt;
+  &lt;svg viewBox="0 0 24 24"&gt;&lt;path class="on" d="..."/&gt;&lt;/svg&gt;
+  &lt;svg viewBox="0 0 24 24"&gt;&lt;path class="on" d="..."/&gt;&lt;/svg&gt;
+  &lt;svg viewBox="0 0 24 24"&gt;&lt;path class="on" d="..."/&gt;&lt;/svg&gt;
+  &lt;svg viewBox="0 0 24 24"&gt;&lt;path class="off" d="..."/&gt;&lt;/svg&gt;
+&lt;/div&gt;</div>
+        </section>
+
+        <section class="section">
+          <h2 class="section-head">Markup (input)</h2>
+          <p class="prose muted">To collect a score, make each star a real <code>&lt;button&gt;</code> in a group, so it is focusable and announced; the script fills the pressed star and all to its left.</p>
+          <div class="code">&lt;div class="c-rate" role="radiogroup" aria-label="Your rating"&gt;
+  &lt;button type="button" role="radio" aria-label="1 star"&gt;&lt;svg&gt;&hellip;&lt;/svg&gt;&lt;/button&gt;
+  &lt;button type="button" role="radio" aria-label="2 stars"&gt;&lt;svg&gt;&hellip;&lt;/svg&gt;&lt;/button&gt;
+  &hellip;
+&lt;/div&gt;</div>
+        </section>
+
+        <section class="section">
+          <h2 class="section-head">Classes</h2>
+          <ul class="anatomy" style="max-width:52ch">
+            <li><b>.c-rate</b>: the star row; set <code>gap</code> and star size with inline style or a modifier.</li>
+            <li><b>path.on</b>: a filled star, solid accent.</li>
+            <li><b>path.off</b>: an empty star, thin faint outline.</li>
+            <li><b>role="img" + aria-label</b>: for a readout, names the score in words.</li>
           </ul>
-        </div>
-        <div class="dont">
-          <h4>Don't</h4>
-          <ul>
-            <li>Colour empty stars a different hue; outline them.</li>
-            <li>Allow half-star taps when setting a score.</li>
-            <li>Cram stars so tight a thumb hits two at once.</li>
-            <li>Use stars for a yes or no; that is a toggle.</li>
-          </ul>
-        </div>
+        </section>
       </div>
-    </section>
+
+      <!-- ===================== ACCESSIBILITY ===================== -->
+      <div class="ppanel" role="tabpanel" data-tab="a11y" hidden>
+        <section class="section">
+          <h2 class="section-head">Accessibility</h2>
+          <p class="prose muted">Stars are decorative shapes, so the score has to be carried by a label or by real controls, never by the pictures alone.</p>
+          <ul class="anatomy" style="max-width:56ch">
+            <li><b>Readout</b>: wrap the row in <code>role="img"</code> with an <code>aria-label</code> that states the score in words ("Rated 4 out of 5"), so a screen reader hears the value, not five star images.</li>
+            <li><b>Input</b>: build it from real <code>&lt;button&gt;</code>s or a <code>radiogroup</code>, each labelled ("3 stars"); never ship a clickable <code>&lt;svg&gt;</code> with no role.</li>
+            <li><b>Keyboard</b>: for an input, let arrow keys raise and lower the score like a slider, and Tab leave the group.</li>
+            <li><b>Colour</b>: fill versus outline is the cue, not hue, so it holds up for colour-blind users and in both themes.</li>
+            <li><b>Focus</b>: keep a visible ring on the focused star.</li>
+            <li><b>Target</b>: large stars with space between them on touch, so one tap never hits two.</li>
+          </ul>
+        </section>
+      </div>
+    </div>
 
     <section class="sources">
       <h2>Sources</h2>
@@ -121,8 +187,6 @@ halves:   fine for display, whole stars to set</div>
     </section>
   </main>
   <aside class="toc">
-    <p class="toc-head">On this page</p>
-    <nav class="toc-sections" id="onthispage"></nav>
     <p class="toc-head">Components</p>
     <select class="toc-select" id="compSelect" aria-label="Go to a component"></select>
   </aside>
@@ -132,6 +196,6 @@ halves:   fine for display, whole stars to set</div>
     <div>Designed and built by <a href="https://github.com/rohanpaldesign">Rohan Pal</a> &middot; open-source, MIT.</div>
     <div class="note">Inspired by Microsoft's Metro. Not affiliated with or endorsed by Microsoft.</div>
   </footer>
-  <script src="js/metropolis.js?v=41"></script>
+  <script src="js/metropolis.js?v=42"></script>
 </body>
 </html>
