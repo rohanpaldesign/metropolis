@@ -339,19 +339,19 @@ html[data-theme="light"] .pano-bg { background:
 /* picker */
 .m-picker { -webkit-appearance: none; appearance: none; background: var(--chrome); color: var(--fg); border: 0; border-left: 3px solid var(--accent); font-family: inherit; font-size: var(--size-small); padding: 10px 34px 10px 12px; cursor: pointer; }
 /* now-playing */
-.np { padding: 4px 24px 24px; text-align: center; }
-.np-art { width: 200px; height: 200px; margin: 6px auto 20px; background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 45%, #000)); }
+.np { padding: 2px 24px 16px; text-align: center; }
+.np-art { width: 156px; height: 156px; margin: 2px auto 14px; background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 45%, #000)); }
 .np-track { font-size: var(--size-large); font-weight: 300; }
 .np-artist { font-size: var(--size-small); color: var(--subtle); margin-top: 4px; }
-.np-scrub { height: 4px; background: var(--chrome); position: relative; margin: 22px 0 6px; }
+.np-scrub { height: 4px; background: var(--chrome); position: relative; margin: 16px 0 6px; }
 .np-scrub .fl { position: absolute; left: 0; top: 0; bottom: 0; width: 38%; background: var(--accent); }
 .np-scrub .kn { position: absolute; left: 38%; top: 50%; width: 6px; height: 18px; background: var(--accent); transform: translate(-50%, -50%); }
 .np-times { display: flex; justify-content: space-between; color: var(--subtle); font-size: 13px; }
-.np-ctrls { display: flex; justify-content: center; align-items: center; gap: 28px; margin-top: 24px; }
-.np-btn { width: 54px; height: 54px; border-radius: 50%; border: 2px solid var(--fg); background: 0; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; padding: 0; }
-.np-btn svg { width: 22px; height: 22px; fill: var(--fg); display: block; }
-.np-btn.big { width: 68px; height: 68px; }
-.np-btn.big svg { width: 28px; height: 28px; }
+.np-ctrls { display: flex; justify-content: center; align-items: center; gap: 26px; margin-top: 16px; }
+.np-btn { width: 50px; height: 50px; border-radius: 50%; border: 2px solid var(--fg); background: 0; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; padding: 0; }
+.np-btn svg { width: 21px; height: 21px; fill: var(--fg); display: block; }
+.np-btn.big { width: 62px; height: 62px; }
+.np-btn.big svg { width: 26px; height: 26px; }
 /* store hub */
 .store-item { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--chrome); }
 .si-ic { width: 44px; height: 44px; flex: none; background: var(--tile, var(--accent)); }
