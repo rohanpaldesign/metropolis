@@ -532,3 +532,7 @@ a.toc-link:hover { color: var(--fg); }
 .c-statusbar .sb-spacer { flex: 1; }
 .c-statusbar svg { height: 13px; width: auto; fill: currentColor; display: block; }
 .c-statusbar .sb-car { color: var(--faint); }
+
+/* get-started guide: even vertical rhythm inside the tab panels */
+.guide .ctx-panel > * + * { margin-top: 18px; }
+.guide .ctx-panel > * + .step { margin-top: 32px; }

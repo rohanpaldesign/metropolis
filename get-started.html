@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Get started, Metropolis</title>
 <meta name="description" content="Start with Metropolis: tabbed tracks for designers and engineers, the tech stack, and how it ships to web, mobile and desktop.">
-<link rel="stylesheet" href="css/metropolis.css?v=37">
+<link rel="stylesheet" href="css/metropolis.css?v=38">
 </head>
 <body>
   <header class="topbar">
@@ -25,7 +25,7 @@
     <p class="lead" data-enter>Metropolis is a web design system: HTML and one stylesheet, with a little optional JavaScript. No framework, no build step, no dependencies, MIT-licensed. Pick your track below, then see how the same system ships to web, mobile and desktop.</p>
 
     <section class="section" data-enter>
-      <div class="ctx">
+      <div class="ctx guide">
         <div class="ctx-tabs" role="tablist" aria-label="Your role">
           <button class="ctx-tab" role="tab" aria-selected="true" data-ctx="designers">for designers</button>
           <button class="ctx-tab" role="tab" aria-selected="false" data-ctx="engineers">for engineers</button>
@@ -43,12 +43,12 @@
         </div>
 
         <div class="ctx-panel" role="tabpanel" data-ctx="engineers" hidden>
-          <p class="prose muted"><b>Add the files.</b> It is plain markup styled by one CSS file, so it drops into any stack, static pages or a framework. In React, Vue, Svelte or anything that renders HTML, you apply the same class names. The small script is optional and adds the interactions (press tilt, toggles, flip tiles, expanders, menus).</p>
+          <p class="prose muted step"><b>Add the files.</b> It is plain markup styled by one CSS file, so it drops into any stack, static pages or a framework. In React, Vue, Svelte or anything that renders HTML, you apply the same class names. The small script is optional and adds the interactions (press tilt, toggles, flip tiles, expanders, menus).</p>
           <div class="code">&lt;link rel="stylesheet"
       href="https://rohanpaldesign.github.io/metropolis/css/metropolis.css"&gt;
 &lt;script defer
       src="https://rohanpaldesign.github.io/metropolis/js/metropolis.js"&gt;&lt;/script&gt;</div>
-          <p class="prose muted"><b>Set up the page.</b> Set a theme on the <code>&lt;html&gt;</code> element, <code>dark</code> or <code>light</code>; that one attribute drives every colour. Prefer to self-host? Copy the two files from the <a href="https://github.com/rohanpaldesign/metropolis">repository</a>. No other assets are needed; the type uses a system font stack.</p>
+          <p class="prose muted step"><b>Set up the page.</b> Set a theme on the <code>&lt;html&gt;</code> element, <code>dark</code> or <code>light</code>; that one attribute drives every colour. Prefer to self-host? Copy the two files from the <a href="https://github.com/rohanpaldesign/metropolis">repository</a>. No other assets are needed; the type uses a system font stack.</p>
           <div class="code">&lt;!DOCTYPE html&gt;
 &lt;html lang="en" data-theme="dark"&gt;
   &lt;head&gt;
@@ -61,7 +61,7 @@
     &lt;script defer src="…/metropolis.js"&gt;&lt;/script&gt;
   &lt;/body&gt;
 &lt;/html&gt;</div>
-          <p class="prose muted"><b>Your first screen.</b> Components are just markup with a class or two. Here is a small sign-in form, the code and the live result, both rendered by the stylesheet above.</p>
+          <p class="prose muted step"><b>Your first screen.</b> Components are just markup with a class or two. Here is a small sign-in form, the code and the live result, both rendered by the stylesheet above.</p>
           <div class="code">&lt;label class="c-field"&gt;
   &lt;span class="c-flabel"&gt;email&lt;/span&gt;
   &lt;input class="c-input" type="email" placeholder="you@example.com"&gt;
@@ -72,13 +72,13 @@
 &lt;/label&gt;
 
 &lt;button class="c-btn accent" data-tilt&gt;sign in&lt;/button&gt;</div>
-          <p class="prose muted" style="margin:16px 0 10px">Renders as:</p>
+          <p class="prose muted">Renders as:</p>
           <div style="background:var(--bg);border:1px solid var(--line);padding:22px;max-width:360px">
             <label class="c-field"><span class="c-flabel">email</span><input class="c-input" type="email" placeholder="you@example.com"></label>
             <label class="c-check" style="display:flex;margin:14px 0 18px"><input type="checkbox" checked><span class="box"></span> keep me signed in</label>
             <button class="c-btn accent" data-tilt>sign in</button>
           </div>
-          <p class="prose muted" style="margin-top:16px"><b>Theme and accent.</b> Flip the whole interface between dark and light by changing the attribute, and set the one accent with a single CSS variable. Pick any of the ten accents from <a href="tokens.html">tokens</a>.</p>
+          <p class="prose muted step"><b>Theme and accent.</b> Flip the whole interface between dark and light by changing the attribute, and set the one accent with a single CSS variable. Pick any of the ten accents from <a href="tokens.html">tokens</a>.</p>
           <div class="code">&lt;html data-theme="light"&gt;          /* dark | light */
 
 :root { --accent: #d80073; }      /* any WP accent */</div>
@@ -122,6 +122,6 @@
     <div>Designed and built by <a href="https://github.com/rohanpaldesign">Rohan Pal</a> &middot; open-source, MIT.</div>
     <div class="note">Inspired by Microsoft's Metro. Not affiliated with or endorsed by Microsoft. Segoe UI is a Microsoft typeface and is not redistributed here.</div>
   </footer>
-  <script src="js/metropolis.js?v=37"></script>
+  <script src="js/metropolis.js?v=38"></script>
 </body>
 </html>
