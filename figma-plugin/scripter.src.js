@@ -1,19 +1,26 @@
 /* Metropolis kit builder - generator (shared by Scripter and the dev plugin).
-   Builds Cover, Foundations, Icons, Components, Patterns as a documented kit:
-   titled cards, labelled swatches, a type specimen, an icon grid with captions,
-   component state captions, and framed pattern screens. Idempotent: it clears
-   the five pages and its own styles first, so re-running replaces, not stacks.
-   Styled to the system: flat, square (radius 0), one accent, light display type. */
+   Pages: Cover, Foundations, Icons, one page per component (rich, many states
+   and in-context examples), then Patterns (explained). Idempotent: clears its
+   managed pages and its own styles first, so re-running replaces, not stacks.
+   Flat, square (radius 0), one accent, light display type. */
 
 const T = MP_DATA.tokens;
 const ICONS = MP_DATA.icons;
 const ACC = T.color.accent;
+const RED = (T.color.accents && T.color.accents.red) || "#e51400";
 const INK = "#1a1a1a";
 const SUB = "#6b6b6b";
 const FAINT = "#9a9a9a";
 const LINE = "#e6e6e6";
 const SURF = "#ffffff";
 const BOARD = "#f5f5f5";
+/* dark (settings / device) surfaces */
+const DBG = "#000000";
+const DINK = "#ffffff";
+const DSUB = "#9a9a9a";
+const DLINE = "#2a2a2a";
+const DFIELD = "#141414";
+const DFSTROKE = "#3a3a3a";
 
 /* ---------- colour ---------- */
 function hexToRgb(hex) {
@@ -25,10 +32,7 @@ function parseColor(str) {
   str = String(str).trim();
   if (str[0] === "#") return { color: hexToRgb(str), opacity: 1 };
   const m = str.match(/rgba?\(([^)]+)\)/);
-  if (m) {
-    const p = m[1].split(",").map((s) => parseFloat(s.trim()));
-    return { color: { r: p[0] / 255, g: p[1] / 255, b: p[2] / 255 }, opacity: p[3] === undefined ? 1 : p[3] };
-  }
+  if (m) { const p = m[1].split(",").map((s) => parseFloat(s.trim())); return { color: { r: p[0] / 255, g: p[1] / 255, b: p[2] / 255 }, opacity: p[3] === undefined ? 1 : p[3] }; }
   return { color: hexToRgb("#888888"), opacity: 1 };
 }
 function solid(str) { const c = parseColor(str); return { type: "SOLID", color: c.color, opacity: c.opacity }; }
@@ -41,12 +45,7 @@ async function loadFonts() {
   const want = { light: ["Light"], regular: ["Regular"], medium: ["Medium", "Regular"], semibold: ["Semi Bold", "Semibold", "Bold"] };
   for (const w of Object.keys(want)) {
     let picked = null;
-    for (const fam of families) {
-      for (const st of want[w]) {
-        try { await figma.loadFontAsync({ family: fam, style: st }); picked = { family: fam, style: st }; break; } catch (e) {}
-      }
-      if (picked) break;
-    }
+    for (const fam of families) { for (const st of want[w]) { try { await figma.loadFontAsync({ family: fam, style: st }); picked = { family: fam, style: st }; break; } catch (e) {} } if (picked) break; }
     if (!picked) { await figma.loadFontAsync({ family: "Inter", style: "Regular" }); picked = { family: "Inter", style: "Regular" }; }
     FONTS[w] = picked;
   }
@@ -66,8 +65,7 @@ function frame(o) {
     const p = o.pad == null ? 0 : o.pad;
     f.paddingTop = f.paddingBottom = Array.isArray(p) ? p[0] : p;
     f.paddingLeft = f.paddingRight = Array.isArray(p) ? p[1] : p;
-    f.primaryAxisSizingMode = "AUTO";
-    f.counterAxisSizingMode = "AUTO";
+    f.primaryAxisSizingMode = "AUTO"; f.counterAxisSizingMode = "AUTO";
     if (o.align) f.counterAxisAlignItems = o.align;
     if (o.justify) f.primaryAxisAlignItems = o.justify;
     if (o.wrap) f.layoutWrap = "WRAP";
@@ -75,13 +73,7 @@ function frame(o) {
   if (o.name) f.name = o.name;
   return f;
 }
-/* fix a frame's main-size while auto-layout keeps the cross-size */
-function width(f, w) {
-  if (f.layoutMode === "VERTICAL") f.counterAxisSizingMode = "FIXED";
-  else if (f.layoutMode === "HORIZONTAL") f.primaryAxisSizingMode = "FIXED";
-  f.resize(w, Math.max(1, f.height));
-  return f;
-}
+function width(f, w) { if (f.layoutMode === "VERTICAL") f.counterAxisSizingMode = "FIXED"; else if (f.layoutMode === "HORIZONTAL") f.primaryAxisSizingMode = "FIXED"; f.resize(w, Math.max(1, f.height)); return f; }
 function box(w, h, o) { const f = frame(Object.assign({ mode: "HORIZONTAL", justify: "CENTER", align: "CENTER" }, o || {})); f.primaryAxisSizingMode = "FIXED"; f.counterAxisSizingMode = "FIXED"; f.resize(w, h); return f; }
 function text(chars, o) {
   o = o || {};
@@ -96,18 +88,21 @@ function text(chars, o) {
   if (o.name) t.name = o.name;
   return t;
 }
-function page(name) {
-  let p = figma.root.children.find((c) => c.name === name);
-  if (!p) { p = figma.createPage(); p.name = name; }
-  return p;
-}
+function grow(n) { n.layoutGrow = 1; return n; }
+function stretch(n) { n.layoutAlign = "STRETCH"; if (n.layoutMode === "VERTICAL") n.counterAxisSizingMode = "FIXED"; else if (n.layoutMode === "HORIZONTAL") n.counterAxisSizingMode = "FIXED"; return n; }
+function page(name) { let p = figma.root.children.find((c) => c.name === name); if (!p) { p = figma.createPage(); p.name = name; } return p; }
 function clearPage(pg) { for (const ch of [...pg.children]) ch.remove(); }
-function clearStyles() {
-  try { for (const s of figma.getLocalPaintStyles()) if (/^(Accent|Neutral)\//.test(s.name)) s.remove(); } catch (e) {}
-  try { for (const s of figma.getLocalTextStyles()) if (/^Type\//.test(s.name)) s.remove(); } catch (e) {}
-}
+function clearStyles() { try { for (const s of figma.getLocalPaintStyles()) if (/^(Accent|Neutral)\//.test(s.name)) s.remove(); } catch (e) {} try { for (const s of figma.getLocalTextStyles()) if (/^Type\//.test(s.name)) s.remove(); } catch (e) {} }
 
-/* ---------- documentation building blocks ---------- */
+/* ---------- svg ---------- */
+function svgRaw(inner, o) { o = o || {}; const size = o.size || 24; const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="' + size + '" height="' + size + '" fill="' + (o.fill || "none") + '" stroke="' + (o.stroke || "none") + '" stroke-width="' + (o.sw || 1.6) + '" stroke-linecap="round" stroke-linejoin="round">' + inner + "</svg>"; return figma.createNodeFromSvg(svg); }
+function icoByName(n) { return ICONS.find((i) => i.n === n); }
+function svgIcon(name, color, size) { const ic = icoByName(name); if (!ic) throw new Error("no icon " + name); return svgRaw(ic.s, { fill: ic.f ? color : "none", stroke: ic.f ? "none" : color, sw: 1.6, size: size || 24 }); }
+function tryIcon(name, color, size) { try { return svgIcon(name, color, size); } catch (e) { return null; } }
+function chevron(color) { return svgRaw('<path d="M9 6l6 6-6 6"/>', { stroke: color, sw: 1.8, size: 18 }); }
+function xMark(color) { return svgRaw('<path d="M6 6l12 12M18 6L6 18"/>', { stroke: color, sw: 1.8, size: 18 }); }
+
+/* ---------- documentation blocks ---------- */
 function eyebrow(s) { return text(s, { size: 13, weight: "semibold", color: FAINT, ls: 6 }); }
 function card(title, desc, w) {
   const c = frame({ mode: "VERTICAL", gap: 20, pad: 30, fill: SURF, stroke: LINE, sw: 1, name: title });
@@ -118,279 +113,300 @@ function card(title, desc, w) {
   c.appendChild(head);
   return c;
 }
-function row(gap, align) { return frame({ mode: "HORIZONTAL", gap: gap == null ? 24 : gap, align: align || "MIN", wrap: true }); }
-function swatch(name, hex, usage) {
-  const col = frame({ mode: "VERTICAL", gap: 10, name: name });
-  width(col, 150);
-  const chip = frame({ fill: hex, stroke: isDark(hex) ? "#2a2a2a" : LINE, sw: 1 });
-  chip.resize(150, 92);
-  col.appendChild(chip);
-  const meta = frame({ mode: "VERTICAL", gap: 2 });
-  meta.appendChild(text(name, { size: 13.5, weight: "semibold" }));
-  meta.appendChild(text(String(hex).toLowerCase(), { size: 12, color: SUB }));
-  if (usage) meta.appendChild(text(usage, { size: 11.5, color: FAINT }));
-  col.appendChild(meta);
-  return col;
+function board(name, title, desc) {
+  const root = frame({ name: name, mode: "VERTICAL", gap: 36, pad: 64, fill: BOARD });
+  const head = frame({ mode: "VERTICAL", gap: 10 });
+  head.appendChild(eyebrow("component"));
+  head.appendChild(text(title, { size: 56, weight: "light" }));
+  if (desc) head.appendChild(text(desc, { size: 15, color: SUB, lh: 150, w: 760 }));
+  root.appendChild(head);
+  return root;
 }
-function specimen(compName, node, caption) {
-  const col = frame({ mode: "VERTICAL", gap: 12, align: "MIN" });
-  const c = figma.createComponent();
-  c.name = compName; c.layoutMode = "HORIZONTAL"; c.primaryAxisSizingMode = "AUTO"; c.counterAxisSizingMode = "AUTO"; c.fills = [];
-  c.appendChild(node);
-  col.appendChild(c);
-  col.appendChild(text(caption, { size: 12, color: FAINT }));
-  return col;
+function ex(root, title, desc, fn) { const c = card(title, desc, 1120); try { const content = fn(); if (content) c.appendChild(content); } catch (e) { c.appendChild(text("(demo failed: " + (e && e.message || e) + ")", { size: 12, color: RED })); } root.appendChild(c); }
+function demo(node, caption) { const col = frame({ mode: "VERTICAL", gap: 10, align: "MIN" }); col.appendChild(node); if (caption) col.appendChild(text(caption, { size: 12, color: FAINT })); return col; }
+function demoRow(items, gap) { const r = frame({ mode: "HORIZONTAL", gap: gap == null ? 44 : gap, align: "MIN", wrap: true }); items.forEach((n) => r.appendChild(n)); return r; }
+function stack(items, gap) { const c = frame({ mode: "VERTICAL", gap: gap == null ? 18 : gap }); items.forEach((n) => c.appendChild(n)); return c; }
+function labelCol(label, sub, o) { o = o || {}; const c = frame({ mode: "VERTICAL", gap: 3 }); c.appendChild(text(label, { size: 16, color: o.ink || INK })); if (sub) c.appendChild(text(sub, { size: 13, color: o.sub || SUB, lh: 145, w: o.w || 460 })); return c; }
+function optionRow(control, label, sub, o) { o = o || {}; const r = frame({ mode: "HORIZONTAL", gap: 14, align: sub ? "MIN" : "CENTER" }); r.appendChild(control); r.appendChild(labelCol(label, sub, o)); return r; }
+function note(s) { return text(s, { size: 12.5, color: FAINT, lh: 150, w: 1040 }); }
+function makeComponent(name, node) { const c = figma.createComponent(); c.name = name; c.layoutMode = "HORIZONTAL"; c.primaryAxisSizingMode = "AUTO"; c.counterAxisSizingMode = "AUTO"; c.fills = []; c.appendChild(node); return c; }
+
+/* ---------- settings panel (dark) ---------- */
+function panel(w) { const p = frame({ mode: "VERTICAL", gap: 0, fill: DBG }); width(p, w || 440); return p; }
+function panelRow(p, left, right, divider) {
+  const r = frame({ mode: "HORIZONTAL", gap: 14, align: "CENTER", justify: "SPACE_BETWEEN", pad: [16, 20] });
+  r.layoutAlign = "STRETCH"; r.counterAxisSizingMode = "AUTO"; r.primaryAxisSizingMode = "FIXED";
+  r.appendChild(left); if (right) r.appendChild(right); else r.appendChild(frame({}));
+  p.appendChild(r);
+  if (divider !== false) { const d = frame({ fill: DLINE }); d.resize(10, 1); d.layoutAlign = "STRETCH"; p.appendChild(d); }
 }
 
-/* ---------- cover ---------- */
+/* ---------- widgets ---------- */
+function wButton(label, o) {
+  o = o || {};
+  if (o.variant === "link") return text(label, { size: 16, color: o.disabled ? FAINT : ACC });
+  const accent = o.variant === "accent";
+  const f = frame({ mode: "HORIZONTAL", gap: 8, pad: [11, 20], align: "CENTER", justify: "CENTER", fill: accent ? (o.disabled ? "#c7c7c7" : ACC) : null, stroke: accent ? null : (o.disabled ? "#cfcfcf" : INK), sw: 2 });
+  if (o.icon) { const g = tryIcon(o.icon, accent ? "#fff" : (o.disabled ? FAINT : INK), 18); if (g) f.appendChild(g); }
+  f.appendChild(text(label, { size: 16, color: accent ? "#ffffff" : (o.disabled ? FAINT : INK) }));
+  if (o.w) { width(f, o.w); f.primaryAxisAlignItems = "CENTER"; }
+  return f;
+}
+function wToggle(on, o) { o = o || {}; const dis = o.disabled; const w = box(54, 24, { fill: on ? (dis ? "#c7c7c7" : ACC) : null }); w.layoutMode = "NONE"; if (!on) { w.strokes = [solid(dis ? "#cfcfcf" : (o.dark ? "#555555" : INK))]; w.strokeWeight = 2; } const th = frame({ fill: on ? "#ffffff" : (o.dark ? "#aaaaaa" : INK) }); th.resize(14, 14); th.x = on ? 36 : 4; th.y = 5; w.appendChild(th); return w; }
+function wCheck(on, o) {
+  o = o || {}; const dis = o.disabled; const ink = o.dark ? DINK : INK; const filled = on || o.indeterminate;
+  const b = box(22, 22, { fill: filled ? (dis ? "#c7c7c7" : ACC) : null, stroke: filled ? null : (dis ? "#cfcfcf" : ink), sw: 2 }); b.layoutMode = "NONE";
+  if (o.indeterminate) { const d = frame({ fill: "#ffffff" }); d.resize(10, 2); d.x = 6; d.y = 10; b.appendChild(d); }
+  else if (on) { try { const tick = svgRaw('<path d="M5 13l4.5 4.5L19 8"/>', { stroke: "#ffffff", sw: 3, size: 15 }); tick.x = 3; tick.y = 3; b.appendChild(tick); } catch (e) {} }
+  return b;
+}
+function wRadio(on, o) { o = o || {}; const dis = o.disabled; const ink = o.dark ? DINK : INK; const ring = box(22, 22, { stroke: on ? (dis ? "#c7c7c7" : ACC) : (dis ? "#cfcfcf" : ink), sw: 2 }); ring.layoutMode = "NONE"; ring.cornerRadius = 11; if (on) { const dot = frame({ fill: dis ? "#c7c7c7" : ACC }); dot.resize(8, 8); dot.cornerRadius = 4; dot.x = 7; dot.y = 7; ring.appendChild(dot); } return ring; }
+function wField(o) {
+  o = o || {};
+  const col = frame({ mode: "VERTICAL", gap: 6 }); width(col, o.w || 300);
+  if (o.label !== false) col.appendChild(text(o.label || "label", { size: 13, color: o.dark ? DSUB : SUB }));
+  const stroke = o.error ? RED : (o.state === "focus" ? ACC : (o.disabled ? "#cfcfcf" : (o.dark ? DFSTROKE : INK)));
+  const f = frame({ mode: "HORIZONTAL", gap: 10, align: o.multiline ? "MIN" : "CENTER", pad: [11, 12], stroke: stroke, sw: 2, fill: o.dark ? DFIELD : null });
+  f.layoutAlign = "STRETCH"; f.counterAxisSizingMode = o.multiline ? "FIXED" : "AUTO"; f.primaryAxisSizingMode = "FIXED";
+  if (o.lead) { const g = tryIcon(o.lead, o.dark ? DSUB : "#888888", 18); if (g) f.appendChild(g); }
+  const hasVal = o.value != null && o.value !== "";
+  const tnode = grow(text(hasVal ? o.value : (o.placeholder || "you@example.com"), { size: 16, color: hasVal ? (o.disabled ? FAINT : (o.dark ? DINK : INK)) : (o.dark ? "#666666" : "#999999") }));
+  f.appendChild(tnode);
+  if (o.trailNode) f.appendChild(o.trailNode);
+  else if (o.trail) { const g = tryIcon(o.trail, o.dark ? DSUB : "#888888", 18); if (g) f.appendChild(g); }
+  col.appendChild(f);
+  if (o.multiline) { f.resize(Math.max(1, f.width), 92); }
+  if (o.helper || o.error) col.appendChild(text(o.error || o.helper, { size: 12, color: o.error ? RED : (o.dark ? DSUB : FAINT) }));
+  return col;
+}
+function wSlider(o) {
+  o = o || {}; const W = o.w || 260; const pct = o.pct == null ? 50 : o.pct; const x = Math.round((W - 14) * pct / 100);
+  const hold = box(W, o.minmax ? 46 : 28, {}); hold.layoutMode = "NONE";
+  const track = frame({ fill: "#cccccc" }); track.resize(W, 4); track.y = 12;
+  const fillt = frame({ fill: o.disabled ? "#c7c7c7" : ACC }); fillt.resize(x + 7, 4); fillt.y = 12;
+  const thumb = frame({ fill: o.disabled ? "#c7c7c7" : ACC }); thumb.resize(14, 28); thumb.x = x;
+  hold.appendChild(track); hold.appendChild(fillt); hold.appendChild(thumb);
+  if (o.minmax) { const mn = text(o.minmax[0], { size: 12, color: FAINT }); mn.x = 0; mn.y = 30; const mx = text(o.minmax[1], { size: 12, color: FAINT }); mx.x = W - 30; mx.y = 30; hold.appendChild(mn); hold.appendChild(mx); }
+  return hold;
+}
+function wTile(o) {
+  o = o || {}; const t = box(o.w || 112, o.h || 112, { fill: o.disabled ? "#c7c7c7" : ACC }); t.layoutMode = "VERTICAL"; t.primaryAxisAlignItems = "SPACE_BETWEEN"; t.counterAxisAlignItems = "MIN"; t.paddingLeft = t.paddingRight = t.paddingTop = t.paddingBottom = 12;
+  const top = frame({ mode: "HORIZONTAL", gap: 8, justify: "SPACE_BETWEEN", align: "MIN" }); top.layoutAlign = "STRETCH"; top.counterAxisSizingMode = "AUTO"; top.primaryAxisSizingMode = "FIXED";
+  if (o.icon) { const g = tryIcon(o.icon, "#ffffff", 26); top.appendChild(g || frame({})); } else top.appendChild(frame({}));
+  if (o.badge != null) top.appendChild(text(String(o.badge), { size: 18, color: "#ffffff" }));
+  t.appendChild(top);
+  const lab = frame({ mode: "VERTICAL", gap: 2 }); lab.appendChild(text(o.label || "mail", { size: 15, color: "#ffffff" })); if (o.line2) lab.appendChild(text(o.line2, { size: 12, color: "rgba(255,255,255,0.75)" })); t.appendChild(lab);
+  return t;
+}
+function wListRow(o) {
+  o = o || {}; const ink = o.dark ? DINK : INK; const sub = o.dark ? DSUB : SUB;
+  const r = frame({ mode: "HORIZONTAL", gap: 14, align: "CENTER", pad: [12, 4] }); width(r, o.w || 440);
+  if (o.avatar) { const a = box(44, 44, { fill: ACC }); a.appendChild(text(o.avatar, { size: 15, color: "#fff" })); r.appendChild(a); }
+  else if (o.icon) { const g = tryIcon(o.icon, ink, 22); if (g) { const b = box(40, 40, {}); b.appendChild(g); r.appendChild(b); } }
+  const tx = grow(frame({ mode: "VERTICAL", gap: 2 })); tx.appendChild(text(o.title || "Title", { size: 16, color: ink })); if (o.sub) tx.appendChild(text(o.sub, { size: 13, color: sub })); r.appendChild(tx);
+  if (o.trailing) r.appendChild(text(o.trailing, { size: 14, color: sub }));
+  if (o.chevron) r.appendChild(chevron(sub));
+  return r;
+}
+function wBadge(o) { o = o || {}; if (o.dot) { const d = frame({ fill: ACC }); d.resize(10, 10); d.cornerRadius = 5; return d; } const wide = String(o.count).length > 1; const b = box(wide ? 34 : 24, 24, { fill: ACC }); b.cornerRadius = 12; if (wide) { b.paddingLeft = b.paddingRight = 7; b.primaryAxisSizingMode = "AUTO"; } b.appendChild(text(String(o.count == null ? 4 : o.count), { size: 13, color: "#fff" })); return b; }
+function wProgress(o) { o = o || {}; const W = o.w || 260; const pct = o.pct == null ? 62 : o.pct; const hold = box(W, 6, {}); hold.layoutMode = "NONE"; const t = frame({ fill: "#d8d8d8" }); t.resize(W, 6); const f = frame({ fill: ACC }); f.resize(Math.round(W * pct / 100), 6); hold.appendChild(t); hold.appendChild(f); return hold; }
+
+/* ================= COVER ================= */
 function buildCover(pg) {
-  const rootH = box(1280, 720, { fill: "#000000", gap: 0 });
-  rootH.layoutMode = "HORIZONTAL"; rootH.name = "Cover";
-  const bar = frame({ fill: ACC }); bar.resize(16, 720); bar.layoutAlign = "STRETCH";
-  rootH.appendChild(bar);
-  const content = frame({ mode: "VERTICAL", gap: 0, pad: 96, justify: "SPACE_BETWEEN" });
-  content.layoutGrow = 1; content.layoutAlign = "STRETCH"; content.primaryAxisSizingMode = "FIXED";
+  const rootH = box(1280, 720, { fill: "#000000" }); rootH.layoutMode = "HORIZONTAL"; rootH.name = "Cover";
+  const bar = frame({ fill: ACC }); bar.resize(16, 720); bar.layoutAlign = "STRETCH"; rootH.appendChild(bar);
+  const content = grow(frame({ mode: "VERTICAL", gap: 0, pad: 96, justify: "SPACE_BETWEEN" })); content.layoutAlign = "STRETCH"; content.primaryAxisSizingMode = "FIXED";
   const top = frame({ mode: "VERTICAL", gap: 14 });
   top.appendChild(eyebrow("design system"));
   top.appendChild(text("metropolis", { size: 148, weight: "light", color: "#ffffff" }));
   top.appendChild(text("inspired by Metro. flat, square, one accent, type that leads.", { size: 22, color: "#cfcfcf" }));
   const bottom = frame({ mode: "HORIZONTAL", gap: 36 });
   ["figma kit", "v1.0.0", "github.com/rohanpaldesign/metropolis"].forEach((s, i) => bottom.appendChild(text(s, { size: 15, color: i === 0 ? ACC : FAINT })));
-  content.appendChild(top);
-  content.appendChild(bottom);
-  rootH.appendChild(content);
+  content.appendChild(top); content.appendChild(bottom); rootH.appendChild(content);
   pg.appendChild(rootH);
 }
 
-/* ---------- foundations ---------- */
+/* ================= FOUNDATIONS ================= */
+function swatch(name, hex, usage) {
+  const col = frame({ mode: "VERTICAL", gap: 10, name: name }); width(col, 150);
+  const chip = frame({ fill: hex, stroke: isDark(hex) ? "#2a2a2a" : LINE, sw: 1 }); chip.resize(150, 92); col.appendChild(chip);
+  const meta = frame({ mode: "VERTICAL", gap: 2 }); meta.appendChild(text(name, { size: 13.5, weight: "semibold" })); meta.appendChild(text(String(hex).toLowerCase(), { size: 12, color: SUB })); if (usage) meta.appendChild(text(usage, { size: 11.5, color: FAINT })); col.appendChild(meta);
+  return col;
+}
 function buildFoundations(pg) {
-  const rootPad = frame({ name: "Foundations", mode: "VERTICAL", gap: 44, pad: 64, fill: BOARD });
-  rootPad.appendChild(text("foundations", { size: 56, weight: "light" }));
-
-  // accents
+  const root = frame({ name: "Foundations", mode: "VERTICAL", gap: 44, pad: 64, fill: BOARD });
+  root.appendChild(text("foundations", { size: 56, weight: "light" }));
   const accCard = card("colour / accents", "One accent carries the whole system. These are the ten it ships with; swap --accent to rebrand.", 1120);
-  const accRow = row(20); width(accRow, 1060);
-  Object.entries(T.color.accents).forEach(([n, hex]) => {
-    try { const s = figma.createPaintStyle(); s.name = "Accent/" + n; s.paints = [solid(hex)]; } catch (e) {}
-    accRow.appendChild(swatch(n, hex));
-  });
-  accCard.appendChild(accRow);
-  rootPad.appendChild(accCard);
-
-  // neutrals (dark + light)
+  const accRow = frame({ mode: "HORIZONTAL", gap: 20, wrap: true }); width(accRow, 1060);
+  Object.entries(T.color.accents).forEach(([n, hex]) => { try { const s = figma.createPaintStyle(); s.name = "Accent/" + n; s.paints = [solid(hex)]; } catch (e) {} accRow.appendChild(swatch(n, hex)); });
+  accCard.appendChild(accRow); root.appendChild(accCard);
   const usage = { bg: "page background", fg: "primary text", subtle: "secondary text", faint: "disabled / hints", chrome: "raised surfaces", line: "hairlines / borders" };
   ["dark", "light"].forEach((mode) => {
     const nCard = card("colour / neutrals (" + mode + ")", mode === "dark" ? "The default theme. Near-black ground, bright ink." : "The light theme. Paper ground, dark ink.", 1120);
-    const nRow = row(20); width(nRow, 1060);
-    Object.entries(T.color[mode] || {}).forEach(([k, v]) => {
-      if (k.indexOf("-fallback") >= 0 || String(v).indexOf("var(") >= 0 || String(v).indexOf("color-mix") >= 0) return;
-      try { const s = figma.createPaintStyle(); s.name = "Neutral/" + mode + "/" + k; s.paints = [solid(v)]; } catch (e) {}
-      nRow.appendChild(swatch(k, v, usage[k] || ""));
-    });
-    nCard.appendChild(nRow);
-    rootPad.appendChild(nCard);
+    const nRow = frame({ mode: "HORIZONTAL", gap: 20, wrap: true }); width(nRow, 1060);
+    Object.entries(T.color[mode] || {}).forEach(([k, v]) => { if (k.indexOf("-fallback") >= 0 || String(v).indexOf("var(") >= 0 || String(v).indexOf("color-mix") >= 0) return; try { const s = figma.createPaintStyle(); s.name = "Neutral/" + mode + "/" + k; s.paints = [solid(v)]; } catch (e) {} nRow.appendChild(swatch(k, v, usage[k] || "")); });
+    nCard.appendChild(nRow); root.appendChild(nCard);
   });
-
-  // type
-  const tCard = card("type", "Segoe UI, mostly Light. Size does the shouting, not weight. Each style is saved so you can apply it from the text panel.", 1120);
+  const tCard = card("type", "Segoe UI, mostly Light. Size does the shouting, not weight. Each style is saved to the text panel.", 1120);
   const ramp = [["display", 72, "light", "hero moments, one per screen"], ["header", 42, "light", "page titles"], ["title", 32, "light", "section titles"], ["sub", 20, "light", "lead-ins, large labels"], ["body", 16, "regular", "running text"], ["caption", 13, "regular", "metadata, hints"]];
   const tCol = frame({ mode: "VERTICAL", gap: 22 });
-  ramp.forEach(([name, size, weight, use]) => {
-    try { const ts = figma.createTextStyle(); ts.name = "Type/" + name; ts.fontName = FONTS[weight]; ts.fontSize = size; } catch (e) {}
-    const r = frame({ mode: "HORIZONTAL", gap: 32, align: "CENTER", justify: "SPACE_BETWEEN" }); width(r, 1060);
-    r.appendChild(text("Metropolis", { size: size, weight: weight }));
-    const spec = frame({ mode: "VERTICAL", gap: 2, align: "MAX" });
-    spec.appendChild(text(name + " / " + size + "px / " + weight, { size: 13, weight: "semibold", color: SUB }));
-    spec.appendChild(text(use, { size: 12, color: FAINT }));
-    r.appendChild(spec);
-    tCol.appendChild(r);
-  });
-  tCard.appendChild(tCol);
-  rootPad.appendChild(tCard);
-
-  // grid & motion
-  const gCard = card("grid, shape & motion", "A 20px unit, square corners, and quick easing. The restraint is the brand.", 1120);
-  const gRow = row(40);
-  const chipSpec = (node, label, sub) => { const col = frame({ mode: "VERTICAL", gap: 10, align: "MIN" }); col.appendChild(node); col.appendChild(text(label, { size: 13, weight: "semibold" })); col.appendChild(text(sub, { size: 12, color: FAINT })); return col; };
-  const unit = frame({ fill: ACC }); unit.resize(20, 20);
-  const unitWrap = frame({ mode: "HORIZONTAL", gap: 4 }); for (let i = 0; i < 4; i++) { const u = frame({ fill: i % 2 ? "#d8d8d8" : ACC }); u.resize(20, 20); unitWrap.appendChild(u); }
-  gRow.appendChild(chipSpec(unitWrap, "unit / 20px", "spacing steps are multiples"));
-  const sq = frame({ stroke: INK, sw: 2 }); sq.resize(72, 72);
-  gRow.appendChild(chipSpec(sq, "radius / 0", "every corner is square"));
-  const mo = frame({ mode: "VERTICAL", gap: 4 }); mo.appendChild(text("fast 120ms", { size: 14 })); mo.appendChild(text("normal 240ms", { size: 14 })); mo.appendChild(text("page 360ms", { size: 14 }));
-  gRow.appendChild(chipSpec(mo, "motion", "ease-out, no bounce"));
-  gCard.appendChild(gRow);
-  rootPad.appendChild(gCard);
-
-  pg.appendChild(rootPad);
+  ramp.forEach(([name, size, weight, use]) => { try { const ts = figma.createTextStyle(); ts.name = "Type/" + name; ts.fontName = FONTS[weight]; ts.fontSize = size; } catch (e) {} const r = frame({ mode: "HORIZONTAL", gap: 32, align: "CENTER", justify: "SPACE_BETWEEN" }); width(r, 1060); r.appendChild(text("Metropolis", { size: size, weight: weight })); const spec = frame({ mode: "VERTICAL", gap: 2, align: "MAX" }); spec.appendChild(text(name + " / " + size + "px / " + weight, { size: 13, weight: "semibold", color: SUB })); spec.appendChild(text(use, { size: 12, color: FAINT })); r.appendChild(spec); tCol.appendChild(r); });
+  tCard.appendChild(tCol); root.appendChild(tCard);
+  pg.appendChild(root);
 }
 
-/* ---------- icons ---------- */
-function iconSvg(ic) {
-  const fill = ic.f ? INK : "none";
-  const stroke = ic.f ? "none" : INK;
-  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="' + fill +
-    '" stroke="' + stroke + '" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">' + ic.s + "</svg>";
-}
+/* ================= ICONS ================= */
 function buildIcons(pg) {
-  const rootPad = frame({ name: "Icons", mode: "VERTICAL", gap: 28, pad: 64, fill: BOARD });
-  const head = frame({ mode: "VERTICAL", gap: 8 });
-  head.appendChild(text("icons", { size: 56, weight: "light" }));
-  head.appendChild(text(ICONS.length + " icons, drawn on a 24px grid at 1.6 stroke. Each is a component named icon/<name>.", { size: 14, color: SUB }));
-  rootPad.appendChild(head);
-
-  const grid = frame({ mode: "HORIZONTAL", gap: 10, wrap: true, fill: SURF, stroke: LINE, sw: 1, pad: 24 });
-  width(grid, 1120);
-  ICONS.forEach((ic) => {
-    const cell = frame({ mode: "VERTICAL", gap: 10, align: "CENTER", pad: [14, 6] });
-    width(cell, 100);
-    const b = box(64, 64, { stroke: LINE, sw: 1, fill: SURF });
-    try {
-      const node = figma.createNodeFromSvg(iconSvg(ic));
-      const comp = figma.createComponentFromNode(node);
-      comp.name = "icon/" + ic.n;
-      b.appendChild(comp);
-    } catch (e) {
-      const comp = figma.createComponent(); comp.name = "icon/" + ic.n; comp.resize(24, 24); b.appendChild(comp);
-    }
-    cell.appendChild(b);
-    cell.appendChild(text(ic.n, { size: 11, color: FAINT }));
-    grid.appendChild(cell);
-  });
-  rootPad.appendChild(grid);
-  pg.appendChild(rootPad);
+  const root = frame({ name: "Icons", mode: "VERTICAL", gap: 28, pad: 64, fill: BOARD });
+  const head = frame({ mode: "VERTICAL", gap: 8 }); head.appendChild(text("icons", { size: 56, weight: "light" })); head.appendChild(text(ICONS.length + " icons on a 24px grid at 1.6 stroke. Each is a component named icon/<name>.", { size: 14, color: SUB })); root.appendChild(head);
+  const grid = frame({ mode: "HORIZONTAL", gap: 10, wrap: true, fill: SURF, stroke: LINE, sw: 1, pad: 24 }); width(grid, 1120);
+  ICONS.forEach((ic) => { const cell = frame({ mode: "VERTICAL", gap: 10, align: "CENTER", pad: [14, 6] }); width(cell, 100); const b = box(64, 64, { stroke: LINE, sw: 1, fill: SURF }); try { const g = svgIcon(ic.n, INK, 28); b.appendChild(makeComponent("icon/" + ic.n, g)); } catch (e) { const c = figma.createComponent(); c.name = "icon/" + ic.n; c.resize(28, 28); b.appendChild(c); } cell.appendChild(b); cell.appendChild(text(ic.n, { size: 11, color: FAINT })); grid.appendChild(cell); });
+  root.appendChild(grid); pg.appendChild(root);
 }
 
-/* ---------- components ---------- */
-function buildComponents(pg) {
-  const rootPad = frame({ name: "Components", mode: "VERTICAL", gap: 40, pad: 64, fill: BOARD });
-  rootPad.appendChild(text("components", { size: 56, weight: "light" }));
-
-  const place = (c, specs) => { const r = row(40, "MIN"); specs.forEach((s) => r.appendChild(s)); c.appendChild(r); rootPad.appendChild(c); };
-
-  // buttons
-  const btn = (accent) => { const f = frame({ mode: "HORIZONTAL", pad: [11, 20], fill: accent ? ACC : null, stroke: accent ? null : INK, sw: 2 }); f.appendChild(text("button", { size: 16, color: accent ? "#ffffff" : INK })); return f; };
-  place(card("buttons", "Outline is the default. One accent fill per view, for the single primary action. Tertiary actions are links.", 1120), [
-    specimen("button/outline", btn(false), "outline / default"),
-    specimen("button/accent", btn(true), "accent / primary"),
-    specimen("button/link", text("link button", { size: 16, color: ACC }), "link / tertiary"),
-  ]);
-
-  // toggle
-  const toggle = (on) => { const w = box(54, 24, { fill: on ? ACC : null }); w.layoutMode = "NONE"; if (!on) { w.strokes = [solid(INK)]; w.strokeWeight = 2; } const thumb = frame({ fill: on ? "#ffffff" : INK }); thumb.resize(14, 14); thumb.x = on ? 36 : 4; thumb.y = 5; w.appendChild(thumb); return w; };
-  place(card("toggle", "A hard rectangle that fills with the accent when on. No rounded pill.", 1120), [
-    specimen("toggle/on", toggle(true), "on"),
-    specimen("toggle/off", toggle(false), "off"),
-  ]);
-
-  // checkbox + radio
-  const check = (on) => { const b = box(22, 22, { fill: on ? ACC : null, stroke: on ? null : INK, sw: 2 }); b.layoutMode = "NONE"; if (on) { try { const tick = figma.createNodeFromSvg('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4.5 4.5L19 8"/></svg>'); tick.x = 3; tick.y = 3; b.appendChild(tick); } catch (e) {} } return b; };
-  place(card("checkbox", "Square, filled when checked, with a thin white tick.", 1120), [
-    specimen("checkbox/on", check(true), "checked"),
-    specimen("checkbox/off", check(false), "unchecked"),
-  ]);
-  const radio = (on) => { const ring = box(22, 22, { stroke: on ? ACC : INK, sw: 2 }); ring.layoutMode = "NONE"; ring.cornerRadius = 11; if (on) { const dot = frame({ fill: ACC }); dot.resize(8, 8); dot.cornerRadius = 4; dot.x = 7; dot.y = 7; ring.appendChild(dot); } return ring; };
-  place(card("radio", "The one round shape in the kit, because a radio has to read as single-choice.", 1120), [
-    specimen("radio/on", radio(true), "selected"),
-    specimen("radio/off", radio(false), "unselected"),
-  ]);
-
-  // input
-  const input = (focus) => { const f = frame({ mode: "HORIZONTAL", pad: [11, 14], stroke: focus ? ACC : INK, sw: 2, align: "CENTER" }); width(f, 260); f.appendChild(text(focus ? "typing" : "you@example.com", { size: 16, color: focus ? INK : "#999" })); return f; };
-  place(card("input", "A 2px rule that turns accent on focus. Label sits above, never inside.", 1120), [
-    specimen("input/default", input(false), "default"),
-    specimen("input/focus", input(true), "focus"),
-  ]);
-
-  // slider
-  const slider = () => { const hold = box(220, 28, {}); hold.layoutMode = "NONE"; const track = frame({ fill: "#cccccc" }); track.resize(220, 4); track.y = 12; const fillt = frame({ fill: ACC }); fillt.resize(120, 4); fillt.y = 12; const thumb = frame({ fill: ACC }); thumb.resize(14, 28); thumb.x = 116; hold.appendChild(track); hold.appendChild(fillt); hold.appendChild(thumb); return hold; };
-  place(card("slider", "A thin track, an accent fill to the left of a tall square thumb.", 1120), [specimen("slider/default", slider(), "default")]);
-
-  // tiles
-  const tile = (w2, label, glyph) => { const t = box(w2, 110, { fill: ACC, justify: "MAX", align: "MIN" }); t.layoutMode = "VERTICAL"; t.paddingLeft = t.paddingTop = t.paddingBottom = t.paddingRight = 14; t.appendChild(text(label, { size: 16, color: "#ffffff" })); return t; };
-  place(card("tiles", "Metro's signature. Flat accent squares that group into a start screen.", 1120), [
-    specimen("tile/small", tile(110, "mail"), "small 1x1"),
-    specimen("tile/wide", tile(234, "calendar"), "wide 2x1"),
-  ]);
-
-  // list row
-  const listRow = () => { const r = frame({ mode: "HORIZONTAL", gap: 14, align: "CENTER", pad: [0, 2] }); width(r, 320); const ava = box(48, 48, { fill: ACC }); ava.appendChild(text("AS", { size: 15, color: "#fff" })); const tx = frame({ mode: "VERTICAL", gap: 2 }); tx.appendChild(text("Albert Shum", { size: 16 })); tx.appendChild(text("design lead", { size: 13, color: SUB })); r.appendChild(ava); r.appendChild(tx); return r; };
-  place(card("list row", "Left-aligned, generous height, type-led. Avatars are square.", 1120), [specimen("list/row", listRow(), "default")]);
-
-  // badge + progress
-  const badge = () => { const b = box(26, 26, { fill: ACC }); b.cornerRadius = 13; b.appendChild(text("4", { size: 13, color: "#fff" })); return b; };
-  const bar = () => { const hold = box(260, 6, {}); hold.layoutMode = "NONE"; const t = frame({ fill: "#d8d8d8" }); t.resize(260, 6); const f = frame({ fill: ACC }); f.resize(160, 6); hold.appendChild(t); hold.appendChild(f); return hold; };
-  place(card("badge & progress", "Small accent accents: a count badge and a determinate bar.", 1120), [
-    specimen("badge/count", badge(), "count badge"),
-    specimen("progress/bar", bar(), "progress 62%"),
-  ]);
-
-  pg.appendChild(rootPad);
+/* ================= COMPONENT PAGES ================= */
+function buildButton(pg) {
+  const root = board("Button", "button", "Outline is the default action. Exactly one accent fill per view, for the single primary action. Anything lighter-weight is a link.");
+  ex(root, "variants", "The three weights, strongest to lightest.", () => demoRow([demo(wButton("button"), "outline / default"), demo(wButton("save", { variant: "accent" }), "accent / primary"), demo(wButton("link button", { variant: "link" }), "link / tertiary")]));
+  ex(root, "with an icon", "Leading icon, 18px, same colour as the label.", () => demoRow([demo(wButton("compose", { icon: "mail" }), "outline + icon"), demo(wButton("add", { variant: "accent", icon: "add" }), "accent + icon")]));
+  ex(root, "states", "Hover lifts the fill one step and press darkens it; both are runtime, shown here as notes.", () => stack([demoRow([demo(wButton("default"), "default"), demo(wButton("disabled", { disabled: true }), "disabled"), demo(wButton("save", { variant: "accent", disabled: true }), "accent disabled")]), note("hover: fill or border brightens by one step. pressed: fill darkens, no movement. focus: 2px accent ring offset 2px.")]));
+  ex(root, "full width", "On narrow layouts the primary action spans the column.", () => demo(wButton("create account", { variant: "accent", w: 360 }), "360px block"));
+  ex(root, "in context: form footer", "Primary right, secondary as outline beside it.", () => { const f = frame({ mode: "HORIZONTAL", gap: 12, justify: "MAX" }); width(f, 420); f.appendChild(wButton("cancel")); f.appendChild(wButton("save changes", { variant: "accent" })); return f; });
+  pg.appendChild(root);
+}
+function buildToggle(pg) {
+  const root = board("Toggle", "toggle", "A hard rectangle that fills with the accent when on. No pill, no rounded track. Use for an instant on/off with no save step.");
+  ex(root, "states", "On, off, and both disabled.", () => demoRow([demo(wToggle(true), "on"), demo(wToggle(false), "off"), demo(wToggle(true, { disabled: true }), "on / disabled"), demo(wToggle(false, { disabled: true }), "off / disabled")]));
+  ex(root, "in a settings list", "Label left, control right, on a dark panel with hairline dividers. This is the common home for a toggle.", () => { const p = panel(440); panelRow(p, labelCol("wi-fi", null, { ink: DINK }), wToggle(true, { dark: true })); panelRow(p, labelCol("bluetooth", null, { ink: DINK }), wToggle(false, { dark: true })); panelRow(p, labelCol("airplane mode", null, { ink: DINK }), wToggle(false, { dark: true }), false); return p; });
+  ex(root, "with supporting text", "When the effect needs a line of explanation.", () => { const p = panel(440); panelRow(p, labelCol("location", "Let apps use your location while in use.", { ink: DINK, sub: DSUB, w: 280 }), wToggle(true, { dark: true })); panelRow(p, labelCol("background refresh", "Update content when on wi-fi only.", { ink: DINK, sub: DSUB, w: 280 }), wToggle(false, { dark: true }), false); return p; });
+  pg.appendChild(root);
+}
+function buildCheckbox(pg) {
+  const root = board("Checkbox", "checkbox", "Square, filled with the accent and a thin white tick when checked. Use for multi-select and for opt-ins where more than one choice can stand.");
+  ex(root, "states", "Unchecked, checked, indeterminate (some children selected), and disabled.", () => demoRow([demo(wCheck(false), "unchecked"), demo(wCheck(true), "checked"), demo(wCheck(false, { indeterminate: true }), "indeterminate"), demo(wCheck(true, { disabled: true }), "checked / disabled")]));
+  ex(root, "with a label", "Tap target covers the label, not just the box.", () => stack([optionRow(wCheck(true), "Email me product updates", null), optionRow(wCheck(false), "Email me security alerts", null)]));
+  ex(root, "with supporting text", "A second line clarifies what the option does.", () => stack([optionRow(wCheck(true), "Marketing emails", "News, offers and tips. About two a month.", { w: 480 }), optionRow(wCheck(false), "Partner offers", "Occasional emails from companies we work with.", { w: 480 })]));
+  ex(root, "a group", "Parent with an indeterminate state over its children.", () => stack([optionRow(wCheck(false, { indeterminate: true }), "Select topics", null), stack([optionRow(wCheck(true), "Design", null), optionRow(wCheck(false), "Engineering", null), optionRow(wCheck(true), "Research", null)], 12)], 14));
+  pg.appendChild(root);
+}
+function buildRadio(pg) {
+  const root = board("Radio", "radio", "The one round shape in the kit, because a radio must read as single-choice. Use when exactly one option from a short set must be picked.");
+  ex(root, "states", "Unselected, selected, and both disabled.", () => demoRow([demo(wRadio(false), "unselected"), demo(wRadio(true), "selected"), demo(wRadio(false, { disabled: true }), "unselected / disabled"), demo(wRadio(true, { disabled: true }), "selected / disabled")]));
+  ex(root, "with a label", "", () => stack([optionRow(wRadio(true), "Standard shipping", null), optionRow(wRadio(false), "Express shipping", null)]));
+  ex(root, "with supporting text", "Price or detail sits on the second line.", () => stack([optionRow(wRadio(true), "Standard", "3 to 5 business days. Free.", { w: 480 }), optionRow(wRadio(false), "Express", "1 business day. $12.", { w: 480 })]));
+  ex(root, "a group in settings", "One choice from a set, on a dark panel. The selected row is the only filled ring.", () => { const p = panel(440); panelRow(p, optionRow(wRadio(true, { dark: true }), "Light", null, { ink: DINK }), null); panelRow(p, optionRow(wRadio(false, { dark: true }), "Dark", null, { ink: DINK }), null); panelRow(p, optionRow(wRadio(false, { dark: true }), "Match system", null, { ink: DINK }), null, false); return p; });
+  pg.appendChild(root);
+}
+function buildTextField(pg) {
+  const root = board("Text field", "text field", "A 2px rule that turns accent on focus. The label sits above the field, never inside it, so it stays readable once the field has a value.");
+  ex(root, "label and value", "Empty with placeholder, and filled.", () => demoRow([demo(wField({ label: "email", placeholder: "you@example.com" }), "placeholder"), demo(wField({ label: "email", value: "shum@contoso.com" }), "with value")]));
+  ex(root, "with icons", "A leading icon sets context; a trailing icon acts (clear, reveal, pick).", () => demoRow([demo(wField({ label: "search", lead: "search", placeholder: "search" }), "leading icon"), demo(wField({ label: "email", value: "shum@contoso.com", trailNode: xMark("#888888") }), "trailing clear"), demo(wField({ label: "when", lead: "calendar", placeholder: "pick a date", trailNode: chevron("#888888") }), "leading + trailing")]));
+  ex(root, "helper and error", "Helper sits under the field in faint; an error turns the rule and the message to the red accent.", () => demoRow([demo(wField({ label: "username", value: "shum", helper: "Letters and numbers only." }), "helper text"), demo(wField({ label: "username", value: "sh um", error: "No spaces allowed." }), "error")]));
+  ex(root, "focus and disabled", "", () => demoRow([demo(wField({ label: "email", value: "typing", state: "focus" }), "focus"), demo(wField({ label: "email", value: "locked@contoso.com", disabled: true }), "disabled")]));
+  ex(root, "multi-line", "For longer input the field grows to a fixed box.", () => demo(wField({ label: "message", placeholder: "write something", multiline: true, w: 420 }), "textarea"));
+  ex(root, "on a dark surface", "The same field inside a settings or device screen.", () => { const p = panel(420); const wrap = frame({ mode: "VERTICAL", gap: 16, pad: [20, 20] }); wrap.layoutAlign = "STRETCH"; wrap.counterAxisSizingMode = "AUTO"; const a = wField({ label: "email", placeholder: "you@example.com", dark: true }); const b = wField({ label: "password", value: "••••••••", dark: true, trailNode: tryIcon("eye", DSUB, 18) || xMark(DSUB) }); a.layoutAlign = "STRETCH"; b.layoutAlign = "STRETCH"; wrap.appendChild(a); wrap.appendChild(b); p.appendChild(wrap); return p; });
+  pg.appendChild(root);
+}
+function buildSlider(pg) {
+  const root = board("Slider", "slider", "A thin track with an accent fill to the left of a tall square thumb. Use for a value along a range where the exact number is secondary.");
+  ex(root, "values", "The fill and thumb move together along the track.", () => demoRow([demo(wSlider({ pct: 20 }), "20%"), demo(wSlider({ pct: 50 }), "50%"), demo(wSlider({ pct: 85 }), "85%")]));
+  ex(root, "with end labels", "Min and max anchor the range.", () => demo(wSlider({ pct: 60, minmax: ["0", "100"] }), "0 to 100"));
+  ex(root, "disabled", "", () => demo(wSlider({ pct: 40, disabled: true }), "disabled"));
+  ex(root, "in context: volume", "Paired with an icon and a live read-out.", () => { const r = frame({ mode: "HORIZONTAL", gap: 16, align: "CENTER" }); const g = tryIcon("volume", INK, 20) || tryIcon("sound", INK, 20); if (g) r.appendChild(g); r.appendChild(wSlider({ pct: 70, w: 240 })); r.appendChild(text("70", { size: 14, color: SUB })); return r; });
+  pg.appendChild(root);
+}
+function buildTile(pg) {
+  const root = board("Tile", "tile", "Metro's signature. Flat accent squares that group into a start screen. Keep them to a simple grid; the colour and the grid do the work.");
+  ex(root, "sizes", "A square base, with a wide variant for a primary destination.", () => demoRow([demo(wTile({ w: 112, label: "mail", icon: "mail" }), "small 1x1"), demo(wTile({ w: 234, label: "calendar", icon: "calendar" }), "wide 2x1")]));
+  ex(root, "with a count", "A live tile showing an unread count.", () => demoRow([demo(wTile({ label: "mail", icon: "mail", badge: 4 }), "count"), demo(wTile({ label: "messages", icon: "message", badge: 12 }), "count")]));
+  ex(root, "two-line", "A wide tile with a secondary line of content.", () => demo(wTile({ w: 234, h: 112, label: "weather", line2: "12° cloudy" }), "live content"));
+  ex(root, "a start cluster", "How tiles read together on a screen.", () => { const g = frame({ mode: "HORIZONTAL", gap: 10, wrap: true }); width(g, 356); [["mail", 234], ["photos", 112], ["store", 112], ["people", 112], ["maps", 112]].forEach(([n, w2], i) => g.appendChild(wTile({ w: w2, label: n, badge: i === 0 ? 4 : null }))); return g; });
+  pg.appendChild(root);
+}
+function buildList(pg) {
+  const root = board("List", "list", "Left-aligned, type-led rows with generous height. Avatars and icon holders are square. Use for collections where each item is a destination or a record.");
+  ex(root, "row variants", "From a bare row up to avatar with secondary text.", () => stack([wListRow({ title: "Plain row" }), wListRow({ title: "Albert Shum", sub: "design lead", avatar: "AS" }), wListRow({ title: "Inbox", icon: "mail", trailing: "24" }), wListRow({ title: "Account", icon: "user", chevron: true })], 6));
+  ex(root, "with trailing value", "A read-out or count sits at the right edge.", () => stack([wListRow({ title: "Storage", sub: "used of 15 GB", trailing: "9.2 GB" }), wListRow({ title: "Plan", sub: "renews 1 Mar", trailing: "Pro" })], 6));
+  ex(root, "grouped, on a dark panel", "A section header over rows, Metro's settings idiom.", () => { const p = panel(440); const h = frame({ mode: "HORIZONTAL", pad: [14, 20] }); h.layoutAlign = "STRETCH"; h.appendChild(text("account", { size: 12, weight: "semibold", color: ACC, ls: 4 })); p.appendChild(h); panelRow(p, wListRow({ title: "Profile", sub: "Albert Shum", dark: true, w: 360, chevron: true }), null); panelRow(p, wListRow({ title: "Notifications", dark: true, w: 360, chevron: true }), null); panelRow(p, wListRow({ title: "Privacy", dark: true, w: 360, chevron: true }), null, false); return p; });
+  pg.appendChild(root);
+}
+function buildBadge(pg) {
+  const root = board("Badge", "badge", "A small accent marker for an unread or pending count. Keep it to a number or a dot; never put a sentence in a badge.");
+  ex(root, "counts", "Single and multi-digit, and the overflow form.", () => demoRow([demo(wBadge({ count: 4 }), "single"), demo(wBadge({ count: 12 }), "double"), demo(wBadge({ count: "99+" }), "overflow"), demo(wBadge({ dot: true }), "dot only")]));
+  ex(root, "on a tile", "Anchored top-right inside the tile padding.", () => demo(wTile({ label: "mail", icon: "mail", badge: 9 }), "tile with count"));
+  ex(root, "on an app-bar icon", "A dot marks activity without a number.", () => { const r = frame({ mode: "HORIZONTAL", gap: 6, align: "MIN" }); const g = tryIcon("bell", INK, 24) || tryIcon("notification", INK, 24); if (g) r.appendChild(g); const d = wBadge({ dot: true }); r.appendChild(d); return r; });
+  pg.appendChild(root);
+}
+function buildProgress(pg) {
+  const root = board("Progress", "progress", "A thin determinate bar in the accent. For unknown durations, an indeterminate sweep (runtime). Keep it quiet; it reports, it does not decorate.");
+  ex(root, "determinate", "Fill tracks completion.", () => demoRow([demo(wProgress({ pct: 25 }), "25%"), demo(wProgress({ pct: 62 }), "62%"), demo(wProgress({ pct: 100 }), "100%")]));
+  ex(root, "with a read-out", "Label and percentage frame the bar.", () => { const c = frame({ mode: "VERTICAL", gap: 8 }); width(c, 260); const top = frame({ mode: "HORIZONTAL", justify: "SPACE_BETWEEN" }); width(top, 260); top.appendChild(text("uploading", { size: 13, color: SUB })); top.appendChild(text("62%", { size: 13, color: SUB })); c.appendChild(top); c.appendChild(wProgress({ pct: 62 })); return c; });
+  ex(root, "indeterminate", "When the end is unknown.", () => stack([wProgress({ pct: 40, w: 260 }), note("runtime: a short accent segment sweeps left to right on a faint track.")], 10));
+  ex(root, "in a list row", "Inline under a row title.", () => { const c = frame({ mode: "VERTICAL", gap: 8 }); width(c, 360); c.appendChild(text("Sync in progress", { size: 16 })); c.appendChild(wProgress({ pct: 48, w: 360 })); return c; });
+  pg.appendChild(root);
 }
 
-/* ---------- patterns ---------- */
+const COMPONENTS = [
+  ["Button", buildButton], ["Toggle", buildToggle], ["Checkbox", buildCheckbox], ["Radio", buildRadio],
+  ["Text field", buildTextField], ["Slider", buildSlider], ["Tile", buildTile], ["List", buildList],
+  ["Badge", buildBadge], ["Progress", buildProgress],
+];
+
+/* ================= PATTERNS ================= */
+function stretchW(n) { n.layoutAlign = "STRETCH"; n.counterAxisSizingMode = "AUTO"; return n; }
 function phone(title, buildBody) {
-  const device = frame({ mode: "VERTICAL", gap: 0, fill: "#000000" });
-  width(device, 300);
-  const status = frame({ mode: "HORIZONTAL", gap: 0, pad: [10, 18], justify: "SPACE_BETWEEN" }); stretchW(status);
-  status.appendChild(text("metropolis", { size: 11, color: FAINT }));
-  status.appendChild(text("9:41", { size: 11, color: FAINT }));
-  device.appendChild(status);
-  const body = frame({ mode: "VERTICAL", gap: 18, pad: [22, 20] }); stretchW(body);
-  body.appendChild(text(title, { size: 34, weight: "light", color: "#ffffff" }));
-  buildBody(body);
-  device.appendChild(body);
+  const device = frame({ mode: "VERTICAL", gap: 0, fill: "#000000" }); width(device, 300);
+  const status = frame({ mode: "HORIZONTAL", gap: 0, pad: [10, 18], justify: "SPACE_BETWEEN" }); stretchW(status); status.appendChild(text("metropolis", { size: 11, color: FAINT })); status.appendChild(text("9:41", { size: 11, color: FAINT })); device.appendChild(status);
+  const body = frame({ mode: "VERTICAL", gap: 18, pad: [22, 20] }); stretchW(body); body.appendChild(text(title, { size: 34, weight: "light", color: "#ffffff" })); buildBody(body); device.appendChild(body);
   return device;
 }
-function stretchW(n) { n.layoutAlign = "STRETCH"; n.counterAxisSizingMode = "FIXED"; return n; }
-function pField(label) { const col = frame({ mode: "VERTICAL", gap: 6 }); stretchW(col); col.appendChild(text(label, { size: 12, color: "#9a9a9a" })); const b = frame({ mode: "HORIZONTAL", pad: [11, 12], fill: "#1a1a1a", stroke: "#3a3a3a", sw: 2 }); stretchW(b); b.appendChild(text(label === "password" ? "........" : "you@example.com", { size: 15, color: "#777" })); col.appendChild(b); return col; }
-function pButton(label) { const b = frame({ mode: "HORIZONTAL", justify: "CENTER", align: "CENTER", pad: [12, 0], fill: ACC }); stretchW(b); b.appendChild(text(label, { size: 16, color: "#ffffff" })); return b; }
-function pToggleRow(label, on) { const r = frame({ mode: "HORIZONTAL", justify: "SPACE_BETWEEN", align: "CENTER", pad: [8, 0] }); stretchW(r); r.appendChild(text(label, { size: 16, color: "#ffffff" })); const w = box(48, 22, { fill: on ? ACC : null }); w.layoutMode = "NONE"; if (!on) { w.strokes = [solid("#555")]; w.strokeWeight = 2; } const th = frame({ fill: "#fff" }); th.resize(12, 12); th.x = on ? 32 : 4; th.y = 5; w.appendChild(th); r.appendChild(w); return r; }
-
+function explain(what, when, parts) {
+  const c = frame({ mode: "VERTICAL", gap: 18 }); width(c, 440);
+  const block = (h, b) => { const col = frame({ mode: "VERTICAL", gap: 4 }); col.appendChild(text(h, { size: 12, weight: "semibold", color: FAINT, ls: 4 })); col.appendChild(text(b, { size: 15, color: INK, lh: 155, w: 440 })); return col; };
+  c.appendChild(block("what it is", what)); c.appendChild(block("when to use", when)); c.appendChild(block("components", parts));
+  return c;
+}
+function patternCard(root, title, phoneNode, what, when, parts) {
+  const c = card(title, null, 1120);
+  const row = frame({ mode: "HORIZONTAL", gap: 56, align: "MIN", wrap: true }); row.appendChild(phoneNode); row.appendChild(explain(what, when, parts)); c.appendChild(row); root.appendChild(c);
+}
 function buildPatterns(pg) {
-  const rootPad = frame({ name: "Patterns", mode: "VERTICAL", gap: 28, pad: 64, fill: BOARD });
-  const head = frame({ mode: "VERTICAL", gap: 8 });
-  head.appendChild(text("patterns", { size: 56, weight: "light" }));
-  head.appendChild(text("Components composed into real screens. Dark ground, type-led, one accent.", { size: 14, color: SUB }));
-  rootPad.appendChild(head);
+  const root = frame({ name: "Patterns", mode: "VERTICAL", gap: 36, pad: 64, fill: BOARD });
+  const head = frame({ mode: "VERTICAL", gap: 10 }); head.appendChild(eyebrow("patterns")); head.appendChild(text("patterns", { size: 56, weight: "light" })); head.appendChild(text("Components composed into whole screens, each with the reasoning behind it. Dark ground, type-led, one accent.", { size: 15, color: SUB, lh: 150, w: 760 })); root.appendChild(head);
 
-  const board = frame({ mode: "HORIZONTAL", gap: 40, align: "MIN", wrap: true });
+  const signin = phone("sign in", (b) => { const f1 = wField({ label: "email", placeholder: "you@example.com", dark: true }); f1.layoutAlign = "STRETCH"; const f2 = wField({ label: "password", value: "••••••••", dark: true }); f2.layoutAlign = "STRETCH"; b.appendChild(f1); b.appendChild(f2); const btn = frame({ mode: "HORIZONTAL", justify: "CENTER", align: "CENTER", pad: [12, 0], fill: ACC }); stretchW(btn); btn.appendChild(text("sign in", { size: 16, color: "#fff" })); b.appendChild(btn); b.appendChild(text("forgot password", { size: 13, color: ACC })); });
+  patternCard(root, "sign in", signin, "A single-column form: two fields, one accent action, one text link for recovery.", "The entry point to an account. Keep it to the minimum fields and one clear primary action.", "text field, button, link button.");
 
-  const withCaption = (title, node) => { const col = frame({ mode: "VERTICAL", gap: 14, align: "MIN" }); col.appendChild(node); col.appendChild(text(title, { size: 13, weight: "semibold", color: SUB })); return col; };
+  const settings = phone("settings", (b) => { const p = frame({ mode: "VERTICAL", gap: 0 }); stretchW(p); [["wi-fi", true], ["bluetooth", false], ["location", true], ["airplane mode", false]].forEach(([n, on], i, arr) => { const r = frame({ mode: "HORIZONTAL", justify: "SPACE_BETWEEN", align: "CENTER", pad: [14, 0] }); stretchW(r); r.appendChild(text(n, { size: 16, color: "#fff" })); r.appendChild(wToggle(on, { dark: true })); p.appendChild(r); if (i < arr.length - 1) { const d = frame({ fill: DLINE }); d.resize(10, 1); d.layoutAlign = "STRETCH"; p.appendChild(d); } }); b.appendChild(p); });
+  patternCard(root, "settings list", settings, "A stack of label-left, control-right rows divided by hairlines. Toggles change state instantly, no save.", "For a flat set of device or account switches. Group long lists under accent section headers.", "list row, toggle, (radio for single-choice rows).");
 
-  const signin = phone("sign in", (b) => { b.appendChild(pField("email")); b.appendChild(pField("password")); const sp = frame({}); sp.resize(1, 4); b.appendChild(sp); b.appendChild(pButton("sign in")); b.appendChild(text("forgot password", { size: 13, color: ACC })); });
-  board.appendChild(withCaption("sign in", signin));
+  const home = phone("start", (b) => { const g = frame({ mode: "HORIZONTAL", gap: 10, wrap: true }); stretchW(g); [["mail", 234, 4], ["calendar", 112, null], ["photos", 112, null], ["store", 112, null], ["people", 112, null]].forEach(([n, w2, bd]) => g.appendChild(wTile({ w: w2, label: n, badge: bd }))); b.appendChild(g); });
+  patternCard(root, "start screen", home, "A grid of flat tiles, one wide tile anchoring a primary destination, counts shown in-tile.", "The home of a tile-based app. Let colour and the grid carry hierarchy; avoid more than one accent.", "tile, badge.");
 
-  const settings = phone("settings", (b) => { b.appendChild(pToggleRow("wi-fi", true)); b.appendChild(pToggleRow("bluetooth", false)); b.appendChild(pToggleRow("location", true)); b.appendChild(pToggleRow("airplane mode", false)); });
-  board.appendChild(withCaption("settings list", settings));
-
-  const home = phone("start", (b) => {
-    const grid = frame({ mode: "HORIZONTAL", gap: 10, wrap: true }); stretchW(grid);
-    const names = ["mail", "calendar", "photos", "store", "people", "maps"];
-    names.forEach((n, i) => { const w = i === 0 ? 234 : 112; const t = box(w, 112, { fill: ACC, justify: "MAX", align: "MIN" }); t.layoutMode = "VERTICAL"; t.paddingLeft = t.paddingTop = t.paddingBottom = 12; t.paddingRight = 12; t.appendChild(text(n, { size: 15, color: "#fff" })); grid.appendChild(t); });
-    b.appendChild(grid);
-  });
-  board.appendChild(withCaption("start screen", home));
-
-  rootPad.appendChild(board);
-  pg.appendChild(rootPad);
+  pg.appendChild(root);
 }
 
-/* ---------- run ---------- */
+/* ================= RUN ================= */
 async function main() {
   await loadFonts();
   clearStyles();
-  const P = {};
-  ["Cover", "Foundations", "Icons", "Components", "Patterns"].forEach((n) => { P[n] = page(n); clearPage(P[n]); });
+  const order = ["Cover", "Foundations", "Icons"].concat(COMPONENTS.map((c) => c[0])).concat(["Patterns"]);
   const report = { ok: [], fail: [] };
   const step = (n, fn) => { try { fn(); report.ok.push(n); } catch (e) { report.fail.push(n + ": " + (e && e.message || e)); } };
+  const P = {}; order.forEach((n) => { P[n] = page(n); clearPage(P[n]); });
+
   step("cover", () => buildCover(P.Cover));
   step("foundations", () => buildFoundations(P.Foundations));
   step("icons", () => buildIcons(P.Icons));
-  step("components", () => buildComponents(P.Components));
+  COMPONENTS.forEach(([name, fn]) => step(name.toLowerCase(), () => fn(P[name])));
   step("patterns", () => buildPatterns(P.Patterns));
+
   figma.currentPage = P.Cover;
-  try { const d = figma.root.children.find((c) => c.name === "Page 1" && c.children.length === 0); if (d && figma.root.children.length > 1) d.remove(); } catch (e) {}
+  // reorder pages to the intended sequence
+  try { order.forEach((n) => { const p = figma.root.children.find((c) => c.name === n); if (p) figma.root.appendChild(p); }); } catch (e) {}
+  // drop the old aggregate Components page and the default empty page
+  try { for (const name of ["Components", "Page 1"]) { const d = figma.root.children.find((c) => c.name === name && c !== figma.currentPage && (name === "Page 1" ? c.children.length === 0 : true)); if (d && figma.root.children.length > 1) d.remove(); } } catch (e) {}
+
   console.log("Metropolis kit:", JSON.stringify(report, null, 2));
   figma.notify("Metropolis kit: " + report.ok.length + " ok" + (report.fail.length ? ", " + report.fail.length + " failed (see console)" : ""));
   return report;
