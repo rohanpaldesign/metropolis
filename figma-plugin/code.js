@@ -160,18 +160,17 @@ function statesTable(colLabels, rowLabels, cellFn, colW) {
   return table;
 }
 function makeComponent(name, node) { const c = figma.createComponent(); c.name = name; c.layoutMode = "HORIZONTAL"; c.primaryAxisSizingMode = "AUTO"; c.counterAxisSizingMode = "AUTO"; c.fills = []; c.appendChild(node); return c; }
-/* brand mark: an accent tile (square or circle) with a light M, optionally rotated */
+/* brand mark: a square accent tile with an app-bar style circle ring and a straight lowercase m */
 function makeLogo(size, o) {
   o = o || {};
-  const t = box(size, size, { fill: o.bg || ACC }); t.layoutMode = "NONE"; t.clipsContent = true;
-  if (o.shape === "circle") t.cornerRadius = size / 2;
-  const m = text(o.letter || "M", { size: Math.round(size * (o.scale || 0.66)), weight: "light", color: o.fg || "#ffffff" });
-  m.textAutoResize = "NONE"; m.textAlignHorizontal = "CENTER"; m.textAlignVertical = "CENTER"; m.resize(size, size); m.x = 0; m.y = 0;
-  if (o.rotate) m.rotation = o.rotate;
-  t.appendChild(m);
+  const bg = o.bg || ACC; const fg = o.fg || "#ffffff";
+  const t = box(size, size, { fill: bg }); t.layoutMode = "NONE"; t.clipsContent = true;
+  const ringD = Math.round(size * 0.64);
+  const ring = frame({}); ring.resize(ringD, ringD); ring.cornerRadius = ringD / 2; ring.fills = []; ring.strokes = [solid(fg)]; ring.strokeWeight = Math.max(2, Math.round(size * 0.028)); ring.strokeAlign = "INSIDE"; ring.x = (size - ringD) / 2; ring.y = (size - ringD) / 2; t.appendChild(ring);
+  const m = text("m", { size: Math.round(ringD * 0.62), weight: "light", color: fg });
+  m.textAutoResize = "NONE"; m.textAlignHorizontal = "CENTER"; m.textAlignVertical = "CENTER"; m.resize(size, size); m.x = 0; m.y = Math.round(size * 0.03); t.appendChild(m);
   return t;
 }
-function logoCircle(size) { return makeLogo(size, { shape: "circle", letter: "m", scale: 0.72, rotate: 8 }); }
 
 /* ---------- settings panel (dark) ---------- */
 function panel(w) { const p = frame({ mode: "VERTICAL", gap: 0, fill: DBG }); width(p, w || 440); return p; }
@@ -330,13 +329,15 @@ function buildFoundations(pg) {
   tCard.appendChild(tCol); root.appendChild(tCard);
 
   // brand mark
-  const bCard = card("brand mark", "Two options to compare: a solid accent square with a light M, or a circle with a lowercase m tilted a touch counterclockwise. Both stay flat and one-accent. Tell me which to lock in and I will put it on the cover.", 1120);
+  const bCard = card("brand mark", "A square accent tile with the app-bar circle inside and a straight lowercase m. Flat, square, one accent. Use it solid on dark, or reversed (accent on white) where the ground is light.", 1120);
   const onDark = (node) => { const d = box(150, 150, { fill: "#000000" }); d.layoutMode = "HORIZONTAL"; d.primaryAxisAlignItems = "CENTER"; d.counterAxisAlignItems = "CENTER"; d.appendChild(node); return d; };
-  const optCol = (title, big, small1, small2) => { const c = frame({ mode: "VERTICAL", gap: 12, align: "MIN" }); c.appendChild(text(title, { size: 13, weight: "semibold", color: SUB })); const r = frame({ mode: "HORIZONTAL", gap: 20, align: "CENTER" }); r.appendChild(big); r.appendChild(demo(small1, "56")); r.appendChild(demo(small2, "32")); c.appendChild(r); return c; };
-  const row = frame({ mode: "HORIZONTAL", gap: 48, align: "MIN" }); width(row, 1060);
-  row.appendChild(optCol("option A / square", onDark(makeComponent("brand/logo-square", makeLogo(96))), makeLogo(56), makeLogo(32)));
-  row.appendChild(optCol("option B / circle, rotated", onDark(makeComponent("brand/logo-circle", logoCircle(96))), logoCircle(56), logoCircle(32)));
-  bCard.appendChild(row); root.appendChild(bCard);
+  const onLight = (node) => { const d = box(150, 150, { fill: "#ffffff", stroke: LINE, sw: 1 }); d.layoutMode = "HORIZONTAL"; d.primaryAxisAlignItems = "CENTER"; d.counterAxisAlignItems = "CENTER"; d.appendChild(node); return d; };
+  const bRow = frame({ mode: "HORIZONTAL", gap: 32, align: "CENTER" }); width(bRow, 1060);
+  bRow.appendChild(demo(onDark(makeComponent("brand/logo", makeLogo(96))), "primary"));
+  bRow.appendChild(demo(makeLogo(64), "64"));
+  bRow.appendChild(demo(makeLogo(40), "40"));
+  bRow.appendChild(demo(onLight(makeLogo(96, { bg: "#ffffff", fg: ACC })), "reversed"));
+  bCard.appendChild(bRow); root.appendChild(bCard);
 
   // platforms
   const pCard = card("designing for mobile, web and desktop", "One system, three input models. The look and the tokens never change; what changes is target size, density, and which states you design.", 1120);
