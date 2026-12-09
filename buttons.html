@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Buttons &amp; toggles, Metropolis</title>
 <meta name="description" content="Buttons and the toggle switch in Metropolis: flat, square, outlined or filled with the accent, with a press tilt.">
-<link rel="stylesheet" href="css/metropolis.css?v=26">
+<link rel="stylesheet" href="css/metropolis.css?v=27">
 </head>
 <body>
   <header class="topbar">
@@ -78,6 +78,13 @@ motion: thumb slides, ~167ms, ease-out</div>
             <li><b>Icon actions</b>: belong in the app bar as circular buttons, not as text buttons inline.</li>
             <li><b>Feedback</b>: the press tilt stands in for hover, which does not exist on touch.</li>
           </ul>
+          <div class="ctx-ex">
+            <p class="ctx-ex-label">example: a form's primary action, full width at the foot of the sheet</p>
+            <div class="ctx-frame phone">
+              <button class="c-btn accent fw" type="button" data-tilt>save changes</button>
+              <button class="c-link" type="button">cancel</button>
+            </div>
+          </div>
         </div>
         <div class="ctx-panel" role="tabpanel" data-ctx="web" hidden>
           <p class="prose muted">With a pointer and a keyboard the same button can be smaller and denser, and it gains states that touch never had. Dialog and form actions sit inline, usually right-aligned, with the accent button marking the one default action.</p>
@@ -87,6 +94,15 @@ motion: thumb slides, ~167ms, ease-out</div>
             <li><b>Placement</b>: inline in toolbars and dialog footers, the primary action last and accented.</li>
             <li><b>Density</b>: smaller targets are fine; the toggle switch can shrink in a dense settings list.</li>
           </ul>
+          <div class="ctx-ex">
+            <p class="ctx-ex-label">example: a dialog footer, actions inline and right-aligned</p>
+            <div class="ctx-frame">
+              <div class="row end">
+                <button class="c-btn" type="button" data-tilt>cancel</button>
+                <button class="c-btn accent" type="button" data-tilt>save</button>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -145,6 +161,6 @@ motion: thumb slides, ~167ms, ease-out</div>
     <div>Designed and built by <a href="https://github.com/rohanpaldesign">Rohan Pal</a> &middot; open-source, MIT.</div>
     <div class="note">Inspired by Microsoft's Metro. Not affiliated with or endorsed by Microsoft.</div>
   </footer>
-  <script src="js/metropolis.js?v=26"></script>
+  <script src="js/metropolis.js?v=27"></script>
 </body>
 </html>

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Checkbox, Metropolis</title>
 <meta name="description" content="The checkbox in Metropolis: a flat, square box that fills with the accent and a white tick when checked.">
-<link rel="stylesheet" href="css/metropolis.css?v=26">
+<link rel="stylesheet" href="css/metropolis.css?v=27">
 </head>
 <body>
   <header class="topbar">
@@ -65,6 +65,16 @@ target:   the full row is clickable</div>
             <li><b>Feedback</b>: the box fills on tap with no hover state to stand in for.</li>
             <li><b>Grouping</b>: a short heading above a set reads better than a box per word.</li>
           </ul>
+          <div class="ctx-ex">
+            <p class="ctx-ex-label">example: a settings group, one per row, full-row tap</p>
+            <div class="ctx-frame phone">
+              <div class="c-choices">
+                <label class="c-check"><input type="checkbox" checked><span class="box"></span> wi-fi only downloads</label>
+                <label class="c-check"><input type="checkbox"><span class="box"></span> auto-play next</label>
+                <label class="c-check"><input type="checkbox" checked><span class="box"></span> save to library</label>
+              </div>
+            </div>
+          </div>
         </div>
         <div class="ctx-panel" role="tabpanel" data-ctx="web" hidden>
           <p class="prose muted">With a pointer the box can sit in denser forms and gains a hover and a focus state. Space toggles the focused box; a group of related boxes can carry a "select all" at the top.</p>
@@ -74,6 +84,17 @@ target:   the full row is clickable</div>
             <li><b>Density</b>: tighter rows are fine; keep the tick legible.</li>
             <li><b>Select all</b>: offer one parent box for a long list.</li>
           </ul>
+          <div class="ctx-ex">
+            <p class="ctx-ex-label">example: a filter list with a select-all parent</p>
+            <div class="ctx-frame">
+              <div class="c-choices" style="gap:10px">
+                <label class="c-check"><input type="checkbox" checked><span class="box"></span> all categories</label>
+                <label class="c-check" style="margin-left:24px"><input type="checkbox" checked><span class="box"></span> articles</label>
+                <label class="c-check" style="margin-left:24px"><input type="checkbox" checked><span class="box"></span> videos</label>
+                <label class="c-check" style="margin-left:24px"><input type="checkbox"><span class="box"></span> podcasts</label>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -122,6 +143,6 @@ target:   the full row is clickable</div>
     <div>Designed and built by <a href="https://github.com/rohanpaldesign">Rohan Pal</a> &middot; open-source, MIT.</div>
     <div class="note">Inspired by Microsoft's Metro. Not affiliated with or endorsed by Microsoft.</div>
   </footer>
-  <script src="js/metropolis.js?v=26"></script>
+  <script src="js/metropolis.js?v=27"></script>
 </body>
 </html>

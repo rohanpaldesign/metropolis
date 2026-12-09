@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Slider, Metropolis</title>
 <meta name="description" content="The slider in Metropolis: a flat track that fills with the accent, dragged by a square thumb, for a value across a range.">
-<link rel="stylesheet" href="css/metropolis.css?v=26">
+<link rel="stylesheet" href="css/metropolis.css?v=27">
 </head>
 <body>
   <header class="topbar">
@@ -63,6 +63,13 @@ motion:  the thumb tracks the finger, no lag</div>
             <li><b>Width</b>: the track runs nearly full-width for a usable throw.</li>
             <li><b>Steps</b>: coarse steps are kinder than hunting for one exact pixel.</li>
           </ul>
+          <div class="ctx-ex">
+            <p class="ctx-ex-label">example: the readout above the track, where the thumb won't hide it</p>
+            <div class="ctx-frame phone">
+              <span class="lbl">brightness &middot; 72%</span>
+              <input class="c-slider fw" type="range" min="0" max="100" value="72" aria-label="Brightness">
+            </div>
+          </div>
         </div>
         <div class="ctx-panel" role="tabpanel" data-ctx="web" hidden>
           <p class="prose muted">With a pointer the thumb can be smaller, and the keyboard drives it precisely: arrow keys nudge by one step, Page Up and Down by a larger jump. A hover state and an inline readout both fit.</p>
@@ -72,6 +79,16 @@ motion:  the thumb tracks the finger, no lag</div>
             <li><b>Readout</b>: inline beside the track reads well with a pointer.</li>
             <li><b>Precision</b>: a paired text field lets users type an exact value.</li>
           </ul>
+          <div class="ctx-ex">
+            <p class="ctx-ex-label">example: a labeled row with an inline value</p>
+            <div class="ctx-frame">
+              <div class="row">
+                <span class="lbl" style="margin:0;min-width:72px">volume</span>
+                <input class="c-slider" type="range" min="0" max="100" value="60" aria-label="Volume" style="flex:1;max-width:none">
+                <span class="lbl" style="margin:0;min-width:34px;text-align:right">60</span>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -120,6 +137,6 @@ motion:  the thumb tracks the finger, no lag</div>
     <div>Designed and built by <a href="https://github.com/rohanpaldesign">Rohan Pal</a> &middot; open-source, MIT.</div>
     <div class="note">Inspired by Microsoft's Metro. Not affiliated with or endorsed by Microsoft.</div>
   </footer>
-  <script src="js/metropolis.js?v=26"></script>
+  <script src="js/metropolis.js?v=27"></script>
 </body>
 </html>

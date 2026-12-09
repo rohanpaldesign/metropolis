@@ -505,3 +505,18 @@ a.toc-link:hover { color: var(--fg); }
 .accent-menu button { width: 26px; height: 26px; border: 0; padding: 0; cursor: pointer; border-radius: 0; }
 .accent-menu button:hover { outline: 2px solid var(--fg); outline-offset: 2px; }
 .accent-menu button[aria-current="true"] { outline: 2px solid var(--fg); outline-offset: 2px; }
+
+/* ======== in-context examples inside the mobile/web panels ======== */
+.ctx-ex { margin-top: 18px; }
+.ctx-ex + .ctx-ex { margin-top: 14px; }
+.ctx-ex-label { font-size: var(--t-caption); color: var(--faint); margin: 0 0 8px; }
+.ctx-frame { background: var(--chrome); padding: 18px; }
+.ctx-frame.phone { max-width: 272px; }
+.ctx-frame .lbl { font-size: var(--t-caption); color: var(--faint); display: block; margin: 0 0 8px; }
+.ctx-frame .row { display: flex; gap: 12px; align-items: center; }
+.ctx-frame .row.end { justify-content: flex-end; }
+.ctx-frame .fw { width: 100%; box-sizing: border-box; }
+.ctx-frame .c-btn { box-sizing: border-box; }
+.ctx-frame .c-slider { margin-top: 12px; }
+.ctx-frame .row .c-slider { margin-top: 0; }
+.ctx-frame .c-choices { margin-top: 0; }
