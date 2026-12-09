@@ -570,14 +570,13 @@ const COMPONENTS = [
 ];
 
 /* ================= PATTERNS ================= */
-function full(n) { n.layoutAlign = "STRETCH"; return n; }
+var SCREEN_W = 320, SCREEN_IN = 272;
 function screen(title) {
-  const s = frame({ mode: "VERTICAL", gap: 0, fill: "#000000" });
-  s.primaryAxisSizingMode = "AUTO"; s.counterAxisSizingMode = "FIXED"; s.resize(320, 1);
-  const sb = full(frame({ mode: "HORIZONTAL", justify: "SPACE_BETWEEN", align: "CENTER", pad: [10, 20] }));
+  const s = frame({ mode: "VERTICAL", gap: 0, fill: "#000000" }); width(s, SCREEN_W);
+  const sb = frame({ mode: "HORIZONTAL", justify: "SPACE_BETWEEN", align: "CENTER", pad: [10, 20] }); width(sb, SCREEN_W);
   sb.appendChild(text("metropolis", { size: 11, color: FAINT })); sb.appendChild(text("9:41", { size: 11, color: FAINT }));
   s.appendChild(sb);
-  const body = full(frame({ mode: "VERTICAL", gap: 18, pad: [24, 24] }));
+  const body = frame({ mode: "VERTICAL", gap: 18, pad: [24, 24] }); width(body, SCREEN_W);
   if (title) body.appendChild(text(title, { size: 36, weight: "light", color: "#ffffff" }));
   s.appendChild(body);
   return { s: s, body: body };
@@ -590,27 +589,27 @@ function explain(what, when, parts) {
 }
 function patternCard(root, title, phoneNode, what, when, parts) {
   const c = card(title, null, 1120);
-  const row = frame({ mode: "HORIZONTAL", gap: 56, align: "MIN", wrap: true }); row.appendChild(phoneNode); row.appendChild(explain(what, when, parts)); c.appendChild(row); root.appendChild(c);
+  const row = frame({ mode: "HORIZONTAL", gap: 56, align: "MIN" }); row.appendChild(phoneNode); row.appendChild(explain(what, when, parts)); c.appendChild(row); root.appendChild(c);
 }
 function buildPatterns(pg) {
   const root = frame({ name: "Patterns", mode: "VERTICAL", gap: 36, pad: 64, fill: BOARD });
   const head = frame({ mode: "VERTICAL", gap: 10 }); head.appendChild(eyebrow("patterns")); head.appendChild(text("patterns", { size: 56, weight: "light" })); head.appendChild(text("Components composed into whole screens, each with the reasoning behind it. Dark ground, type-led, one accent.", { size: 15, color: SUB, lh: 150, w: 760 })); root.appendChild(head);
 
   const si = screen("sign in");
-  si.body.appendChild(full(wField({ label: "email", placeholder: "you@example.com", dark: true })));
-  si.body.appendChild(full(wField({ label: "password", value: "••••••••", dark: true })));
-  const go = full(btn("sign in", { variant: "primary" })); go.primaryAxisAlignItems = "CENTER"; si.body.appendChild(go);
+  si.body.appendChild(wField({ label: "email", placeholder: "you@example.com", dark: true, w: SCREEN_IN }));
+  si.body.appendChild(wField({ label: "password", value: "••••••••", dark: true, w: SCREEN_IN }));
+  const go = btn("sign in", { variant: "primary" }); width(go, SCREEN_IN); go.primaryAxisAlignItems = "CENTER"; si.body.appendChild(go);
   si.body.appendChild(text("forgot password", { size: 13, color: ACC }));
   patternCard(root, "sign in", si.s, "A single-column form: two fields, one accent action, one text link for recovery.", "The entry point to an account. Keep it to the minimum fields and one clear primary action.", "text field, button, link button.");
 
   const se = screen("settings");
-  const list = full(frame({ mode: "VERTICAL", gap: 0 }));
+  const list = frame({ mode: "VERTICAL", gap: 0 }); width(list, SCREEN_IN);
   const rows = [["wi-fi", true], ["bluetooth", false], ["location", true], ["airplane mode", false]];
   rows.forEach(([n, on], i) => {
-    const r = full(frame({ mode: "HORIZONTAL", justify: "SPACE_BETWEEN", align: "CENTER", pad: [15, 0] }));
+    const r = frame({ mode: "HORIZONTAL", justify: "SPACE_BETWEEN", align: "CENTER", pad: [15, 0] }); width(r, SCREEN_IN);
     r.appendChild(text(n, { size: 16, color: "#ffffff" })); r.appendChild(wToggle(on, { dark: true }));
     list.appendChild(r);
-    if (i < rows.length - 1) { const d = full(frame({ fill: DLINE })); d.resize(10, 1); list.appendChild(d); }
+    if (i < rows.length - 1) { const d = frame({ fill: DLINE }); d.resize(SCREEN_IN, 1); list.appendChild(d); }
   });
   se.body.appendChild(list);
   patternCard(root, "settings list", se.s, "A stack of label-left, control-right rows divided by hairlines. Toggles change state instantly, with no save.", "For a flat set of device or account switches. Group long lists under accent section headers.", "list row, toggle, radio for single-choice rows.");
