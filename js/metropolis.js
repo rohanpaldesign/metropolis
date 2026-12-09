@@ -30,7 +30,8 @@
   }
   $$("[data-tilt]").forEach(bindTilt);
 
-  /* ---- theme toggle (dark default, as Metro shipped) ---- */
+  /* ---- theme toggle (dark default, as Metro shipped); choice persists ---- */
+  try { var savedTheme = localStorage.getItem("metropolis-theme"); if (savedTheme) document.documentElement.dataset.theme = savedTheme; } catch (e) {}
   const tgl = $(".theme-toggle");
   if (tgl) {
     tgl.innerHTML =
@@ -40,7 +41,9 @@
     tgl.setAttribute("title", "Switch theme");
     tgl.addEventListener("click", () => {
       const light = document.documentElement.dataset.theme === "light";
-      document.documentElement.dataset.theme = light ? "dark" : "light";
+      const next = light ? "dark" : "light";
+      document.documentElement.dataset.theme = next;
+      try { localStorage.setItem("metropolis-theme", next); } catch (e) {}
     });
   }
 
@@ -103,13 +106,78 @@
     b.setAttribute("aria-current", "true");
   })));
 
-  /* ---- swatches: copy hex, and set the live accent ---- */
+  /* ---- swatches: copy hex, and set the live accent (persisted) ---- */
   $$(".swatch").forEach(s => s.addEventListener("click", () => {
     const hex = s.querySelector("code")?.textContent?.trim();
     if (!hex) return;
-    if (s.hasAttribute("data-accent")) document.documentElement.style.setProperty("--accent", hex);
+    if (s.hasAttribute("data-accent")) {
+      document.documentElement.style.setProperty("--accent", hex);
+      try { localStorage.setItem("metropolis-accent", hex); } catch (e) {}
+      document.dispatchEvent(new CustomEvent("accentchange", { detail: hex.toLowerCase() }));
+    }
     if (navigator.clipboard) navigator.clipboard.writeText(hex).catch(() => {});
   }));
+})();
+
+/* ---- accent picker: the ten Windows Phone accents, user-selectable, persisted ---- */
+(function () {
+  var ACCENTS = [
+    ["blue", "#1ba1e2"], ["teal", "#00aba9"], ["green", "#60a917"], ["lime", "#a4cc00"],
+    ["orange", "#f09609"], ["red", "#e51400"], ["magenta", "#d80073"], ["pink", "#e671b8"],
+    ["purple", "#a200ff"], ["brown", "#a05000"]
+  ];
+  var KEY = "metropolis-accent";
+  function stored() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+
+  var saved = stored();
+  if (saved) document.documentElement.style.setProperty("--accent", saved);
+
+  var topbar = document.querySelector(".topbar");
+  if (!topbar) return;
+  var wrap = document.createElement("div");
+  wrap.className = "accent-pick";
+  wrap.innerHTML =
+    '<button class="accent-btn" id="accentBtn" aria-label="Accent colour" aria-haspopup="true" aria-expanded="false" title="Accent colour"></button>' +
+    '<div class="accent-menu" id="accentMenu" hidden>' +
+    ACCENTS.map(function (a) {
+      return '<button type="button" data-hex="' + a[1] + '" style="background:' + a[1] + '" aria-label="' + a[0] + '" title="' + a[0] + '"></button>';
+    }).join("") + "</div>";
+  topbar.appendChild(wrap);
+
+  var btn = wrap.querySelector("#accentBtn");
+  var menu = wrap.querySelector("#accentMenu");
+
+  function mark(hex) {
+    menu.querySelectorAll("button").forEach(function (b) {
+      b.setAttribute("aria-current", b.dataset.hex === hex ? "true" : "false");
+    });
+  }
+  function current() {
+    return (stored() || getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#1ba1e2").toLowerCase();
+  }
+  mark(current());
+
+  btn.addEventListener("click", function (e) {
+    e.stopPropagation();
+    var show = menu.hidden;
+    menu.hidden = !show;
+    btn.setAttribute("aria-expanded", show ? "true" : "false");
+  });
+  menu.addEventListener("click", function (e) {
+    e.stopPropagation();
+    var b = e.target.closest("button[data-hex]");
+    if (!b) return;
+    var hex = b.dataset.hex;
+    document.documentElement.style.setProperty("--accent", hex);
+    try { localStorage.setItem(KEY, hex); } catch (e2) {}
+    mark(hex);
+    menu.hidden = true;
+    btn.setAttribute("aria-expanded", "false");
+  });
+  document.addEventListener("click", function () {
+    menu.hidden = true; btn.setAttribute("aria-expanded", "false");
+  });
+  document.addEventListener("accentchange", function (e) { mark((e.detail || "").toLowerCase()); });
 })();
 
 /* ---- responsive pivot nav: its own sticky bar on small screens ---- */

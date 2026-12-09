@@ -495,3 +495,13 @@ a.toc-link:hover { color: var(--fg); }
 .c-badge-glyph svg { width: 48px; height: 48px; fill: none; stroke: var(--fg); stroke-width: 1.6; }
 .c-badge { position: absolute; top: -6px; right: -6px; min-width: 24px; height: 24px; padding: 0 6px; background: var(--bg); color: var(--fg); border: 2px solid var(--accent); border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 400; }
 .c-badge-tile .c-badge { top: 8px; right: 8px; background: #fff; color: var(--accent); border: 0; }
+
+/* ======== accent picker in the top bar ======== */
+.accent-pick { position: relative; order: 3; display: inline-flex; align-items: center; line-height: 0; }
+.accent-btn { width: 18px; height: 18px; border: 0; padding: 0; margin: 0; background: var(--accent); cursor: pointer; border-radius: 0; }
+.accent-btn:hover { outline: 2px solid var(--faint); outline-offset: 2px; }
+.accent-menu { position: absolute; right: 0; top: calc(100% + 12px); background: var(--chrome); padding: 10px; display: grid; grid-template-columns: repeat(5, 26px); gap: 8px; z-index: 60; }
+.accent-menu[hidden] { display: none; }
+.accent-menu button { width: 26px; height: 26px; border: 0; padding: 0; cursor: pointer; border-radius: 0; }
+.accent-menu button:hover { outline: 2px solid var(--fg); outline-offset: 2px; }
+.accent-menu button[aria-current="true"] { outline: 2px solid var(--fg); outline-offset: 2px; }
