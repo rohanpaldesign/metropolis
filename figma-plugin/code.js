@@ -183,6 +183,13 @@ function makeLogo(size, o) {
   m.y = Math.round((size - m.height) / 2 - size * 0.055);
   return t;
 }
+function onDarkTile(node, s) { const d = box(s || 150, s || 150, { fill: "#000000" }); d.layoutMode = "HORIZONTAL"; d.primaryAxisAlignItems = "CENTER"; d.counterAxisAlignItems = "CENTER"; d.appendChild(node); return d; }
+function logoTile(size, build, bg) { const t = box(size, size, { fill: bg || ACC }); t.layoutMode = "NONE"; t.clipsContent = true; build(t, size); return t; }
+function optGeoM(size) { return logoTile(size, (t) => { t.appendChild(svgRaw('<path d="M5 18.5V7l7 7 7-7v11.5"/>', { stroke: "#ffffff", sw: 2.4, size: size, cap: "square", join: "miter" })); }); }
+function optTransit(size) { return logoTile(size, (t) => { t.appendChild(svgRaw('<line x1="5" y1="19" x2="19" y2="5" stroke="#ffffff" stroke-width="2.2"/><circle cx="5" cy="19" r="2.2" fill="#ffffff"/><circle cx="19" cy="5" r="2.2" fill="#ffffff"/><circle cx="12" cy="12" r="3" fill="' + ACC + '" stroke="#ffffff" stroke-width="2"/>', { size: size })); }); }
+function optNested(size) { return logoTile(size, (t, s) => { const o1 = frame({ stroke: "#ffffff", sw: 2 }); o1.resize(Math.round(s * 0.56), Math.round(s * 0.56)); o1.x = Math.round(s * 0.22); o1.y = Math.round(s * 0.22); t.appendChild(o1); const o2 = frame({ stroke: "#ffffff", sw: 2 }); o2.resize(Math.round(s * 0.28), Math.round(s * 0.28)); o2.x = Math.round(s * 0.36); o2.y = Math.round(s * 0.36); t.appendChild(o2); }); }
+function optOffset(size) { return logoTile(size, (t, s) => { const a = frame({ fill: "rgba(255,255,255,0.4)" }); a.resize(Math.round(s * 0.4), Math.round(s * 0.4)); a.x = Math.round(s * 0.2); a.y = Math.round(s * 0.26); t.appendChild(a); const b = frame({ fill: "#ffffff" }); b.resize(Math.round(s * 0.4), Math.round(s * 0.4)); b.x = Math.round(s * 0.4); b.y = Math.round(s * 0.42); t.appendChild(b); }); }
+function optCorner(size) { return logoTile(size, (t, s) => { const notch = frame({ fill: "#000000" }); notch.resize(Math.round(s * 0.42), Math.round(s * 0.42)); notch.x = s - Math.round(s * 0.42); notch.y = 0; t.appendChild(notch); const dot = frame({ fill: "#ffffff" }); dot.resize(Math.round(s * 0.16), Math.round(s * 0.16)); dot.x = Math.round(s * 0.18); dot.y = s - Math.round(s * 0.34); t.appendChild(dot); }); }
 
 /* ---------- settings panel (dark) ---------- */
 function panel(w) { const p = frame({ mode: "VERTICAL", gap: 0, fill: DBG }); width(p, w || 440); return p; }
@@ -349,7 +356,14 @@ function buildFoundations(pg) {
   bRow.appendChild(demo(makeLogo(64), "64"));
   bRow.appendChild(demo(makeLogo(40), "40"));
   bRow.appendChild(demo(onLight(makeLogo(96, { bg: "#ffffff", fg: ACC })), "reversed"));
-  bCard.appendChild(bRow); root.appendChild(bCard);
+  bCard.appendChild(bRow);
+  bCard.appendChild(bulletList(["Clear space: keep at least half the mark's height clear on every side.", "Minimum size: 24px; below that, drop the ring and keep the square and m.", "Don't recolour the mark, add effects or outlines, or place it on a busy photo without a solid chip behind it."], 1000));
+  root.appendChild(bCard);
+
+  // logo explorations
+  const lCard = card("logo explorations", "The current mark plus more modern directions to consider. Tell me which to develop and I'll make it the system mark and update the cover.", 1120);
+  const lRow = demoRow([demo(onDarkTile(makeLogo(84)), "current: ring + m"), demo(onDarkTile(optGeoM(84)), "geometric M"), demo(onDarkTile(optTransit(84)), "transit line (metro)"), demo(onDarkTile(optNested(84)), "nested squares"), demo(onDarkTile(optOffset(84)), "offset squares"), demo(onDarkTile(optCorner(84)), "notch + dot")]);
+  lCard.appendChild(lRow); root.appendChild(lCard);
 
   // platforms
   const pCard = card("designing for mobile, web and desktop", "One system, three input models. The look and the tokens never change; what changes is target size, density, and which states you design.", 1120);
@@ -375,6 +389,29 @@ function buildFoundations(pg) {
     ["bg", "chrome", "fg", "subtle", "line"].forEach((k) => { if (VARS[k]) thRow.appendChild(boundSwatch(k, VARS[k], T.color.dark[k])); });
     thCard.appendChild(thRow); root.appendChild(thCard);
   }
+
+  // spacing & layout
+  const spCard = card("spacing & layout", "A 20px unit with smaller steps below it. Space in multiples so the rhythm holds across screens.", 1120);
+  const spStack = frame({ mode: "VERTICAL", gap: 10 });
+  [["xs", 4], ["s", 8], ["m", 12], ["unit", 20], ["l", 24], ["xl", 32], ["2xl", 40], ["3xl", 64]].forEach(([n, px]) => { const r = frame({ mode: "HORIZONTAL", gap: 14, align: "CENTER" }); const bar = frame({ fill: ACC }); bar.resize(px, 14); r.appendChild(bar); r.appendChild(text(n + "  /  " + px + "px", { size: 13, color: SUB })); spStack.appendChild(r); });
+  spCard.appendChild(spStack);
+  spCard.appendChild(note("Page margins: 24px on phones, 48px and up on larger canvases. Gutters are one unit (20px). Reflow columns to width; never stretch a component to fill it."));
+  root.appendChild(spCard);
+
+  // accessibility
+  const aCard = card("accessibility", "Built in, not bolted on. What every component already follows.", 1120);
+  aCard.appendChild(bulletList(["Contrast: body text meets WCAG AA. On light surfaces accent text uses accent-ink, a darkened accent, so it passes on white.", "Never rely on colour alone: pair it with text, an icon or a shape (the error state turns the rule red and shows a message).", "Focus: every control has a visible 2px accent ring, independent of hover, with a sensible tab order.", "Targets: at least 44px on touch, 32px on pointer.", "Motion: honour reduce-motion; live tiles and transitions fall back to a static state.", "Text is real text, never baked into an image; respect the user's text-size setting."], 1000));
+  root.appendChild(aCard);
+
+  // motion
+  const mCard = card("motion", "Quick, directional, ease-out. Motion orients; it never decorates.", 1120);
+  mCard.appendChild(bulletList(["Durations: fast 120ms for taps and toggles, normal 240ms for panels and dialogs, page 360ms for navigation.", "Easing: ease-out for entrances, ease-in-out for moves; no bounce, no overshoot.", "One thing moves at a time: a slide, a flip, or a fade, not all three.", "Direction carries meaning: forward slides left, back slides right, up reveals detail.", "Live tiles update slowly, every four to six seconds, and never beg for attention.", "Reduce-motion: replace movement with an instant change or a short fade."], 1000));
+  root.appendChild(mCard);
+
+  // content & voice
+  const cCard = card("content & voice", "How the system talks: plain, lowercase, brief.", 1120);
+  cCard.appendChild(bulletList(["Labels and navigation are lowercase; body and messages are sentence case.", "A button names the action (save, delete), not 'submit' or 'ok' where a verb fits.", "Be brief: a toast is one line, a tooltip one label, a dialog a title plus a line.", "Say what happened and what to do next; avoid blame and jargon.", "No exclamation marks in system text; keep a calm, even tone.", "Numbers, dates and currency follow the user's locale."], 1000));
+  root.appendChild(cCard);
 
   pg.appendChild(root);
 }
@@ -956,6 +993,7 @@ function buildHowTo(pg) {
   addCard("variables and theming", "Three variable collections drive the theme.", ["Metropolis colour has two modes, Dark and Light. Select a frame and switch its mode in the right panel to preview either theme.", "Metropolis accents holds the ten accents as a palette.", "Metropolis scale holds the unit, radius and type sizes as numbers.", "To rebrand, change the accent variable; to retheme, edit the Dark or Light values."]);
   addCard("components", "The Library page and the Assets panel.", ["Drag a component in, then set its properties (type, state, value) from the panel on the right.", "Controls are built with auto-layout, so labels and fields resize with their content.", "Icons are under icon/<name> with a line/circle type; the brand mark is under brand/logo."]);
   addCard("tokens in code", "Design and code share one source.", ["The repo ships dist/ token files: CSS custom properties, SCSS, JS and JSON.", "A CDN build is available for drop-in use on the web.", "The same names used here (accent, bg, fg, unit, radius, type sizes) map one to one to the code tokens.", "Source and docs: github.com/rohanpaldesign/metropolis"]);
+  addCard("for developers", "What you need to build with it.", ["Install: copy dist/ into your project, or link the CDN build pinned to a version.", "Import tokens: metropolis.tokens.css for custom properties, the SCSS or JS variants, or the JSON for tooling.", "Theme: dark is the default; set data-theme=\"light\" on the root to switch, matching the Figma colour modes.", "Icons: an inline SVG set; names match the icon/ components here.", "Components map to the Library names; build from the same tokens so design and code stay in step.", "Changelog and versions live in the repo; pin a version for stability."]);
   addCard("principles", "When in doubt, these decide.", ["One accent per view, carrying the single primary action.", "Flat and square: no shadows, no gradients, radius 0 (the radio is the one circle).", "Type leads: size sets hierarchy, not weight or borders.", "Generous targets on touch, designed hover and focus on web and desktop."]);
   addCard("publishing", "You do the final step.", ["Publish this file as a Figma Library from the Assets panel to share the components and styles across files.", "Publishing a library needs a paid or organisation Figma plan.", "After publishing, updates you make here can be pushed to everyone who uses the library."]);
   pg.appendChild(root);
