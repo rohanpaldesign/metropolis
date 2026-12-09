@@ -894,23 +894,34 @@ function vset(parent, name, grid, colW, rowH) {
   try { set.name = name; set.cornerRadius = 0; } catch (e) {}
   return set;
 }
-function buildLibrary(pg) {
+function linkText(label, target, o) { o = o || {}; const t = text(label, o); if (target) { try { t.setRangeHyperlink(0, String(label).length, { type: "NODE", value: target.id }); } catch (e) {} } return t; }
+function buildHowToLibrary(pg, frames) {
   figma.currentPage = pg;
-  const title = text("library", { size: 56, weight: "light" }); title.x = 0; title.y = 0; pg.appendChild(title);
-  const intro = text("Every control as a component set. Drag one in, then pick its properties (type, state, value) from the panel on the right. Icons live under icon/, the brand mark under brand/.", { size: 15, color: SUB, lh: 150, w: 820 }); intro.x = 0; intro.y = 74; pg.appendChild(intro);
-  let y = 156;
-  const place = (set, label) => { const t = text(label, { size: 18, weight: "semibold" }); t.x = 0; t.y = y; pg.appendChild(t); if (!set) { y += 70; return; } try { set.x = 0; set.y = y + 30; y = y + 30 + Math.max(60, set.height) + 60; } catch (e) { y += 220; } };
+  const b0 = pg.children[0];
+  const x0 = (b0 ? b0.x : 0) + 64;
+  let y = (b0 ? b0.y + b0.height : 0) + 90;
+  const head = text("component library", { size: 44, weight: "light" }); head.x = x0; head.y = y; pg.appendChild(head); y += 60;
+  const intro = text("Every control as a component set. Drag one in, then set its properties from the panel on the right. Click a title to jump to that component's page.", { size: 15, color: SUB, lh: 150, w: 820 }); intro.x = x0; intro.y = y; pg.appendChild(intro); y += 86;
+  const place = (set, label, pageName) => { const t = linkText(label, frames[pageName], { size: 18, weight: "semibold", color: ACC }); t.x = x0; t.y = y; pg.appendChild(t); if (!set) { y += 70; return; } try { set.x = x0; set.y = y + 32; y = y + 32 + Math.max(60, set.height) + 64; } catch (e) { y += 220; } };
   const S4 = ["default", "hover", "pressed", "disabled"];
-  place(vset(pg, "button", ["primary", "secondary", "link"].map((tp) => S4.map((st) => ({ name: "type=" + tp + ", state=" + st, node: btn(tp === "link" ? "link" : (tp === "primary" ? "save" : "cancel"), { variant: tp, state: st }) }))), 180, 62), "button");
-  place(vset(pg, "toggle", ["off", "on"].map((v) => S4.map((st) => ({ name: "value=" + v + ", state=" + st, node: wToggle(v === "on", { state: st }) }))), 94, 48), "toggle");
-  place(vset(pg, "checkbox", ["unchecked", "checked", "indeterminate"].map((v) => S4.map((st) => ({ name: "value=" + v + ", state=" + st, node: wCheck(v === "checked", { state: st, indeterminate: v === "indeterminate" }) }))), 72, 48), "checkbox");
-  place(vset(pg, "radio", ["unselected", "selected"].map((v) => S4.map((st) => ({ name: "value=" + v + ", state=" + st, node: wRadio(v === "selected", { state: st }) }))), 72, 48), "radio");
-  place(vset(pg, "text field", [["default", "hover", "focus", "disabled", "error"].map((st) => ({ name: "state=" + st, node: wField({ label: false, w: 240, placeholder: st, value: st === "focus" ? "typing" : undefined, state: (st === "hover" || st === "focus") ? st : undefined, disabled: st === "disabled", error: st === "error" ? " " : undefined }) }))], 262, 66), "text field");
-  place(vset(pg, "slider", [S4.map((st) => ({ name: "state=" + st, node: wSlider({ pct: 50, state: st, w: 200 }) }))], 232, 46), "slider");
-  place(vset(pg, "tile", [S4.map((st) => ({ name: "state=" + st, node: wTile({ label: "mail", icon: "mail", state: st }) }))], 134, 134), "tile");
-  place(vset(pg, "list row", [["default", "hover", "pressed", "selected", "disabled"].map((st) => ({ name: "state=" + st, node: wListRow({ title: "Albert Shum", sub: "design lead", icon: "mail", state: st, w: 320 }) }))], 360, 74), "list row");
-  place(vset(pg, "badge", [[{ name: "type=count", node: wBadge({ count: 4 }) }, { name: "type=dot", node: wBadge({ dot: true }) }]], 60, 40), "badge");
-  try { const t = text("progress", { size: 18, weight: "semibold" }); t.x = 0; t.y = y; pg.appendChild(t); const pr = makeComponent("progress/bar", wProgress({ pct: 62, w: 240 })); pr.x = 0; pr.y = y + 30; y += 110; } catch (e) {}
+  place(vset(pg, "button", ["primary", "secondary", "link"].map((tp) => S4.map((st) => ({ name: "type=" + tp + ", state=" + st, node: btn(tp === "link" ? "link" : (tp === "primary" ? "save" : "cancel"), { variant: tp, state: st }) }))), 180, 62), "button", "Button");
+  place(vset(pg, "toggle", ["off", "on"].map((v) => S4.map((st) => ({ name: "value=" + v + ", state=" + st, node: wToggle(v === "on", { state: st }) }))), 94, 48), "toggle", "Toggle");
+  place(vset(pg, "checkbox", ["unchecked", "checked", "indeterminate"].map((v) => S4.map((st) => ({ name: "value=" + v + ", state=" + st, node: wCheck(v === "checked", { state: st, indeterminate: v === "indeterminate" }) }))), 72, 48), "checkbox", "Checkbox");
+  place(vset(pg, "radio", ["unselected", "selected"].map((v) => S4.map((st) => ({ name: "value=" + v + ", state=" + st, node: wRadio(v === "selected", { state: st }) }))), 72, 48), "radio", "Radio");
+  place(vset(pg, "text field", [["default", "hover", "focus", "disabled", "error"].map((st) => ({ name: "state=" + st, node: wField({ label: false, w: 240, placeholder: st, value: st === "focus" ? "typing" : undefined, state: (st === "hover" || st === "focus") ? st : undefined, disabled: st === "disabled", error: st === "error" ? " " : undefined }) }))], 262, 66), "text field", "Text field");
+  place(vset(pg, "slider", [S4.map((st) => ({ name: "state=" + st, node: wSlider({ pct: 50, state: st, w: 200 }) }))], 232, 46), "slider", "Slider");
+  place(vset(pg, "rating", [["0", "3", "5"].map((n) => ({ name: "value=" + n, node: stars(parseInt(n, 10)) }))], 180, 44), "rating", "Rating");
+  place(vset(pg, "tile", [S4.map((st) => ({ name: "state=" + st, node: wTile({ label: "mail", icon: "mail", state: st }) }))], 134, 134), "tile", "Tile");
+  place(vset(pg, "list row", [["default", "hover", "pressed", "selected", "disabled"].map((st) => ({ name: "state=" + st, node: wListRow({ title: "Albert Shum", sub: "design lead", icon: "mail", state: st, w: 320 }) }))], 360, 74), "list row", "List");
+  place(vset(pg, "badge", [[{ name: "type=count", node: wBadge({ count: 4 }) }, { name: "type=dot", node: wBadge({ dot: true }) }]], 60, 40), "badge", "Badge");
+  try { const t = linkText("progress", frames["Progress"], { size: 18, weight: "semibold", color: ACC }); t.x = x0; t.y = y; pg.appendChild(t); const pr = makeComponent("progress/bar", wProgress({ pct: 62, w: 240 })); pr.x = x0; pr.y = y + 32; y += 120; } catch (e) {}
+
+  y += 34;
+  const ih = text("jump to a page", { size: 44, weight: "light" }); ih.x = x0; ih.y = y; pg.appendChild(ih); y += 58;
+  const ihs = text("Click any name to open that page.", { size: 14, color: SUB }); ihs.x = x0; ihs.y = y; pg.appendChild(ihs); y += 40;
+  const idx = frame({ mode: "HORIZONTAL", gap: 20, wrap: true }); width(idx, 1000);
+  ["Foundations", "Icons"].concat(COMPONENTS.map((c) => c[0])).concat(["Patterns"]).forEach((n) => { idx.appendChild(linkText(n.toLowerCase(), frames[n], { size: 15, color: ACC })); });
+  idx.x = x0; idx.y = y; pg.appendChild(idx);
 }
 
 /* ================= HOW TO USE ================= */
@@ -922,7 +933,7 @@ function buildHowTo(pg) {
   head.appendChild(text("Metropolis is a flat, square, one-accent system inspired by Metro. Here is how the file is organised and how to work with it.", { size: 15, color: SUB, lh: 150, w: 820 }));
   root.appendChild(head);
   const addCard = (t, d, lines) => { const c = card(t, d, 1120); c.appendChild(bulletList(lines, 1000)); root.appendChild(c); };
-  addCard("the pages", "Read left to right.", ["Cover: the mark and the one-line promise.", "Foundations: colour, type, grid, the brand mark, platform guidance and the theme variables.", "Icons: 141 icons, each a component with a line or circle type.", "A page per component, each with states and in-context examples.", "Patterns: components composed into whole screens, with the reasoning.", "Library: every control as a drag-in component set.", "How to use: this guide."]);
+  addCard("the pages", "Read top to bottom in the pages panel.", ["Cover: the mark and the one-line promise.", "Foundations: colour, type, grid, the brand mark, platform guidance and the theme variables.", "Icons: 141 icons, each a component with a line or circle type.", "A page per component, each with states and in-context examples.", "Patterns: components composed into whole screens, with the reasoning.", "This guide also carries the component library and a jump-to-a-page index at the foot.", "Click a library title or an index name to open that page directly."]);
   addCard("variables and theming", "Three variable collections drive the theme.", ["Metropolis colour has two modes, Dark and Light. Select a frame and switch its mode in the right panel to preview either theme.", "Metropolis accents holds the ten accents as a palette.", "Metropolis scale holds the unit, radius and type sizes as numbers.", "To rebrand, change the accent variable; to retheme, edit the Dark or Light values."]);
   addCard("components", "The Library page and the Assets panel.", ["Drag a component in, then set its properties (type, state, value) from the panel on the right.", "Controls are built with auto-layout, so labels and fields resize with their content.", "Icons are under icon/<name> with a line/circle type; the brand mark is under brand/logo."]);
   addCard("tokens in code", "Design and code share one source.", ["The repo ships dist/ token files: CSS custom properties, SCSS, JS and JSON.", "A CDN build is available for drop-in use on the web.", "The same names used here (accent, bg, fg, unit, radius, type sizes) map one to one to the code tokens.", "Source and docs: github.com/rohanpaldesign/metropolis"]);
@@ -935,7 +946,7 @@ function buildHowTo(pg) {
 async function main() {
   await loadFonts();
   clearStyles();
-  const order = ["Cover", "How to use", "Foundations", "Icons"].concat(COMPONENTS.map((c) => c[0])).concat(["Patterns", "Library"]);
+  const order = ["Cover", "How to use", "Foundations", "Icons"].concat(COMPONENTS.map((c) => c[0])).concat(["Patterns"]);
   const report = { ok: [], fail: [] };
   const step = (n, fn) => { try { fn(); report.ok.push(n); } catch (e) { report.fail.push(n + ": " + (e && e.message || e)); } };
   step("variables", () => buildVariables());
@@ -947,14 +958,16 @@ async function main() {
   step("icons", () => buildIcons(P.Icons));
   COMPONENTS.forEach(([name, fn]) => step(name.toLowerCase(), () => fn(P[name])));
   step("patterns", () => buildPatterns(P.Patterns));
-  step("library", () => buildLibrary(P.Library));
+  const frames = {};
+  ["Foundations", "Icons"].concat(COMPONENTS.map((c) => c[0])).concat(["Patterns"]).forEach((n) => { try { if (P[n] && P[n].children[0]) frames[n] = P[n].children[0]; } catch (e) {} });
+  step("library", () => buildHowToLibrary(P["How to use"], frames));
 
   for (const p of ANIM) { await loopAnimate(p.a, p.b, p.dur, p.delay); }
   figma.currentPage = P.Cover;
   // reorder pages to the intended sequence
   try { order.forEach((n) => { const p = figma.root.children.find((c) => c.name === n); if (p) figma.root.appendChild(p); }); } catch (e) {}
   // drop the old aggregate Components page and the default empty page
-  try { for (const name of ["Components", "Page 1"]) { const d = figma.root.children.find((c) => c.name === name && c !== figma.currentPage && (name === "Page 1" ? c.children.length === 0 : true)); if (d && figma.root.children.length > 1) d.remove(); } } catch (e) {}
+  try { for (const name of ["Components", "Library", "Page 1"]) { const d = figma.root.children.find((c) => c.name === name && c !== figma.currentPage && (name === "Page 1" ? c.children.length === 0 : true)); if (d && figma.root.children.length > 1) d.remove(); } } catch (e) {}
 
   console.log("Metropolis kit:", JSON.stringify(report, null, 2));
   figma.notify("Metropolis kit: " + report.ok.length + " ok" + (report.fail.length ? ", " + report.fail.length + " failed (see console)" : ""));
