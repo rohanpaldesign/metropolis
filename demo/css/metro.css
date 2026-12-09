@@ -361,3 +361,8 @@ html[data-theme="light"] .pano-bg { background:
 .m-rate svg { width: 15px; height: 15px; }
 .m-rate .on { fill: var(--accent); }
 .m-rate .off { fill: none; stroke: var(--subtle); stroke-width: 2; }
+
+/* line icons in tiles + app bar (replacing emoji glyphs) */
+.tile-glyph svg { width: 32px; height: 32px; display: block; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.appbar-btn { display: inline-flex; align-items: center; justify-content: center; }
+.appbar-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
