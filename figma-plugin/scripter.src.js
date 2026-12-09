@@ -21,6 +21,7 @@ const DSUB = "#9a9a9a";
 const DLINE = "#2a2a2a";
 const DFIELD = "#141414";
 const DFSTROKE = "#3a3a3a";
+const ANIM = []; // {a,b,dur,delay} pairs wired to smart-animate in Present mode
 
 /* ---------- colour ---------- */
 function hexToRgb(hex) {
@@ -241,12 +242,13 @@ function wSlider(o) {
 function wTile(o) {
   o = o || {}; const st = o.state || (o.disabled ? "disabled" : "default"); const base = o.color || ACC;
   const fillc = st === "disabled" ? "#c7c7c7" : st === "pressed" ? mix(base, "#000000", 0.16) : st === "hover" ? mix(base, "#ffffff", 0.08) : base;
-  const t = box(o.w || 112, o.h || 112, { fill: fillc }); t.layoutMode = "VERTICAL"; t.primaryAxisAlignItems = "SPACE_BETWEEN"; t.counterAxisAlignItems = "MIN"; t.paddingLeft = t.paddingRight = t.paddingTop = t.paddingBottom = 12;
+  const pad = o.pad == null ? 12 : o.pad; const isz = o.iconSize || 26; const lsz = o.labelSize || 15;
+  const t = box(o.w || 112, o.h || 112, { fill: fillc }); t.layoutMode = "VERTICAL"; t.primaryAxisAlignItems = "SPACE_BETWEEN"; t.counterAxisAlignItems = "MIN"; t.paddingLeft = t.paddingRight = t.paddingTop = t.paddingBottom = pad;
   const top = frame({ mode: "HORIZONTAL", gap: 8, justify: "SPACE_BETWEEN", align: "MIN" }); top.layoutAlign = "STRETCH"; top.counterAxisSizingMode = "AUTO"; top.primaryAxisSizingMode = "FIXED";
-  if (o.icon) { const g = tryIcon(o.icon, "#ffffff", 26); top.appendChild(g || frame({})); } else top.appendChild(frame({}));
+  if (o.icon) { const g = tryIcon(o.icon, "#ffffff", isz); top.appendChild(g || frame({})); } else top.appendChild(frame({}));
   if (o.badge != null) top.appendChild(text(String(o.badge), { size: 18, color: "#ffffff" }));
   t.appendChild(top);
-  const lab = frame({ mode: "VERTICAL", gap: 2 }); lab.appendChild(text(o.label || "mail", { size: 15, color: "#ffffff" })); if (o.line2) lab.appendChild(text(o.line2, { size: 12, color: "rgba(255,255,255,0.75)" })); t.appendChild(lab);
+  if (o.label !== false) { const lab = frame({ mode: "VERTICAL", gap: 2 }); lab.appendChild(text(o.label || "mail", { size: lsz, color: "#ffffff" })); if (o.line2) lab.appendChild(text(o.line2, { size: 12, color: "rgba(255,255,255,0.75)" })); t.appendChild(lab); }
   return t;
 }
 function wListRow(o) {
@@ -450,15 +452,86 @@ function buildSlider(pg) {
   ex(root, "in context: volume", "Paired with an icon and a live read-out.", () => { const r = frame({ mode: "HORIZONTAL", gap: 16, align: "CENTER" }); const g = tryIcon("volume", INK, 20) || tryIcon("sound", INK, 20); if (g) r.appendChild(g); r.appendChild(wSlider({ pct: 70, w: 240 })); r.appendChild(text("70", { size: 14, color: SUB })); return r; });
   pg.appendChild(root);
 }
+/* ---- live-tile helpers ---- */
+function arrow(label) { const c = frame({ mode: "VERTICAL", gap: 4, align: "CENTER" }); const a = svgRaw('<path d="M4 12h15M14 7l5 5-5 5"/>', { stroke: FAINT, sw: 1.6, size: 26, cap: "square", join: "miter" }); c.appendChild(a); if (label) c.appendChild(text(label, { size: 11, color: FAINT })); return c; }
+function storyboard(frames, caption) { const col = frame({ mode: "VERTICAL", gap: 12, align: "MIN" }); const r = frame({ mode: "HORIZONTAL", gap: 16, align: "CENTER" }); frames.forEach((f, i) => { r.appendChild(f.node); if (i < frames.length - 1) r.appendChild(arrow(f.after)); }); col.appendChild(r); if (caption) col.appendChild(text(caption, { size: 12, color: FAINT, lh: 150, w: 760 })); return col; }
+function photoPlaceholder(w, h, tone) { const f = box(w, h, { fill: tone || "#3b4a59" }); f.layoutMode = "NONE"; const g = tryIcon("user", "rgba(255,255,255,0.5)", Math.min(w, h) * 0.5); if (g) { g.x = (w - Math.min(w, h) * 0.5) / 2; g.y = (h - Math.min(w, h) * 0.5) / 2; f.appendChild(g); } return f; }
+/* People-style peek tile: photo with a colour strip that rises to reveal a name */
+function peekTile(kind, w) {
+  w = w || 140; const t = box(w, w, { fill: "#2f3a45" }); t.layoutMode = "NONE"; t.clipsContent = true;
+  const photo = photoPlaceholder(w, w, "#3b4a59"); photo.x = 0; photo.y = 0; t.appendChild(photo);
+  if (kind === "rest") { const strip = box(w, 34, { fill: ACC }); strip.layoutMode = "NONE"; strip.y = w - 34; const lab = text("people", { size: 14, color: "#fff" }); lab.x = 12; lab.y = w - 34 + 8; t.appendChild(strip); t.appendChild(lab); }
+  else { const panel2 = box(w, 68, { fill: "rgba(0,0,0,0.72)" }); panel2.layoutMode = "NONE"; panel2.y = w - 68; const nm = text("Albert Shum", { size: 15, color: "#fff" }); nm.x = 12; nm.y = w - 68 + 14; const ro = text("design lead", { size: 12, color: "rgba(255,255,255,0.75)" }); ro.x = 12; ro.y = w - 68 + 38; t.appendChild(panel2); t.appendChild(nm); t.appendChild(ro); }
+  return t;
+}
+/* Flip tile: front (icon + label) flips to back (content) */
+function flipTile(kind, w) {
+  w = w || 140;
+  if (kind === "front") return wTile({ w: w, h: w, label: "weather", icon: "cloud" });
+  const t = box(w, w, { fill: ACC }); t.layoutMode = "VERTICAL"; t.primaryAxisAlignItems = "SPACE_BETWEEN"; t.counterAxisAlignItems = "MIN"; t.paddingLeft = t.paddingRight = t.paddingTop = t.paddingBottom = 12;
+  const big = frame({ mode: "VERTICAL", gap: 0 }); big.appendChild(text("12°", { size: 40, weight: "light", color: "#fff" })); big.appendChild(text("cloudy", { size: 13, color: "rgba(255,255,255,0.8)" })); t.appendChild(big); t.appendChild(text("weather", { size: 13, color: "rgba(255,255,255,0.8)" })); return t;
+}
+/* Photo-cycle tile: image swaps under a label strip */
+function cycleTile(kind, w) {
+  w = w || 140; const t = box(w, w, { fill: kind === "a" ? "#4a5a3b" : "#5a3b4a" }); t.layoutMode = "NONE"; t.clipsContent = true;
+  const ph = photoPlaceholder(w, w, kind === "a" ? "#4a5a3b" : "#5a3b4a"); t.appendChild(ph);
+  const strip = box(w, 30, { fill: "rgba(0,0,0,0.55)" }); strip.layoutMode = "NONE"; strip.y = w - 30; const lab = text("photos", { size: 13, color: "#fff" }); lab.x = 12; lab.y = w - 30 + 7; t.appendChild(strip); t.appendChild(lab); return t;
+}
+function liveSet(name, kframes, parent, dur, delay) {
+  const comps = kframes.map((k) => { const c = figma.createComponentFromNode(k.node); c.name = "state=" + k.state; return c; });
+  const set = figma.combineAsVariants(comps, parent); set.name = name; set.fills = []; set.layoutMode = "HORIZONTAL"; set.itemSpacing = 20; set.paddingTop = set.paddingBottom = set.paddingLeft = set.paddingRight = 16;
+  if (comps.length === 2) ANIM.push({ a: comps[0], b: comps[1], dur: dur || 0.45, delay: delay || 4 });
+  return set;
+}
+async function loopAnimate(a, b, dur, delay) {
+  const mk = (destId) => [{ trigger: { type: "AFTER_TIMEOUT", timeout: delay }, actions: [{ type: "NODE", destinationId: destId, navigation: "CHANGE_TO", transition: { type: "SMART_ANIMATE", easing: { type: "EASE_OUT" }, duration: dur } }] }];
+  try { if (typeof a.setReactionsAsync === "function") { await a.setReactionsAsync(mk(b.id)); await b.setReactionsAsync(mk(a.id)); } else { a.reactions = mk(b.id); b.reactions = mk(a.id); } } catch (e) {}
+}
+
+function startScreen() {
+  const p = frame({ mode: "VERTICAL", gap: 14, pad: 18, fill: "#000000" });
+  p.appendChild(text("start", { size: 24, weight: "light", color: "#ffffff" }));
+  const col = frame({ mode: "VERTICAL", gap: 8 });
+  col.appendChild(wTile({ w: 264, h: 66, label: "mail", icon: "mail", badge: 4, pad: 12, iconSize: 22, labelSize: 14 }));
+  const r1 = frame({ mode: "HORIZONTAL", gap: 8, align: "MIN" });
+  r1.appendChild(peekTile("rest", 140));
+  const cs = frame({ mode: "VERTICAL", gap: 8 });
+  cs.appendChild(wTile({ w: 116, h: 66, label: "calendar", icon: "calendar", pad: 10, iconSize: 20, labelSize: 13 }));
+  cs.appendChild(wTile({ w: 116, h: 66, label: "store", pad: 10, labelSize: 13 }));
+  r1.appendChild(cs);
+  col.appendChild(r1);
+  col.appendChild(wTile({ w: 264, h: 66, label: "weather", line2: "12° cloudy", pad: 12, labelSize: 14 }));
+  p.appendChild(col);
+  return p;
+}
 function buildTile(pg) {
-  const root = board("Tile", "tile", "Metro's signature. Flat accent squares that group into a start screen. Keep them to a simple grid; the colour and the grid do the work, never a border or a shadow.");
-  ex(root, "sizes", "A square base, a wide variant for a primary destination, and a large block for a feature.", () => demoRow([demo(wTile({ w: 112, label: "mail", icon: "mail" }), "small 1x1"), demo(wTile({ w: 234, label: "calendar", icon: "calendar" }), "wide 2x1"), demo(wTile({ w: 234, h: 234, label: "photos", icon: "pictures", line2: "1,204 items" }), "large 2x2")]));
+  figma.currentPage = pg;
+  const root = board("Tile", "tile", "Metro's signature: flat squares that tile into a start screen. Colour and the grid do the work, never a border or a shadow. Live tiles turn the surface into a slow, glanceable feed.");
+  ex(root, "sizes", "Built on a square unit: small is 1x1, wide is 2x1, large is 2x2.", () => demoRow([demo(wTile({ w: 110, label: "mail", icon: "mail" }), "small 1x1"), demo(wTile({ w: 228, label: "calendar", icon: "calendar" }), "wide 2x1"), demo(wTile({ w: 228, h: 228, label: "photos", icon: "pictures", line2: "1,204 items" }), "large 2x2")]));
   ex(root, "states", "Flat by default; a press darkens the fill. On a phone the tile also tilts toward the touch point (runtime).", () => demoRow([demo(wTile({ label: "mail", icon: "mail" }), "default"), demo(wTile({ label: "mail", icon: "mail", state: "hover" }), "hover"), demo(wTile({ label: "mail", icon: "mail", state: "pressed" }), "pressed"), demo(wTile({ label: "mail", icon: "mail", disabled: true }), "disabled")]));
   ex(root, "secondary colour", "A neutral chrome tile for a lower-priority destination, so the accent stays reserved for the primary.", () => demoRow([demo(wTile({ label: "settings", icon: "settings", color: "#2b2b2b" }), "chrome"), demo(wTile({ label: "store", color: "#2b2b2b" }), "chrome")]));
-  ex(root, "with a count", "A live tile showing an unread count.", () => demoRow([demo(wTile({ label: "mail", icon: "mail", badge: 4 }), "count"), demo(wTile({ label: "messages", icon: "message", badge: 12 }), "count")]));
-  ex(root, "two-line", "A wide tile with a secondary line of content.", () => demo(wTile({ w: 234, h: 112, label: "weather", line2: "12° cloudy" }), "live content"));
-  ex(root, "a start cluster", "How tiles read together on a screen.", () => { const g = frame({ mode: "HORIZONTAL", gap: 10, wrap: true }); width(g, 356); [["mail", 234], ["photos", 112], ["store", 112], ["people", 112], ["maps", 112]].forEach(([n, w2], i) => g.appendChild(wTile({ w: w2, label: n, badge: i === 0 ? 4 : null }))); return g; });
+  ex(root, "with a count", "A live tile showing an unread count, anchored top-right.", () => demoRow([demo(wTile({ label: "mail", icon: "mail", badge: 4 }), "count"), demo(wTile({ label: "messages", icon: "message", badge: 12 }), "count")]));
+
+  ex(root, "live tile: peek (people)", "A photo fills the tile; every few seconds a colour strip rises into a translucent panel to reveal a contact, then settles back. This is the People tile.", () => storyboard([{ node: peekTile("rest"), after: "~4s" }, { node: peekTile("peek"), after: "" }], "rest to peek: the strip grows upward to about half height, 450ms ease-out, holds a few seconds, then reverses. the photo is a neutral placeholder here, not shipped artwork."));
+  ex(root, "live tile: flip", "The front, an icon and label, flips on a horizontal axis to a back face carrying live content, then flips back.", () => storyboard([{ node: flipTile("front"), after: "~6s" }, { node: flipTile("back"), after: "" }], "front to back: a flip about the x-axis, 400ms ease-out, each face holds about five seconds."));
+  ex(root, "live tile: photo cycle", "An image tile slides or crossfades between photos under a persistent label strip.", () => storyboard([{ node: cycleTile("a"), after: "~5s" }, { node: cycleTile("b"), after: "" }], "image A to image B: slide up or crossfade, 500ms ease-out. placeholders shown."));
+  ex(root, "motion spec", "", () => note("Cadence: live tiles update slowly, every four to six seconds, and never in a way that demands attention. Transition: 400 to 500ms, ease-out, one move at a time, a rise, a flip, or a slide. One accent only; the photo and the colour block carry the rest. Honour reduce-motion by falling back to a static front face."));
+
+  ex(root, "a start screen", "Tiles on a uniform grid, one accent, one wide anchor and a live peek tile. This is how they read together.", () => startScreen());
+
   pg.appendChild(root);
+
+  // animated component sets, placed to the right of the board: select one and press Play to preview the loop
+  try {
+    const X = 1340; let y = 0;
+    const lbl = text("animated tiles - select a set and press Play to preview the loop", { size: 13, color: SUB }); lbl.x = X; lbl.y = -44; pg.appendChild(lbl);
+    const cfgs = [
+      ["tile/live-people", [{ state: "rest", node: peekTile("rest") }, { state: "peek", node: peekTile("peek") }], 0.45, 4],
+      ["tile/live-flip", [{ state: "front", node: flipTile("front") }, { state: "back", node: flipTile("back") }], 0.4, 5],
+      ["tile/live-photos", [{ state: "a", node: cycleTile("a") }, { state: "b", node: cycleTile("b") }], 0.5, 5],
+    ];
+    cfgs.forEach((c) => { try { const set = liveSet(c[0], c[1], pg, c[2], c[3]); set.x = X; set.y = y; y += 250; } catch (e) {} });
+  } catch (e) {}
 }
 function buildList(pg) {
   const root = board("List", "list", "Left-aligned, type-led rows with generous height. Avatars and icon holders are square. Use for collections where each item is a destination or a record.");
@@ -542,6 +615,7 @@ async function main() {
   COMPONENTS.forEach(([name, fn]) => step(name.toLowerCase(), () => fn(P[name])));
   step("patterns", () => buildPatterns(P.Patterns));
 
+  for (const p of ANIM) { await loopAnimate(p.a, p.b, p.dur, p.delay); }
   figma.currentPage = P.Cover;
   // reorder pages to the intended sequence
   try { order.forEach((n) => { const p = figma.root.children.find((c) => c.name === n); if (p) figma.root.appendChild(p); }); } catch (e) {}
