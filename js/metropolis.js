@@ -272,15 +272,29 @@ var COMPONENTS = [
   });
 })();
 
-/* ---- expander / accordion ---- */
+/* ---- expander / accordion (animated height) ---- */
 (function () {
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   document.querySelectorAll(".c-exp-head").forEach(function (h) {
     var body = document.getElementById(h.getAttribute("aria-controls"));
     if (!body) return;
     h.addEventListener("click", function () {
       var open = h.getAttribute("aria-expanded") === "true";
       h.setAttribute("aria-expanded", open ? "false" : "true");
-      body.hidden = open;
+      if (reduce || !body.animate) { body.hidden = open; return; }
+      if (open) {
+        var from = body.scrollHeight;
+        var a = body.animate(
+          [{ height: from + "px", opacity: 1 }, { height: "0px", opacity: 0 }],
+          { duration: 180, easing: "ease-out" });
+        a.onfinish = function () { body.hidden = true; };
+      } else {
+        body.hidden = false;
+        var to = body.scrollHeight;
+        body.animate(
+          [{ height: "0px", opacity: 0 }, { height: to + "px", opacity: 1 }],
+          { duration: 200, easing: "ease-out" });
+      }
     });
   });
 })();

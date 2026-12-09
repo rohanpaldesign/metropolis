@@ -474,7 +474,7 @@ a.toc-link:hover { color: var(--fg); }
 .c-exp-head .chev { margin-left: auto; flex: none; width: 12px; height: 12px; transition: transform .15s; stroke: var(--faint); }
 .c-exp-head[aria-expanded="true"] .chev { transform: rotate(180deg); }
 .c-exp-head:hover { background: color-mix(in srgb, var(--accent) 10%, var(--chrome)); }
-.c-exp-body { padding: 14px 16px 16px; color: var(--faint); font-weight: 300; line-height: 1.6; }
+.c-exp-body { padding: 14px 16px 16px; color: var(--faint); font-weight: 300; line-height: 1.6; overflow: hidden; box-sizing: border-box; }
 .c-exp-body[hidden] { display: none; }
 
 /* link (hyperlink) button: accent text, no box */
@@ -507,10 +507,10 @@ a.toc-link:hover { color: var(--fg); }
 .accent-menu button[aria-current="true"] { outline: 2px solid var(--fg); outline-offset: 2px; }
 
 /* ======== in-context examples inside the mobile/web panels ======== */
-.ctx-ex { margin-top: 18px; }
-.ctx-ex + .ctx-ex { margin-top: 14px; }
-.ctx-ex-label { font-size: var(--t-caption); color: var(--faint); margin: 0 0 8px; }
-.ctx-frame { background: var(--chrome); padding: 18px; }
+.ctx-ex { margin-top: 24px; padding-top: 22px; border-top: 1px solid var(--line); }
+.ctx-ex + .ctx-ex { margin-top: 24px; }
+.ctx-ex-label { font-size: var(--t-caption); color: var(--faint); margin: 0 0 16px; text-align: center; }
+.ctx-frame { background: var(--chrome); padding: 20px; max-width: 480px; margin: 0 auto; }
 .ctx-frame.phone { max-width: 272px; }
 .ctx-frame .lbl { font-size: var(--t-caption); color: var(--faint); display: block; margin: 0 0 8px; }
 .ctx-frame .row { display: flex; gap: 12px; align-items: center; }
