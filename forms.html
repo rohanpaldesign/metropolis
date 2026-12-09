@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Forms &amp; sign-in, Metropolis</title>
 <meta name="description" content="The form pattern in Metropolis: labelled fields, a password with a reveal, one accent action and a quiet link.">
-<link rel="stylesheet" href="css/metropolis.css?v=44">
+<link rel="stylesheet" href="css/metropolis.css?v=45">
 </head>
 <body>
   <header class="topbar">
@@ -43,12 +43,17 @@
           </ul>
           <div class="ctx-ex">
             <p class="ctx-ex-label">example: a sign-in screen, filled top-down</p>
-            <div class="ctx-frame phone">
-              <label class="c-field"><span class="c-flabel">email</span><input class="c-input" type="email" placeholder="you@example.com"></label>
-              <div class="c-pass"><input class="c-input" type="password" value="metropolis" aria-label="Password"><button class="reveal" type="button">show</button></div>
-              <label class="c-check" style="margin-top:16px"><input type="checkbox" checked><span class="box"></span> keep me signed in</label>
-              <button class="c-btn accent fw" type="button" data-tilt style="margin-top:18px">sign in</button>
-              <button class="c-link" type="button" style="display:block;margin-top:14px">forgot password?</button>
+            <div class="scr">
+              <div class="scr-bar"><span>9:42</span><span class="sig">&#9679;&#9679;&#9679; &nbsp;&#9670;&nbsp; &#9211;</span></div>
+              <div class="scr-body">
+                <p class="scr-over">metropolis</p>
+                <h3 class="scr-title">sign in</h3>
+                <label class="c-field"><span class="c-flabel">email</span><input class="c-input" type="email" placeholder="you@example.com"></label>
+                <div class="c-field"><span class="c-flabel">password</span><div class="c-pass" style="margin-top:4px"><input class="c-input" type="password" value="metropolis" aria-label="Password"><button class="reveal" type="button">show</button></div></div>
+                <label class="c-check" style="margin-top:18px"><input type="checkbox" checked><span class="box"></span> keep me signed in</label>
+                <button class="c-btn accent fw" type="button" data-tilt style="margin-top:22px">sign in</button>
+                <button class="c-link" type="button" style="display:block;margin-top:14px">forgot password?</button>
+              </div>
             </div>
           </div>
         </div>
@@ -61,15 +66,19 @@
             <li><b>Actions right</b>: secondary link, then the accent default, right-aligned.</li>
           </ul>
           <div class="ctx-ex">
-            <p class="ctx-ex-label">example: a constrained form with inline help</p>
-            <div class="ctx-frame">
-              <div class="row" style="align-items:flex-end;gap:14px">
-                <label class="c-field" style="flex:1;margin:0"><span class="c-flabel">first name</span><input class="c-input" placeholder="Albert"></label>
-                <label class="c-field" style="flex:1;margin:0"><span class="c-flabel">last name</span><input class="c-input" placeholder="Shum"></label>
+            <p class="ctx-ex-label">example: a create-account form, constrained and titled</p>
+            <div class="scr wide">
+              <div class="scr-body">
+                <p class="scr-over">metropolis</p>
+                <h3 class="scr-title">create account</h3>
+                <div class="row" style="align-items:flex-end;gap:14px">
+                  <label class="c-field" style="flex:1;margin:0"><span class="c-flabel">first name</span><input class="c-input" placeholder="Albert"></label>
+                  <label class="c-field" style="flex:1;margin:0"><span class="c-flabel">last name</span><input class="c-input" placeholder="Shum"></label>
+                </div>
+                <div class="c-field" style="margin-top:16px"><span class="c-flabel">password</span><div class="c-pass" style="margin-top:4px"><input class="c-input" type="password" value="metropolis" aria-label="Password"><button class="reveal" type="button">show</button></div></div>
+                <p class="lbl" style="margin:6px 0 0">use 8 or more characters</p>
+                <div class="row end" style="margin-top:20px"><button class="c-link" type="button">cancel</button><button class="c-btn accent" type="button" data-tilt>create account</button></div>
               </div>
-              <div class="c-pass"><input class="c-input" type="password" value="metropolis" aria-label="Password"><button class="reveal" type="button">show</button></div>
-              <p class="lbl" style="margin:6px 0 0">use 8 or more characters</p>
-              <div class="row end" style="margin-top:18px"><button class="c-link" type="button">cancel</button><button class="c-btn accent" type="button" data-tilt>create account</button></div>
             </div>
           </div>
         </div>

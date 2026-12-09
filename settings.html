@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Settings, Metropolis</title>
 <meta name="description" content="The settings pattern in Metropolis: a scannable list of toggles, checkboxes, a slider and a picker under plain headers.">
-<link rel="stylesheet" href="css/metropolis.css?v=44">
+<link rel="stylesheet" href="css/metropolis.css?v=45">
 </head>
 <body>
   <header class="topbar">
@@ -43,12 +43,17 @@
           </ul>
           <div class="ctx-ex">
             <p class="ctx-ex-label">example: a settings group, one control per row</p>
-            <div class="ctx-frame phone">
-              <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)"><span>wi-fi</span><span class="c-toggle on"><span class="track"><span class="thumb"></span></span><span class="state">on</span></span></div>
-              <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)"><span>bluetooth</span><span class="c-toggle"><span class="track"><span class="thumb"></span></span><span class="state">off</span></span></div>
-              <label class="c-check" style="padding:12px 0;border-bottom:1px solid var(--line);margin:0"><input type="checkbox" checked><span class="box"></span> notifications on lock screen</label>
-              <div style="padding:14px 0;border-bottom:1px solid var(--line)"><span class="lbl">brightness</span><input class="c-slider fw" type="range" min="0" max="100" value="70" aria-label="Brightness"></div>
-              <div style="padding:14px 0"><span class="lbl">accent colour</span><select class="c-picker" style="width:100%;max-width:none" aria-label="Accent colour"><option>cyan</option><option>lime</option><option>magenta</option><option>orange</option></select></div>
+            <div class="scr">
+              <div class="scr-bar"><span>9:42</span><span class="sig">&#9679;&#9679;&#9679; &nbsp;&#9670;&nbsp; &#9211;</span></div>
+              <div class="scr-body">
+                <p class="scr-over">metropolis</p>
+                <h3 class="scr-title">settings</h3>
+                <div class="scr-row"><span>wi-fi</span><span class="c-toggle on"><span class="track"><span class="thumb"></span></span><span class="state">on</span></span></div>
+                <div class="scr-row"><span>bluetooth</span><span class="c-toggle"><span class="track"><span class="thumb"></span></span><span class="state">off</span></span></div>
+                <label class="c-check" style="padding:14px 0;border-bottom:1px solid var(--line);margin:0"><input type="checkbox" checked><span class="box"></span> notifications on lock screen</label>
+                <div class="scr-stack"><span class="lbl">brightness</span><input class="c-slider fw" type="range" min="0" max="100" value="70" aria-label="Brightness"></div>
+                <div class="scr-stack" style="border-bottom:0"><span class="lbl">accent colour</span><select class="c-picker" style="width:100%;max-width:none" aria-label="Accent colour"><option>cyan</option><option>lime</option><option>magenta</option><option>orange</option></select></div>
+              </div>
             </div>
           </div>
         </div>
@@ -62,10 +67,14 @@
           </ul>
           <div class="ctx-ex">
             <p class="ctx-ex-label">example: label and control on one row</p>
-            <div class="ctx-frame">
-              <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)"><span>wi-fi</span><span class="c-toggle on"><span class="track"><span class="thumb"></span></span><span class="state">on</span></span></div>
-              <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)"><span>sync over cellular</span><span class="c-toggle"><span class="track"><span class="thumb"></span></span><span class="state">off</span></span></div>
-              <div style="display:flex;justify-content:space-between;align-items:center;gap:20px;padding:12px 0"><span>accent colour</span><select class="c-picker" aria-label="Accent colour"><option>cyan</option><option>lime</option><option>magenta</option></select></div>
+            <div class="scr wide">
+              <div class="scr-body">
+                <p class="scr-over">metropolis</p>
+                <h3 class="scr-title">settings</h3>
+                <div class="scr-row"><span>wi-fi</span><span class="c-toggle on"><span class="track"><span class="thumb"></span></span><span class="state">on</span></span></div>
+                <div class="scr-row"><span>sync over cellular</span><span class="c-toggle"><span class="track"><span class="thumb"></span></span><span class="state">off</span></span></div>
+                <div class="scr-row" style="border-bottom:0"><span>accent colour</span><select class="c-picker" aria-label="Accent colour"><option>cyan</option><option>lime</option><option>magenta</option></select></div>
+              </div>
             </div>
           </div>
         </div>

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>List &amp; detail, Metropolis</title>
 <meta name="description" content="The list and detail pattern in Metropolis: a list that opens an item, with pivot facets, as a flow on a phone and two panes on the web.">
-<link rel="stylesheet" href="css/metropolis.css?v=44">
+<link rel="stylesheet" href="css/metropolis.css?v=45">
 </head>
 <body>
   <header class="topbar">
@@ -43,13 +43,18 @@
           </ul>
           <div class="ctx-ex">
             <p class="ctx-ex-label">example: a pivot over a full-width list</p>
-            <div class="ctx-frame phone bare">
-              <div class="c-pivot"><button aria-current="true">inbox</button><button aria-current="false">unread</button><button aria-current="false">flagged</button></div>
-              <ul class="c-list" style="margin-top:12px">
-                <li><span class="ava" style="--tile:#1ba1e2">DT</span><span><span class="pri">Design Team</span><span class="sec">Turnstile timing review</span></span></li>
-                <li><span class="ava" style="--tile:#e51400">AS</span><span><span class="pri">Albert</span><span class="sec">content before chrome</span></span></li>
-                <li><span class="ava" style="--tile:#60a917">B2</span><span><span class="pri">Build 2011</span><span class="sec">principles &amp; personality</span></span></li>
-              </ul>
+            <div class="scr">
+              <div class="scr-bar"><span>9:42</span><span class="sig">&#9679;&#9679;&#9679; &nbsp;&#9670;&nbsp; &#9211;</span></div>
+              <div class="scr-body">
+                <p class="scr-over">metropolis</p>
+                <h3 class="scr-title">mail</h3>
+                <div class="c-pivot"><button aria-current="true">inbox</button><button aria-current="false">unread</button><button aria-current="false">flagged</button></div>
+                <ul class="c-list" style="margin-top:14px">
+                  <li><span class="ava" style="--tile:#1ba1e2">DT</span><span><span class="pri">Design Team</span><span class="sec">Turnstile timing review</span></span></li>
+                  <li><span class="ava" style="--tile:#e51400">AS</span><span><span class="pri">Albert</span><span class="sec">content before chrome</span></span></li>
+                  <li><span class="ava" style="--tile:#60a917">B2</span><span><span class="pri">Build 2011</span><span class="sec">principles &amp; personality</span></span></li>
+                </ul>
+              </div>
             </div>
           </div>
         </div>
@@ -63,16 +68,20 @@
           </ul>
           <div class="ctx-ex">
             <p class="ctx-ex-label">example: list and detail, side by side</p>
-            <div class="ctx-frame">
-              <div style="display:grid;grid-template-columns:168px 1fr;gap:20px;align-items:start">
-                <ul class="c-list">
-                  <li><span class="ava" style="--tile:#1ba1e2">DT</span><span><span class="pri">Design Team</span><span class="sec">Turnstile timing</span></span></li>
-                  <li><span class="ava" style="--tile:#e51400">AS</span><span><span class="pri">Albert</span><span class="sec">content first</span></span></li>
-                </ul>
-                <div>
-                  <h2 class="section-head" style="margin-top:0">Turnstile timing review</h2>
-                  <p class="lbl" style="margin:0 0 10px">Design Team &middot; 9:42</p>
-                  <p class="prose muted" style="margin:0">Children rotate about the left edge in staggered succession, out to eighty degrees and back, on a decelerating ease. Let's lock the stagger before Build.</p>
+            <div class="scr wide">
+              <div class="scr-body">
+                <p class="scr-over">metropolis</p>
+                <h3 class="scr-title">mail</h3>
+                <div style="display:grid;grid-template-columns:180px 1fr;gap:24px;align-items:start">
+                  <ul class="c-list">
+                    <li><span class="ava" style="--tile:#1ba1e2">DT</span><span><span class="pri">Design Team</span><span class="sec">Turnstile timing</span></span></li>
+                    <li><span class="ava" style="--tile:#e51400">AS</span><span><span class="pri">Albert</span><span class="sec">content first</span></span></li>
+                  </ul>
+                  <div>
+                    <h4 style="font-weight:300;font-size:var(--t-sub);margin:0 0 4px">Turnstile timing review</h4>
+                    <p class="lbl" style="margin:0 0 12px">Design Team &middot; 9:42</p>
+                    <p class="prose muted" style="margin:0">Children rotate about the left edge in staggered succession, out to eighty degrees and back, on a decelerating ease. Let's lock the stagger before Build.</p>
+                  </div>
                 </div>
               </div>
             </div>

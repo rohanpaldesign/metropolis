@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>App home, Metropolis</title>
 <meta name="description" content="The app home pattern in Metropolis: a grid of live tiles, or a panorama that gathers everything the app does.">
-<link rel="stylesheet" href="css/metropolis.css?v=44">
+<link rel="stylesheet" href="css/metropolis.css?v=45">
 </head>
 <body>
   <header class="topbar">
@@ -43,13 +43,16 @@
           </ul>
           <div class="ctx-ex">
             <p class="ctx-ex-label">example: a start screen of live tiles</p>
-            <div class="ctx-frame bare phone"><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
-              <div class="c-tile" style="width:auto;max-width:none;height:104px;grid-column:span 2;background:#1ba1e2"><span style="position:absolute;left:12px;bottom:10px">people</span><span style="position:absolute;right:12px;top:10px">3</span></div>
-              <div class="c-tile" style="width:auto;max-width:none;height:104px;background:#e51400"><span style="position:absolute;left:12px;bottom:10px">mail</span><span style="position:absolute;right:12px;top:10px">8</span></div>
-              <div class="c-tile" style="width:auto;max-width:none;height:104px;background:#8c00ff"><span style="position:absolute;left:12px;bottom:10px">music</span></div>
-              <div class="c-tile" style="width:auto;max-width:none;height:104px;background:#60a917"><span style="position:absolute;left:12px;bottom:10px">photos</span></div>
-              <div class="c-tile" style="width:auto;max-width:none;height:104px;background:#f09609"><span style="position:absolute;left:12px;bottom:10px">store</span></div>
-            </div></div>
+            <div class="scr">
+              <div class="scr-bar"><span>9:42</span><span class="sig">&#9679;&#9679;&#9679; &nbsp;&#9670;&nbsp; &#9211;</span></div>
+              <div class="scr-body" style="padding:16px"><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+                <div class="c-tile" style="width:auto;max-width:none;height:104px;grid-column:span 2;background:#1ba1e2"><span style="position:absolute;left:12px;bottom:10px">people</span><span style="position:absolute;right:12px;top:10px">3</span></div>
+                <div class="c-tile" style="width:auto;max-width:none;height:104px;background:#e51400"><span style="position:absolute;left:12px;bottom:10px">mail</span><span style="position:absolute;right:12px;top:10px">8</span></div>
+                <div class="c-tile" style="width:auto;max-width:none;height:104px;background:#8c00ff"><span style="position:absolute;left:12px;bottom:10px">music</span></div>
+                <div class="c-tile" style="width:auto;max-width:none;height:104px;background:#60a917"><span style="position:absolute;left:12px;bottom:10px">photos</span></div>
+                <div class="c-tile" style="width:auto;max-width:none;height:104px;background:#f09609"><span style="position:absolute;left:12px;bottom:10px">store</span></div>
+              </div></div>
+            </div>
           </div>
         </div>
         <div class="ctx-panel" role="tabpanel" data-ctx="web" hidden>
@@ -62,11 +65,14 @@
           </ul>
           <div class="ctx-ex">
             <p class="ctx-ex-label">example: a panorama front door</p>
-            <div class="ctx-frame bare"><div class="c-pano"><div class="c-pano-track">
-              <div class="c-pano-sec" style="width:auto"><div class="c-pano-title">music</div></div>
-              <div class="c-pano-sec"><h4>history</h4><ul class="c-list"><li><span class="ava" style="--tile:#1ba1e2">NP</span><span><span class="pri">now playing</span><span class="sec">The Man-Machine</span></span></li></ul></div>
-              <div class="c-pano-sec"><h4>new</h4><p>featured album, new releases</p></div>
-            </div></div></div>
+            <div class="scr wide">
+              <div class="scr-bar"><span>9:42</span><span class="sig">&#9679;&#9679;&#9679; &nbsp;&#9670;&nbsp; &#9211;</span></div>
+              <div class="c-pano" style="margin-top:4px"><div class="c-pano-track">
+                <div class="c-pano-sec" style="width:auto"><div class="c-pano-title">music</div></div>
+                <div class="c-pano-sec"><h4>history</h4><ul class="c-list"><li><span class="ava" style="--tile:#1ba1e2">NP</span><span><span class="pri">now playing</span><span class="sec">The Man-Machine</span></span></li></ul></div>
+                <div class="c-pano-sec"><h4>new</h4><p>featured album, new releases</p></div>
+              </div></div>
+            </div>
           </div>
         </div>
       </div>
