@@ -56,6 +56,17 @@ parallax: background drifts slower than content</div>
     </section>
 
     <section class="section" data-enter>
+      <h2 class="section-head">The layers</h2>
+      <p class="prose muted">What gives a panorama its depth is that it is built in layers that pan at different speeds, the way a multiplane camera lends a flat cel animation depth. Swipe once and three things move at once, each by a different amount.</p>
+      <div class="code">background:  one image, wider than the whole panorama,
+            pans slowest, so it reads as far away
+title:      the oversized app title, pans slower than
+            the sections and bleeds off the right edge
+sections:   the content, pans with your finger (fastest)</div>
+      <p class="prose muted">The background is a single image stretched across the entire canvas, not one per section, so it slides by continuously rather than snapping. Because the layers travel at different rates, their edges never align the same way twice, and that is what makes the surface feel alive rather than like one long flat strip. Keep the background quiet and low in contrast: it sits behind type and content and must never compete with them. See <a href="motion.html">motion</a> for the parallax timing.</p>
+    </section>
+
+    <section class="section" data-enter>
       <h2 class="section-head">Panorama, hub, pivot</h2>
       <p class="prose muted">The panorama is the <b>control</b>: the wide panning canvas with the parallax title. The <a href="hub.html">hub</a> is the <b>pattern</b> it most often carries, an app's home that gathers everything it does. The <a href="pivot.html">pivot</a> is the other model entirely: fixed tabs over filtered views of one kind of thing. Panorama invites wandering; pivot switches between known views. Never nest one in the other.</p>
     </section>
