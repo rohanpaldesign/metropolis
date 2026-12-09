@@ -22,6 +22,7 @@ const DLINE = "#2a2a2a";
 const DFIELD = "#141414";
 const DFSTROKE = "#3a3a3a";
 const ANIM = []; // {a,b,dur,delay} pairs wired to smart-animate in Present mode
+const VARS = {}; // bound Figma colour variables, by token name
 
 /* ---------- colour ---------- */
 function hexToRgb(hex) {
@@ -136,7 +137,16 @@ function board(name, title, desc) {
 function ex(root, title, desc, fn) { const c = card(title, desc, 1120); try { const content = fn(); if (content) c.appendChild(content); } catch (e) { c.appendChild(text("(demo failed: " + (e && e.message || e) + ")", { size: 12, color: RED })); } root.appendChild(c); }
 function demo(node, caption) { const col = frame({ mode: "VERTICAL", gap: 10, align: "MIN" }); col.appendChild(node); if (caption) col.appendChild(text(caption, { size: 12, color: FAINT })); return col; }
 function demoRow(items, gap, w) { const r = frame({ mode: "HORIZONTAL", gap: gap == null ? 44 : gap, align: "MIN", wrap: true }); width(r, w || 1060); items.forEach((n) => r.appendChild(n)); return r; }
-function bulletList(lines, w) { const c = frame({ mode: "VERTICAL", gap: 9 }); lines.forEach((l) => c.appendChild(text("·  " + l, { size: 13.5, color: SUB, lh: 150, w: w || 300 }))); return c; }
+function bulletList(lines, w) {
+  const c = frame({ mode: "VERTICAL", gap: 10 });
+  lines.forEach((l) => {
+    const r = frame({ mode: "HORIZONTAL", gap: 10, align: "MIN" });
+    const m = frame({ mode: "VERTICAL", pad: [7, 0] }); const sq = frame({ fill: ACC }); sq.resize(5, 5); m.appendChild(sq); r.appendChild(m);
+    r.appendChild(text(l, { size: 13.5, color: SUB, lh: 150, w: w || 300 }));
+    c.appendChild(r);
+  });
+  return c;
+}
 function stack(items, gap) { const c = frame({ mode: "VERTICAL", gap: gap == null ? 18 : gap }); items.forEach((n) => c.appendChild(n)); return c; }
 function labelCol(label, sub, o) { o = o || {}; const c = frame({ mode: "VERTICAL", gap: 3 }); c.appendChild(text(label, { size: 16, color: o.ink || INK })); if (sub) c.appendChild(text(sub, { size: 13, color: o.sub || SUB, lh: 145, w: o.w || 460 })); return c; }
 function optionRow(control, label, sub, o) { o = o || {}; const r = frame({ mode: "HORIZONTAL", gap: 14, align: sub ? "MIN" : "CENTER" }); r.appendChild(control); r.appendChild(labelCol(label, sub, o)); return r; }
@@ -351,6 +361,15 @@ function buildFoundations(pg) {
   exRow.appendChild(demo(touch, "touch target, about 52px tall")); exRow.appendChild(demo(pointer, "pointer, about 34px is fine")); exRow.appendChild(demo(wToggle(true), "hover and focus: web and desktop only"));
   pCard.appendChild(exRow);
   root.appendChild(pCard);
+
+  // theme (variables)
+  if (figma.variables && VARS.bg) {
+    const thCard = card("theme (variables)", "These swatches are bound to the Metropolis colour collection. Select this group, open the right panel, and switch the collection between Dark and Light to preview both themes. Change the accent variable to rebrand the whole kit.", 1120);
+    const thRow = frame({ mode: "HORIZONTAL", gap: 16, align: "MIN" }); width(thRow, 1060);
+    thRow.appendChild(boundSwatch("accent", VARS.accent, ACC));
+    ["bg", "chrome", "fg", "subtle", "line"].forEach((k) => { if (VARS[k]) thRow.appendChild(boundSwatch(k, VARS[k], T.color.dark[k])); });
+    thCard.appendChild(thRow); root.appendChild(thCard);
+  }
 
   pg.appendChild(root);
 }
@@ -657,20 +676,96 @@ function buildPatterns(pg) {
   pg.appendChild(root);
 }
 
+/* ================= VARIABLES + THEMING ================= */
+function rgbaOf(str) { const c = parseColor(str); return { r: c.color.r, g: c.color.g, b: c.color.b, a: c.opacity }; }
+function clearVarCollections() { try { for (const c of figma.variables.getLocalVariableCollections()) { if (/^Metropolis /.test(c.name)) c.remove(); } } catch (e) {} }
+function buildVariables() {
+  if (!figma.variables) return;
+  clearVarCollections();
+  const col = figma.variables.createVariableCollection("Metropolis colour");
+  const dark = col.modes[0].modeId; col.renameMode(dark, "Dark"); const light = col.addMode("Light");
+  const cvar = (name, d, l) => { const v = figma.variables.createVariable(name, col, "COLOR"); v.setValueForMode(dark, rgbaOf(d)); v.setValueForMode(light, rgbaOf(l)); return v; };
+  VARS.accent = cvar("accent", ACC, ACC);
+  const dk = T.color.dark || {}, lt = T.color.light || {};
+  ["bg", "fg", "subtle", "faint", "chrome", "line"].forEach((k) => { if (dk[k] && lt[k] && String(dk[k]).indexOf("var(") < 0 && String(dk[k]).indexOf("color-mix") < 0) VARS[k] = cvar(k, dk[k], lt[k]); });
+  const acol = figma.variables.createVariableCollection("Metropolis accents"); const am = acol.modes[0].modeId; acol.renameMode(am, "Palette");
+  Object.entries(T.color.accents).forEach(([n, hex]) => { const v = figma.variables.createVariable(n, acol, "COLOR"); v.setValueForMode(am, rgbaOf(hex)); });
+  const scol = figma.variables.createVariableCollection("Metropolis scale"); const sm = scol.modes[0].modeId; scol.renameMode(sm, "Scale");
+  const fvar = (name, val) => { const v = figma.variables.createVariable(name, scol, "FLOAT"); v.setValueForMode(sm, val); };
+  fvar("unit", 20); fvar("margin", 24); fvar("radius", 0);
+  [["caption", 13], ["body", 16], ["sub", 20], ["title", 32], ["header", 42], ["display", 72]].forEach(([n, s]) => fvar("type/" + n, s));
+}
+function boundSwatch(label, v, hex) {
+  const col = frame({ mode: "VERTICAL", gap: 8 }); width(col, 150);
+  const sw = frame({ stroke: LINE, sw: 1 }); sw.resize(150, 92);
+  try { sw.fills = [figma.variables.setBoundVariableForPaint(solid(hex), "color", v)]; } catch (e) { sw.fills = [solid(hex)]; }
+  col.appendChild(sw); col.appendChild(text(label, { size: 13.5, weight: "semibold" }));
+  return col;
+}
+
+/* ================= LIBRARY (component sets) ================= */
+function vset(parent, name, grid, colW, rowH) {
+  colW = colW || 180; rowH = rowH || 72; const comps = [];
+  grid.forEach((row, ri) => row.forEach((d, ci) => { if (!d) return; let c; try { c = figma.createComponentFromNode(d.node); } catch (e) { return; } try { c.name = d.name; c.x = ci * colW; c.y = ri * rowH; } catch (e) {} comps.push(c); }));
+  if (!comps.length) return null;
+  let set; try { set = figma.combineAsVariants(comps, parent); } catch (e) { return null; }
+  try { set.name = name; set.cornerRadius = 0; } catch (e) {}
+  return set;
+}
+function buildLibrary(pg) {
+  figma.currentPage = pg;
+  const title = text("library", { size: 56, weight: "light" }); title.x = 0; title.y = 0; pg.appendChild(title);
+  const intro = text("Every control as a component set. Drag one in, then pick its properties (type, state, value) from the panel on the right. Icons live under icon/, the brand mark under brand/.", { size: 15, color: SUB, lh: 150, w: 820 }); intro.x = 0; intro.y = 74; pg.appendChild(intro);
+  let y = 156;
+  const place = (set, label) => { const t = text(label, { size: 18, weight: "semibold" }); t.x = 0; t.y = y; pg.appendChild(t); if (!set) { y += 70; return; } try { set.x = 0; set.y = y + 30; y = y + 30 + Math.max(60, set.height) + 60; } catch (e) { y += 220; } };
+  const S4 = ["default", "hover", "pressed", "disabled"];
+  place(vset(pg, "button", ["primary", "secondary", "link"].map((tp) => S4.map((st) => ({ name: "type=" + tp + ", state=" + st, node: btn(tp === "link" ? "link" : (tp === "primary" ? "save" : "cancel"), { variant: tp, state: st }) }))), 180, 62), "button");
+  place(vset(pg, "toggle", ["off", "on"].map((v) => S4.map((st) => ({ name: "value=" + v + ", state=" + st, node: wToggle(v === "on", { state: st }) }))), 94, 48), "toggle");
+  place(vset(pg, "checkbox", ["unchecked", "checked", "indeterminate"].map((v) => S4.map((st) => ({ name: "value=" + v + ", state=" + st, node: wCheck(v === "checked", { state: st, indeterminate: v === "indeterminate" }) }))), 72, 48), "checkbox");
+  place(vset(pg, "radio", ["unselected", "selected"].map((v) => S4.map((st) => ({ name: "value=" + v + ", state=" + st, node: wRadio(v === "selected", { state: st }) }))), 72, 48), "radio");
+  place(vset(pg, "text field", [["default", "hover", "focus", "disabled", "error"].map((st) => ({ name: "state=" + st, node: wField({ label: false, w: 240, placeholder: st, value: st === "focus" ? "typing" : undefined, state: (st === "hover" || st === "focus") ? st : undefined, disabled: st === "disabled", error: st === "error" ? " " : undefined }) }))], 262, 66), "text field");
+  place(vset(pg, "slider", [S4.map((st) => ({ name: "state=" + st, node: wSlider({ pct: 50, state: st, w: 200 }) }))], 232, 46), "slider");
+  place(vset(pg, "tile", [S4.map((st) => ({ name: "state=" + st, node: wTile({ label: "mail", icon: "mail", state: st }) }))], 134, 134), "tile");
+  place(vset(pg, "list row", [["default", "hover", "pressed", "selected", "disabled"].map((st) => ({ name: "state=" + st, node: wListRow({ title: "Albert Shum", sub: "design lead", icon: "mail", state: st, w: 320 }) }))], 360, 74), "list row");
+  place(vset(pg, "badge", [[{ name: "type=count", node: wBadge({ count: 4 }) }, { name: "type=dot", node: wBadge({ dot: true }) }]], 60, 40), "badge");
+  try { const t = text("progress", { size: 18, weight: "semibold" }); t.x = 0; t.y = y; pg.appendChild(t); const pr = makeComponent("progress/bar", wProgress({ pct: 62, w: 240 })); pr.x = 0; pr.y = y + 30; y += 110; } catch (e) {}
+}
+
+/* ================= HOW TO USE ================= */
+function buildHowTo(pg) {
+  const root = frame({ name: "How to use", mode: "VERTICAL", gap: 32, pad: 64, fill: BOARD });
+  const head = frame({ mode: "VERTICAL", gap: 10 });
+  head.appendChild(eyebrow("guide"));
+  head.appendChild(text("how to use this kit", { size: 56, weight: "light" }));
+  head.appendChild(text("Metropolis is a flat, square, one-accent system inspired by Metro. Here is how the file is organised and how to work with it.", { size: 15, color: SUB, lh: 150, w: 820 }));
+  root.appendChild(head);
+  const addCard = (t, d, lines) => { const c = card(t, d, 1120); c.appendChild(bulletList(lines, 1000)); root.appendChild(c); };
+  addCard("the pages", "Read left to right.", ["Cover: the mark and the one-line promise.", "Foundations: colour, type, grid, the brand mark, platform guidance and the theme variables.", "Icons: 141 icons, each a component with a line or circle type.", "A page per component, each with states and in-context examples.", "Patterns: components composed into whole screens, with the reasoning.", "Library: every control as a drag-in component set.", "How to use: this guide."]);
+  addCard("variables and theming", "Three variable collections drive the theme.", ["Metropolis colour has two modes, Dark and Light. Select a frame and switch its mode in the right panel to preview either theme.", "Metropolis accents holds the ten accents as a palette.", "Metropolis scale holds the unit, radius and type sizes as numbers.", "To rebrand, change the accent variable; to retheme, edit the Dark or Light values."]);
+  addCard("components", "The Library page and the Assets panel.", ["Drag a component in, then set its properties (type, state, value) from the panel on the right.", "Controls are built with auto-layout, so labels and fields resize with their content.", "Icons are under icon/<name> with a line/circle type; the brand mark is under brand/logo."]);
+  addCard("tokens in code", "Design and code share one source.", ["The repo ships dist/ token files: CSS custom properties, SCSS, JS and JSON.", "A CDN build is available for drop-in use on the web.", "The same names used here (accent, bg, fg, unit, radius, type sizes) map one to one to the code tokens.", "Source and docs: github.com/rohanpaldesign/metropolis"]);
+  addCard("principles", "When in doubt, these decide.", ["One accent per view, carrying the single primary action.", "Flat and square: no shadows, no gradients, radius 0 (the radio is the one circle).", "Type leads: size sets hierarchy, not weight or borders.", "Generous targets on touch, designed hover and focus on web and desktop."]);
+  addCard("publishing", "You do the final step.", ["Publish this file as a Figma Library from the Assets panel to share the components and styles across files.", "Publishing a library needs a paid or organisation Figma plan.", "After publishing, updates you make here can be pushed to everyone who uses the library."]);
+  pg.appendChild(root);
+}
+
 /* ================= RUN ================= */
 async function main() {
   await loadFonts();
   clearStyles();
-  const order = ["Cover", "Foundations", "Icons"].concat(COMPONENTS.map((c) => c[0])).concat(["Patterns"]);
+  const order = ["Cover", "How to use", "Foundations", "Icons"].concat(COMPONENTS.map((c) => c[0])).concat(["Patterns", "Library"]);
   const report = { ok: [], fail: [] };
   const step = (n, fn) => { try { fn(); report.ok.push(n); } catch (e) { report.fail.push(n + ": " + (e && e.message || e)); } };
+  step("variables", () => buildVariables());
   const P = {}; order.forEach((n) => { P[n] = page(n); clearPage(P[n]); });
 
   step("cover", () => buildCover(P.Cover));
+  step("how to use", () => buildHowTo(P["How to use"]));
   step("foundations", () => buildFoundations(P.Foundations));
   step("icons", () => buildIcons(P.Icons));
   COMPONENTS.forEach(([name, fn]) => step(name.toLowerCase(), () => fn(P[name])));
   step("patterns", () => buildPatterns(P.Patterns));
+  step("library", () => buildLibrary(P.Library));
 
   for (const p of ANIM) { await loopAnimate(p.a, p.b, p.dur, p.delay); }
   figma.currentPage = P.Cover;
