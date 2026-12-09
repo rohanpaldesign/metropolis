@@ -253,6 +253,7 @@ var COMPONENTS = [
   ["pivot.html", "Pivot"],
   ["panorama.html", "Panorama"],
   ["appbar.html", "App bar"],
+  ["status.html", "Status bar"],
   ["menu.html", "Context menu"],
   ["transport.html", "Media controls"],
   ["progress.html", "Progress"],

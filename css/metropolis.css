@@ -522,3 +522,13 @@ a.toc-link:hover { color: var(--fg); }
 .ctx-frame .c-choices { margin-top: 0; }
 
 .ctx-frame.bare { background: transparent; padding: 0; }
+
+/* tile templates: iconic big count, cycle image field */
+.c-tile .icount { position: absolute; right: 12px; top: 8px; font-size: 46px; font-weight: 300; line-height: 1; }
+.c-tile.cycle { background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 50%, #000)); }
+
+/* ======== status bar (system tray) ======== */
+.c-statusbar { display: flex; align-items: center; gap: 12px; color: var(--fg); padding: 7px 14px; font-size: var(--t-caption); }
+.c-statusbar .sb-spacer { flex: 1; }
+.c-statusbar svg { height: 13px; width: auto; fill: currentColor; display: block; }
+.c-statusbar .sb-car { color: var(--faint); }

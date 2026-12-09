@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Live tiles, Metropolis</title>
 <meta name="description" content="Live tiles in Metropolis: the face of an app, both a launch point and a glanceable, living surface. Sizes, anatomy, flip and peek.">
-<link rel="stylesheet" href="css/metropolis.css?v=31">
+<link rel="stylesheet" href="css/metropolis.css?v=32">
 </head>
 <body>
   <header class="topbar">
@@ -83,6 +83,30 @@
           <span class="tile-cap">peek &middot; tap</span>
         </div>
       </div>
+    </section>
+
+    <section class="section" data-enter>
+      <h2 class="section-head">Templates</h2>
+      <p class="prose muted">Metro ships three tile templates, each a different way to be live. <b>Flip</b> is the general-purpose face that turns front to back. <b>Iconic</b> puts one big count beside a small mark, built to be read at arm's length. <b>Cycle</b> rotates through up to nine images, for photos and albums. Flip and Cycle come in all three sizes; Iconic has no wide size.</p>
+      <div class="tile-row">
+        <div class="tile-demo">
+          <div class="c-tile" data-tilt style="--accent:#1ba1e2"><span class="glyph" data-icon="mail"></span><span class="label">mail</span><span class="badge">8</span></div>
+          <span class="tile-cap">flip</span>
+        </div>
+        <div class="tile-demo">
+          <div class="c-tile iconic" data-tilt style="--accent:#60a917"><span class="glyph" data-icon="message"></span><span class="icount">12</span><span class="label">messages</span></div>
+          <span class="tile-cap">iconic</span>
+        </div>
+        <div class="tile-demo">
+          <div class="c-tile cycle" data-tilt style="--accent:#e51400"><span class="label">photos</span></div>
+          <span class="tile-cap">cycle</span>
+        </div>
+      </div>
+      <div class="code">size      flip / cycle     iconic
+small     159 x 159        110 x 110
+medium    336 x 336        202 x 202
+wide      691 x 336        (none)</div>
+      <p class="prose muted">Those are the WXGA pixel dimensions; the phone scales them down for lower-resolution screens. Pick the template by what the app has to say: a count wants Iconic, a stream of pictures wants Cycle, everything else is Flip.</p>
     </section>
 
     <section class="section" data-enter>
@@ -194,6 +218,6 @@ flip:    ~600ms, rotateX           peek: ~450ms, translateY</div>
     <div class="note">Inspired by Microsoft's Metro. Not affiliated with or endorsed by Microsoft.</div>
   </footer>
   <script src="js/icons.js?v=4"></script>
-  <script src="js/metropolis.js?v=31"></script>
+  <script src="js/metropolis.js?v=32"></script>
 </body>
 </html>
