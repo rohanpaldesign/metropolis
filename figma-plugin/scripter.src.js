@@ -175,7 +175,9 @@ function makeLogo(size, o) {
   const ringD = Math.round(size * 0.64);
   const ring = frame({}); ring.resize(ringD, ringD); ring.cornerRadius = ringD / 2; ring.fills = []; ring.strokes = [solid(fg)]; ring.strokeWeight = Math.max(2, Math.round(size * 0.028)); ring.strokeAlign = "INSIDE"; ring.x = (size - ringD) / 2; ring.y = (size - ringD) / 2; t.appendChild(ring);
   const m = text("m", { size: Math.round(ringD * 0.62), weight: "light", color: fg });
-  m.textAutoResize = "NONE"; m.textAlignHorizontal = "CENTER"; m.textAlignVertical = "CENTER"; m.resize(size, size); m.x = 0; m.y = 0; t.appendChild(m);
+  t.appendChild(m);
+  m.x = Math.round((size - m.width) / 2);
+  m.y = Math.round((size - m.height) / 2 - size * 0.07);
   return t;
 }
 
@@ -710,14 +712,58 @@ function buildExpander(pg) {
   pg.appendChild(root);
 }
 
+function stars(n, total) { total = total || 5; const r = frame({ mode: "HORIZONTAL", gap: 4 }); const path = '<path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/>'; for (let i = 0; i < total; i++) r.appendChild(svgRaw(path, { fill: i < n ? ACC : "none", stroke: i < n ? "none" : "#c4c4c4", sw: 1.6, size: 28 })); return r; }
+function buildRating(pg) {
+  const root = board("Rating", "rating", "Five stars, filled in the accent. Read-only to show a score, interactive to set one.");
+  ex(root, "values", null, () => demoRow([demo(stars(0), "0"), demo(stars(3), "3"), demo(stars(5), "5")]));
+  ex(root, "with a count", "A score beside the stars, as in a store listing.", () => { const r = frame({ mode: "HORIZONTAL", gap: 12, align: "CENTER" }); r.appendChild(stars(4)); r.appendChild(text("4.2", { size: 16 })); r.appendChild(text("(1,204)", { size: 14, color: FAINT })); return r; });
+  ex(root, "interactive", "Tapping or arrow keys set the value; the hovered star and those before it fill.", () => stars(3));
+  pg.appendChild(root);
+}
+function buildMap(pg) {
+  const root = board("Map", "map", "A full-bleed map with a single accent pin and a flat info card. The map is muted so the accent and the card lead.");
+  ex(root, "pin and card", null, () => {
+    const m = box(360, 260, { fill: "#e9ecee" }); m.layoutMode = "NONE"; m.clipsContent = true;
+    for (let i = 1; i < 6; i++) { const v = frame({ fill: "#dfe3e6" }); v.resize(1, 260); v.x = i * 60; m.appendChild(v); const h = frame({ fill: "#dfe3e6" }); h.resize(360, 1); h.y = i * 43; m.appendChild(h); }
+    const road = frame({ fill: "#cfd4d8" }); road.resize(360, 10); road.x = 0; road.y = 150; road.rotation = 6; m.appendChild(road);
+    const pin = svgRaw('<path d="M12 2a7 7 0 00-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 00-7-7z"/><circle cx="12" cy="9" r="2.5" fill="#ffffff"/>', { fill: ACC, size: 40 }); pin.x = 168; pin.y = 86; m.appendChild(pin);
+    const info = frame({ mode: "VERTICAL", gap: 4, pad: 14, fill: "#000000" }); width(info, 360); info.x = 0; info.y = 196; info.appendChild(text("Pike Place Market", { size: 16, color: "#ffffff" })); info.appendChild(text("85 Pike St, Seattle", { size: 13, color: DSUB })); m.appendChild(info);
+    return m;
+  });
+  pg.appendChild(root);
+}
+function buildStatus(pg) {
+  const root = board("Status", "status", "Quiet indicators of state: a coloured dot with a label, or the thin system bar. Accent for active, neutrals for the rest.");
+  const pill = (label, color) => { const r = frame({ mode: "HORIZONTAL", gap: 8, align: "CENTER" }); const d = frame({ fill: color }); d.resize(9, 9); d.cornerRadius = 4.5; r.appendChild(d); r.appendChild(text(label, { size: 14 })); return r; };
+  ex(root, "presence", null, () => demoRow([demo(pill("online", ACC), ""), demo(pill("away", "#9a9a9a"), ""), demo(pill("offline", "#d0d0d0"), "")]));
+  ex(root, "status bar", "The thin bar at the top of a phone screen.", () => { const s = frame({ mode: "HORIZONTAL", justify: "SPACE_BETWEEN", align: "CENTER", pad: [8, 14], fill: "#000000" }); width(s, 320); s.appendChild(text("metropolis", { size: 11, color: DSUB })); const rr = frame({ mode: "HORIZONTAL", gap: 10, align: "CENTER" }); rr.appendChild(text("5G", { size: 11, color: DSUB })); rr.appendChild(text("9:41", { size: 11, color: DSUB })); s.appendChild(rr); return s; });
+  pg.appendChild(root);
+}
+function buildTransport(pg) {
+  const root = board("Transport", "transport", "Media controls: previous, play or pause, next, over a scrubber with elapsed and remaining time. Circle buttons, accent scrubber.");
+  const tbtn = (kind) => { const b = box(48, 48, { stroke: INK, sw: 2 }); b.layoutMode = "NONE"; b.cornerRadius = 24; const g = svgRaw(kind === "prev" ? '<path d="M8 6v12M18 6l-8 6 8 6z"/>' : '<path d="M16 6v12M6 6l8 6-8 6z"/>', { fill: INK, stroke: INK, sw: 1, size: 22 }); g.x = 13; g.y = 13; b.appendChild(g); return b; };
+  ex(root, "bar", null, () => {
+    const col = frame({ mode: "VERTICAL", gap: 14 }); width(col, 420);
+    const scr = box(420, 16, {}); scr.layoutMode = "NONE"; const tr = frame({ fill: "#d8d8d8" }); tr.resize(420, 4); tr.y = 6; const fl = frame({ fill: ACC }); fl.resize(180, 4); fl.y = 6; const th = frame({ fill: ACC }); th.resize(12, 16); th.x = 174; scr.appendChild(tr); scr.appendChild(fl); scr.appendChild(th);
+    const times = frame({ mode: "HORIZONTAL", justify: "SPACE_BETWEEN" }); width(times, 420); times.appendChild(text("1:12", { size: 12, color: SUB })); times.appendChild(text("-2:03", { size: 12, color: SUB }));
+    const ctr = frame({ mode: "HORIZONTAL", gap: 28, justify: "CENTER", align: "CENTER" }); width(ctr, 420);
+    ctr.appendChild(tbtn("prev"));
+    const play = box(60, 60, { fill: ACC }); play.layoutMode = "NONE"; play.cornerRadius = 30; const pl = svgRaw('<path d="M8 5v14l11-7z"/>', { fill: "#ffffff", size: 26 }); pl.x = 18; pl.y = 17; play.appendChild(pl); ctr.appendChild(play);
+    ctr.appendChild(tbtn("next"));
+    col.appendChild(scr); col.appendChild(times); col.appendChild(ctr); return col;
+  });
+  ex(root, "states", "", () => note("Play becomes pause while playing (two bars). Previous restarts or skips back; next skips forward. The play action is a filled accent circle; the rest are outline circle buttons."));
+  pg.appendChild(root);
+}
+
 const COMPONENTS = [
   ["Button", buildButton], ["Toggle", buildToggle], ["Checkbox", buildCheckbox], ["Radio", buildRadio],
-  ["Text field", buildTextField], ["Slider", buildSlider], ["Tile", buildTile], ["List", buildList],
-  ["Badge", buildBadge], ["Progress", buildProgress],
+  ["Text field", buildTextField], ["Slider", buildSlider], ["Rating", buildRating], ["Tile", buildTile],
+  ["List", buildList], ["Badge", buildBadge], ["Progress", buildProgress], ["Status", buildStatus],
   ["Picker", buildPicker], ["Autosuggest", buildAutosuggest], ["Date picker", buildDatetime],
   ["Dialog", buildDialog], ["Menu", buildMenu], ["App bar", buildAppBar], ["Toast", buildToast],
   ["Tooltip", buildTooltip], ["Pivot", buildPivot], ["Panorama", buildPanorama], ["Hub", buildHub],
-  ["Breadcrumb", buildBreadcrumb], ["Expander", buildExpander],
+  ["Map", buildMap], ["Transport", buildTransport], ["Breadcrumb", buildBreadcrumb], ["Expander", buildExpander],
 ];
 
 /* ================= PATTERNS ================= */
