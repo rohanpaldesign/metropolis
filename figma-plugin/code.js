@@ -180,7 +180,7 @@ function makeLogo(size, o) {
   const m = text("m", { size: Math.round(ringD * 0.62), weight: "light", color: fg });
   t.appendChild(m);
   m.x = Math.round((size - m.width) / 2);
-  m.y = Math.round((size - m.height) / 2 - size * 0.07);
+  m.y = Math.round((size - m.height) / 2 - size * 0.055);
   return t;
 }
 
