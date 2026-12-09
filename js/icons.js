@@ -167,7 +167,8 @@
     // design system
     { n: "type", k: "text typography font letters aa", s: '<path d="M5 20L12 4l7 16"/><path d="M8.2 14.5h7.6"/>' },
     { n: "palette", k: "colour color paint swatch theme", s: '<path d="M12 3a9 9 0 1 0 0 18 1.7 1.7 0 0 0 1.4-2.7 1.7 1.7 0 0 1 1.4-2.7H17a4 4 0 0 0 4-4C21 6.3 17 3 12 3z"/><circle cx="7.6" cy="12.4" r="1"/><circle cx="10" cy="8.2" r="1"/><circle cx="14.4" cy="8.2" r="1"/>' },
-    { n: "smartphone", k: "phone device mobile screen demo", s: '<path d="M7 3h10v18H7z"/><path d="M10.5 18.5h3"/>' }
+    { n: "smartphone", k: "phone device mobile screen demo", s: '<path d="M7 3h10v18H7z"/><path d="M10.5 18.5h3"/>' },
+    { n: "layout", k: "patterns template screen compose regions", s: '<path d="M4 5h16v14H4z"/><path d="M4 9h16M9 9v10"/>' }
   ];
 
   function svgInline(ic) {

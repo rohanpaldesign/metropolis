@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Settings, Metropolis</title>
+<meta name="description" content="The settings pattern in Metropolis: a scannable list of toggles, checkboxes, a slider and a picker under plain headers.">
+<link rel="stylesheet" href="css/metropolis.css?v=43">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html"><span class="brand-word">metropolis</span></a>
+    <nav class="pivot-nav">
+      <a href="index.html">overview</a>
+      <a href="principles.html">principles</a>
+      <a href="foundations.html">foundations</a>
+      <a href="components.html">components</a>
+      <a href="patterns.html" aria-current="page">patterns</a>
+      <a href="demo/">demo</a>
+    </nav>
+    <button class="theme-toggle" aria-label="Switch theme" title="Switch theme"></button>
+  </header>
+
+  <div class="withtoc">
+  <main class="page">
+    <p class="crumb"><a href="patterns.html">patterns</a> / settings</p>
+    <h1 class="page-title" data-enter style="margin-top:10px">settings</h1>
+    <p class="lead" data-enter>A settings page is a scannable column of controls, each a plain label with its control to the right or below, divided by a single hairline. The right control carries the meaning: a toggle for an instant on/off, a checkbox for a choice that applies on save, a slider for a felt value, a picker for one of many. Short headers break a long list into groups.</p>
+
+    <section class="section" data-enter>
+      <div class="ctx">
+        <div class="ctx-tabs" role="tablist" aria-label="Platform">
+          <button class="ctx-tab" role="tab" aria-selected="true" data-ctx="mobile">mobile</button>
+          <button class="ctx-tab" role="tab" aria-selected="false" data-ctx="web">web</button>
+        </div>
+        <div class="ctx-panel" role="tabpanel" data-ctx="mobile">
+          <p class="prose muted">On a phone every row is full-width and tall enough to tap, the label on the left and the control on the right, or, for a slider or picker, the control on its own line below the label. One hairline between rows, nothing boxed.</p>
+          <ul class="anatomy">
+            <li><b>Instant vs on-save</b>: a toggle takes effect at once; a checkbox waits for save.</li>
+            <li><b>Full-row</b>: the whole row is the target where the control is a switch.</li>
+            <li><b>Groups</b>: a short header every few rows, not a box per setting.</li>
+            <li><b>Below for wide controls</b>: a slider or picker sits under its label.</li>
+          </ul>
+          <div class="ctx-ex">
+            <p class="ctx-ex-label">example: a settings group, one control per row</p>
+            <div class="ctx-frame phone">
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)"><span>wi-fi</span><span class="c-toggle on"><span class="track"><span class="thumb"></span></span><span class="state">on</span></span></div>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)"><span>bluetooth</span><span class="c-toggle"><span class="track"><span class="thumb"></span></span><span class="state">off</span></span></div>
+              <label class="c-check" style="padding:12px 0;border-bottom:1px solid var(--line);margin:0"><input type="checkbox" checked><span class="box"></span> notifications on lock screen</label>
+              <div style="padding:14px 0;border-bottom:1px solid var(--line)"><span class="lbl">brightness</span><input class="c-slider fw" type="range" min="0" max="100" value="70" aria-label="Brightness"></div>
+              <div style="padding:14px 0"><span class="lbl">accent colour</span><select class="c-picker" style="width:100%;max-width:none" aria-label="Accent colour"><option>cyan</option><option>lime</option><option>magenta</option><option>orange</option></select></div>
+            </div>
+          </div>
+        </div>
+        <div class="ctx-panel" role="tabpanel" data-ctx="web" hidden>
+          <p class="prose muted">On a wider screen the label and its control can sit on one line with room to spare, rows can be a touch denser, and a long settings surface can split into sections side by side or behind a <a href="pivot.html">pivot</a>. The controls and the hairlines are the same; only the density changes.</p>
+          <ul class="anatomy">
+            <li><b>One line</b>: label left, control right, with comfortable space.</li>
+            <li><b>Denser rows</b>: a pointer makes shorter rows fine.</li>
+            <li><b>Section it</b>: group with headers, or facet with a pivot.</li>
+            <li><b>Same parts</b>: the controls don't change, only the layout.</li>
+          </ul>
+          <div class="ctx-ex">
+            <p class="ctx-ex-label">example: label and control on one row</p>
+            <div class="ctx-frame">
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)"><span>wi-fi</span><span class="c-toggle on"><span class="track"><span class="thumb"></span></span><span class="state">on</span></span></div>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)"><span>sync over cellular</span><span class="c-toggle"><span class="track"><span class="thumb"></span></span><span class="state">off</span></span></div>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:20px;padding:12px 0"><span>accent colour</span><select class="c-picker" aria-label="Accent colour"><option>cyan</option><option>lime</option><option>magenta</option></select></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" data-enter>
+      <h2 class="section-head">What it's made of</h2>
+      <ul class="anatomy" style="max-width:56ch">
+        <li><a href="buttons.html">Toggle switch</a>: for a setting that takes effect the instant it is flipped.</li>
+        <li><a href="checkbox.html">Checkbox</a>: for an option that applies when the form is saved.</li>
+        <li><a href="slider.html">Slider</a>: for a felt, continuous value like brightness.</li>
+        <li><a href="picker.html">List picker</a>: for one choice from many, such as the accent.</li>
+        <li><a href="lists.html">Lists</a>: the row rhythm and the hairline dividers.</li>
+      </ul>
+    </section>
+
+    <section class="section" data-enter>
+      <h2 class="section-head">Using it</h2>
+      <div class="dd">
+        <div class="do">
+          <h4>Do</h4>
+          <ul>
+            <li>Use a toggle for instant settings, a checkbox for on-save ones.</li>
+            <li>Divide rows with a single hairline, never a box each.</li>
+            <li>Group a long list under short, plain headers.</li>
+            <li>Put a slider or picker on its own line below its label.</li>
+          </ul>
+        </div>
+        <div class="dont">
+          <h4>Don't</h4>
+          <ul>
+            <li>Mix instant and on-save controls without making it clear.</li>
+            <li>Box every setting in its own card.</li>
+            <li>Cram a wide control into a tight right-hand slot.</li>
+            <li>Leave a long list with no groups to scan.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="sources">
+      <h2>Sources</h2>
+      <ul>
+        <li><a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/ff402557(v=vs.105)">Themes for Windows Phone</a> <span>Microsoft</span></li>
+        <li><a href="https://tableless.github.io/exemplos/pdf/guidelines-interface-mobiles/UI%20Design%20and%20Interaction%20Guide%20for%20Windows%20Phone%207%20v2.0.pdf">UI Design and Interaction Guide for Windows Phone 7 v2.0</a> <span>Microsoft, 2010</span></li>
+      </ul>
+    </section>
+  </main>
+  <aside class="toc">
+    <p class="toc-head">Patterns</p>
+    <nav class="toc-sections">
+      <a href="forms.html">Forms &amp; sign-in</a>
+      <a href="settings.html">Settings</a>
+      <a href="list-detail.html">List &amp; detail</a>
+      <a href="app-home.html">App home</a>
+    </nav>
+  </aside>
+  </div>
+
+  <footer class="footer">
+    <div>Designed and built by <a href="https://github.com/rohanpaldesign">Rohan Pal</a> &middot; open-source, MIT.</div>
+    <div class="note">Inspired by Microsoft's Metro. Not affiliated with or endorsed by Microsoft.</div>
+  </footer>
+  <script src="js/metropolis.js?v=43"></script>
+</body>
+</html>

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>List &amp; detail, Metropolis</title>
+<meta name="description" content="The list and detail pattern in Metropolis: a list that opens an item, with pivot facets, as a flow on a phone and two panes on the web.">
+<link rel="stylesheet" href="css/metropolis.css?v=43">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html"><span class="brand-word">metropolis</span></a>
+    <nav class="pivot-nav">
+      <a href="index.html">overview</a>
+      <a href="principles.html">principles</a>
+      <a href="foundations.html">foundations</a>
+      <a href="components.html">components</a>
+      <a href="patterns.html" aria-current="page">patterns</a>
+      <a href="demo/">demo</a>
+    </nav>
+    <button class="theme-toggle" aria-label="Switch theme" title="Switch theme"></button>
+  </header>
+
+  <div class="withtoc">
+  <main class="page">
+    <p class="crumb"><a href="patterns.html">patterns</a> / list &amp; detail</p>
+    <h1 class="page-title" data-enter style="margin-top:10px">list &amp; detail</h1>
+    <p class="lead" data-enter>The workhorse of most apps: a list of things, and the full view of the one you pick. Mail, people, files, a feed. Pivot headers across the top filter the same list into a few facets. How the two halves sit depends on the screen: a flow of two pages on a phone, two panes side by side on the web.</p>
+
+    <section class="section" data-enter>
+      <div class="ctx">
+        <div class="ctx-tabs" role="tablist" aria-label="Platform">
+          <button class="ctx-tab" role="tab" aria-selected="true" data-ctx="mobile">mobile</button>
+          <button class="ctx-tab" role="tab" aria-selected="false" data-ctx="web">web</button>
+        </div>
+        <div class="ctx-panel" role="tabpanel" data-ctx="mobile">
+          <p class="prose muted">On a phone the list owns the screen; tapping a row opens the detail as its own page, arriving with a turnstile, and the hardware back returns to the list. Pivot headers across the top switch facets without leaving the list.</p>
+          <ul class="anatomy">
+            <li><b>Two pages</b>: the list, then the detail; back returns.</li>
+            <li><b>Facets on top</b>: a pivot filters the list in place.</li>
+            <li><b>Full-width rows</b>: a lead, a primary line, a muted second line.</li>
+            <li><b>Turnstile</b>: the detail arrives with the page transition.</li>
+          </ul>
+          <div class="ctx-ex">
+            <p class="ctx-ex-label">example: a pivot over a full-width list</p>
+            <div class="ctx-frame phone bare">
+              <div class="c-pivot"><button aria-current="true">inbox</button><button aria-current="false">unread</button><button aria-current="false">flagged</button></div>
+              <ul class="c-list" style="margin-top:12px">
+                <li><span class="ava" style="--tile:#1ba1e2">DT</span><span><span class="pri">Design Team</span><span class="sec">Turnstile timing review</span></span></li>
+                <li><span class="ava" style="--tile:#e51400">AS</span><span><span class="pri">Albert</span><span class="sec">content before chrome</span></span></li>
+                <li><span class="ava" style="--tile:#60a917">B2</span><span><span class="pri">Build 2011</span><span class="sec">principles &amp; personality</span></span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="ctx-panel" role="tabpanel" data-ctx="web" hidden>
+          <p class="prose muted">With the room of a wide screen the two halves sit together: the list in a column on the left, the selected item's detail in the larger pane beside it, so picking a row updates the pane instead of navigating away. The pivot still facets the list.</p>
+          <ul class="anatomy">
+            <li><b>Two panes</b>: list left, detail right; selection updates the pane.</li>
+            <li><b>Selected row</b>: marked in the list, by more than colour.</li>
+            <li><b>Facets</b>: the pivot narrows the list column.</li>
+            <li><b>Actions</b>: the detail's own actions sit in its app bar.</li>
+          </ul>
+          <div class="ctx-ex">
+            <p class="ctx-ex-label">example: list and detail, side by side</p>
+            <div class="ctx-frame">
+              <div style="display:grid;grid-template-columns:168px 1fr;gap:20px;align-items:start">
+                <ul class="c-list">
+                  <li><span class="ava" style="--tile:#1ba1e2">DT</span><span><span class="pri">Design Team</span><span class="sec">Turnstile timing</span></span></li>
+                  <li><span class="ava" style="--tile:#e51400">AS</span><span><span class="pri">Albert</span><span class="sec">content first</span></span></li>
+                </ul>
+                <div>
+                  <h2 class="section-head" style="margin-top:0">Turnstile timing review</h2>
+                  <p class="lbl" style="margin:0 0 10px">Design Team &middot; 9:42</p>
+                  <p class="prose muted" style="margin:0">Children rotate about the left edge in staggered succession, out to eighty degrees and back, on a decelerating ease. Let's lock the stagger before Build.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" data-enter>
+      <h2 class="section-head">What it's made of</h2>
+      <ul class="anatomy" style="max-width:56ch">
+        <li><a href="lists.html">Lists</a>: the rows, each with a lead, a primary and a secondary line.</li>
+        <li><a href="pivot.html">Pivot</a>: the facet headers that filter the list.</li>
+        <li><a href="appbar.html">App bar</a>: the detail's actions, at the bottom edge.</li>
+        <li><a href="motion.html">Motion</a>: the turnstile that carries the phone from list to detail.</li>
+      </ul>
+    </section>
+
+    <section class="section" data-enter>
+      <h2 class="section-head">Using it</h2>
+      <div class="dd">
+        <div class="do">
+          <h4>Do</h4>
+          <ul>
+            <li>Flow list to detail on a phone; pane beside list on the web.</li>
+            <li>Use a pivot for a few facets of the same list.</li>
+            <li>Mark the selected row by more than colour in a two-pane view.</li>
+            <li>Keep the detail's actions in its own app bar.</li>
+          </ul>
+        </div>
+        <div class="dont">
+          <h4>Don't</h4>
+          <ul>
+            <li>Open a modal over the list where a detail page or pane fits.</li>
+            <li>Use a pivot for unrelated destinations; that is navigation.</li>
+            <li>Box each list row in a card.</li>
+            <li>Lose the back route from a phone's detail page.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="sources">
+      <h2>Sources</h2>
+      <ul>
+        <li><a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/hh872191(v=win.10)">Laying out an app page</a> <span>Microsoft</span></li>
+        <li><a href="https://tableless.github.io/exemplos/pdf/guidelines-interface-mobiles/UI%20Design%20and%20Interaction%20Guide%20for%20Windows%20Phone%207%20v2.0.pdf">UI Design and Interaction Guide for Windows Phone 7 v2.0</a> <span>Microsoft, 2010</span></li>
+      </ul>
+    </section>
+  </main>
+  <aside class="toc">
+    <p class="toc-head">Patterns</p>
+    <nav class="toc-sections">
+      <a href="forms.html">Forms &amp; sign-in</a>
+      <a href="settings.html">Settings</a>
+      <a href="list-detail.html">List &amp; detail</a>
+      <a href="app-home.html">App home</a>
+    </nav>
+  </aside>
+  </div>
+
+  <footer class="footer">
+    <div>Designed and built by <a href="https://github.com/rohanpaldesign">Rohan Pal</a> &middot; open-source, MIT.</div>
+    <div class="note">Inspired by Microsoft's Metro. Not affiliated with or endorsed by Microsoft.</div>
+  </footer>
+  <script src="js/metropolis.js?v=43"></script>
+</body>
+</html>

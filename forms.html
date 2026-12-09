@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forms &amp; sign-in, Metropolis</title>
+<meta name="description" content="The form pattern in Metropolis: labelled fields, a password with a reveal, one accent action and a quiet link.">
+<link rel="stylesheet" href="css/metropolis.css?v=43">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html"><span class="brand-word">metropolis</span></a>
+    <nav class="pivot-nav">
+      <a href="index.html">overview</a>
+      <a href="principles.html">principles</a>
+      <a href="foundations.html">foundations</a>
+      <a href="components.html">components</a>
+      <a href="patterns.html" aria-current="page">patterns</a>
+      <a href="demo/">demo</a>
+    </nav>
+    <button class="theme-toggle" aria-label="Switch theme" title="Switch theme"></button>
+  </header>
+
+  <div class="withtoc">
+  <main class="page">
+    <p class="crumb"><a href="patterns.html">patterns</a> / forms &amp; sign-in</p>
+    <h1 class="page-title" data-enter style="margin-top:10px">forms &amp; sign-in</h1>
+    <p class="lead" data-enter>A form is the plainest composition in the system: a stack of labelled fields, one accent action for the thing you came to do, and a quiet link for everything secondary. It reads top to bottom, the content leads, and the only colour is the primary button and the border of the field you are in.</p>
+
+    <section class="section" data-enter>
+      <div class="ctx">
+        <div class="ctx-tabs" role="tablist" aria-label="Platform">
+          <button class="ctx-tab" role="tab" aria-selected="true" data-ctx="mobile">mobile</button>
+          <button class="ctx-tab" role="tab" aria-selected="false" data-ctx="web">web</button>
+        </div>
+        <div class="ctx-panel" role="tabpanel" data-ctx="mobile">
+          <p class="prose muted">On a phone the form is a single full-width column. Labels sit above their fields, the primary action is one accent button near the foot, and the secondary route is a link below it rather than a second button competing for the eye.</p>
+          <ul class="anatomy">
+            <li><b>One column</b>: full-width fields, label above each.</li>
+            <li><b>One accent</b>: a single accent button for the primary action.</li>
+            <li><b>Secondary as a link</b>: "forgot password" is a link, not a button.</li>
+            <li><b>Keyboard-aware</b>: the focused field scrolls above the keyboard.</li>
+          </ul>
+          <div class="ctx-ex">
+            <p class="ctx-ex-label">example: a sign-in screen, filled top-down</p>
+            <div class="ctx-frame phone">
+              <label class="c-field"><span class="c-flabel">email</span><input class="c-input" type="email" placeholder="you@example.com"></label>
+              <div class="c-pass"><input class="c-input" type="password" value="metropolis" aria-label="Password"><button class="reveal" type="button">show</button></div>
+              <label class="c-check" style="margin-top:16px"><input type="checkbox" checked><span class="box"></span> keep me signed in</label>
+              <button class="c-btn accent fw" type="button" data-tilt style="margin-top:18px">sign in</button>
+              <button class="c-link" type="button" style="display:block;margin-top:14px">forgot password?</button>
+            </div>
+          </div>
+        </div>
+        <div class="ctx-panel" role="tabpanel" data-ctx="web" hidden>
+          <p class="prose muted">With a pointer the form stays a constrained single column rather than sprawling across the width; related fields can pair on a row. Validation sits quietly below the field, the actions align to the right, and the accent button is last as the default.</p>
+          <ul class="anatomy">
+            <li><b>Constrained</b>: a readable column width, not the whole page.</li>
+            <li><b>Pairs</b>: short related fields can share a row.</li>
+            <li><b>Inline help</b>: hints and errors below the field, in plain text.</li>
+            <li><b>Actions right</b>: secondary link, then the accent default, right-aligned.</li>
+          </ul>
+          <div class="ctx-ex">
+            <p class="ctx-ex-label">example: a constrained form with inline help</p>
+            <div class="ctx-frame">
+              <div class="row" style="align-items:flex-end;gap:14px">
+                <label class="c-field" style="flex:1;margin:0"><span class="c-flabel">first name</span><input class="c-input" placeholder="Albert"></label>
+                <label class="c-field" style="flex:1;margin:0"><span class="c-flabel">last name</span><input class="c-input" placeholder="Shum"></label>
+              </div>
+              <div class="c-pass"><input class="c-input" type="password" value="metropolis" aria-label="Password"><button class="reveal" type="button">show</button></div>
+              <p class="lbl" style="margin:6px 0 0">use 8 or more characters</p>
+              <div class="row end" style="margin-top:18px"><button class="c-link" type="button">cancel</button><button class="c-btn accent" type="button" data-tilt>create account</button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" data-enter>
+      <h2 class="section-head">What it's made of</h2>
+      <ul class="anatomy" style="max-width:56ch">
+        <li><a href="inputs.html">Text input</a>: the labelled fields, including the email and the password field with its reveal.</li>
+        <li><a href="checkbox.html">Checkbox</a>: a standalone option such as "keep me signed in".</li>
+        <li><a href="buttons.html">Buttons</a>: one accent button for the primary action.</li>
+        <li><a href="linkbutton.html">Link button</a>: the secondary route, quiet and boxless.</li>
+        <li><a href="autosuggest.html">Autosuggest</a> or a <a href="picker.html">list picker</a>: for a field with a known set of values.</li>
+      </ul>
+    </section>
+
+    <section class="section" data-enter>
+      <h2 class="section-head">Using it</h2>
+      <div class="dd">
+        <div class="do">
+          <h4>Do</h4>
+          <ul>
+            <li>Keep one accent button for the primary action.</li>
+            <li>Label every field above it; never rely on the placeholder.</li>
+            <li>Mask the password but offer a reveal, not a confirm field.</li>
+            <li>Put validation in plain text below the field.</li>
+          </ul>
+        </div>
+        <div class="dont">
+          <h4>Don't</h4>
+          <ul>
+            <li>Give two actions equal, accented weight.</li>
+            <li>Stretch fields across the full width of a wide screen.</li>
+            <li>Colour a field red before it has been touched.</li>
+            <li>Make "forgot password" a full button.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="sources">
+      <h2>Sources</h2>
+      <ul>
+        <li><a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/ff402557(v=vs.105)">Themes for Windows Phone</a> <span>Microsoft</span></li>
+        <li><a href="https://tableless.github.io/exemplos/pdf/guidelines-interface-mobiles/UI%20Design%20and%20Interaction%20Guide%20for%20Windows%20Phone%207%20v2.0.pdf">UI Design and Interaction Guide for Windows Phone 7 v2.0</a> <span>Microsoft, 2010</span></li>
+      </ul>
+    </section>
+  </main>
+  <aside class="toc">
+    <p class="toc-head">Patterns</p>
+    <nav class="toc-sections">
+      <a href="forms.html">Forms &amp; sign-in</a>
+      <a href="settings.html">Settings</a>
+      <a href="list-detail.html">List &amp; detail</a>
+      <a href="app-home.html">App home</a>
+    </nav>
+  </aside>
+  </div>
+
+  <footer class="footer">
+    <div>Designed and built by <a href="https://github.com/rohanpaldesign">Rohan Pal</a> &middot; open-source, MIT.</div>
+    <div class="note">Inspired by Microsoft's Metro. Not affiliated with or endorsed by Microsoft.</div>
+  </footer>
+  <script src="js/metropolis.js?v=43"></script>
+</body>
+</html>

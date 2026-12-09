@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>App home, Metropolis</title>
+<meta name="description" content="The app home pattern in Metropolis: a grid of live tiles, or a panorama that gathers everything the app does.">
+<link rel="stylesheet" href="css/metropolis.css?v=43">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html"><span class="brand-word">metropolis</span></a>
+    <nav class="pivot-nav">
+      <a href="index.html">overview</a>
+      <a href="principles.html">principles</a>
+      <a href="foundations.html">foundations</a>
+      <a href="components.html">components</a>
+      <a href="patterns.html" aria-current="page">patterns</a>
+      <a href="demo/">demo</a>
+    </nav>
+    <button class="theme-toggle" aria-label="Switch theme" title="Switch theme"></button>
+  </header>
+
+  <div class="withtoc">
+  <main class="page">
+    <p class="crumb"><a href="patterns.html">patterns</a> / app home</p>
+    <h1 class="page-title" data-enter style="margin-top:10px">app home</h1>
+    <p class="lead" data-enter>The front door. Metro gives it two shapes. A grid of <a href="tiles.html">live tiles</a> is the launcher: each tile is the face of a section and shows a little of what is inside. A <a href="panorama.html">panorama</a> is the branded canvas: one wide surface that gathers everything the app does under an oversized title. Tiles are for launching; a panorama is for exploring.</p>
+
+    <section class="section" data-enter>
+      <div class="ctx">
+        <div class="ctx-tabs" role="tablist" aria-label="Platform">
+          <button class="ctx-tab" role="tab" aria-selected="true" data-ctx="mobile">mobile</button>
+          <button class="ctx-tab" role="tab" aria-selected="false" data-ctx="web">web</button>
+        </div>
+        <div class="ctx-panel" role="tabpanel" data-ctx="mobile">
+          <p class="prose muted">On a phone the home is a vertical, thumb-scrolled grid of tiles, the launcher and the morning glance in one. A tile carries a count and a live line so "anything new?" is answered without opening the app. Pick the tile size by how much each section has to say.</p>
+          <ul class="anatomy">
+            <li><b>Grid</b>: two columns of tiles, scrolled vertically.</li>
+            <li><b>Glance</b>: a count and one live line per tile.</li>
+            <li><b>Sizes</b>: wide for a section with a real glance, small to just launch.</li>
+            <li><b>Cascade</b>: tiles arrive in a staggered entrance, not all at once.</li>
+          </ul>
+          <div class="ctx-ex">
+            <p class="ctx-ex-label">example: a start screen of live tiles</p>
+            <div class="ctx-frame bare phone"><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+              <div class="c-tile" style="width:auto;max-width:none;height:104px;grid-column:span 2;background:#1ba1e2"><span style="position:absolute;left:12px;bottom:10px">people</span><span style="position:absolute;right:12px;top:10px">3</span></div>
+              <div class="c-tile" style="width:auto;max-width:none;height:104px;background:#e51400"><span style="position:absolute;left:12px;bottom:10px">mail</span><span style="position:absolute;right:12px;top:10px">8</span></div>
+              <div class="c-tile" style="width:auto;max-width:none;height:104px;background:#8c00ff"><span style="position:absolute;left:12px;bottom:10px">music</span></div>
+              <div class="c-tile" style="width:auto;max-width:none;height:104px;background:#60a917"><span style="position:absolute;left:12px;bottom:10px">photos</span></div>
+              <div class="c-tile" style="width:auto;max-width:none;height:104px;background:#f09609"><span style="position:absolute;left:12px;bottom:10px">store</span></div>
+            </div></div>
+          </div>
+        </div>
+        <div class="ctx-panel" role="tabpanel" data-ctx="web" hidden>
+          <p class="prose muted">On a wide screen the home becomes a panorama or a hub: one canvas, wider than the view, panned sideways past loosely grouped sections under a big title. It is a front door to explore, not a place to work. The same tiles can also stand in as a dashboard of live sections.</p>
+          <ul class="anatomy">
+            <li><b>Panorama</b>: a wide canvas, the next section peeking in.</li>
+            <li><b>Parallax</b>: the title drifts slower than the content.</li>
+            <li><b>Loose groups</b>: sections of varied width, no chrome between.</li>
+            <li><b>Or a dashboard</b>: wide tiles carrying real data on a large screen.</li>
+          </ul>
+          <div class="ctx-ex">
+            <p class="ctx-ex-label">example: a panorama front door</p>
+            <div class="ctx-frame bare"><div class="c-pano"><div class="c-pano-track">
+              <div class="c-pano-sec" style="width:auto"><div class="c-pano-title">music</div></div>
+              <div class="c-pano-sec"><h4>history</h4><ul class="c-list"><li><span class="ava" style="--tile:#1ba1e2">NP</span><span><span class="pri">now playing</span><span class="sec">The Man-Machine</span></span></li></ul></div>
+              <div class="c-pano-sec"><h4>new</h4><p>featured album, new releases</p></div>
+            </div></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" data-enter>
+      <h2 class="section-head">What it's made of</h2>
+      <ul class="anatomy" style="max-width:56ch">
+        <li><a href="tiles.html">Live tiles</a>: the launcher grid, each tile a section's living face.</li>
+        <li><a href="badge.html">Badge</a>: the count that rides a tile.</li>
+        <li><a href="panorama.html">Panorama</a> and <a href="hub.html">hub</a>: the wide canvas and the content it carries.</li>
+        <li><a href="status.html">Status bar</a>: the thin system tray above it all.</li>
+        <li><a href="appbar.html">App bar</a>: a screen's actions, when the home has any.</li>
+      </ul>
+    </section>
+
+    <section class="section" data-enter>
+      <h2 class="section-head">Using it</h2>
+      <div class="dd">
+        <div class="do">
+          <h4>Do</h4>
+          <ul>
+            <li>Use a tile grid to launch, a panorama to explore.</li>
+            <li>Show one live, glanceable thing per tile.</li>
+            <li>Let an oversized title set the tone of a panorama.</li>
+            <li>Pin what matters: a person or a playlist, not only apps.</li>
+          </ul>
+        </div>
+        <div class="dont">
+          <h4>Don't</h4>
+          <ul>
+            <li>Make a panorama a place to get real work done.</li>
+            <li>Crowd a tile with several numbers or lines.</li>
+            <li>Hide that a panorama continues past the edge.</li>
+            <li>Nest a pivot inside a panorama.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="sources">
+      <h2>Sources</h2>
+      <ul>
+        <li><a href="https://blogs.windows.com/windowsdeveloper/2011/02/17/from-transportation-to-pixels/">From Transportation to Pixels</a> <span>Windows Phone Design Team, 2011</span></li>
+        <li><a href="https://tableless.github.io/exemplos/pdf/guidelines-interface-mobiles/UI%20Design%20and%20Interaction%20Guide%20for%20Windows%20Phone%207%20v2.0.pdf">UI Design and Interaction Guide for Windows Phone 7 v2.0</a> <span>Microsoft, 2010</span></li>
+      </ul>
+    </section>
+  </main>
+  <aside class="toc">
+    <p class="toc-head">Patterns</p>
+    <nav class="toc-sections">
+      <a href="forms.html">Forms &amp; sign-in</a>
+      <a href="settings.html">Settings</a>
+      <a href="list-detail.html">List &amp; detail</a>
+      <a href="app-home.html">App home</a>
+    </nav>
+  </aside>
+  </div>
+
+  <footer class="footer">
+    <div>Designed and built by <a href="https://github.com/rohanpaldesign">Rohan Pal</a> &middot; open-source, MIT.</div>
+    <div class="note">Inspired by Microsoft's Metro. Not affiliated with or endorsed by Microsoft.</div>
+  </footer>
+  <script src="js/metropolis.js?v=43"></script>
+</body>
+</html>

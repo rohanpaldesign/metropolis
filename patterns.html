@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Patterns, Metropolis</title>
+<meta name="description" content="Patterns in Metropolis: the components composed into real screens, with the rules for assembling them.">
+<link rel="stylesheet" href="css/metropolis.css?v=43">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html"><span class="brand-word">metropolis</span></a>
+    <nav class="pivot-nav">
+      <a href="index.html">overview</a>
+      <a href="principles.html">principles</a>
+      <a href="foundations.html">foundations</a>
+      <a href="components.html">components</a>
+      <a href="patterns.html" aria-current="page">patterns</a>
+      <a href="demo/">demo</a>
+    </nav>
+    <button class="theme-toggle" aria-label="Switch theme" title="Switch theme"></button>
+  </header>
+
+  <main class="page">
+    <h1 class="page-title" data-enter>patterns</h1>
+    <p class="lead" data-enter>Components are the parts; patterns are the parts put together into real screens. Each one shows a composition the system is built to make, a form, a settings page, a list that opens a detail, an app's home, with the rules for how the pieces sit together and when to reach for it. Where a component page answers "what is this control", a pattern answers "how do I build the screen".</p>
+
+    <div class="hub">
+      <a class="hub-card" href="forms.html" data-enter>
+        <h3>Forms &amp; sign-in</h3>
+        <p>Fields, a password with a reveal, one accent action and a quiet link, laid out to fill top-down.</p>
+      </a>
+      <a class="hub-card" href="settings.html" data-enter>
+        <h3>Settings</h3>
+        <p>A scannable list of toggles, checkboxes, a slider and a picker, grouped under plain headers.</p>
+      </a>
+      <a class="hub-card" href="list-detail.html" data-enter>
+        <h3>List &amp; detail</h3>
+        <p>A list that opens an item, with pivot facets on top, as a flow on a phone and two panes on the web.</p>
+      </a>
+      <a class="hub-card" href="app-home.html" data-enter>
+        <h3>App home</h3>
+        <p>The front door: a grid of live tiles, or a panorama that gathers everything the app does.</p>
+      </a>
+    </div>
+
+    <section class="section" data-enter style="margin-top:40px">
+      <h2 class="section-head">How to read a pattern</h2>
+      <p class="prose muted">Each pattern page leads with the screen itself, then names the components it is made of (every one links to its own page), the rules for laying them out on a phone and on the web, and a short do and don't. Nothing in a pattern is a new component; it is the existing parts, arranged. Start from the <a href="components.html">components</a> when you need a single control, come here when you need a screen.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div>Designed and built by <a href="https://github.com/rohanpaldesign">Rohan Pal</a> &middot; open-source, MIT.</div>
+    <div class="note">Inspired by Microsoft's Metro. Not affiliated with or endorsed by Microsoft.</div>
+  </footer>
+  <script src="js/metropolis.js?v=43"></script>
+</body>
+</html>
