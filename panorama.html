@@ -26,109 +26,170 @@
     <h1 class="page-title" data-enter style="margin-top:10px">panorama</h1>
     <p class="lead" data-enter>One canvas wider than the screen, panned sideways. The title runs off the right edge, the sections sit side by side, and the next one peeks in so you know to keep going. It is the signature Metro surface: a branded front door to explore, not a place to get work done.</p>
 
-    <section class="section" data-enter>
-      <h2 class="section-head">The surface</h2>
-      <p class="prose muted">Drag it sideways. The screen shows a slice at a time; the oversized title spans the whole canvas and drifts behind the content, and the edge of the next section invites the swipe.</p>
-      <div class="c-pano">
-        <div class="c-pano-track">
-          <div class="c-pano-sec" style="width:auto"><div class="c-pano-title">people</div></div>
-          <div class="c-pano-sec">
-            <h4>all</h4>
-            <ul class="c-list">
-              <li><span class="ava" style="--tile:#1ba1e2">AS</span><span><span class="pri">Albert Shum</span><span class="sec">design lead</span></span></li>
-              <li><span class="ava" style="--tile:#e51400">JF</span><span><span class="pri">Jeff Fong</span><span class="sec">wp design</span></span></li>
-            </ul>
-          </div>
-          <div class="c-pano-sec"><h4>what's new</h4><p>The background pans at a slower rate than the content, so the canvas feels deep rather than flat.</p></div>
-          <div class="c-pano-sec"><h4>recent</h4><p>Each section is its own width; the next one peeks in to invite the swipe.</p></div>
-        </div>
+    <div class="ptabs" data-enter>
+      <div class="ptabs-bar" role="tablist" aria-label="Section">
+        <button class="ptab" role="tab" aria-selected="true" data-tab="guidelines">guidelines</button>
+        <button class="ptab" role="tab" aria-selected="false" data-tab="specs">specs</button>
+        <button class="ptab" role="tab" aria-selected="false" data-tab="code">code</button>
+        <button class="ptab" role="tab" aria-selected="false" data-tab="a11y">accessibility</button>
       </div>
-    </section>
 
-    <section class="section" data-enter>
-      <h2 class="section-head">Anatomy</h2>
-      <p class="prose muted">A panorama is a background, a title, and a run of sections laid out in one horizontal strip. The title is set large and light and bleeds past the right edge. Sections are loosely grouped and vary in width to fit what they hold; between them there is nothing, no divider, no box, just space.</p>
-      <div class="code">canvas:   one wide horizontal strip
-title:    oversized, light, runs off the edge
-sections: varied widths, loosely grouped
-peek:     the next section shows at the edge
-parallax: background drifts slower than content</div>
-    </section>
+      <!-- ===================== GUIDELINES ===================== -->
+      <div class="ppanel" role="tabpanel" data-tab="guidelines">
+        <section class="section">
+          <h2 class="section-head">The surface</h2>
+          <p class="prose muted">Drag it sideways. The screen shows a slice at a time; the oversized title spans the whole canvas and drifts behind the content, and the edge of the next section invites the swipe.</p>
+          <div class="c-pano">
+            <div class="c-pano-track">
+              <div class="c-pano-sec" style="width:auto"><div class="c-pano-title">people</div></div>
+              <div class="c-pano-sec">
+                <h4>all</h4>
+                <ul class="c-list">
+                  <li><span class="ava" style="--tile:#1ba1e2">AS</span><span><span class="pri">Albert Shum</span><span class="sec">design lead</span></span></li>
+                  <li><span class="ava" style="--tile:#e51400">JF</span><span><span class="pri">Jeff Fong</span><span class="sec">wp design</span></span></li>
+                </ul>
+              </div>
+              <div class="c-pano-sec"><h4>what's new</h4><p>The background pans at a slower rate than the content, so the canvas feels deep rather than flat.</p></div>
+              <div class="c-pano-sec"><h4>recent</h4><p>Each section is its own width; the next one peeks in to invite the swipe.</p></div>
+            </div>
+          </div>
+        </section>
 
-    <section class="section" data-enter>
-      <h2 class="section-head">The layers</h2>
-      <p class="prose muted">What gives a panorama its depth is that it is built in layers that pan at different speeds, the way a multiplane camera lends a flat cel animation depth. Swipe once and three things move at once, each by a different amount.</p>
-      <div class="code">background:  one image, wider than the whole panorama,
+        <section class="section">
+          <h2 class="section-head">The layers</h2>
+          <p class="prose muted">What gives a panorama its depth is that it is built in layers that pan at different speeds, the way a multiplane camera lends a flat cel animation depth. Swipe once and three things move at once, each by a different amount.</p>
+          <div class="code">background:  one image, wider than the whole panorama,
             pans slowest, so it reads as far away
 title:      the oversized app title, pans slower than
             the sections and bleeds off the right edge
 sections:   the content, pans with your finger (fastest)</div>
-      <p class="prose muted">The background is a single image stretched across the entire canvas, not one per section, so it slides by continuously rather than snapping. Because the layers travel at different rates, their edges never align the same way twice, and that is what makes the surface feel alive rather than like one long flat strip. Keep the background quiet and low in contrast: it sits behind type and content and must never compete with them. See <a href="motion.html">motion</a> for the parallax timing.</p>
-    </section>
+          <p class="prose muted">The background is a single image stretched across the entire canvas, not one per section, so it slides by continuously rather than snapping. Because the layers travel at different rates, their edges never align the same way twice, and that is what makes the surface feel alive rather than like one long flat strip. Keep the background quiet and low in contrast: it sits behind type and content and must never compete with them. See <a href="motion.html">motion</a> for the parallax timing.</p>
+        </section>
 
-    <section class="section" data-enter>
-      <h2 class="section-head">Panorama, hub, pivot</h2>
-      <p class="prose muted">The panorama is the <b>control</b>: the wide panning canvas with the parallax title. The <a href="hub.html">hub</a> is the <b>pattern</b> it most often carries, an app's home that gathers everything it does. The <a href="pivot.html">pivot</a> is the other model entirely: fixed tabs over filtered views of one kind of thing. Panorama invites wandering; pivot switches between known views. Never nest one in the other.</p>
-    </section>
+        <section class="section">
+          <h2 class="section-head">Panorama, hub, pivot</h2>
+          <p class="prose muted">The panorama is the <b>control</b>: the wide panning canvas with the parallax title. The <a href="hub.html">hub</a> is the <b>pattern</b> it most often carries, an app's home that gathers everything it does. The <a href="pivot.html">pivot</a> is the other model entirely: fixed tabs over filtered views of one kind of thing. Panorama invites wandering; pivot switches between known views. Never nest one in the other.</p>
+        </section>
 
-    <section class="section" data-enter>
-      <div class="ctx">
-        <div class="ctx-tabs" role="tablist" aria-label="Platform">
-          <button class="ctx-tab" role="tab" aria-selected="true" data-ctx="mobile">mobile</button>
-          <button class="ctx-tab" role="tab" aria-selected="false" data-ctx="web">web</button>
-        </div>
-        <div class="ctx-panel" role="tabpanel" data-ctx="mobile">
-          <p class="prose muted">The panorama was made for the phone. A sideways drag is a natural thumb gesture, the peeking edge teaches it with no label, and the parallax title gives a small screen the sense of a much larger space behind it.</p>
-          <ul class="anatomy">
-            <li><b>Pan</b>: a horizontal drag moves across the canvas.</li>
-            <li><b>Peek</b>: always show a sliver of the next section.</li>
-            <li><b>Parallax</b>: the title and background drift slower than content.</li>
-            <li><b>Landing</b>: use it as a front door, not a working screen.</li>
-          </ul>
-          <div class="ctx-ex">
-            <p class="ctx-ex-label">example: one slice at a time, the next section peeking in</p>
-            <div class="ctx-frame bare phone"><div class="c-pano"><div class="c-pano-track"><div class="c-pano-sec" style="width:auto"><div class="c-pano-title">music</div></div><div class="c-pano-sec"><h4>all</h4><p>albums</p></div></div></div></div>
+        <section class="section">
+          <div class="ctx">
+            <div class="ctx-tabs" role="tablist" aria-label="Platform">
+              <button class="ctx-tab" role="tab" aria-selected="true" data-ctx="mobile">mobile</button>
+              <button class="ctx-tab" role="tab" aria-selected="false" data-ctx="web">web</button>
+            </div>
+            <div class="ctx-panel" role="tabpanel" data-ctx="mobile">
+              <p class="prose muted">The panorama was made for the phone. A sideways drag is a natural thumb gesture, the peeking edge teaches it with no label, and the parallax title gives a small screen the sense of a much larger space behind it.</p>
+              <ul class="anatomy">
+                <li><b>Pan</b>: a horizontal drag moves across the canvas.</li>
+                <li><b>Peek</b>: always show a sliver of the next section.</li>
+                <li><b>Parallax</b>: the title and background drift slower than content.</li>
+                <li><b>Landing</b>: use it as a front door, not a working screen.</li>
+              </ul>
+              <div class="ctx-ex">
+                <p class="ctx-ex-label">example: one slice at a time, the next section peeking in</p>
+                <div class="ctx-frame bare phone"><div class="c-pano"><div class="c-pano-track"><div class="c-pano-sec" style="width:auto"><div class="c-pano-title">music</div></div><div class="c-pano-sec"><h4>all</h4><p>albums</p></div></div></div></div>
+              </div>
+            </div>
+            <div class="ctx-panel" role="tabpanel" data-ctx="web" hidden>
+              <p class="prose muted">On a wide screen more of the canvas shows at once, and the horizontal pan can feel unusual against the web's vertical habit. Keep the panning model but make it drivable by wheel, drag and arrow keys, and let the layout wrap when horizontal is the wrong fit.</p>
+              <ul class="anatomy">
+                <li><b>Width</b>: more sections show at once; keep the peek.</li>
+                <li><b>Input</b>: support wheel, drag and arrow-key panning.</li>
+                <li><b>Fallback</b>: wrap to a vertical layout when needed.</li>
+                <li><b>Reach</b>: every section reachable without a swipe.</li>
+              </ul>
+              <div class="ctx-ex">
+                <p class="ctx-ex-label">example: several sections visible at once on a wide screen</p>
+                <div class="ctx-frame bare"><div class="c-pano"><div class="c-pano-track"><div class="c-pano-sec" style="width:auto"><div class="c-pano-title">music</div></div><div class="c-pano-sec"><h4>all</h4><p>albums</p></div><div class="c-pano-sec"><h4>recent</h4><p>last played</p></div></div></div></div>
+              </div>
+            </div>
           </div>
-        </div>
-        <div class="ctx-panel" role="tabpanel" data-ctx="web" hidden>
-          <p class="prose muted">On a wide screen more of the canvas shows at once, and the horizontal pan can feel unusual against the web's vertical habit. Keep the panning model but make it drivable by wheel, drag and arrow keys, and let the layout wrap when horizontal is the wrong fit.</p>
-          <ul class="anatomy">
-            <li><b>Width</b>: more sections show at once; keep the peek.</li>
-            <li><b>Input</b>: support wheel, drag and arrow-key panning.</li>
-            <li><b>Fallback</b>: wrap to a vertical layout when needed.</li>
-            <li><b>Reach</b>: every section reachable without a swipe.</li>
-          </ul>
-          <div class="ctx-ex">
-            <p class="ctx-ex-label">example: several sections visible at once on a wide screen</p>
-            <div class="ctx-frame bare"><div class="c-pano"><div class="c-pano-track"><div class="c-pano-sec" style="width:auto"><div class="c-pano-title">music</div></div><div class="c-pano-sec"><h4>all</h4><p>albums</p></div><div class="c-pano-sec"><h4>recent</h4><p>last played</p></div></div></div></div>
-          </div>
-        </div>
-      </div>
-    </section>
+        </section>
 
-    <section class="section" data-enter>
-      <h2 class="section-head">Using it</h2>
-      <div class="dd">
-        <div class="do">
-          <h4>Do</h4>
-          <ul>
-            <li>Use it as a branded hub to land and explore.</li>
-            <li>Let the oversized title bleed past the edge.</li>
-            <li>Show a peek of the next section.</li>
-            <li>Vary section widths to fit their content.</li>
-          </ul>
-        </div>
-        <div class="dont">
-          <h4>Don't</h4>
-          <ul>
-            <li>Use a panorama to get real work done.</li>
-            <li>Nest a pivot inside a panorama.</li>
-            <li>Add borders or boxes around the sections.</li>
-            <li>Hide that the canvas continues past the edge.</li>
-          </ul>
-        </div>
+        <section class="section">
+          <h2 class="section-head">Using it</h2>
+          <div class="dd">
+            <div class="do">
+              <h4>Do</h4>
+              <ul>
+                <li>Use it as a branded hub to land and explore.</li>
+                <li>Let the oversized title bleed past the edge.</li>
+                <li>Show a peek of the next section.</li>
+                <li>Vary section widths to fit their content.</li>
+              </ul>
+            </div>
+            <div class="dont">
+              <h4>Don't</h4>
+              <ul>
+                <li>Use a panorama to get real work done.</li>
+                <li>Nest a pivot inside a panorama.</li>
+                <li>Add borders or boxes around the sections.</li>
+                <li>Hide that the canvas continues past the edge.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
       </div>
-    </section>
+
+      <!-- ===================== SPECS ===================== -->
+      <div class="ppanel" role="tabpanel" data-tab="specs" hidden>
+        <section class="section">
+          <h2 class="section-head">Anatomy</h2>
+          <p class="prose muted">A panorama is a background, a title, and a run of sections laid out in one horizontal strip. The title is set large and light and bleeds past the right edge. Sections are loosely grouped and vary in width to fit what they hold; between them there is nothing, no divider, no box, just space.</p>
+          <div class="code">canvas:   one wide horizontal strip
+title:    oversized, light, runs off the edge
+sections: varied widths, loosely grouped
+peek:     the next section shows at the edge
+parallax: background drifts slower than content</div>
+        </section>
+      </div>
+
+      <!-- ===================== CODE ===================== -->
+      <div class="ppanel" role="tabpanel" data-tab="code" hidden>
+        <section class="section">
+          <h2 class="section-head">Markup</h2>
+          <p class="prose muted">A <code>.c-pano</code> viewport wraps a wide <code>.c-pano-track</code> of <code>.c-pano-sec</code> sections. The first holds the oversized <code>.c-pano-title</code>; the rest carry their own small header and content. The parallax background is a CSS layer on the viewport. The script pans the track and drifts the title and background at their own rates.</p>
+          <div class="code">&lt;div class="c-pano"&gt;
+  &lt;div class="c-pano-track"&gt;
+    &lt;div class="c-pano-sec" style="width:auto"&gt;
+      &lt;div class="c-pano-title"&gt;people&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class="c-pano-sec"&gt;
+      &lt;h4&gt;all&lt;/h4&gt;
+      &hellip; content &hellip;
+    &lt;/div&gt;
+    &lt;div class="c-pano-sec"&gt; &hellip; &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</div>
+        </section>
+
+        <section class="section">
+          <h2 class="section-head">Classes</h2>
+          <ul class="anatomy" style="max-width:52ch">
+            <li><b>.c-pano</b>: the viewport that shows one slice and carries the background layer.</li>
+            <li><b>.c-pano-track</b>: the wide horizontal strip that pans.</li>
+            <li><b>.c-pano-sec</b>: one section; set its own width to fit its content.</li>
+            <li><b>.c-pano-title</b>: the oversized title that drifts and bleeds off the edge.</li>
+          </ul>
+        </section>
+      </div>
+
+      <!-- ===================== ACCESSIBILITY ===================== -->
+      <div class="ppanel" role="tabpanel" data-tab="a11y" hidden>
+        <section class="section">
+          <h2 class="section-head">Accessibility</h2>
+          <p class="prose muted">The wide pan and the layered parallax are the risks: content must be reachable without a swipe, and the depth effect must be optional.</p>
+          <ul class="anatomy" style="max-width:56ch">
+            <li><b>Reachable</b>: every section and item is reachable with Tab and arrow keys; focus moving into an off-screen section scrolls it into view.</li>
+            <li><b>Fallback</b>: where horizontal is wrong, or assistive tech is in use, let the layout wrap vertically so nothing is lost.</li>
+            <li><b>Headings</b>: the oversized title is the heading and each section has its own, so the structure is announced in order.</li>
+            <li><b>Motion</b>: the parallax layers honour <code>prefers-reduced-motion</code>, collapsing to a plain scroll with no drift.</li>
+            <li><b>Background</b>: it is decorative, kept low-contrast and marked so it is not read as content; type never relies on it.</li>
+            <li><b>Input</b>: support wheel, drag and keyboard, not touch swipe alone.</li>
+          </ul>
+        </section>
+      </div>
+    </div>
 
     <section class="sources">
       <h2>Sources</h2>
@@ -139,8 +200,6 @@ sections:   the content, pans with your finger (fastest)</div>
     </section>
   </main>
   <aside class="toc">
-    <p class="toc-head">On this page</p>
-    <nav class="toc-sections" id="onthispage"></nav>
     <p class="toc-head">Components</p>
     <select class="toc-select" id="compSelect" aria-label="Go to a component"></select>
   </aside>

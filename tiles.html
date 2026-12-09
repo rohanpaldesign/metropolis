@@ -26,97 +26,173 @@
     <h1 class="page-title" data-enter style="margin-top:10px">live tiles</h1>
     <p class="lead" data-enter>A tile is the face of an app. It is the thing you tap to open it, and, while it sits there, a small living surface that shows what is happening inside. The tile is the content, not a picture of a button that leads to content. This is the idea Metro is best remembered for.</p>
 
-    <section class="section" data-enter>
-      <h2 class="section-head">Sizes</h2>
-      <p class="prose muted">Three footprints, each earning its room. <b>Small</b> is a bare launch point, an icon and nothing more. <b>Medium</b> adds a name and a single live figure. <b>Wide</b> has space for a real glance: a headline, a count, a line of status. Pick the smallest size that still says something.</p>
-      <div class="tile-row">
-        <div class="tile-demo">
-          <div class="c-tile small" data-tilt style="--accent:#1ba1e2"><span class="glyph" data-icon="mail"></span></div>
-          <span class="tile-cap">small</span>
-        </div>
-        <div class="tile-demo">
-          <div class="c-tile" data-tilt style="--accent:#e51400"><span class="glyph" data-icon="mail"></span><span class="label">mail</span><span class="badge">8</span></div>
-          <span class="tile-cap">medium</span>
-        </div>
-        <div class="tile-demo">
-          <div class="c-tile wide" data-tilt style="--accent:#8c00ff">
-            <span class="glyph" data-icon="calendar"></span><span class="label">calendar</span>
-            <span class="tile-live">10:00 &middot; Design review<br>13:30 &middot; 1:1 with Sam</span>
-          </div>
-          <span class="tile-cap">wide</span>
-        </div>
+    <div class="ptabs" data-enter>
+      <div class="ptabs-bar" role="tablist" aria-label="Section">
+        <button class="ptab" role="tab" aria-selected="true" data-tab="guidelines">guidelines</button>
+        <button class="ptab" role="tab" aria-selected="false" data-tab="specs">specs</button>
+        <button class="ptab" role="tab" aria-selected="false" data-tab="code">code</button>
+        <button class="ptab" role="tab" aria-selected="false" data-tab="a11y">accessibility</button>
       </div>
-    </section>
 
-    <section class="section" data-enter>
-      <h2 class="section-head">Anatomy</h2>
-      <p class="prose muted">A tile holds at most a few things, and lets each one breathe. Everything sits on a flat field of one accent (or a full-bleed image). There is no border and no rounded corner; the edge of the color is the edge of the tile.</p>
-      <div class="tile-row">
-        <div class="c-tile" data-tilt style="--accent:#00aba9"><span class="glyph" data-icon="message"></span><span class="label">messages</span><span class="badge">3</span></div>
-        <ul class="anatomy">
-          <li><b>Field</b>: a solid accent or a full-bleed image, square to the edge.</li>
-          <li><b>Glyph</b>: the app's mark, upper-left, monochrome.</li>
-          <li><b>Name</b>: lower-left, light weight, lowercase.</li>
-          <li><b>Count</b>: a single badge, upper-right, for one number that matters.</li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="section" data-enter>
-      <h2 class="section-head">Living surfaces</h2>
-      <p class="prose muted">What makes a tile <i>live</i> is that it updates and shows that content in place. Two patterns do most of the work. <b>Flip</b> turns the tile over to a second face. <b>Peek</b> slides a line of fresh content up from the bottom and back. Tap either tile to see it.</p>
-      <div class="tile-row">
-        <div class="tile-demo">
-          <div class="c-tile flip" data-tilt style="--accent:#1ba1e2">
-            <div class="face front"><span class="glyph" data-icon="people"></span><span class="label">people</span></div>
-            <div class="face back"><span class="tile-live big">Sam posted<br>a new photo</span></div>
-          </div>
-          <span class="tile-cap">flip &middot; tap</span>
-        </div>
-        <div class="tile-demo">
-          <div class="c-tile peek" data-tilt style="--accent:#60a917">
-            <div class="peek-stack">
-              <div class="peek-panel"><span class="glyph" data-icon="cloud"></span><span class="label">weather</span></div>
-              <div class="peek-panel"><span class="glyph" data-icon="sun"></span><span class="tile-live">72&deg; sunny<br>clear all day</span></div>
+      <!-- ===================== GUIDELINES ===================== -->
+      <div class="ppanel" role="tabpanel" data-tab="guidelines">
+        <section class="section">
+          <h2 class="section-head">Sizes</h2>
+          <p class="prose muted">Three footprints, each earning its room. <b>Small</b> is a bare launch point, an icon and nothing more. <b>Medium</b> adds a name and a single live figure. <b>Wide</b> has space for a real glance: a headline, a count, a line of status. Pick the smallest size that still says something.</p>
+          <div class="tile-row">
+            <div class="tile-demo">
+              <div class="c-tile small" data-tilt style="--accent:#1ba1e2"><span class="glyph" data-icon="mail"></span></div>
+              <span class="tile-cap">small</span>
+            </div>
+            <div class="tile-demo">
+              <div class="c-tile" data-tilt style="--accent:#e51400"><span class="glyph" data-icon="mail"></span><span class="label">mail</span><span class="badge">8</span></div>
+              <span class="tile-cap">medium</span>
+            </div>
+            <div class="tile-demo">
+              <div class="c-tile wide" data-tilt style="--accent:#8c00ff">
+                <span class="glyph" data-icon="calendar"></span><span class="label">calendar</span>
+                <span class="tile-live">10:00 &middot; Design review<br>13:30 &middot; 1:1 with Sam</span>
+              </div>
+              <span class="tile-cap">wide</span>
             </div>
           </div>
-          <span class="tile-cap">peek &middot; tap</span>
-        </div>
-      </div>
-    </section>
+        </section>
 
-    <section class="section" data-enter>
-      <h2 class="section-head">Templates</h2>
-      <p class="prose muted">Metro ships three tile templates, each a different way to be live. <b>Flip</b> is the general-purpose face that turns front to back. <b>Iconic</b> puts one big count beside a small mark, built to be read at arm's length. <b>Cycle</b> rotates through up to nine images, for photos and albums. Flip and Cycle come in all three sizes; Iconic has no wide size.</p>
-      <div class="tile-row">
-        <div class="tile-demo">
-          <div class="c-tile" data-tilt style="--accent:#1ba1e2"><span class="glyph" data-icon="mail"></span><span class="label">mail</span><span class="badge">8</span></div>
-          <span class="tile-cap">flip</span>
-        </div>
-        <div class="tile-demo">
-          <div class="c-tile iconic" data-tilt style="--accent:#60a917"><span class="glyph" data-icon="message"></span><span class="icount">12</span><span class="label">messages</span></div>
-          <span class="tile-cap">iconic</span>
-        </div>
-        <div class="tile-demo">
-          <div class="c-tile cycle" data-tilt style="--accent:#e51400"><span class="label">photos</span></div>
-          <span class="tile-cap">cycle</span>
-        </div>
+        <section class="section">
+          <h2 class="section-head">Anatomy</h2>
+          <p class="prose muted">A tile holds at most a few things, and lets each one breathe. Everything sits on a flat field of one accent (or a full-bleed image). There is no border and no rounded corner; the edge of the color is the edge of the tile.</p>
+          <div class="tile-row">
+            <div class="c-tile" data-tilt style="--accent:#00aba9"><span class="glyph" data-icon="message"></span><span class="label">messages</span><span class="badge">3</span></div>
+            <ul class="anatomy">
+              <li><b>Field</b>: a solid accent or a full-bleed image, square to the edge.</li>
+              <li><b>Glyph</b>: the app's mark, upper-left, monochrome.</li>
+              <li><b>Name</b>: lower-left, light weight, lowercase.</li>
+              <li><b>Count</b>: a single badge, upper-right, for one number that matters.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2 class="section-head">Living surfaces</h2>
+          <p class="prose muted">What makes a tile <i>live</i> is that it updates and shows that content in place. Two patterns do most of the work. <b>Flip</b> turns the tile over to a second face. <b>Peek</b> slides a line of fresh content up from the bottom and back. Tap either tile to see it.</p>
+          <div class="tile-row">
+            <div class="tile-demo">
+              <div class="c-tile flip" data-tilt style="--accent:#1ba1e2">
+                <div class="face front"><span class="glyph" data-icon="people"></span><span class="label">people</span></div>
+                <div class="face back"><span class="tile-live big">Sam posted<br>a new photo</span></div>
+              </div>
+              <span class="tile-cap">flip &middot; tap</span>
+            </div>
+            <div class="tile-demo">
+              <div class="c-tile peek" data-tilt style="--accent:#60a917">
+                <div class="peek-stack">
+                  <div class="peek-panel"><span class="glyph" data-icon="cloud"></span><span class="label">weather</span></div>
+                  <div class="peek-panel"><span class="glyph" data-icon="sun"></span><span class="tile-live">72&deg; sunny<br>clear all day</span></div>
+                </div>
+              </div>
+              <span class="tile-cap">peek &middot; tap</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2 class="section-head">Templates</h2>
+          <p class="prose muted">Metro ships three tile templates, each a different way to be live. <b>Flip</b> is the general-purpose face that turns front to back. <b>Iconic</b> puts one big count beside a small mark, built to be read at arm's length. <b>Cycle</b> rotates through up to nine images, for photos and albums. Flip and Cycle come in all three sizes; Iconic has no wide size. Pick the template by what the app has to say: a count wants Iconic, a stream of pictures wants Cycle, everything else is Flip.</p>
+          <div class="tile-row">
+            <div class="tile-demo">
+              <div class="c-tile" data-tilt style="--accent:#1ba1e2"><span class="glyph" data-icon="mail"></span><span class="label">mail</span><span class="badge">8</span></div>
+              <span class="tile-cap">flip</span>
+            </div>
+            <div class="tile-demo">
+              <div class="c-tile iconic" data-tilt style="--accent:#60a917"><span class="glyph" data-icon="message"></span><span class="icount">12</span><span class="label">messages</span></div>
+              <span class="tile-cap">iconic</span>
+            </div>
+            <div class="tile-demo">
+              <div class="c-tile cycle" data-tilt style="--accent:#e51400"><span class="label">photos</span></div>
+              <span class="tile-cap">cycle</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2 class="section-head">Motion</h2>
+          <p class="prose muted">Tiles are never static chrome. When a screen of them opens they arrive in a quick staggered cascade rather than all at once, and pressing a tile tilts it in three dimensions toward the point of contact, then lets it settle back. The press tilt is live on every tile above. For the full motion vocabulary, see <a href="motion.html">motion</a>.</p>
+        </section>
+
+        <section class="section">
+          <div class="ctx">
+            <div class="ctx-tabs" role="tablist" aria-label="Platform">
+              <button class="ctx-tab" role="tab" aria-selected="true" data-ctx="mobile">mobile</button>
+              <button class="ctx-tab" role="tab" aria-selected="false" data-ctx="web">web</button>
+            </div>
+            <div class="ctx-panel" role="tabpanel" data-ctx="mobile">
+              <p class="prose muted">On a phone the tile is the home screen. This is where Metro began: a vertical, thumb-scrolled grid that is both the launcher and the first thing you read in the morning. Space is tight and glanced at often, so flip and peek earn their keep.</p>
+              <ul class="anatomy">
+                <li><b>Launcher</b>: tap to open; press and hold to rearrange, resize or unpin.</li>
+                <li><b>Glance</b>: a count and one live line answer "anything new?" without opening the app.</li>
+                <li><b>Pin what matters</b>: a person, a playlist or a page, not only apps.</li>
+                <li><b>Reach</b>: keep the important tiles within a thumb; two small columns fit most phones.</li>
+              </ul>
+              <div class="ctx-ex">
+                <p class="ctx-ex-label">example: the Start screen, a grid of tiles</p>
+                <div class="ctx-frame bare phone"><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div class="c-tile" style="width:auto;max-width:none;height:104px;"><span style="position:absolute;left:10px;bottom:8px">mail</span></div><div class="c-tile" style="width:auto;max-width:none;height:104px;background:#60a917;"><span style="position:absolute;left:10px;bottom:8px">people</span></div><div class="c-tile" style="width:auto;max-width:none;height:104px;background:#e51400;"><span style="position:absolute;left:10px;bottom:8px">photos</span></div><div class="c-tile" style="width:auto;max-width:none;height:104px;background:#f09609;"><span style="position:absolute;left:10px;bottom:8px">store</span></div></div></div>
+              </div>
+            </div>
+            <div class="ctx-panel" role="tabpanel" data-ctx="web" hidden>
+              <p class="prose muted">On a larger screen the same tile becomes a dashboard or a hub. There is room for many tiles at once, grouped into labelled sections, and a pointer changes the interaction: hover can surface options, but nothing essential should hide behind it.</p>
+              <ul class="anatomy">
+                <li><b>Dashboard</b>: wide and large tiles carry real data: a chart, a list, a status line.</li>
+                <li><b>Groups</b>: cluster tiles under section headers rather than one long run.</li>
+                <li><b>Pointer</b>: click to open, right-click for options; show the count without a hover.</li>
+                <li><b>Keyboard</b>: tiles are focusable and open with Enter.</li>
+              </ul>
+              <div class="ctx-ex">
+                <p class="ctx-ex-label">example: tiles as a dashboard of live metrics</p>
+                <div class="ctx-frame bare"><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px"><div class="c-tile" style="width:auto;max-width:none;height:118px;"><span style="position:absolute;left:10px;bottom:8px">revenue</span></div><div class="c-tile" style="width:auto;max-width:none;height:118px;background:#60a917;"><span style="position:absolute;left:10px;bottom:8px">users</span></div><div class="c-tile" style="width:auto;max-width:none;height:118px;background:#e51400;"><span style="position:absolute;left:10px;bottom:8px">errors</span></div><div class="c-tile" style="width:auto;max-width:none;height:118px;background:#a200ff;"><span style="position:absolute;left:10px;bottom:8px">uptime</span></div></div></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2 class="section-head">Using it</h2>
+          <div class="dd">
+            <div class="do">
+              <h4>Do</h4>
+              <ul>
+                <li>Show one live, glanceable thing per tile.</li>
+                <li>Let a solid accent or a full-bleed image fill the square.</li>
+                <li>Keep one clear focal element and a lot of air.</li>
+                <li>Match the size to how much there is to say.</li>
+              </ul>
+            </div>
+            <div class="dont">
+              <h4>Don't</h4>
+              <ul>
+                <li>Crowd a tile with several numbers or lines.</li>
+                <li>Add borders, shadows or rounded corners.</li>
+                <li>Shrink content until the text is unreadable.</li>
+                <li>Animate constantly; update when there is news.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
       </div>
-      <div class="code">size      flip / cycle     iconic
+
+      <!-- ===================== SPECS ===================== -->
+      <div class="ppanel" role="tabpanel" data-tab="specs" hidden>
+        <section class="section">
+          <h2 class="section-head">Template sizes</h2>
+          <p class="prose muted">The WXGA pixel dimensions per template; the phone scales them down for lower-resolution screens.</p>
+          <div class="code">size      flip / cycle     iconic
 small     159 x 159        110 x 110
 medium    336 x 336        202 x 202
 wide      691 x 336        (none)</div>
-      <p class="prose muted">Those are the WXGA pixel dimensions; the phone scales them down for lower-resolution screens. Pick the template by what the app has to say: a count wants Iconic, a stream of pictures wants Cycle, everything else is Flip.</p>
-    </section>
+        </section>
 
-    <section class="section" data-enter>
-      <h2 class="section-head">Motion</h2>
-      <p class="prose muted">Tiles are never static chrome. When a screen of them opens they arrive in a quick staggered cascade rather than all at once, and pressing a tile tilts it in three dimensions toward the point of contact, then lets it settle back. The press tilt is live on every tile above. For the full motion vocabulary, see <a href="motion.html">motion</a>.</p>
-    </section>
-
-    <section class="section" data-enter>
-      <h2 class="section-head">Specs</h2>
-      <div class="code">/* footprints (medium is the baseline unit) */
+        <section class="section">
+          <h2 class="section-head">Measurements</h2>
+          <div class="code">/* footprints (medium is the baseline unit) */
 small:   1x1   ~70px
 medium:  2x2    150px      /* the base tile */
 wide:    4x2    312px      /* ~2.06 : 1 */
@@ -127,66 +203,65 @@ glyph:   upper-left, ~28px, monochrome
 badge:   upper-right, one number only
 radius:  0            /* square, always */
 flip:    ~600ms, rotateX           peek: ~450ms, translateY</div>
-    </section>
-
-    <section class="section" data-enter>
-      <div class="ctx">
-        <div class="ctx-tabs" role="tablist" aria-label="Platform">
-          <button class="ctx-tab" role="tab" aria-selected="true" data-ctx="mobile">mobile</button>
-          <button class="ctx-tab" role="tab" aria-selected="false" data-ctx="web">web</button>
-        </div>
-        <div class="ctx-panel" role="tabpanel" data-ctx="mobile">
-          <p class="prose muted">On a phone the tile is the home screen. This is where Metro began: a vertical, thumb-scrolled grid that is both the launcher and the first thing you read in the morning. Space is tight and glanced at often, so flip and peek earn their keep.</p>
-          <ul class="anatomy">
-            <li><b>Launcher</b>: tap to open; press and hold to rearrange, resize or unpin.</li>
-            <li><b>Glance</b>: a count and one live line answer "anything new?" without opening the app.</li>
-            <li><b>Pin what matters</b>: a person, a playlist or a page, not only apps.</li>
-            <li><b>Reach</b>: keep the important tiles within a thumb; two small columns fit most phones.</li>
-          </ul>
-          <div class="ctx-ex">
-            <p class="ctx-ex-label">example: the Start screen, a grid of tiles</p>
-            <div class="ctx-frame bare phone"><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div class="c-tile" style="width:auto;max-width:none;height:104px;"><span style="position:absolute;left:10px;bottom:8px">mail</span></div><div class="c-tile" style="width:auto;max-width:none;height:104px;background:#60a917;"><span style="position:absolute;left:10px;bottom:8px">people</span></div><div class="c-tile" style="width:auto;max-width:none;height:104px;background:#e51400;"><span style="position:absolute;left:10px;bottom:8px">photos</span></div><div class="c-tile" style="width:auto;max-width:none;height:104px;background:#f09609;"><span style="position:absolute;left:10px;bottom:8px">store</span></div></div></div>
-          </div>
-        </div>
-        <div class="ctx-panel" role="tabpanel" data-ctx="web" hidden>
-          <p class="prose muted">On a larger screen the same tile becomes a dashboard or a hub. There is room for many tiles at once, grouped into labelled sections, and a pointer changes the interaction: hover can surface options, but nothing essential should hide behind it.</p>
-          <ul class="anatomy">
-            <li><b>Dashboard</b>: wide and large tiles carry real data: a chart, a list, a status line.</li>
-            <li><b>Groups</b>: cluster tiles under section headers rather than one long run.</li>
-            <li><b>Pointer</b>: click to open, right-click for options; show the count without a hover.</li>
-            <li><b>Keyboard</b>: tiles are focusable and open with Enter.</li>
-          </ul>
-          <div class="ctx-ex">
-            <p class="ctx-ex-label">example: tiles as a dashboard of live metrics</p>
-            <div class="ctx-frame bare"><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px"><div class="c-tile" style="width:auto;max-width:none;height:118px;"><span style="position:absolute;left:10px;bottom:8px">revenue</span></div><div class="c-tile" style="width:auto;max-width:none;height:118px;background:#60a917;"><span style="position:absolute;left:10px;bottom:8px">users</span></div><div class="c-tile" style="width:auto;max-width:none;height:118px;background:#e51400;"><span style="position:absolute;left:10px;bottom:8px">errors</span></div><div class="c-tile" style="width:auto;max-width:none;height:118px;background:#a200ff;"><span style="position:absolute;left:10px;bottom:8px">uptime</span></div></div></div>
-          </div>
-        </div>
+        </section>
       </div>
-    </section>
 
-    <section class="section" data-enter>
-      <h2 class="section-head">Using it</h2>
-      <div class="dd">
-        <div class="do">
-          <h4>Do</h4>
-          <ul>
-            <li>Show one live, glanceable thing per tile.</li>
-            <li>Let a solid accent or a full-bleed image fill the square.</li>
-            <li>Keep one clear focal element and a lot of air.</li>
-            <li>Match the size to how much there is to say.</li>
+      <!-- ===================== CODE ===================== -->
+      <div class="ppanel" role="tabpanel" data-tab="code" hidden>
+        <section class="section">
+          <h2 class="section-head">A tile</h2>
+          <p class="prose muted">A <code>.c-tile</code> with the accent set as a CSS variable. Add <code>small</code> or <code>wide</code> for the other footprints, and <code>data-tilt</code> for the press feedback. The glyph is drawn from <code>data-icon</code> by <code>icons.js</code>.</p>
+          <div class="code">&lt;div class="c-tile" data-tilt style="--accent:#1ba1e2"&gt;
+  &lt;span class="glyph" data-icon="mail"&gt;&lt;/span&gt;
+  &lt;span class="label"&gt;mail&lt;/span&gt;
+  &lt;span class="badge"&gt;8&lt;/span&gt;
+&lt;/div&gt;</div>
+        </section>
+
+        <section class="section">
+          <h2 class="section-head">A flip tile</h2>
+          <p class="prose muted">Two faces inside a <code>.c-tile.flip</code>; the script turns it from front to back.</p>
+          <div class="code">&lt;div class="c-tile flip" data-tilt&gt;
+  &lt;div class="face front"&gt;
+    &lt;span class="glyph" data-icon="people"&gt;&lt;/span&gt;
+    &lt;span class="label"&gt;people&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;div class="face back"&gt;
+    &lt;span class="tile-live big"&gt;Sam posted a new photo&lt;/span&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</div>
+        </section>
+
+        <section class="section">
+          <h2 class="section-head">Classes</h2>
+          <ul class="anatomy" style="max-width:54ch">
+            <li><b>.c-tile</b>: the base medium tile; add <b>small</b> or <b>wide</b> for the other sizes.</li>
+            <li><b>.c-tile.iconic</b> / <b>.c-tile.cycle</b>: the count and image templates.</li>
+            <li><b>.glyph</b> (with <code>data-icon</code>), <b>.label</b>, <b>.badge</b>: the mark, name and count.</li>
+            <li><b>.tile-live</b>: the live status text; <b>.big</b> for a larger line.</li>
+            <li><b>.flip</b> + <b>.face.front</b> / <b>.face.back</b>: the two-sided tile.</li>
+            <li><b>.peek</b> + <b>.peek-stack</b> / <b>.peek-panel</b>: the slide-up tile.</li>
+            <li><b>data-tilt</b> / <b>--accent</b>: the press tilt and the tile colour.</li>
           </ul>
-        </div>
-        <div class="dont">
-          <h4>Don't</h4>
-          <ul>
-            <li>Crowd a tile with several numbers or lines.</li>
-            <li>Add borders, shadows or rounded corners.</li>
-            <li>Shrink content until the text is unreadable.</li>
-            <li>Animate constantly; update when there is news.</li>
-          </ul>
-        </div>
+        </section>
       </div>
-    </section>
+
+      <!-- ===================== ACCESSIBILITY ===================== -->
+      <div class="ppanel" role="tabpanel" data-tab="a11y" hidden>
+        <section class="section">
+          <h2 class="section-head">Accessibility</h2>
+          <p class="prose muted">A tile is a launch point, so build it as something a keyboard and a screen reader can treat as one, and never hide meaning in the live animation alone.</p>
+          <ul class="anatomy" style="max-width:56ch">
+            <li><b>A real control</b>: wrap each tile in an <code>&lt;a&gt;</code> or <code>&lt;button&gt;</code> with an accessible name (the app's name), not a bare <code>&lt;div&gt;</code>.</li>
+            <li><b>Name over glance</b>: the live line is supplementary; the name must still say what the tile opens.</li>
+            <li><b>Count</b>: fold the badge into the name or an <code>aria-label</code> ("mail, 8 unread"), not a number on colour alone.</li>
+            <li><b>Motion</b>: flip, peek and the cascade honour <code>prefers-reduced-motion</code>, and the current face's content is reachable without waiting for an animation.</li>
+            <li><b>Focus</b>: tiles are focusable and open with Enter; keep a visible focus indicator on the square.</li>
+            <li><b>Contrast</b>: the label and glyph on the accent field meet WCAG AA; re-check a custom accent, and give an image tile a text label or alt.</li>
+          </ul>
+        </section>
+      </div>
+    </div>
 
     <section class="sources">
       <h2>Sources</h2>
@@ -197,19 +272,8 @@ flip:    ~600ms, rotateX           peek: ~450ms, translateY</div>
     </section>
   </main>
   <aside class="toc">
-    <p class="toc-head">On this page</p>
-    <nav class="toc-sections" id="onthispage"></nav>
     <p class="toc-head">Components</p>
-    <select class="toc-select" id="compSelect" aria-label="Go to a component">
-      <option value="tiles.html" selected>Live tiles</option>
-      <option value="buttons.html">Buttons &amp; toggles</option>
-      <option value="pivot.html">Pivot &amp; panorama</option>
-      <option value="appbar.html">App bar</option>
-      <option value="lists.html">Lists</option>
-      <option value="inputs.html">Text input</option>
-      <option value="progress.html">Progress</option>
-      <option value="dialogs.html">Dialogs &amp; toasts</option>
-    </select>
+    <select class="toc-select" id="compSelect" aria-label="Go to a component"></select>
   </aside>
   </div>
 

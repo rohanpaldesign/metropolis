@@ -26,108 +26,166 @@
     <h1 class="page-title" data-enter style="margin-top:10px">pivot</h1>
     <p class="lead" data-enter>A way to move through an app without heavy chrome. A pivot is a set of views you flick between, each a filter or facet of the same content: all, unread, flagged. Headers in large light type, the active one full strength, the next peeking in from the right. Its wide cousin is the <a href="panorama.html">panorama</a>.</p>
 
-    <section class="section" data-enter>
-      <h2 class="section-head">The control</h2>
-      <p class="prose muted">Headers sit in large light type across the top; the active one is full strength, the rest recede, and the next peeks in from the right. Tap a header (or flick the content) to move between views. Use it for a few related lists, not for unrelated destinations.</p>
-      <div class="c-pivot" data-panels="pivotPanels" style="margin-top:16px">
-        <button aria-current="true">inbox</button>
-        <button aria-current="false">unread</button>
-        <button aria-current="false">flagged</button>
+    <div class="ptabs" data-enter>
+      <div class="ptabs-bar" role="tablist" aria-label="Section">
+        <button class="ptab" role="tab" aria-selected="true" data-tab="guidelines">guidelines</button>
+        <button class="ptab" role="tab" aria-selected="false" data-tab="specs">specs</button>
+        <button class="ptab" role="tab" aria-selected="false" data-tab="code">code</button>
+        <button class="ptab" role="tab" aria-selected="false" data-tab="a11y">accessibility</button>
       </div>
-      <div id="pivotPanels">
-        <div class="c-pivot-panel on">
-          <ul class="c-list">
-            <li><span class="ava" style="--tile:#1ba1e2">DT</span><span><span class="pri">Design Team</span><span class="sec">Turnstile timing review</span></span></li>
-            <li><span class="ava" style="--tile:#e51400">AS</span><span><span class="pri">Albert</span><span class="sec">content before chrome</span></span></li>
-            <li><span class="ava" style="--tile:#60a917">B2</span><span><span class="pri">Build 2011</span><span class="sec">principles &amp; personality</span></span></li>
-          </ul>
-        </div>
-        <div class="c-pivot-panel">
-          <ul class="c-list">
-            <li><span class="ava" style="--tile:#1ba1e2">DT</span><span><span class="pri">Design Team</span><span class="sec">Turnstile timing review</span></span></li>
-          </ul>
-        </div>
-        <div class="c-pivot-panel">
-          <ul class="c-list">
-            <li><span class="ava" style="--tile:#60a917">B2</span><span><span class="pri">Build 2011</span><span class="sec">principles &amp; personality</span></span></li>
-          </ul>
-        </div>
-      </div>
-    </section>
 
-    <section class="section" data-enter>
-      <h2 class="section-head">Anatomy</h2>
-      <p class="prose muted">A row of headers in light type, then the content for the active one. The header is the only chrome; there is no tab bar, no underline rule, no box. The active header is full strength, its neighbours recede, and a sliver of the next one shows at the edge so the swipe is discoverable.</p>
-      <div class="code">headers:  light type, active full strength
+      <!-- ===================== GUIDELINES ===================== -->
+      <div class="ppanel" role="tabpanel" data-tab="guidelines">
+        <section class="section">
+          <h2 class="section-head">The control</h2>
+          <p class="prose muted">Headers sit in large light type across the top; the active one is full strength, the rest recede, and the next peeks in from the right. Tap a header (or flick the content) to move between views. Use it for a few related lists, not for unrelated destinations.</p>
+          <div class="c-pivot" data-panels="pivotPanels" style="margin-top:16px">
+            <button aria-current="true">inbox</button>
+            <button aria-current="false">unread</button>
+            <button aria-current="false">flagged</button>
+          </div>
+          <div id="pivotPanels">
+            <div class="c-pivot-panel on">
+              <ul class="c-list">
+                <li><span class="ava" style="--tile:#1ba1e2">DT</span><span><span class="pri">Design Team</span><span class="sec">Turnstile timing review</span></span></li>
+                <li><span class="ava" style="--tile:#e51400">AS</span><span><span class="pri">Albert</span><span class="sec">content before chrome</span></span></li>
+                <li><span class="ava" style="--tile:#60a917">B2</span><span><span class="pri">Build 2011</span><span class="sec">principles &amp; personality</span></span></li>
+              </ul>
+            </div>
+            <div class="c-pivot-panel">
+              <ul class="c-list">
+                <li><span class="ava" style="--tile:#1ba1e2">DT</span><span><span class="pri">Design Team</span><span class="sec">Turnstile timing review</span></span></li>
+              </ul>
+            </div>
+            <div class="c-pivot-panel">
+              <ul class="c-list">
+                <li><span class="ava" style="--tile:#60a917">B2</span><span><span class="pri">Build 2011</span><span class="sec">principles &amp; personality</span></span></li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2 class="section-head">Pivot or panorama</h2>
+          <p class="prose muted">Reach for a <b>pivot</b> when the views are the same kind of thing seen different ways: all, unread, flagged. Reach for a <a href="panorama.html"><b>panorama</b></a> when you want a wide, magazine-like front door to a hub that mixes content types and invites browsing. Never nest one inside the other.</p>
+        </section>
+
+        <section class="section">
+          <div class="ctx">
+            <div class="ctx-tabs" role="tablist" aria-label="Platform">
+              <button class="ctx-tab" role="tab" aria-selected="true" data-ctx="mobile">mobile</button>
+              <button class="ctx-tab" role="tab" aria-selected="false" data-ctx="web">web</button>
+            </div>
+            <div class="ctx-panel" role="tabpanel" data-ctx="mobile">
+              <p class="prose muted">On a phone the pivot is driven by the thumb: flick left and right to change view, or tap a header. The peek of the next header is the main affordance, since there is no room for a tab bar or arrows.</p>
+              <ul class="anatomy">
+                <li><b>Flick</b>: swipe the content to change view, not only the header.</li>
+                <li><b>Peek</b>: always show a sliver of the next header.</li>
+                <li><b>Few views</b>: three or four headers; more becomes a scroll.</li>
+                <li><b>Loop</b>: headers can wrap around so the flick never dead-ends.</li>
+              </ul>
+              <div class="ctx-ex">
+                <p class="ctx-ex-label">example: flick between headers, the next one peeking in</p>
+                <div class="ctx-frame bare phone"><div class="c-pivot"><button aria-current="true">inbox</button><button aria-current="false">unread</button><button aria-current="false">flagged</button></div><div style="margin-top:12px"><ul class="c-list"><li><span class="ava" style="--tile:#1ba1e2">DT</span><span><span class="pri">Design Team</span><span class="sec">Turnstile timing</span></span></li><li><span class="ava" style="--tile:#e51400">AS</span><span><span class="pri">Albert</span><span class="sec">content before chrome</span></span></li><li><span class="ava" style="--tile:#60a917">B2</span><span><span class="pri">Build 2011</span><span class="sec">principles</span></span></li></ul></div></div>
+              </div>
+            </div>
+            <div class="ctx-panel" role="tabpanel" data-ctx="web" hidden>
+              <p class="prose muted">With a pointer the pivot becomes a row of clickable tabs; the content can still scroll. Keyboard users move between headers with the arrow keys, and each view is focusable in turn.</p>
+              <ul class="anatomy">
+                <li><b>Click</b>: headers are tabs; the content can still scroll.</li>
+                <li><b>Keyboard</b>: arrow keys move between headers.</li>
+                <li><b>Focus</b>: each view is reachable and focusable.</li>
+                <li><b>Restraint</b>: don't turn a pivot into a full top menu bar.</li>
+              </ul>
+              <div class="ctx-ex">
+                <p class="ctx-ex-label">example: the headers read as a row of tabs</p>
+                <div class="ctx-frame bare"><div class="c-pivot"><button aria-current="true">inbox</button><button aria-current="false">unread</button><button aria-current="false">flagged</button></div><div style="margin-top:12px"><ul class="c-list"><li><span class="ava" style="--tile:#1ba1e2">DT</span><span><span class="pri">Design Team</span><span class="sec">Turnstile timing</span></span></li><li><span class="ava" style="--tile:#e51400">AS</span><span><span class="pri">Albert</span><span class="sec">content before chrome</span></span></li><li><span class="ava" style="--tile:#60a917">B2</span><span><span class="pri">Build 2011</span><span class="sec">principles</span></span></li></ul></div></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2 class="section-head">Using it</h2>
+          <div class="dd">
+            <div class="do">
+              <h4>Do</h4>
+              <ul>
+                <li>Keep headers to a few related views.</li>
+                <li>Let the next header peek in from the edge.</li>
+                <li>Use it for facets of one kind of content.</li>
+                <li>Let type and space carry the structure.</li>
+              </ul>
+            </div>
+            <div class="dont">
+              <h4>Don't</h4>
+              <ul>
+                <li>Use a pivot as a top-level app menu.</li>
+                <li>Nest a pivot inside a panorama.</li>
+                <li>Add borders or boxes around the views.</li>
+                <li>Hide that more content sits off-screen.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ===================== SPECS ===================== -->
+      <div class="ppanel" role="tabpanel" data-tab="specs" hidden>
+        <section class="section">
+          <h2 class="section-head">Anatomy</h2>
+          <p class="prose muted">A row of headers in light type, then the content for the active one. The header is the only chrome; there is no tab bar, no underline rule, no box. The active header is full strength, its neighbours recede, and a sliver of the next one shows at the edge so the swipe is discoverable.</p>
+          <div class="code">headers:  light type, active full strength
 peek:     the next header shows at the edge
 move:     tap a header, or flick the content
 views:    a few facets of one kind of content
 chrome:   none; type and space do the work</div>
-    </section>
-
-    <section class="section" data-enter>
-      <h2 class="section-head">Pivot or panorama</h2>
-      <p class="prose muted">Reach for a <b>pivot</b> when the views are the same kind of thing seen different ways: all, unread, flagged. Reach for a <a href="panorama.html"><b>panorama</b></a> when you want a wide, magazine-like front door to a hub that mixes content types and invites browsing. Never nest one inside the other.</p>
-    </section>
-
-    <section class="section" data-enter>
-      <div class="ctx">
-        <div class="ctx-tabs" role="tablist" aria-label="Platform">
-          <button class="ctx-tab" role="tab" aria-selected="true" data-ctx="mobile">mobile</button>
-          <button class="ctx-tab" role="tab" aria-selected="false" data-ctx="web">web</button>
-        </div>
-        <div class="ctx-panel" role="tabpanel" data-ctx="mobile">
-          <p class="prose muted">On a phone the pivot is driven by the thumb: flick left and right to change view, or tap a header. The peek of the next header is the main affordance, since there is no room for a tab bar or arrows.</p>
-          <ul class="anatomy">
-            <li><b>Flick</b>: swipe the content to change view, not only the header.</li>
-            <li><b>Peek</b>: always show a sliver of the next header.</li>
-            <li><b>Few views</b>: three or four headers; more becomes a scroll.</li>
-            <li><b>Loop</b>: headers can wrap around so the flick never dead-ends.</li>
-          </ul>
-          <div class="ctx-ex">
-            <p class="ctx-ex-label">example: flick between headers, the next one peeking in</p>
-            <div class="ctx-frame bare phone"><div class="c-pivot"><button aria-current="true">inbox</button><button aria-current="false">unread</button><button aria-current="false">flagged</button></div><div style="margin-top:12px"><ul class="c-list"><li><span class="ava" style="--tile:#1ba1e2">DT</span><span><span class="pri">Design Team</span><span class="sec">Turnstile timing</span></span></li><li><span class="ava" style="--tile:#e51400">AS</span><span><span class="pri">Albert</span><span class="sec">content before chrome</span></span></li><li><span class="ava" style="--tile:#60a917">B2</span><span><span class="pri">Build 2011</span><span class="sec">principles</span></span></li></ul></div></div>
-          </div>
-        </div>
-        <div class="ctx-panel" role="tabpanel" data-ctx="web" hidden>
-          <p class="prose muted">With a pointer the pivot becomes a row of clickable tabs; the content can still scroll. Keyboard users move between headers with the arrow keys, and each view is focusable in turn.</p>
-          <ul class="anatomy">
-            <li><b>Click</b>: headers are tabs; the content can still scroll.</li>
-            <li><b>Keyboard</b>: arrow keys move between headers.</li>
-            <li><b>Focus</b>: each view is reachable and focusable.</li>
-            <li><b>Restraint</b>: don't turn a pivot into a full top menu bar.</li>
-          </ul>
-          <div class="ctx-ex">
-            <p class="ctx-ex-label">example: the headers read as a row of tabs</p>
-            <div class="ctx-frame bare"><div class="c-pivot"><button aria-current="true">inbox</button><button aria-current="false">unread</button><button aria-current="false">flagged</button></div><div style="margin-top:12px"><ul class="c-list"><li><span class="ava" style="--tile:#1ba1e2">DT</span><span><span class="pri">Design Team</span><span class="sec">Turnstile timing</span></span></li><li><span class="ava" style="--tile:#e51400">AS</span><span><span class="pri">Albert</span><span class="sec">content before chrome</span></span></li><li><span class="ava" style="--tile:#60a917">B2</span><span><span class="pri">Build 2011</span><span class="sec">principles</span></span></li></ul></div></div>
-          </div>
-        </div>
+        </section>
       </div>
-    </section>
 
-    <section class="section" data-enter>
-      <h2 class="section-head">Using it</h2>
-      <div class="dd">
-        <div class="do">
-          <h4>Do</h4>
-          <ul>
-            <li>Keep headers to a few related views.</li>
-            <li>Let the next header peek in from the edge.</li>
-            <li>Use it for facets of one kind of content.</li>
-            <li>Let type and space carry the structure.</li>
+      <!-- ===================== CODE ===================== -->
+      <div class="ppanel" role="tabpanel" data-tab="code" hidden>
+        <section class="section">
+          <h2 class="section-head">Markup</h2>
+          <p class="prose muted">A <code>.c-pivot</code> row of header buttons, pointed at its panel container with <code>data-panels</code>. The container holds one <code>.c-pivot-panel</code> per view; the active one carries <code>on</code>. The script moves <code>on</code> and <code>aria-current</code> together as you switch.</p>
+          <div class="code">&lt;div class="c-pivot" data-panels="pivotPanels"&gt;
+  &lt;button aria-current="true"&gt;inbox&lt;/button&gt;
+  &lt;button aria-current="false"&gt;unread&lt;/button&gt;
+  &lt;button aria-current="false"&gt;flagged&lt;/button&gt;
+&lt;/div&gt;
+&lt;div id="pivotPanels"&gt;
+  &lt;div class="c-pivot-panel on"&gt; &hellip; &lt;/div&gt;
+  &lt;div class="c-pivot-panel"&gt; &hellip; &lt;/div&gt;
+  &lt;div class="c-pivot-panel"&gt; &hellip; &lt;/div&gt;
+&lt;/div&gt;</div>
+        </section>
+
+        <section class="section">
+          <h2 class="section-head">Classes</h2>
+          <ul class="anatomy" style="max-width:52ch">
+            <li><b>.c-pivot</b>: the header row; <code>data-panels</code> names the panel container's id.</li>
+            <li><b>button[aria-current]</b>: one header per view; the current one is marked.</li>
+            <li><b>.c-pivot-panel</b>: one view's content; <b>.on</b> is the visible one.</li>
           </ul>
-        </div>
-        <div class="dont">
-          <h4>Don't</h4>
-          <ul>
-            <li>Use a pivot as a top-level app menu.</li>
-            <li>Nest a pivot inside a panorama.</li>
-            <li>Add borders or boxes around the views.</li>
-            <li>Hide that more content sits off-screen.</li>
-          </ul>
-        </div>
+        </section>
       </div>
-    </section>
+
+      <!-- ===================== ACCESSIBILITY ===================== -->
+      <div class="ppanel" role="tabpanel" data-tab="a11y" hidden>
+        <section class="section">
+          <h2 class="section-head">Accessibility</h2>
+          <p class="prose muted">A pivot is a tab set, so wire it as one and never make the swipe the only way to change view.</p>
+          <ul class="anatomy" style="max-width:56ch">
+            <li><b>Tab pattern</b>: the headers are a <code>role="tablist"</code> of <code>role="tab"</code> buttons, each tied to a <code>role="tabpanel"</code> with <code>aria-controls</code> and <code>aria-selected</code>.</li>
+            <li><b>Keyboard</b>: arrow keys move between headers, Tab reaches the active panel; the flick is a touch convenience, not the only path.</li>
+            <li><b>Label</b>: the header text is each panel's accessible name.</li>
+            <li><b>Peek</b>: the visual peek cannot be the only cue that more views exist; every header is reachable.</li>
+            <li><b>Focus</b>: keep a visible focus indicator on the active header.</li>
+            <li><b>Don't nest</b>: a pivot inside a panorama makes two swipe conflicts; keep them separate.</li>
+          </ul>
+        </section>
+      </div>
+    </div>
 
     <section class="sources">
       <h2>Sources</h2>
@@ -138,19 +196,8 @@ chrome:   none; type and space do the work</div>
     </section>
   </main>
   <aside class="toc">
-    <p class="toc-head">On this page</p>
-    <nav class="toc-sections" id="onthispage"></nav>
     <p class="toc-head">Components</p>
-    <select class="toc-select" id="compSelect" aria-label="Go to a component">
-      <option value="tiles.html">Live tiles</option>
-      <option value="buttons.html">Buttons &amp; toggles</option>
-      <option value="pivot.html" selected>Pivot &amp; panorama</option>
-      <option value="appbar.html">App bar</option>
-      <option value="lists.html">Lists</option>
-      <option value="inputs.html">Text input</option>
-      <option value="progress.html">Progress</option>
-      <option value="dialogs.html">Dialogs &amp; toasts</option>
-    </select>
+    <select class="toc-select" id="compSelect" aria-label="Go to a component"></select>
   </aside>
   </div>
 

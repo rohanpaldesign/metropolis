@@ -26,96 +26,174 @@
     <h1 class="page-title" data-enter style="margin-top:10px">lists</h1>
     <p class="lead" data-enter>Lists are how Metro shows a lot of things simply: one row per item, a glyph or photo to the left, a primary line and a quieter second line, and a hairline between rows. Long lists gather under headers, and a jump list lets you skip straight to a group instead of scrolling forever.</p>
 
-    <section class="section" data-enter>
-      <h2 class="section-head">A list</h2>
-      <p class="prose muted">Each row leads with an avatar or glyph, then a bold primary line and a muted secondary line. Rows are tall enough to tap, separated by a single hairline, with nothing boxed in.</p>
-      <ul class="c-list" style="margin-top:16px">
-        <li><span class="ava" style="--tile:#1ba1e2">AS</span><span><span class="pri">Albert Shum</span><span class="sec">design lead</span></span></li>
-        <li><span class="ava" style="--tile:#e51400">JF</span><span><span class="pri">Jeff Fong</span><span class="sec">wp design</span></span></li>
-        <li><span class="ava" style="--tile:#60a917">MS</span><span><span class="pri">Michael Smuga</span><span class="sec">studio director</span></span></li>
-        <li><span class="ava" style="--tile:#fa6800">CR</span><span><span class="pri">Chad Roberts</span><span class="sec">ux lead</span></span></li>
-      </ul>
-    </section>
-
-    <section class="section" data-enter>
-      <h2 class="section-head">Grouped, with a jump list</h2>
-      <p class="prose muted">When a list is long, break it into groups under accent-colored headers. Tapping a header zooms out to a grid of all the headers, the jump list, so one tap takes you from the A's to the S's without scrolling the whole way.</p>
-      <div style="margin-top:16px">
-        <p class="c-group">a</p>
-        <ul class="c-list">
-          <li><span class="ava" style="--tile:#1ba1e2">AS</span><span><span class="pri">Albert Shum</span><span class="sec">design lead</span></span></li>
-          <li><span class="ava" style="--tile:#8c00ff">AD</span><span><span class="pri">Andrew Davis</span><span class="sec">engineering</span></span></li>
-        </ul>
-        <p class="c-group">s</p>
-        <ul class="c-list">
-          <li><span class="ava" style="--tile:#60a917">MS</span><span><span class="pri">Michael Smuga</span><span class="sec">studio director</span></span></li>
-        </ul>
+    <div class="ptabs" data-enter>
+      <div class="ptabs-bar" role="tablist" aria-label="Section">
+        <button class="ptab" role="tab" aria-selected="true" data-tab="guidelines">guidelines</button>
+        <button class="ptab" role="tab" aria-selected="false" data-tab="specs">specs</button>
+        <button class="ptab" role="tab" aria-selected="false" data-tab="code">code</button>
+        <button class="ptab" role="tab" aria-selected="false" data-tab="a11y">accessibility</button>
       </div>
-    </section>
 
-    <section class="section" data-enter>
-      <h2 class="section-head">Lead with a glyph or a photo</h2>
-      <p class="prose muted">The lead element gives each row a fast visual anchor: a person's photo or initials, an app's accent glyph, a status color. Keep it a flat square (no rounding), sized to the row, so the list reads as a clean column of content rather than a form.</p>
-    </section>
-
-    <section class="section" data-enter>
-      <div class="ctx">
-        <div class="ctx-tabs" role="tablist" aria-label="Platform">
-          <button class="ctx-tab" role="tab" aria-selected="true" data-ctx="mobile">mobile</button>
-          <button class="ctx-tab" role="tab" aria-selected="false" data-ctx="web">web</button>
-        </div>
-        <div class="ctx-panel" role="tabpanel" data-ctx="mobile">
-          <p class="prose muted">On a phone the list is the main surface: full-width rows, generous tap targets, and the jump list to cross a long list quickly. Tapping a row opens its detail with a turnstile.</p>
-          <ul class="anatomy">
-            <li><b>Full width</b>: rows run edge to edge, content inset.</li>
-            <li><b>Tap target</b>: rows tall enough for a thumb.</li>
-            <li><b>Jump list</b>: tap a header to zoom out to all groups.</li>
-            <li><b>One line each</b>: primary bold, secondary muted.</li>
+      <!-- ===================== GUIDELINES ===================== -->
+      <div class="ppanel" role="tabpanel" data-tab="guidelines">
+        <section class="section">
+          <h2 class="section-head">A list</h2>
+          <p class="prose muted">Each row leads with an avatar or glyph, then a bold primary line and a muted secondary line. Rows are tall enough to tap, separated by a single hairline, with nothing boxed in.</p>
+          <ul class="c-list" style="margin-top:16px">
+            <li><span class="ava" style="--tile:#1ba1e2">AS</span><span><span class="pri">Albert Shum</span><span class="sec">design lead</span></span></li>
+            <li><span class="ava" style="--tile:#e51400">JF</span><span><span class="pri">Jeff Fong</span><span class="sec">wp design</span></span></li>
+            <li><span class="ava" style="--tile:#60a917">MS</span><span><span class="pri">Michael Smuga</span><span class="sec">studio director</span></span></li>
+            <li><span class="ava" style="--tile:#fa6800">CR</span><span><span class="pri">Chad Roberts</span><span class="sec">ux lead</span></span></li>
           </ul>
-          <div class="ctx-ex">
-            <p class="ctx-ex-label">example: a full-width list, one row per item</p>
-            <div class="ctx-frame bare phone"><ul class="c-list"><li><span class="ava" style="--tile:#1ba1e2">DT</span><span><span class="pri">Design Team</span><span class="sec">Turnstile timing</span></span></li><li><span class="ava" style="--tile:#e51400">AS</span><span><span class="pri">Albert</span><span class="sec">content before chrome</span></span></li><li><span class="ava" style="--tile:#60a917">B2</span><span><span class="pri">Build 2011</span><span class="sec">principles</span></span></li></ul></div>
+        </section>
+
+        <section class="section">
+          <h2 class="section-head">Grouped, with a jump list</h2>
+          <p class="prose muted">When a list is long, break it into groups under accent-colored headers. Tapping a header zooms out to a grid of all the headers, the jump list, so one tap takes you from the A's to the S's without scrolling the whole way.</p>
+          <div style="margin-top:16px">
+            <p class="c-group">a</p>
+            <ul class="c-list">
+              <li><span class="ava" style="--tile:#1ba1e2">AS</span><span><span class="pri">Albert Shum</span><span class="sec">design lead</span></span></li>
+              <li><span class="ava" style="--tile:#8c00ff">AD</span><span><span class="pri">Andrew Davis</span><span class="sec">engineering</span></span></li>
+            </ul>
+            <p class="c-group">s</p>
+            <ul class="c-list">
+              <li><span class="ava" style="--tile:#60a917">MS</span><span><span class="pri">Michael Smuga</span><span class="sec">studio director</span></span></li>
+            </ul>
           </div>
-        </div>
-        <div class="ctx-panel" role="tabpanel" data-ctx="web" hidden>
-          <p class="prose muted">On a larger screen a list can share the width with a detail pane, rows can be denser, and hover highlights the row under the pointer. Keyboard users move row to row with the arrow keys and open with Enter.</p>
-          <ul class="anatomy">
-            <li><b>List + detail</b>: the row opens a pane beside it, not a new screen.</li>
-            <li><b>Density</b>: shorter rows are fine with a pointer.</li>
-            <li><b>Hover</b>: a quiet highlight on the row under the cursor.</li>
-            <li><b>Keyboard</b>: arrow keys move the selection, Enter opens.</li>
-          </ul>
-          <div class="ctx-ex">
-            <p class="ctx-ex-label">example: the list in a column beside other content</p>
-            <div class="ctx-frame bare"><div style="max-width:360px;margin:0 auto"><ul class="c-list"><li><span class="ava" style="--tile:#1ba1e2">DT</span><span><span class="pri">Design Team</span><span class="sec">Turnstile timing</span></span></li><li><span class="ava" style="--tile:#e51400">AS</span><span><span class="pri">Albert</span><span class="sec">content before chrome</span></span></li><li><span class="ava" style="--tile:#60a917">B2</span><span><span class="pri">Build 2011</span><span class="sec">principles</span></span></li></ul></div></div>
-          </div>
-        </div>
-      </div>
-    </section>
+        </section>
 
-    <section class="section" data-enter>
-      <h2 class="section-head">Using it</h2>
-      <div class="dd">
-        <div class="do">
-          <h4>Do</h4>
-          <ul>
-            <li>Lead each row with a glyph, photo or color.</li>
-            <li>Group long lists and offer a jump list.</li>
-            <li>Separate rows with a single hairline.</li>
-            <li>Keep to a primary and a secondary line.</li>
-          </ul>
-        </div>
-        <div class="dont">
-          <h4>Don't</h4>
-          <ul>
-            <li>Box each row in a card with borders.</li>
-            <li>Round the lead images into circles by default.</li>
-            <li>Pack more than two lines of text per row.</li>
-            <li>Make a long list with no way to skip around.</li>
-          </ul>
-        </div>
+        <section class="section">
+          <h2 class="section-head">Lead with a glyph or a photo</h2>
+          <p class="prose muted">The lead element gives each row a fast visual anchor: a person's photo or initials, an app's accent glyph, a status color. Keep it a flat square (no rounding), sized to the row, so the list reads as a clean column of content rather than a form.</p>
+        </section>
+
+        <section class="section">
+          <div class="ctx">
+            <div class="ctx-tabs" role="tablist" aria-label="Platform">
+              <button class="ctx-tab" role="tab" aria-selected="true" data-ctx="mobile">mobile</button>
+              <button class="ctx-tab" role="tab" aria-selected="false" data-ctx="web">web</button>
+            </div>
+            <div class="ctx-panel" role="tabpanel" data-ctx="mobile">
+              <p class="prose muted">On a phone the list is the main surface: full-width rows, generous tap targets, and the jump list to cross a long list quickly. Tapping a row opens its detail with a turnstile.</p>
+              <ul class="anatomy">
+                <li><b>Full width</b>: rows run edge to edge, content inset.</li>
+                <li><b>Tap target</b>: rows tall enough for a thumb.</li>
+                <li><b>Jump list</b>: tap a header to zoom out to all groups.</li>
+                <li><b>One line each</b>: primary bold, secondary muted.</li>
+              </ul>
+              <div class="ctx-ex">
+                <p class="ctx-ex-label">example: a full-width list, one row per item</p>
+                <div class="ctx-frame bare phone"><ul class="c-list"><li><span class="ava" style="--tile:#1ba1e2">DT</span><span><span class="pri">Design Team</span><span class="sec">Turnstile timing</span></span></li><li><span class="ava" style="--tile:#e51400">AS</span><span><span class="pri">Albert</span><span class="sec">content before chrome</span></span></li><li><span class="ava" style="--tile:#60a917">B2</span><span><span class="pri">Build 2011</span><span class="sec">principles</span></span></li></ul></div>
+              </div>
+            </div>
+            <div class="ctx-panel" role="tabpanel" data-ctx="web" hidden>
+              <p class="prose muted">On a larger screen a list can share the width with a detail pane, rows can be denser, and hover highlights the row under the pointer. Keyboard users move row to row with the arrow keys and open with Enter.</p>
+              <ul class="anatomy">
+                <li><b>List + detail</b>: the row opens a pane beside it, not a new screen.</li>
+                <li><b>Density</b>: shorter rows are fine with a pointer.</li>
+                <li><b>Hover</b>: a quiet highlight on the row under the cursor.</li>
+                <li><b>Keyboard</b>: arrow keys move the selection, Enter opens.</li>
+              </ul>
+              <div class="ctx-ex">
+                <p class="ctx-ex-label">example: the list in a column beside other content</p>
+                <div class="ctx-frame bare"><div style="max-width:360px;margin:0 auto"><ul class="c-list"><li><span class="ava" style="--tile:#1ba1e2">DT</span><span><span class="pri">Design Team</span><span class="sec">Turnstile timing</span></span></li><li><span class="ava" style="--tile:#e51400">AS</span><span><span class="pri">Albert</span><span class="sec">content before chrome</span></span></li><li><span class="ava" style="--tile:#60a917">B2</span><span><span class="pri">Build 2011</span><span class="sec">principles</span></span></li></ul></div></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2 class="section-head">Using it</h2>
+          <div class="dd">
+            <div class="do">
+              <h4>Do</h4>
+              <ul>
+                <li>Lead each row with a glyph, photo or color.</li>
+                <li>Group long lists and offer a jump list.</li>
+                <li>Separate rows with a single hairline.</li>
+                <li>Keep to a primary and a secondary line.</li>
+              </ul>
+            </div>
+            <div class="dont">
+              <h4>Don't</h4>
+              <ul>
+                <li>Box each row in a card with borders.</li>
+                <li>Round the lead images into circles by default.</li>
+                <li>Pack more than two lines of text per row.</li>
+                <li>Make a long list with no way to skip around.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
       </div>
-    </section>
+
+      <!-- ===================== SPECS ===================== -->
+      <div class="ppanel" role="tabpanel" data-tab="specs" hidden>
+        <section class="section">
+          <h2 class="section-head">Anatomy</h2>
+          <p class="prose muted">One row per item: a flat square lead, then two lines of text. Rows are divided by a single hairline, never boxed; groups sit under an accent header.</p>
+          <div class="code">row:       lead + (primary / secondary line)
+lead:      flat square, ~48px, radius 0
+primary:   body weight, full strength
+secondary: caption size, muted
+divider:   one hairline between rows
+group:     accent header; tap for the jump list</div>
+        </section>
+      </div>
+
+      <!-- ===================== CODE ===================== -->
+      <div class="ppanel" role="tabpanel" data-tab="code" hidden>
+        <section class="section">
+          <h2 class="section-head">A list</h2>
+          <p class="prose muted">A real <code>&lt;ul class="c-list"&gt;</code>, one <code>&lt;li&gt;</code> per row: a <code>.ava</code> lead (its colour set with <code>--tile</code>) and the two text lines, <code>.pri</code> and <code>.sec</code>.</p>
+          <div class="code">&lt;ul class="c-list"&gt;
+  &lt;li&gt;
+    &lt;span class="ava" style="--tile:#1ba1e2"&gt;AS&lt;/span&gt;
+    &lt;span&gt;
+      &lt;span class="pri"&gt;Albert Shum&lt;/span&gt;
+      &lt;span class="sec"&gt;design lead&lt;/span&gt;
+    &lt;/span&gt;
+  &lt;/li&gt;
+&lt;/ul&gt;</div>
+        </section>
+
+        <section class="section">
+          <h2 class="section-head">Grouped</h2>
+          <p class="prose muted">Precede each group with a <code>.c-group</code> header; the headers are what the jump list zooms out to.</p>
+          <div class="code">&lt;p class="c-group"&gt;a&lt;/p&gt;
+&lt;ul class="c-list"&gt; &hellip; &lt;/ul&gt;
+&lt;p class="c-group"&gt;s&lt;/p&gt;
+&lt;ul class="c-list"&gt; &hellip; &lt;/ul&gt;</div>
+        </section>
+
+        <section class="section">
+          <h2 class="section-head">Classes</h2>
+          <ul class="anatomy" style="max-width:52ch">
+            <li><b>.c-list</b>: the list; rows divided by a hairline.</li>
+            <li><b>.ava</b>: the flat square lead; set its colour with <code>--tile</code>.</li>
+            <li><b>.pri</b> / <b>.sec</b>: the primary and secondary text lines.</li>
+            <li><b>.c-group</b>: the accent group header that feeds the jump list.</li>
+          </ul>
+        </section>
+      </div>
+
+      <!-- ===================== ACCESSIBILITY ===================== -->
+      <div class="ppanel" role="tabpanel" data-tab="a11y" hidden>
+        <section class="section">
+          <h2 class="section-head">Accessibility</h2>
+          <p class="prose muted">Use real list structure, and when a row is a link make the whole row one target with one clear name.</p>
+          <ul class="anatomy" style="max-width:56ch">
+            <li><b>Structure</b>: a real <code>&lt;ul&gt;</code> / <code>&lt;li&gt;</code>, so the count and boundaries are announced.</li>
+            <li><b>Row as link</b>: if a row navigates, wrap it in one <code>&lt;a&gt;</code> or <code>&lt;button&gt;</code> whose name joins the primary and secondary text, not two separate links.</li>
+            <li><b>Lead</b>: initials that merely repeat the name are decorative, so <code>aria-hidden</code> them; a meaningful photo gets real <code>alt</code>.</li>
+            <li><b>Not colour alone</b>: a status carried by the lead colour is also stated in text.</li>
+            <li><b>Groups and jump list</b>: mark the group headers so structure is announced; the jump list is a grid of the same headers, each a real button.</li>
+            <li><b>Keyboard and target</b>: move row to row with the keyboard and open with Enter; give the hover highlight a focus equivalent, and keep rows tall enough to tap.</li>
+          </ul>
+        </section>
+      </div>
+    </div>
 
     <section class="sources">
       <h2>Sources</h2>
@@ -126,19 +204,8 @@
     </section>
   </main>
   <aside class="toc">
-    <p class="toc-head">On this page</p>
-    <nav class="toc-sections" id="onthispage"></nav>
     <p class="toc-head">Components</p>
-    <select class="toc-select" id="compSelect" aria-label="Go to a component">
-      <option value="tiles.html">Live tiles</option>
-      <option value="buttons.html">Buttons &amp; toggles</option>
-      <option value="pivot.html">Pivot &amp; panorama</option>
-      <option value="appbar.html">App bar</option>
-      <option value="lists.html" selected>Lists</option>
-      <option value="inputs.html">Text input</option>
-      <option value="progress.html">Progress</option>
-      <option value="dialogs.html">Dialogs &amp; toasts</option>
-    </select>
+    <select class="toc-select" id="compSelect" aria-label="Go to a component"></select>
   </aside>
   </div>
 
