@@ -567,12 +567,17 @@ const COMPONENTS = [
 ];
 
 /* ================= PATTERNS ================= */
-function stretchW(n) { n.layoutAlign = "STRETCH"; n.counterAxisSizingMode = "AUTO"; return n; }
-function phone(title, buildBody) {
-  const device = frame({ mode: "VERTICAL", gap: 0, fill: "#000000" }); width(device, 300);
-  const status = frame({ mode: "HORIZONTAL", gap: 0, pad: [10, 18], justify: "SPACE_BETWEEN" }); stretchW(status); status.appendChild(text("metropolis", { size: 11, color: FAINT })); status.appendChild(text("9:41", { size: 11, color: FAINT })); device.appendChild(status);
-  const body = frame({ mode: "VERTICAL", gap: 18, pad: [22, 20] }); stretchW(body); body.appendChild(text(title, { size: 34, weight: "light", color: "#ffffff" })); buildBody(body); device.appendChild(body);
-  return device;
+function full(n) { n.layoutAlign = "STRETCH"; return n; }
+function screen(title) {
+  const s = frame({ mode: "VERTICAL", gap: 0, fill: "#000000" });
+  s.primaryAxisSizingMode = "AUTO"; s.counterAxisSizingMode = "FIXED"; s.resize(320, 1);
+  const sb = full(frame({ mode: "HORIZONTAL", justify: "SPACE_BETWEEN", align: "CENTER", pad: [10, 20] }));
+  sb.appendChild(text("metropolis", { size: 11, color: FAINT })); sb.appendChild(text("9:41", { size: 11, color: FAINT }));
+  s.appendChild(sb);
+  const body = full(frame({ mode: "VERTICAL", gap: 18, pad: [24, 24] }));
+  if (title) body.appendChild(text(title, { size: 36, weight: "light", color: "#ffffff" }));
+  s.appendChild(body);
+  return { s: s, body: body };
 }
 function explain(what, when, parts) {
   const c = frame({ mode: "VERTICAL", gap: 18 }); width(c, 440);
@@ -588,14 +593,26 @@ function buildPatterns(pg) {
   const root = frame({ name: "Patterns", mode: "VERTICAL", gap: 36, pad: 64, fill: BOARD });
   const head = frame({ mode: "VERTICAL", gap: 10 }); head.appendChild(eyebrow("patterns")); head.appendChild(text("patterns", { size: 56, weight: "light" })); head.appendChild(text("Components composed into whole screens, each with the reasoning behind it. Dark ground, type-led, one accent.", { size: 15, color: SUB, lh: 150, w: 760 })); root.appendChild(head);
 
-  const signin = phone("sign in", (b) => { const f1 = wField({ label: "email", placeholder: "you@example.com", dark: true }); f1.layoutAlign = "STRETCH"; const f2 = wField({ label: "password", value: "••••••••", dark: true }); f2.layoutAlign = "STRETCH"; b.appendChild(f1); b.appendChild(f2); const btn = frame({ mode: "HORIZONTAL", justify: "CENTER", align: "CENTER", pad: [12, 0], fill: ACC }); stretchW(btn); btn.appendChild(text("sign in", { size: 16, color: "#fff" })); b.appendChild(btn); b.appendChild(text("forgot password", { size: 13, color: ACC })); });
-  patternCard(root, "sign in", signin, "A single-column form: two fields, one accent action, one text link for recovery.", "The entry point to an account. Keep it to the minimum fields and one clear primary action.", "text field, button, link button.");
+  const si = screen("sign in");
+  si.body.appendChild(full(wField({ label: "email", placeholder: "you@example.com", dark: true })));
+  si.body.appendChild(full(wField({ label: "password", value: "••••••••", dark: true })));
+  const go = full(btn("sign in", { variant: "primary" })); go.primaryAxisAlignItems = "CENTER"; si.body.appendChild(go);
+  si.body.appendChild(text("forgot password", { size: 13, color: ACC }));
+  patternCard(root, "sign in", si.s, "A single-column form: two fields, one accent action, one text link for recovery.", "The entry point to an account. Keep it to the minimum fields and one clear primary action.", "text field, button, link button.");
 
-  const settings = phone("settings", (b) => { const p = frame({ mode: "VERTICAL", gap: 0 }); stretchW(p); [["wi-fi", true], ["bluetooth", false], ["location", true], ["airplane mode", false]].forEach(([n, on], i, arr) => { const r = frame({ mode: "HORIZONTAL", justify: "SPACE_BETWEEN", align: "CENTER", pad: [14, 0] }); stretchW(r); r.appendChild(text(n, { size: 16, color: "#fff" })); r.appendChild(wToggle(on, { dark: true })); p.appendChild(r); if (i < arr.length - 1) { const d = frame({ fill: DLINE }); d.resize(10, 1); d.layoutAlign = "STRETCH"; p.appendChild(d); } }); b.appendChild(p); });
-  patternCard(root, "settings list", settings, "A stack of label-left, control-right rows divided by hairlines. Toggles change state instantly, no save.", "For a flat set of device or account switches. Group long lists under accent section headers.", "list row, toggle, (radio for single-choice rows).");
+  const se = screen("settings");
+  const list = full(frame({ mode: "VERTICAL", gap: 0 }));
+  const rows = [["wi-fi", true], ["bluetooth", false], ["location", true], ["airplane mode", false]];
+  rows.forEach(([n, on], i) => {
+    const r = full(frame({ mode: "HORIZONTAL", justify: "SPACE_BETWEEN", align: "CENTER", pad: [15, 0] }));
+    r.appendChild(text(n, { size: 16, color: "#ffffff" })); r.appendChild(wToggle(on, { dark: true }));
+    list.appendChild(r);
+    if (i < rows.length - 1) { const d = full(frame({ fill: DLINE })); d.resize(10, 1); list.appendChild(d); }
+  });
+  se.body.appendChild(list);
+  patternCard(root, "settings list", se.s, "A stack of label-left, control-right rows divided by hairlines. Toggles change state instantly, with no save.", "For a flat set of device or account switches. Group long lists under accent section headers.", "list row, toggle, radio for single-choice rows.");
 
-  const home = phone("start", (b) => { const g = frame({ mode: "HORIZONTAL", gap: 10, wrap: true }); stretchW(g); [["mail", 234, 4], ["calendar", 112, null], ["photos", 112, null], ["store", 112, null], ["people", 112, null]].forEach(([n, w2, bd]) => g.appendChild(wTile({ w: w2, label: n, badge: bd }))); b.appendChild(g); });
-  patternCard(root, "start screen", home, "A grid of flat tiles, one wide tile anchoring a primary destination, counts shown in-tile.", "The home of a tile-based app. Let colour and the grid carry hierarchy; avoid more than one accent.", "tile, badge.");
+  patternCard(root, "start screen", startScreen(), "A grid of flat tiles with one wide anchor and a live peek tile; counts shown in-tile.", "The home of a tile-based app. Let colour and the grid carry hierarchy and keep to a single accent.", "tile, badge.");
 
   pg.appendChild(root);
 }
