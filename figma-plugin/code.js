@@ -98,7 +98,7 @@ function clearPage(pg) { for (const ch of [...pg.children]) ch.remove(); }
 function clearStyles() { try { for (const s of figma.getLocalPaintStyles()) if (/^(Accent|Neutral)\//.test(s.name)) s.remove(); } catch (e) {} try { for (const s of figma.getLocalTextStyles()) if (/^Type\//.test(s.name)) s.remove(); } catch (e) {} }
 
 /* ---------- svg ---------- */
-function svgRaw(inner, o) { o = o || {}; const size = o.size || 24; const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="' + size + '" height="' + size + '" fill="' + (o.fill || "none") + '" stroke="' + (o.stroke || "none") + '" stroke-width="' + (o.sw || 1.6) + '" stroke-linecap="round" stroke-linejoin="round">' + inner + "</svg>"; return figma.createNodeFromSvg(svg); }
+function svgRaw(inner, o) { o = o || {}; const size = o.size || 24; const cap = o.cap || "round", join = o.join || "round"; const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="' + size + '" height="' + size + '" fill="' + (o.fill || "none") + '" stroke="' + (o.stroke || "none") + '" stroke-width="' + (o.sw || 1.6) + '" stroke-linecap="' + cap + '" stroke-linejoin="' + join + '">' + inner + "</svg>"; return figma.createNodeFromSvg(svg); }
 function icoByName(n) { return ICONS.find((i) => i.n === n); }
 function svgIcon(name, color, size) { const ic = icoByName(name); if (!ic) throw new Error("no icon " + name); return svgRaw(ic.s, { fill: ic.f ? color : "none", stroke: ic.f ? "none" : color, sw: 1.6, size: size || 24 }); }
 function tryIcon(name, color, size) { try { return svgIcon(name, color, size); } catch (e) { return null; } }
@@ -142,6 +142,21 @@ function stack(items, gap) { const c = frame({ mode: "VERTICAL", gap: gap == nul
 function labelCol(label, sub, o) { o = o || {}; const c = frame({ mode: "VERTICAL", gap: 3 }); c.appendChild(text(label, { size: 16, color: o.ink || INK })); if (sub) c.appendChild(text(sub, { size: 13, color: o.sub || SUB, lh: 145, w: o.w || 460 })); return c; }
 function optionRow(control, label, sub, o) { o = o || {}; const r = frame({ mode: "HORIZONTAL", gap: 14, align: sub ? "MIN" : "CENTER" }); r.appendChild(control); r.appendChild(labelCol(label, sub, o)); return r; }
 function note(s) { return text(s, { size: 12.5, color: FAINT, lh: 150, w: 1040 }); }
+function statesTable(colLabels, rowLabels, cellFn, colW) {
+  colW = colW || 150;
+  const table = frame({ mode: "VERTICAL", gap: 18 });
+  const hr = frame({ mode: "HORIZONTAL", gap: 16, align: "CENTER" });
+  hr.appendChild(cell(130, text("", { size: 12 })));
+  colLabels.forEach((c) => hr.appendChild(cell(colW, text(c, { size: 12, weight: "semibold", color: FAINT, ls: 3 }))));
+  table.appendChild(hr);
+  rowLabels.forEach((rl) => {
+    const r = frame({ mode: "HORIZONTAL", gap: 16, align: "CENTER" });
+    r.appendChild(cell(130, text(rl, { size: 13, weight: "semibold", color: SUB })));
+    colLabels.forEach((c, ci) => r.appendChild(cell(colW, cellFn(rl, c, ci))));
+    table.appendChild(r);
+  });
+  return table;
+}
 function makeComponent(name, node) { const c = figma.createComponent(); c.name = name; c.layoutMode = "HORIZONTAL"; c.primaryAxisSizingMode = "AUTO"; c.counterAxisSizingMode = "AUTO"; c.fills = []; c.appendChild(node); return c; }
 
 /* ---------- settings panel (dark) ---------- */
@@ -165,25 +180,45 @@ function wButton(label, o) {
   if (o.w) { width(f, o.w); f.primaryAxisAlignItems = "CENTER"; }
   return f;
 }
-function wToggle(on, o) { o = o || {}; const dis = o.disabled; const w = box(54, 24, { fill: on ? (dis ? "#c7c7c7" : ACC) : null }); w.layoutMode = "NONE"; if (!on) { w.strokes = [solid(dis ? "#cfcfcf" : (o.dark ? "#555555" : INK))]; w.strokeWeight = 2; } const th = frame({ fill: on ? "#ffffff" : (o.dark ? "#aaaaaa" : INK) }); th.resize(14, 14); th.x = on ? 36 : 4; th.y = 5; w.appendChild(th); return w; }
+function wToggle(on, o) {
+  o = o || {}; const st = o.state || (o.disabled ? "disabled" : "default"); const dis = st === "disabled";
+  let fill = null, border = null, thumbCol;
+  if (on) { fill = dis ? "#c7c7c7" : st === "hover" ? mix(ACC, "#ffffff", 0.15) : st === "pressed" ? mix(ACC, "#000000", 0.18) : ACC; thumbCol = "#ffffff"; }
+  else { border = dis ? "#cfcfcf" : st === "hover" ? ACC : (o.dark ? "#777777" : INK); thumbCol = dis ? "#cfcfcf" : (o.dark ? "#aaaaaa" : INK); }
+  const w = box(54, 24, { fill: on ? fill : null }); w.layoutMode = "NONE";
+  if (!on) { w.strokes = [solid(border)]; w.strokeWeight = 2; }
+  const th = frame({ fill: thumbCol }); th.resize(14, 14); th.x = st === "pressed" ? (on ? 32 : 8) : (on ? 36 : 4); th.y = 5; w.appendChild(th);
+  return w;
+}
 function wCheck(on, o) {
-  o = o || {}; const dis = o.disabled; const ink = o.dark ? DINK : INK; const filled = on || o.indeterminate;
-  const b = box(22, 22, { fill: filled ? (dis ? "#c7c7c7" : ACC) : null, stroke: filled ? null : (dis ? "#cfcfcf" : ink), sw: 2 }); b.layoutMode = "NONE";
+  o = o || {}; const st = o.state || (o.disabled ? "disabled" : "default"); const dis = st === "disabled"; const ink = o.dark ? DINK : INK; const filled = on || o.indeterminate;
+  let fill = null, border = null;
+  if (filled) fill = dis ? "#c7c7c7" : st === "hover" ? mix(ACC, "#ffffff", 0.15) : st === "pressed" ? mix(ACC, "#000000", 0.18) : ACC;
+  else border = dis ? "#cfcfcf" : st === "hover" ? ACC : ink;
+  const b = box(22, 22, { fill: filled ? fill : null, stroke: filled ? null : border, sw: 2 }); b.layoutMode = "NONE";
   if (o.indeterminate) { const d = frame({ fill: "#ffffff" }); d.resize(10, 2); d.x = 6; d.y = 10; b.appendChild(d); }
-  else if (on) { try { const tick = svgRaw('<path d="M5 13l4.5 4.5L19 8"/>', { stroke: "#ffffff", sw: 3, size: 15 }); tick.x = 3; tick.y = 3; b.appendChild(tick); } catch (e) {} }
+  else if (on) { try { const tick = svgRaw('<path d="M5 12.5l4 4L19 7.5"/>', { stroke: "#ffffff", sw: 2.6, size: 15, cap: "square", join: "miter" }); tick.x = 3; tick.y = 3; b.appendChild(tick); } catch (e) {} }
   return b;
 }
-function wRadio(on, o) { o = o || {}; const dis = o.disabled; const ink = o.dark ? DINK : INK; const ring = box(22, 22, { stroke: on ? (dis ? "#c7c7c7" : ACC) : (dis ? "#cfcfcf" : ink), sw: 2 }); ring.layoutMode = "NONE"; ring.cornerRadius = 11; if (on) { const dot = frame({ fill: dis ? "#c7c7c7" : ACC }); dot.resize(8, 8); dot.cornerRadius = 4; dot.x = 7; dot.y = 7; ring.appendChild(dot); } return ring; }
+function wRadio(on, o) {
+  o = o || {}; const st = o.state || (o.disabled ? "disabled" : "default"); const dis = st === "disabled"; const ink = o.dark ? DINK : INK;
+  const acc = dis ? "#c7c7c7" : st === "hover" ? mix(ACC, "#ffffff", 0.15) : st === "pressed" ? mix(ACC, "#000000", 0.18) : ACC;
+  const ringCol = on ? acc : (dis ? "#cfcfcf" : st === "hover" ? ACC : ink);
+  const ring = box(22, 22, { stroke: ringCol, sw: 2 }); ring.layoutMode = "NONE"; ring.cornerRadius = 11;
+  if (on) { const dot = frame({ fill: acc }); dot.resize(8, 8); dot.cornerRadius = 4; dot.x = 7; dot.y = 7; ring.appendChild(dot); }
+  return ring;
+}
 function wField(o) {
   o = o || {};
   const col = frame({ mode: "VERTICAL", gap: 6 }); width(col, o.w || 300);
+  const dis = o.disabled || o.state === "disabled";
   if (o.label !== false) col.appendChild(text(o.label || "label", { size: 13, color: o.dark ? DSUB : SUB }));
-  const stroke = o.error ? RED : (o.state === "focus" ? ACC : (o.disabled ? "#cfcfcf" : (o.dark ? DFSTROKE : INK)));
-  const f = frame({ mode: "HORIZONTAL", gap: 10, align: o.multiline ? "MIN" : "CENTER", pad: [11, 12], stroke: stroke, sw: 2, fill: o.dark ? DFIELD : null });
+  const stroke = o.error ? RED : (o.state === "focus" ? ACC : (dis ? "#cfcfcf" : (o.state === "hover" ? (o.dark ? "#555555" : "#000000") : (o.dark ? DFSTROKE : INK))));
+  const f = frame({ mode: "HORIZONTAL", gap: 10, align: o.multiline ? "MIN" : "CENTER", pad: [11, 12], stroke: stroke, sw: 2, fill: o.dark ? DFIELD : (o.state === "hover" ? "#f7f7f7" : null) });
   f.layoutAlign = "STRETCH"; f.counterAxisSizingMode = o.multiline ? "FIXED" : "AUTO"; f.primaryAxisSizingMode = "FIXED";
   if (o.lead) { const g = tryIcon(o.lead, o.dark ? DSUB : "#888888", 18); if (g) f.appendChild(g); }
   const hasVal = o.value != null && o.value !== "";
-  const tnode = grow(text(hasVal ? o.value : (o.placeholder || "you@example.com"), { size: 16, color: hasVal ? (o.disabled ? FAINT : (o.dark ? DINK : INK)) : (o.dark ? "#666666" : "#999999") }));
+  const tnode = grow(text(hasVal ? o.value : (o.placeholder || "you@example.com"), { size: 16, color: hasVal ? (dis ? FAINT : (o.dark ? DINK : INK)) : (o.dark ? "#666666" : "#999999") }));
   f.appendChild(tnode);
   if (o.trailNode) f.appendChild(o.trailNode);
   else if (o.trail) { const g = tryIcon(o.trail, o.dark ? DSUB : "#888888", 18); if (g) f.appendChild(g); }
@@ -193,17 +228,23 @@ function wField(o) {
   return col;
 }
 function wSlider(o) {
-  o = o || {}; const W = o.w || 260; const pct = o.pct == null ? 50 : o.pct; const x = Math.round((W - 14) * pct / 100);
-  const hold = box(W, o.minmax ? 46 : 28, {}); hold.layoutMode = "NONE";
-  const track = frame({ fill: "#cccccc" }); track.resize(W, 4); track.y = 12;
-  const fillt = frame({ fill: o.disabled ? "#c7c7c7" : ACC }); fillt.resize(x + 7, 4); fillt.y = 12;
-  const thumb = frame({ fill: o.disabled ? "#c7c7c7" : ACC }); thumb.resize(14, 28); thumb.x = x;
-  hold.appendChild(track); hold.appendChild(fillt); hold.appendChild(thumb);
-  if (o.minmax) { const mn = text(o.minmax[0], { size: 12, color: FAINT }); mn.x = 0; mn.y = 30; const mx = text(o.minmax[1], { size: 12, color: FAINT }); mx.x = W - 30; mx.y = 30; hold.appendChild(mn); hold.appendChild(mx); }
+  o = o || {}; const st = o.state || (o.disabled ? "disabled" : "default"); const dis = st === "disabled"; const W = o.w || 260; const pct = o.pct == null ? 50 : o.pct;
+  const acc = dis ? "#c7c7c7" : st === "pressed" ? mix(ACC, "#000000", 0.18) : ACC;
+  const tw = st === "hover" || st === "pressed" ? 16 : 14, thh = st === "hover" || st === "pressed" ? 30 : 28;
+  const x = Math.round((W - tw) * pct / 100);
+  const hold = box(W, o.minmax ? 46 : 30, {}); hold.layoutMode = "NONE";
+  const track = frame({ fill: "#cccccc" }); track.resize(W, 4); track.y = 13;
+  const fillt = frame({ fill: acc }); fillt.resize(x + tw / 2, 4); fillt.y = 13;
+  hold.appendChild(track); hold.appendChild(fillt);
+  if (o.steps) { for (let s = 0; s <= o.steps; s++) { const tk = frame({ fill: "#ffffff" }); tk.resize(2, 8); tk.x = Math.round((W - 2) * s / o.steps); tk.y = 11; hold.appendChild(tk); } }
+  const thumb = frame({ fill: acc }); thumb.resize(tw, thh); thumb.x = x; thumb.y = (30 - thh) / 2 + (o.minmax ? 1 : 0); hold.appendChild(thumb);
+  if (o.minmax) { const mn = text(o.minmax[0], { size: 12, color: FAINT }); mn.x = 0; mn.y = 32; const mx = text(o.minmax[1], { size: 12, color: FAINT }); mx.x = W - 30; mx.y = 32; hold.appendChild(mn); hold.appendChild(mx); }
   return hold;
 }
 function wTile(o) {
-  o = o || {}; const t = box(o.w || 112, o.h || 112, { fill: o.disabled ? "#c7c7c7" : ACC }); t.layoutMode = "VERTICAL"; t.primaryAxisAlignItems = "SPACE_BETWEEN"; t.counterAxisAlignItems = "MIN"; t.paddingLeft = t.paddingRight = t.paddingTop = t.paddingBottom = 12;
+  o = o || {}; const st = o.state || (o.disabled ? "disabled" : "default"); const base = o.color || ACC;
+  const fillc = st === "disabled" ? "#c7c7c7" : st === "pressed" ? mix(base, "#000000", 0.16) : st === "hover" ? mix(base, "#ffffff", 0.08) : base;
+  const t = box(o.w || 112, o.h || 112, { fill: fillc }); t.layoutMode = "VERTICAL"; t.primaryAxisAlignItems = "SPACE_BETWEEN"; t.counterAxisAlignItems = "MIN"; t.paddingLeft = t.paddingRight = t.paddingTop = t.paddingBottom = 12;
   const top = frame({ mode: "HORIZONTAL", gap: 8, justify: "SPACE_BETWEEN", align: "MIN" }); top.layoutAlign = "STRETCH"; top.counterAxisSizingMode = "AUTO"; top.primaryAxisSizingMode = "FIXED";
   if (o.icon) { const g = tryIcon(o.icon, "#ffffff", 26); top.appendChild(g || frame({})); } else top.appendChild(frame({}));
   if (o.badge != null) top.appendChild(text(String(o.badge), { size: 18, color: "#ffffff" }));
@@ -212,9 +253,15 @@ function wTile(o) {
   return t;
 }
 function wListRow(o) {
-  o = o || {}; const ink = o.dark ? DINK : INK; const sub = o.dark ? DSUB : SUB;
-  const r = frame({ mode: "HORIZONTAL", gap: 14, align: "CENTER", pad: [12, 4] }); width(r, o.w || 440);
-  if (o.avatar) { const a = box(44, 44, { fill: ACC }); a.appendChild(text(o.avatar, { size: 15, color: "#fff" })); r.appendChild(a); }
+  o = o || {}; const st = o.state || "default"; const dis = st === "disabled";
+  let ink = o.dark ? DINK : INK; let sub = o.dark ? DSUB : SUB;
+  if (dis) { ink = o.dark ? "#555555" : "#bcbcbc"; sub = o.dark ? "#444444" : "#d0d0d0"; }
+  const bg = o.dark
+    ? (st === "selected" ? "#0f1620" : st === "hover" ? "#141414" : st === "pressed" ? "#1f1f1f" : null)
+    : (st === "selected" ? mix(ACC, "#ffffff", 0.88) : st === "hover" ? "#f4f4f4" : st === "pressed" ? "#ececec" : null);
+  const r = frame({ mode: "HORIZONTAL", gap: 14, align: "CENTER", pad: [12, 16], fill: bg }); width(r, o.w || 440);
+  if (st === "selected") { const bar = frame({ fill: ACC }); bar.resize(3, 10); bar.layoutAlign = "STRETCH"; r.appendChild(bar); }
+  if (o.avatar) { const a = box(44, 44, { fill: dis ? "#dddddd" : ACC }); a.appendChild(text(o.avatar, { size: 15, color: "#fff" })); r.appendChild(a); }
   else if (o.icon) { const g = tryIcon(o.icon, ink, 22); if (g) { const b = box(40, 40, {}); b.appendChild(g); r.appendChild(b); } }
   const tx = grow(frame({ mode: "VERTICAL", gap: 2 })); tx.appendChild(text(o.title || "Title", { size: 16, color: ink })); if (o.sub) tx.appendChild(text(o.sub, { size: 13, color: sub })); r.appendChild(tx);
   if (o.trailing) r.appendChild(text(o.trailing, { size: 14, color: sub }));
@@ -358,49 +405,59 @@ function buildButton(pg) {
   pg.appendChild(root);
 }
 function buildToggle(pg) {
-  const root = board("Toggle", "toggle", "A hard rectangle that fills with the accent when on. No pill, no rounded track. Use for an instant on/off with no save step.");
-  ex(root, "states", "On, off, and both disabled.", () => demoRow([demo(wToggle(true), "on"), demo(wToggle(false), "off"), demo(wToggle(true, { disabled: true }), "on / disabled"), demo(wToggle(false, { disabled: true }), "off / disabled")]));
+  const root = board("Toggle", "toggle", "A hard rectangle that fills with the accent when on. No pill, no rounded track. Use for an instant on/off that takes effect with no save step.");
+  ex(root, "states", "Off and on across every state. Hover and pressed are web and desktop; touch has no hover.", () => statesTable(["off", "on"], ["default", "hover", "pressed", "disabled"], (st, c) => wToggle(c === "on", { state: st })));
+  ex(root, "focus (keyboard)", "A 2px accent ring, offset from the track.", () => demoRow([demo(focusRing(wToggle(false)), "off, focused"), demo(focusRing(wToggle(true)), "on, focused")]));
   ex(root, "in a settings list", "Label left, control right, on a dark panel with hairline dividers. This is the common home for a toggle.", () => { const p = panel(440); panelRow(p, labelCol("wi-fi", null, { ink: DINK }), wToggle(true, { dark: true })); panelRow(p, labelCol("bluetooth", null, { ink: DINK }), wToggle(false, { dark: true })); panelRow(p, labelCol("airplane mode", null, { ink: DINK }), wToggle(false, { dark: true }), false); return p; });
   ex(root, "with supporting text", "When the effect needs a line of explanation.", () => { const p = panel(440); panelRow(p, labelCol("location", "Let apps use your location while in use.", { ink: DINK, sub: DSUB, w: 280 }), wToggle(true, { dark: true })); panelRow(p, labelCol("background refresh", "Update content when on wi-fi only.", { ink: DINK, sub: DSUB, w: 280 }), wToggle(false, { dark: true }), false); return p; });
+  ex(root, "touch vs web", "", () => note("On a phone a toggle is tapped, with no hover: the thumb slides and the track fills on release. Hover and pressed above are the web and desktop states. The shape stays square on every surface."));
   pg.appendChild(root);
 }
 function buildCheckbox(pg) {
-  const root = board("Checkbox", "checkbox", "Square, filled with the accent and a thin white tick when checked. Use for multi-select and for opt-ins where more than one choice can stand.");
-  ex(root, "states", "Unchecked, checked, indeterminate (some children selected), and disabled.", () => demoRow([demo(wCheck(false), "unchecked"), demo(wCheck(true), "checked"), demo(wCheck(false, { indeterminate: true }), "indeterminate"), demo(wCheck(true, { disabled: true }), "checked / disabled")]));
-  ex(root, "with a label", "Tap target covers the label, not just the box.", () => stack([optionRow(wCheck(true), "Email me product updates", null), optionRow(wCheck(false), "Email me security alerts", null)]));
+  const root = board("Checkbox", "checkbox", "A square box that fills with the accent and a sharp white tick when checked. The tick has square ends and a mitred corner, in keeping with the flat, square language. Use for multi-select and opt-ins where more than one choice can stand.");
+  ex(root, "states", "Unchecked, checked and indeterminate across every state.", () => statesTable(["unchecked", "checked", "indeterminate"], ["default", "hover", "pressed", "disabled"], (st, c) => wCheck(c === "checked", { state: st, indeterminate: c === "indeterminate" })));
+  ex(root, "focus (keyboard)", "A 2px accent ring, offset from the box.", () => demoRow([demo(focusRing(wCheck(false)), "unchecked, focused"), demo(focusRing(wCheck(true)), "checked, focused")]));
+  ex(root, "with a label", "The tap target covers the label, not just the box.", () => stack([optionRow(wCheck(true), "Email me product updates", null), optionRow(wCheck(false), "Email me security alerts", null)]));
   ex(root, "with supporting text", "A second line clarifies what the option does.", () => stack([optionRow(wCheck(true), "Marketing emails", "News, offers and tips. About two a month.", { w: 480 }), optionRow(wCheck(false), "Partner offers", "Occasional emails from companies we work with.", { w: 480 })]));
-  ex(root, "a group", "Parent with an indeterminate state over its children.", () => stack([optionRow(wCheck(false, { indeterminate: true }), "Select topics", null), stack([optionRow(wCheck(true), "Design", null), optionRow(wCheck(false), "Engineering", null), optionRow(wCheck(true), "Research", null)], 12)], 14));
+  ex(root, "a group", "A parent in the indeterminate state over partly-selected children.", () => stack([optionRow(wCheck(false, { indeterminate: true }), "Select topics", null), stack([optionRow(wCheck(true), "Design", null), optionRow(wCheck(false), "Engineering", null), optionRow(wCheck(true), "Research", null)], 12)], 14));
   pg.appendChild(root);
 }
 function buildRadio(pg) {
-  const root = board("Radio", "radio", "The one round shape in the kit, because a radio must read as single-choice. Use when exactly one option from a short set must be picked.");
-  ex(root, "states", "Unselected, selected, and both disabled.", () => demoRow([demo(wRadio(false), "unselected"), demo(wRadio(true), "selected"), demo(wRadio(false, { disabled: true }), "unselected / disabled"), demo(wRadio(true, { disabled: true }), "selected / disabled")]));
+  const root = board("Radio", "radio", "The one round shape in the kit, because a radio must read as single-choice at a glance. Use when exactly one option from a short, visible set must be picked.");
+  ex(root, "states", "Unselected and selected across every state.", () => statesTable(["unselected", "selected"], ["default", "hover", "pressed", "disabled"], (st, c) => wRadio(c === "selected", { state: st })));
+  ex(root, "focus (keyboard)", "A 2px accent ring around the control.", () => demoRow([demo(focusRing(wRadio(false)), "unselected, focused"), demo(focusRing(wRadio(true)), "selected, focused")]));
   ex(root, "with a label", "", () => stack([optionRow(wRadio(true), "Standard shipping", null), optionRow(wRadio(false), "Express shipping", null)]));
   ex(root, "with supporting text", "Price or detail sits on the second line.", () => stack([optionRow(wRadio(true), "Standard", "3 to 5 business days. Free.", { w: 480 }), optionRow(wRadio(false), "Express", "1 business day. $12.", { w: 480 })]));
-  ex(root, "a group in settings", "One choice from a set, on a dark panel. The selected row is the only filled ring.", () => { const p = panel(440); panelRow(p, optionRow(wRadio(true, { dark: true }), "Light", null, { ink: DINK }), null); panelRow(p, optionRow(wRadio(false, { dark: true }), "Dark", null, { ink: DINK }), null); panelRow(p, optionRow(wRadio(false, { dark: true }), "Match system", null, { ink: DINK }), null, false); return p; });
+  ex(root, "a group in settings", "One choice from a set, on a dark panel. The selected row carries the only filled ring.", () => { const p = panel(440); panelRow(p, optionRow(wRadio(true, { dark: true }), "Light", null, { ink: DINK }), null); panelRow(p, optionRow(wRadio(false, { dark: true }), "Dark", null, { ink: DINK }), null); panelRow(p, optionRow(wRadio(false, { dark: true }), "Match system", null, { ink: DINK }), null, false); return p; });
   pg.appendChild(root);
 }
 function buildTextField(pg) {
-  const root = board("Text field", "text field", "A 2px rule that turns accent on focus. The label sits above the field, never inside it, so it stays readable once the field has a value.");
+  const root = board("Text field", "text field", "A 2px rule that darkens on hover and turns accent on focus. The label sits above the field, never inside it, so it stays readable once the field has a value.");
+  ex(root, "states", "The rule carries the state: ink by default, darker on hover, accent on focus, grey when disabled, red on error.", () => demoRow([demo(wField({ label: false, placeholder: "default", w: 220 }), "default"), demo(wField({ label: false, placeholder: "hover", w: 220, state: "hover" }), "hover"), demo(wField({ label: false, value: "focus", w: 220, state: "focus" }), "focus"), demo(wField({ label: false, value: "disabled", w: 220, disabled: true }), "disabled"), demo(wField({ label: false, value: "error", w: 220, error: " " }), "error")]));
   ex(root, "label and value", "Empty with placeholder, and filled.", () => demoRow([demo(wField({ label: "email", placeholder: "you@example.com" }), "placeholder"), demo(wField({ label: "email", value: "shum@contoso.com" }), "with value")]));
   ex(root, "with icons", "A leading icon sets context; a trailing icon acts (clear, reveal, pick).", () => demoRow([demo(wField({ label: "search", lead: "search", placeholder: "search" }), "leading icon"), demo(wField({ label: "email", value: "shum@contoso.com", trailNode: xMark("#888888") }), "trailing clear"), demo(wField({ label: "when", lead: "calendar", placeholder: "pick a date", trailNode: chevron("#888888") }), "leading + trailing")]));
   ex(root, "helper and error", "Helper sits under the field in faint; an error turns the rule and the message to the red accent.", () => demoRow([demo(wField({ label: "username", value: "shum", helper: "Letters and numbers only." }), "helper text"), demo(wField({ label: "username", value: "sh um", error: "No spaces allowed." }), "error")]));
   ex(root, "focus and disabled", "", () => demoRow([demo(wField({ label: "email", value: "typing", state: "focus" }), "focus"), demo(wField({ label: "email", value: "locked@contoso.com", disabled: true }), "disabled")]));
   ex(root, "multi-line", "For longer input the field grows to a fixed box.", () => demo(wField({ label: "message", placeholder: "write something", multiline: true, w: 420 }), "textarea"));
+  ex(root, "with an inline action", "A search field paired with a button, sharing the same 2px edge height.", () => { const r = frame({ mode: "HORIZONTAL", gap: 0, align: "MIN" }); const f = wField({ label: false, lead: "search", placeholder: "search", w: 300 }); const b = btn("go", { variant: "primary" }); r.appendChild(f); r.appendChild(b); return r; });
   ex(root, "on a dark surface", "The same field inside a settings or device screen.", () => { const p = panel(420); const wrap = frame({ mode: "VERTICAL", gap: 16, pad: [20, 20] }); wrap.layoutAlign = "STRETCH"; wrap.counterAxisSizingMode = "AUTO"; const a = wField({ label: "email", placeholder: "you@example.com", dark: true }); const b = wField({ label: "password", value: "••••••••", dark: true, trailNode: tryIcon("eye", DSUB, 18) || xMark(DSUB) }); a.layoutAlign = "STRETCH"; b.layoutAlign = "STRETCH"; wrap.appendChild(a); wrap.appendChild(b); p.appendChild(wrap); return p; });
   pg.appendChild(root);
 }
 function buildSlider(pg) {
   const root = board("Slider", "slider", "A thin track with an accent fill to the left of a tall square thumb. Use for a value along a range where the exact number is secondary.");
   ex(root, "values", "The fill and thumb move together along the track.", () => demoRow([demo(wSlider({ pct: 20 }), "20%"), demo(wSlider({ pct: 50 }), "50%"), demo(wSlider({ pct: 85 }), "85%")]));
+  ex(root, "states", "The thumb grows slightly on hover and press; disabled greys the whole control.", () => demoRow([demo(wSlider({ pct: 50 }), "default"), demo(wSlider({ pct: 50, state: "hover" }), "hover"), demo(wSlider({ pct: 50, state: "pressed" }), "pressed"), demo(wSlider({ pct: 50, disabled: true }), "disabled")]));
+  ex(root, "focus (keyboard)", "Arrow keys nudge the value; a 2px accent ring marks focus.", () => demo(focusRing(wSlider({ pct: 50, w: 240 })), "focused"));
+  ex(root, "stepped", "Tick marks show discrete stops.", () => demo(wSlider({ pct: 60, steps: 5, minmax: ["0", "5"] }), "5 steps"));
   ex(root, "with end labels", "Min and max anchor the range.", () => demo(wSlider({ pct: 60, minmax: ["0", "100"] }), "0 to 100"));
-  ex(root, "disabled", "", () => demo(wSlider({ pct: 40, disabled: true }), "disabled"));
   ex(root, "in context: volume", "Paired with an icon and a live read-out.", () => { const r = frame({ mode: "HORIZONTAL", gap: 16, align: "CENTER" }); const g = tryIcon("volume", INK, 20) || tryIcon("sound", INK, 20); if (g) r.appendChild(g); r.appendChild(wSlider({ pct: 70, w: 240 })); r.appendChild(text("70", { size: 14, color: SUB })); return r; });
   pg.appendChild(root);
 }
 function buildTile(pg) {
-  const root = board("Tile", "tile", "Metro's signature. Flat accent squares that group into a start screen. Keep them to a simple grid; the colour and the grid do the work.");
-  ex(root, "sizes", "A square base, with a wide variant for a primary destination.", () => demoRow([demo(wTile({ w: 112, label: "mail", icon: "mail" }), "small 1x1"), demo(wTile({ w: 234, label: "calendar", icon: "calendar" }), "wide 2x1")]));
+  const root = board("Tile", "tile", "Metro's signature. Flat accent squares that group into a start screen. Keep them to a simple grid; the colour and the grid do the work, never a border or a shadow.");
+  ex(root, "sizes", "A square base, a wide variant for a primary destination, and a large block for a feature.", () => demoRow([demo(wTile({ w: 112, label: "mail", icon: "mail" }), "small 1x1"), demo(wTile({ w: 234, label: "calendar", icon: "calendar" }), "wide 2x1"), demo(wTile({ w: 234, h: 234, label: "photos", icon: "pictures", line2: "1,204 items" }), "large 2x2")]));
+  ex(root, "states", "Flat by default; a press darkens the fill. On a phone the tile also tilts toward the touch point (runtime).", () => demoRow([demo(wTile({ label: "mail", icon: "mail" }), "default"), demo(wTile({ label: "mail", icon: "mail", state: "hover" }), "hover"), demo(wTile({ label: "mail", icon: "mail", state: "pressed" }), "pressed"), demo(wTile({ label: "mail", icon: "mail", disabled: true }), "disabled")]));
+  ex(root, "secondary colour", "A neutral chrome tile for a lower-priority destination, so the accent stays reserved for the primary.", () => demoRow([demo(wTile({ label: "settings", icon: "settings", color: "#2b2b2b" }), "chrome"), demo(wTile({ label: "store", color: "#2b2b2b" }), "chrome")]));
   ex(root, "with a count", "A live tile showing an unread count.", () => demoRow([demo(wTile({ label: "mail", icon: "mail", badge: 4 }), "count"), demo(wTile({ label: "messages", icon: "message", badge: 12 }), "count")]));
   ex(root, "two-line", "A wide tile with a secondary line of content.", () => demo(wTile({ w: 234, h: 112, label: "weather", line2: "12° cloudy" }), "live content"));
   ex(root, "a start cluster", "How tiles read together on a screen.", () => { const g = frame({ mode: "HORIZONTAL", gap: 10, wrap: true }); width(g, 356); [["mail", 234], ["photos", 112], ["store", 112], ["people", 112], ["maps", 112]].forEach(([n, w2], i) => g.appendChild(wTile({ w: w2, label: n, badge: i === 0 ? 4 : null }))); return g; });
@@ -409,6 +466,7 @@ function buildTile(pg) {
 function buildList(pg) {
   const root = board("List", "list", "Left-aligned, type-led rows with generous height. Avatars and icon holders are square. Use for collections where each item is a destination or a record.");
   ex(root, "row variants", "From a bare row up to avatar with secondary text.", () => stack([wListRow({ title: "Plain row" }), wListRow({ title: "Albert Shum", sub: "design lead", avatar: "AS" }), wListRow({ title: "Inbox", icon: "mail", trailing: "24" }), wListRow({ title: "Account", icon: "user", chevron: true })], 6));
+  ex(root, "row states", "Hover and pressed tint the whole row; selection adds an accent edge and a faint wash; disabled greys the text.", () => stack([demo(wListRow({ title: "Default", sub: "resting", icon: "mail" }), "default"), demo(wListRow({ title: "Hover", sub: "pointer over the row", icon: "mail", state: "hover" }), "hover"), demo(wListRow({ title: "Pressed", sub: "on tap or click", icon: "mail", state: "pressed" }), "pressed"), demo(wListRow({ title: "Selected", sub: "current item", icon: "mail", state: "selected" }), "selected"), demo(wListRow({ title: "Disabled", sub: "not available", icon: "mail", state: "disabled" }), "disabled")], 10));
   ex(root, "with trailing value", "A read-out or count sits at the right edge.", () => stack([wListRow({ title: "Storage", sub: "used of 15 GB", trailing: "9.2 GB" }), wListRow({ title: "Plan", sub: "renews 1 Mar", trailing: "Pro" })], 6));
   ex(root, "grouped, on a dark panel", "A section header over rows, Metro's settings idiom.", () => { const p = panel(440); const h = frame({ mode: "HORIZONTAL", pad: [14, 20] }); h.layoutAlign = "STRETCH"; h.appendChild(text("account", { size: 12, weight: "semibold", color: ACC, ls: 4 })); p.appendChild(h); panelRow(p, wListRow({ title: "Profile", sub: "Albert Shum", dark: true, w: 360, chevron: true }), null); panelRow(p, wListRow({ title: "Notifications", dark: true, w: 360, chevron: true }), null); panelRow(p, wListRow({ title: "Privacy", dark: true, w: 360, chevron: true }), null, false); return p; });
   pg.appendChild(root);
@@ -418,6 +476,8 @@ function buildBadge(pg) {
   ex(root, "counts", "Single and multi-digit, and the overflow form.", () => demoRow([demo(wBadge({ count: 4 }), "single"), demo(wBadge({ count: 12 }), "double"), demo(wBadge({ count: "99+" }), "overflow"), demo(wBadge({ dot: true }), "dot only")]));
   ex(root, "on a tile", "Anchored top-right inside the tile padding.", () => demo(wTile({ label: "mail", icon: "mail", badge: 9 }), "tile with count"));
   ex(root, "on an app-bar icon", "A dot marks activity without a number.", () => { const r = frame({ mode: "HORIZONTAL", gap: 6, align: "MIN" }); const g = tryIcon("bell", INK, 24) || tryIcon("notification", INK, 24); if (g) r.appendChild(g); const d = wBadge({ dot: true }); r.appendChild(d); return r; });
+  ex(root, "in a list row", "A count sits at the trailing edge of the row.", () => stack([wListRow({ title: "Inbox", icon: "mail", trailing: "24" }), wListRow({ title: "Flagged", icon: "flag", trailing: "3" })], 6));
+  ex(root, "rules", "", () => note("One accent only, never a second colour. A dot for presence, a number for a count. Cap the number at 99+ and keep it to two digits plus the overflow mark; anything longer belongs in the body, not the badge."));
   pg.appendChild(root);
 }
 function buildProgress(pg) {
@@ -425,6 +485,7 @@ function buildProgress(pg) {
   ex(root, "determinate", "Fill tracks completion.", () => demoRow([demo(wProgress({ pct: 25 }), "25%"), demo(wProgress({ pct: 62 }), "62%"), demo(wProgress({ pct: 100 }), "100%")]));
   ex(root, "with a read-out", "Label and percentage frame the bar.", () => { const c = frame({ mode: "VERTICAL", gap: 8 }); width(c, 260); const top = frame({ mode: "HORIZONTAL", justify: "SPACE_BETWEEN" }); width(top, 260); top.appendChild(text("uploading", { size: 13, color: SUB })); top.appendChild(text("62%", { size: 13, color: SUB })); c.appendChild(top); c.appendChild(wProgress({ pct: 62 })); return c; });
   ex(root, "indeterminate", "When the end is unknown.", () => stack([wProgress({ pct: 40, w: 260 }), note("runtime: a short accent segment sweeps left to right on a faint track.")], 10));
+  ex(root, "circular", "A ring for compact or centred placements, same accent on a faint track.", () => { const ring = (p) => { const c = 2 * Math.PI * 18; const dash = c * p / 100; const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48"><circle cx="24" cy="24" r="18" fill="none" stroke="#d8d8d8" stroke-width="4"/><circle cx="24" cy="24" r="18" fill="none" stroke="' + ACC + '" stroke-width="4" stroke-linecap="butt" stroke-dasharray="' + dash + ' ' + (c - dash) + '" transform="rotate(-90 24 24)"/></svg>'; return figma.createNodeFromSvg(svg); }; return demoRow([demo(ring(25), "25%"), demo(ring(62), "62%"), demo(ring(100), "100%")]); });
   ex(root, "in a list row", "Inline under a row title.", () => { const c = frame({ mode: "VERTICAL", gap: 8 }); width(c, 360); c.appendChild(text("Sync in progress", { size: 16 })); c.appendChild(wProgress({ pct: 48, w: 360 })); return c; });
   pg.appendChild(root);
 }
