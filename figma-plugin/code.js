@@ -104,6 +104,16 @@ function svgIcon(name, color, size) { const ic = icoByName(name); if (!ic) throw
 function tryIcon(name, color, size) { try { return svgIcon(name, color, size); } catch (e) { return null; } }
 function chevron(color) { return svgRaw('<path d="M9 6l6 6-6 6"/>', { stroke: color, sw: 1.8, size: 18 }); }
 function xMark(color) { return svgRaw('<path d="M6 6l12 12M18 6L6 18"/>', { stroke: color, sw: 1.8, size: 18 }); }
+/* colour mixing for interactive button states */
+function toHex(n) { n = Math.max(0, Math.min(255, Math.round(n))); return ("0" + n.toString(16)).slice(-2); }
+function mix(a, b, t) { const x = hexToRgb(a), y = hexToRgb(b); return "#" + toHex((x.r * (1 - t) + y.r * t) * 255) + toHex((x.g * (1 - t) + y.g * t) * 255) + toHex((x.b * (1 - t) + y.b * t) * 255); }
+/* icon glyph composited into a 48 box (line) or inside a 42 ring (circle), both at native 24 scale */
+function iconGlyphSvg(ic, color, circle) {
+  const fill = ic.f ? color : "none", stroke = ic.f ? "none" : color;
+  const ring = circle ? '<circle cx="24" cy="24" r="21" fill="none" stroke="' + color + '" stroke-width="1.6"/>' : "";
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">' + ring +
+    '<g transform="translate(12 12)" fill="' + fill + '" stroke="' + stroke + '" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' + ic.s + "</g></svg>";
+}
 
 /* ---------- documentation blocks ---------- */
 function eyebrow(s) { return text(s, { size: 13, weight: "semibold", color: FAINT, ls: 6 }); }
@@ -259,22 +269,92 @@ function buildFoundations(pg) {
 }
 
 /* ================= ICONS ================= */
+function iconVariantComp(ic, circle) {
+  const name = "type=" + (circle ? "circle" : "line");
+  try { const node = figma.createNodeFromSvg(iconGlyphSvg(ic, INK, circle)); const c = figma.createComponentFromNode(node); c.name = name; return c; }
+  catch (e) { const c = figma.createComponent(); c.resize(48, 48); c.fills = []; c.name = name; return c; }
+}
 function buildIcons(pg) {
   const root = frame({ name: "Icons", mode: "VERTICAL", gap: 28, pad: 64, fill: BOARD });
-  const head = frame({ mode: "VERTICAL", gap: 8 }); head.appendChild(text("icons", { size: 56, weight: "light" })); head.appendChild(text(ICONS.length + " icons on a 24px grid at 1.6 stroke. Each is a component named icon/<name>.", { size: 14, color: SUB })); root.appendChild(head);
-  const grid = frame({ mode: "HORIZONTAL", gap: 10, wrap: true, fill: SURF, stroke: LINE, sw: 1, pad: 24 }); width(grid, 1120);
-  ICONS.forEach((ic) => { const cell = frame({ mode: "VERTICAL", gap: 10, align: "CENTER", pad: [14, 6] }); width(cell, 100); const b = box(64, 64, { stroke: LINE, sw: 1, fill: SURF }); try { const g = svgIcon(ic.n, INK, 28); b.appendChild(makeComponent("icon/" + ic.n, g)); } catch (e) { const c = figma.createComponent(); c.name = "icon/" + ic.n; c.resize(28, 28); b.appendChild(c); } cell.appendChild(b); cell.appendChild(text(ic.n, { size: 11, color: FAINT })); grid.appendChild(cell); });
-  root.appendChild(grid); pg.appendChild(root);
+  const head = frame({ mode: "VERTICAL", gap: 8 });
+  head.appendChild(text("icons", { size: 56, weight: "light" }));
+  head.appendChild(text(ICONS.length + " icons on a 24px grid at 1.6 stroke. Each is a component set named icon/<name> with a type you pick in the right panel: line, or circle for an app-bar button.", { size: 14, color: SUB, lh: 150, w: 820 }));
+  root.appendChild(head);
+
+  const cols = 6, cellW = 168, cellH = 118, padL = 28, padT = 44;
+  const rows = Math.ceil(ICONS.length / cols);
+  const grid = frame({ fill: SURF, stroke: LINE, sw: 1 });
+  grid.resize(padL * 2 + cols * cellW, padT + rows * cellH + 20);
+  ICONS.forEach((ic, i) => {
+    let set;
+    try {
+      const line = iconVariantComp(ic, false);
+      const circle = iconVariantComp(ic, true);
+      set = figma.combineAsVariants([line, circle], grid);
+      set.name = "icon/" + ic.n;
+      set.fills = []; set.strokes = [solid("#efefef")]; set.strokeWeight = 1; set.cornerRadius = 0;
+      set.layoutMode = "HORIZONTAL"; set.itemSpacing = 12; set.paddingTop = set.paddingBottom = 14; set.paddingLeft = set.paddingRight = 14;
+      set.primaryAxisSizingMode = "AUTO"; set.counterAxisSizingMode = "AUTO";
+    } catch (e) { set = figma.createComponent(); set.resize(60, 60); set.name = "icon/" + ic.n; grid.appendChild(set); }
+    try { set.x = padL + (i % cols) * cellW; set.y = padT + Math.floor(i / cols) * cellH; } catch (e2) {}
+  });
+  root.appendChild(grid);
+  pg.appendChild(root);
 }
 
 /* ================= COMPONENT PAGES ================= */
+function btn(label, o) {
+  o = o || {}; const st = o.state || "default";
+  if (o.variant === "link") { const col = st === "disabled" ? "#b0b0b0" : st === "pressed" ? mix(ACC, "#000000", 0.3) : st === "hover" ? mix(ACC, "#000000", 0.15) : ACC; const t = text(label, { size: 16, color: col }); if (st === "hover") t.textDecoration = "UNDERLINE"; return t; }
+  let fill = null, lab = INK, border = INK;
+  if (o.variant === "primary") {
+    border = null;
+    if (st === "disabled") { fill = "#d4d4d4"; lab = "#9a9a9a"; }
+    else if (st === "hover") { fill = mix(ACC, "#ffffff", 0.15); lab = "#ffffff"; }
+    else if (st === "pressed") { fill = mix(ACC, "#000000", 0.18); lab = "#ffffff"; }
+    else { fill = ACC; lab = "#ffffff"; }
+  } else {
+    if (st === "disabled") { fill = null; lab = "#b0b0b0"; border = "#cfcfcf"; }
+    else if (st === "hover") { fill = "#efefef"; lab = INK; border = INK; }
+    else if (st === "pressed") { fill = "#1a1a1a"; lab = "#ffffff"; border = null; }
+    else { fill = null; lab = INK; border = INK; }
+  }
+  const f = frame({ mode: "HORIZONTAL", gap: 8, pad: [11, 20], align: "CENTER", fill: fill, stroke: border, sw: 2 });
+  if (o.icon) { const g = tryIcon(o.icon, lab, 18); if (g) f.appendChild(g); }
+  f.appendChild(text(label, { size: 16, color: lab }));
+  return f;
+}
+function cell(w, node) { const f = frame({ mode: "HORIZONTAL", align: "CENTER" }); width(f, w); f.appendChild(node); return f; }
+function focusRing(node) { const w = frame({ mode: "HORIZONTAL", pad: 4, stroke: ACC, sw: 2 }); w.appendChild(node); return w; }
 function buildButton(pg) {
-  const root = board("Button", "button", "Outline is the default action. Exactly one accent fill per view, for the single primary action. Anything lighter-weight is a link.");
-  ex(root, "variants", "The three weights, strongest to lightest.", () => demoRow([demo(wButton("button"), "outline / default"), demo(wButton("save", { variant: "accent" }), "accent / primary"), demo(wButton("link button", { variant: "link" }), "link / tertiary")]));
-  ex(root, "with an icon", "Leading icon, 18px, same colour as the label.", () => demoRow([demo(wButton("compose", { icon: "mail" }), "outline + icon"), demo(wButton("add", { variant: "accent", icon: "add" }), "accent + icon")]));
-  ex(root, "states", "Hover lifts the fill one step and press darkens it; both are runtime, shown here as notes.", () => stack([demoRow([demo(wButton("default"), "default"), demo(wButton("disabled", { disabled: true }), "disabled"), demo(wButton("save", { variant: "accent", disabled: true }), "accent disabled")]), note("hover: fill or border brightens by one step. pressed: fill darkens, no movement. focus: 2px accent ring offset 2px.")]));
-  ex(root, "full width", "On narrow layouts the primary action spans the column.", () => demo(wButton("create account", { variant: "accent", w: 360 }), "360px block"));
-  ex(root, "in context: form footer", "Primary right, secondary as outline beside it.", () => { const f = frame({ mode: "HORIZONTAL", gap: 12, justify: "MAX" }); width(f, 420); f.appendChild(wButton("cancel")); f.appendChild(wButton("save changes", { variant: "accent" })); return f; });
+  const root = board("Button", "button", "Rectangular, square corners, built from a 2px edge. Secondary (a 2px outline) is the default; primary is a single accent fill, one per view, for the main action; link is for low-priority actions. Priority is carried by colour and weight, never by size or radius.");
+
+  const types = [["primary", "save", null], ["primary", "add", "add"], ["secondary", "cancel", null], ["secondary", "done", "check"], ["link", "learn more", null]];
+  const headers = ["primary", "primary + icon", "secondary", "secondary + icon", "link"];
+  const states = ["default", "hover", "pressed", "disabled"];
+  const colW = (i) => (i === 4 ? 150 : 190);
+
+  ex(root, "types and states", "Every type across every state. Hover and pressed are web and desktop states; see the note below for touch.", () => {
+    const table = frame({ mode: "VERTICAL", gap: 20 });
+    const hr = frame({ mode: "HORIZONTAL", gap: 16, align: "CENTER" });
+    hr.appendChild(cell(110, text("", { size: 12 })));
+    headers.forEach((h, i) => hr.appendChild(cell(colW(i), text(h, { size: 12, weight: "semibold", color: FAINT, ls: 3 }))));
+    table.appendChild(hr);
+    states.forEach((st) => {
+      const r = frame({ mode: "HORIZONTAL", gap: 16, align: "CENTER" });
+      r.appendChild(cell(110, text(st, { size: 13, weight: "semibold", color: SUB })));
+      types.forEach(([v, lbl, ic], i) => r.appendChild(cell(colW(i), btn(lbl, { variant: v, state: st, icon: ic }))));
+      table.appendChild(r);
+    });
+    return table;
+  });
+
+  ex(root, "focus (keyboard)", "A 2px accent ring sits 2px off the button edge. Independent of hover, so it reads for keyboard and screen-reader users.", () => demoRow([demo(focusRing(btn("save", { variant: "primary" })), "primary, focused"), demo(focusRing(btn("cancel", { variant: "secondary" })), "secondary, focused")]));
+
+  ex(root, "touch vs web", "", () => note("On a phone there is no hover: a press briefly inverts the button, the fill swapping to the opposite. The hover and pressed columns above are the web and desktop states. Primary stays a single accent fill on every surface."));
+
+  ex(root, "in context: dialog footer", "Secondary and primary paired, primary on the right.", () => { const f = frame({ mode: "HORIZONTAL", gap: 12, justify: "MAX" }); width(f, 460); f.appendChild(btn("cancel", { variant: "secondary" })); f.appendChild(btn("delete", { variant: "primary" })); return f; });
+
   pg.appendChild(root);
 }
 function buildToggle(pg) {
