@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pivot, Metropolis</title>
 <meta name="description" content="The pivot in Metropolis: a set of views you flick between, each a filter or facet of the same content.">
-<link rel="stylesheet" href="css/metropolis.css?v=28">
+<link rel="stylesheet" href="css/metropolis.css?v=29">
 </head>
 <body>
   <header class="topbar">
@@ -84,6 +84,10 @@ chrome:   none; type and space do the work</div>
             <li><b>Few views</b>: three or four headers; more becomes a scroll.</li>
             <li><b>Loop</b>: headers can wrap around so the flick never dead-ends.</li>
           </ul>
+          <div class="ctx-ex">
+            <p class="ctx-ex-label">example: flick between headers, the next one peeking in</p>
+            <div class="ctx-frame bare phone"><div class="c-pivot"><button aria-current="true">inbox</button><button aria-current="false">unread</button><button aria-current="false">flagged</button></div><div style="margin-top:12px"><ul class="c-list"><li><span class="ava" style="--tile:#1ba1e2">DT</span><span><span class="pri">Design Team</span><span class="sec">Turnstile timing</span></span></li><li><span class="ava" style="--tile:#e51400">AS</span><span><span class="pri">Albert</span><span class="sec">content before chrome</span></span></li><li><span class="ava" style="--tile:#60a917">B2</span><span><span class="pri">Build 2011</span><span class="sec">principles</span></span></li></ul></div></div>
+          </div>
         </div>
         <div class="ctx-panel" role="tabpanel" data-ctx="web" hidden>
           <p class="prose muted">With a pointer the pivot becomes a row of clickable tabs; the content can still scroll. Keyboard users move between headers with the arrow keys, and each view is focusable in turn.</p>
@@ -93,6 +97,10 @@ chrome:   none; type and space do the work</div>
             <li><b>Focus</b>: each view is reachable and focusable.</li>
             <li><b>Restraint</b>: don't turn a pivot into a full top menu bar.</li>
           </ul>
+          <div class="ctx-ex">
+            <p class="ctx-ex-label">example: the headers read as a row of tabs</p>
+            <div class="ctx-frame bare"><div class="c-pivot"><button aria-current="true">inbox</button><button aria-current="false">unread</button><button aria-current="false">flagged</button></div><div style="margin-top:12px"><ul class="c-list"><li><span class="ava" style="--tile:#1ba1e2">DT</span><span><span class="pri">Design Team</span><span class="sec">Turnstile timing</span></span></li><li><span class="ava" style="--tile:#e51400">AS</span><span><span class="pri">Albert</span><span class="sec">content before chrome</span></span></li><li><span class="ava" style="--tile:#60a917">B2</span><span><span class="pri">Build 2011</span><span class="sec">principles</span></span></li></ul></div></div>
+          </div>
         </div>
       </div>
     </section>
@@ -150,6 +158,6 @@ chrome:   none; type and space do the work</div>
     <div>Designed and built by <a href="https://github.com/rohanpaldesign">Rohan Pal</a> &middot; open-source, MIT.</div>
     <div class="note">Inspired by Microsoft's Metro. Not affiliated with or endorsed by Microsoft.</div>
   </footer>
-  <script src="js/metropolis.js?v=28"></script>
+  <script src="js/metropolis.js?v=29"></script>
 </body>
 </html>

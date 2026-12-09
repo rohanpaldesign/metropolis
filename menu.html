@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Context menu, Metropolis</title>
 <meta name="description" content="The context menu in Metropolis: a flat list of actions that a press-and-hold raises next to an item.">
-<link rel="stylesheet" href="css/metropolis.css?v=28">
+<link rel="stylesheet" href="css/metropolis.css?v=29">
 </head>
 <body>
   <header class="topbar">
@@ -68,6 +68,10 @@ dismiss:  tap an action, or tap away</div>
             <li><b>Rows</b>: tall enough to tap cleanly, one verb each.</li>
             <li><b>Backup</b>: never make hold the only path to an action.</li>
           </ul>
+          <div class="ctx-ex">
+            <p class="ctx-ex-label">example: a press-and-hold flyout over the item</p>
+            <div class="ctx-frame bare phone"><div class="c-menu"><button type="button">pin to start</button><button type="button">share</button><button type="button">delete</button></div></div>
+          </div>
         </div>
         <div class="ctx-panel" role="tabpanel" data-ctx="web" hidden>
           <p class="prose muted">With a pointer the same list opens on a right-click, anchored where the click landed, and the keyboard walks it: arrows move, Enter chooses, Esc closes. A context menu key or a long-standing convention makes it discoverable.</p>
@@ -77,6 +81,10 @@ dismiss:  tap an action, or tap away</div>
             <li><b>Focus</b>: the first item takes focus when it opens.</li>
             <li><b>Backup</b>: mirror the actions in a visible toolbar too.</li>
           </ul>
+          <div class="ctx-ex">
+            <p class="ctx-ex-label">example: the same list raised on a right-click</p>
+            <div class="ctx-frame bare"><div class="c-menu"><button type="button">pin to start</button><button type="button">share</button><button type="button">delete</button></div></div>
+          </div>
         </div>
       </div>
     </section>
@@ -125,6 +133,6 @@ dismiss:  tap an action, or tap away</div>
     <div>Designed and built by <a href="https://github.com/rohanpaldesign">Rohan Pal</a> &middot; open-source, MIT.</div>
     <div class="note">Inspired by Microsoft's Metro. Not affiliated with or endorsed by Microsoft.</div>
   </footer>
-  <script src="js/metropolis.js?v=28"></script>
+  <script src="js/metropolis.js?v=29"></script>
 </body>
 </html>

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Map, Metropolis</title>
 <meta name="description" content="The map control in Metropolis: a flat, chrome-free map surface marked with accent pushpins.">
-<link rel="stylesheet" href="css/metropolis.css?v=28">
+<link rel="stylesheet" href="css/metropolis.css?v=29">
 </head>
 <body>
   <header class="topbar">
@@ -68,6 +68,10 @@ gesture: pinch to zoom, drag to pan</div>
             <li><b>Pin detail</b>: tapping a pin raises a card or a label.</li>
             <li><b>Recentre</b>: a single corner control, out of the thumb's way.</li>
           </ul>
+          <div class="ctx-ex">
+            <p class="ctx-ex-label">example: the map fills the screen, driven by gestures</p>
+            <div class="ctx-frame bare phone"><div class="c-map" role="img" aria-label="Map" style="height:180px"><div class="c-pin" style="left:38%;top:42%"><div class="head"></div><div class="stalk"></div></div><div class="c-pin me" style="left:66%;top:62%"><div class="head"></div><div class="stalk"></div></div></div></div>
+          </div>
         </div>
         <div class="ctx-panel" role="tabpanel" data-ctx="web" hidden>
           <p class="prose muted">With a pointer the map gains a scroll-wheel zoom and can sit embedded in a page beside other content rather than filling the screen. A pin shows a hover state, and clusters of pins can collapse to a count that opens on click.</p>
@@ -77,6 +81,10 @@ gesture: pinch to zoom, drag to pan</div>
             <li><b>Hover</b>: a pin previews its label before a click.</li>
             <li><b>Clusters</b>: dense pins collapse to a count that expands.</li>
           </ul>
+          <div class="ctx-ex">
+            <p class="ctx-ex-label">example: the map embedded in a page beside content</p>
+            <div class="ctx-frame bare"><div style="max-width:420px"><div class="c-map" role="img" aria-label="Map" style="height:180px"><div class="c-pin" style="left:38%;top:42%"><div class="head"></div><div class="stalk"></div></div><div class="c-pin me" style="left:66%;top:62%"><div class="head"></div><div class="stalk"></div></div></div></div></div>
+          </div>
         </div>
       </div>
     </section>
@@ -125,6 +133,6 @@ gesture: pinch to zoom, drag to pan</div>
     <div>Designed and built by <a href="https://github.com/rohanpaldesign">Rohan Pal</a> &middot; open-source, MIT.</div>
     <div class="note">Inspired by Microsoft's Metro. Not affiliated with or endorsed by Microsoft.</div>
   </footer>
-  <script src="js/metropolis.js?v=28"></script>
+  <script src="js/metropolis.js?v=29"></script>
 </body>
 </html>

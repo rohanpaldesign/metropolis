@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Link button, Metropolis</title>
 <meta name="description" content="The link button in Metropolis: accent-coloured text with no box, for a low-weight action or a jump.">
-<link rel="stylesheet" href="css/metropolis.css?v=28">
+<link rel="stylesheet" href="css/metropolis.css?v=29">
 </head>
 <body>
   <header class="topbar">
@@ -65,6 +65,10 @@ weight:   lower than a bordered button</div>
             <li><b>Placement</b>: under a form or inline, never as the main action.</li>
             <li><b>Wrap</b>: let a long link wrap rather than truncating it.</li>
           </ul>
+          <div class="ctx-ex">
+            <p class="ctx-ex-label">example: low-weight actions stacked under a form</p>
+            <div class="ctx-frame phone"><button class="c-link" type="button" style="display:block;margin:0">forgot password?</button><button class="c-link" type="button" style="display:block;margin-top:12px">create an account</button></div>
+          </div>
         </div>
         <div class="ctx-panel" role="tabpanel" data-ctx="web" hidden>
           <p class="prose muted">With a pointer and keyboard the link gets the states flat text cannot: an underline on hover, a visible ring on focus, and activation by Enter. Inline in prose it behaves like any hyperlink; standing alone it reads as a quiet action.</p>
@@ -74,6 +78,10 @@ weight:   lower than a bordered button</div>
             <li><b>Inline</b>: within text it reads as an ordinary link.</li>
             <li><b>Visited</b>: for navigation links, a visited state can help.</li>
           </ul>
+          <div class="ctx-ex">
+            <p class="ctx-ex-label">example: inline links within a sentence</p>
+            <div class="ctx-frame"><p class="prose muted" style="margin:0">Need a hand? <button class="c-link" type="button" style="margin:0">contact support</button> or <button class="c-link" type="button" style="margin:0">read the FAQ</button>.</p></div>
+          </div>
         </div>
       </div>
     </section>
@@ -122,6 +130,6 @@ weight:   lower than a bordered button</div>
     <div>Designed and built by <a href="https://github.com/rohanpaldesign">Rohan Pal</a> &middot; open-source, MIT.</div>
     <div class="note">Inspired by Microsoft's Metro. Not affiliated with or endorsed by Microsoft.</div>
   </footer>
-  <script src="js/metropolis.js?v=28"></script>
+  <script src="js/metropolis.js?v=29"></script>
 </body>
 </html>

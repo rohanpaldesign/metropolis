@@ -520,3 +520,5 @@ a.toc-link:hover { color: var(--fg); }
 .ctx-frame .c-slider { margin-top: 12px; }
 .ctx-frame .row .c-slider { margin-top: 0; }
 .ctx-frame .c-choices { margin-top: 0; }
+
+.ctx-frame.bare { background: transparent; padding: 0; }

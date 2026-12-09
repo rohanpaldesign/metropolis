@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Panorama, Metropolis</title>
 <meta name="description" content="The panorama in Metropolis: one canvas wider than the screen that you pan across, with a parallax title.">
-<link rel="stylesheet" href="css/metropolis.css?v=28">
+<link rel="stylesheet" href="css/metropolis.css?v=29">
 </head>
 <body>
   <header class="topbar">
@@ -74,6 +74,10 @@ parallax: background drifts slower than content</div>
             <li><b>Parallax</b>: the title and background drift slower than content.</li>
             <li><b>Landing</b>: use it as a front door, not a working screen.</li>
           </ul>
+          <div class="ctx-ex">
+            <p class="ctx-ex-label">example: one slice at a time, the next section peeking in</p>
+            <div class="ctx-frame bare phone"><div class="c-pano"><div class="c-pano-track"><div class="c-pano-sec" style="width:auto"><div class="c-pano-title">music</div></div><div class="c-pano-sec"><h4>all</h4><p>albums</p></div></div></div></div>
+          </div>
         </div>
         <div class="ctx-panel" role="tabpanel" data-ctx="web" hidden>
           <p class="prose muted">On a wide screen more of the canvas shows at once, and the horizontal pan can feel unusual against the web's vertical habit. Keep the panning model but make it drivable by wheel, drag and arrow keys, and let the layout wrap when horizontal is the wrong fit.</p>
@@ -83,6 +87,10 @@ parallax: background drifts slower than content</div>
             <li><b>Fallback</b>: wrap to a vertical layout when needed.</li>
             <li><b>Reach</b>: every section reachable without a swipe.</li>
           </ul>
+          <div class="ctx-ex">
+            <p class="ctx-ex-label">example: several sections visible at once on a wide screen</p>
+            <div class="ctx-frame bare"><div class="c-pano"><div class="c-pano-track"><div class="c-pano-sec" style="width:auto"><div class="c-pano-title">music</div></div><div class="c-pano-sec"><h4>all</h4><p>albums</p></div><div class="c-pano-sec"><h4>recent</h4><p>last played</p></div></div></div></div>
+          </div>
         </div>
       </div>
     </section>
@@ -131,6 +139,6 @@ parallax: background drifts slower than content</div>
     <div>Designed and built by <a href="https://github.com/rohanpaldesign">Rohan Pal</a> &middot; open-source, MIT.</div>
     <div class="note">Inspired by Microsoft's Metro. Not affiliated with or endorsed by Microsoft.</div>
   </footer>
-  <script src="js/metropolis.js?v=28"></script>
+  <script src="js/metropolis.js?v=29"></script>
 </body>
 </html>

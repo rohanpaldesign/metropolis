@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>List picker, Metropolis</title>
 <meta name="description" content="The list picker in Metropolis: a flat field with an accent edge that opens a full list to choose one value from many.">
-<link rel="stylesheet" href="css/metropolis.css?v=28">
+<link rel="stylesheet" href="css/metropolis.css?v=29">
 </head>
 <body>
   <header class="topbar">
@@ -70,6 +70,10 @@ few:      5+ options; fewer should be radios</div>
             <li><b>Find</b>: a search or alphabet index for very long lists.</li>
             <li><b>Return</b>: picking a value closes the list and updates the field.</li>
           </ul>
+          <div class="ctx-ex">
+            <p class="ctx-ex-label">example: full-width, opens the full list on tap</p>
+            <div class="ctx-frame phone"><select class="c-picker" style="width:100%;max-width:none" aria-label="Country"><option>United States</option><option>Japan</option><option>Germany</option></select></div>
+          </div>
         </div>
         <div class="ctx-panel" role="tabpanel" data-ctx="web" hidden>
           <p class="prose muted">With a pointer the picker drops a menu below the field and the keyboard drives it: type to jump to a value, arrows to move, Enter to choose. It stays anchored to the field rather than taking the whole screen.</p>
@@ -79,6 +83,10 @@ few:      5+ options; fewer should be radios</div>
             <li><b>Keyboard</b>: arrows move, Enter selects, Esc closes.</li>
             <li><b>Scroll</b>: the open list scrolls; the field stays put.</li>
           </ul>
+          <div class="ctx-ex">
+            <p class="ctx-ex-label">example: inline in a form, opens a dropdown</p>
+            <div class="ctx-frame"><div class="row"><span class="lbl" style="margin:0;min-width:64px">country</span><select class="c-picker" aria-label="Country"><option>United States</option><option>Japan</option><option>Germany</option></select></div></div>
+          </div>
         </div>
       </div>
     </section>
@@ -127,6 +135,6 @@ few:      5+ options; fewer should be radios</div>
     <div>Designed and built by <a href="https://github.com/rohanpaldesign">Rohan Pal</a> &middot; open-source, MIT.</div>
     <div class="note">Inspired by Microsoft's Metro. Not affiliated with or endorsed by Microsoft.</div>
   </footer>
-  <script src="js/metropolis.js?v=28"></script>
+  <script src="js/metropolis.js?v=29"></script>
 </body>
 </html>

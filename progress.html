@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Progress, Metropolis</title>
 <meta name="description" content="Metro progress: the indeterminate dot run and the thin determinate bar.">
-<link rel="stylesheet" href="css/metropolis.css?v=28">
+<link rel="stylesheet" href="css/metropolis.css?v=29">
 </head>
 <body>
   <header class="topbar">
@@ -58,6 +58,10 @@
             <li><b>Reduced motion</b>: fall back to a still or fading state.</li>
             <li><b>No blocking box</b>: don't cover the screen with a spinner.</li>
           </ul>
+          <div class="ctx-ex">
+            <p class="ctx-ex-label">example: the dot run while a page loads</p>
+            <div class="ctx-frame bare phone"><div class="c-dots"><i></i><i></i><i></i><i></i><i></i></div></div>
+          </div>
         </div>
         <div class="ctx-panel" role="tabpanel" data-ctx="web" hidden>
           <p class="prose muted">On a larger screen a determinate bar can sit at the top of a panel or the page, and a ring works inside a button during a submit. Keep it to one indicator per region, and show a percentage only when the exact figure is useful.</p>
@@ -67,6 +71,10 @@
             <li><b>One per region</b>: don't stack several indicators.</li>
             <li><b>Percentage</b>: only when the number helps the decision.</li>
           </ul>
+          <div class="ctx-ex">
+            <p class="ctx-ex-label">example: a determinate bar across the top of a panel</p>
+            <div class="ctx-frame bare"><div class="c-bar"><i></i></div></div>
+          </div>
         </div>
       </div>
     </section>
@@ -124,6 +132,6 @@
     <div>Designed and built by <a href="https://github.com/rohanpaldesign">Rohan Pal</a> &middot; open-source, MIT.</div>
     <div class="note">Inspired by Microsoft's Metro. Not affiliated with or endorsed by Microsoft.</div>
   </footer>
-  <script src="js/metropolis.js?v=28"></script>
+  <script src="js/metropolis.js?v=29"></script>
 </body>
 </html>

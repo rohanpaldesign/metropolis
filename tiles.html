@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Live tiles, Metropolis</title>
 <meta name="description" content="Live tiles in Metropolis: the face of an app, both a launch point and a glanceable, living surface. Sizes, anatomy, flip and peek.">
-<link rel="stylesheet" href="css/metropolis.css?v=28">
+<link rel="stylesheet" href="css/metropolis.css?v=29">
 </head>
 <body>
   <header class="topbar">
@@ -119,6 +119,10 @@ flip:    ~600ms, rotateX           peek: ~450ms, translateY</div>
             <li><b>Pin what matters</b>: a person, a playlist or a page, not only apps.</li>
             <li><b>Reach</b>: keep the important tiles within a thumb; two small columns fit most phones.</li>
           </ul>
+          <div class="ctx-ex">
+            <p class="ctx-ex-label">example: the Start screen, a grid of tiles</p>
+            <div class="ctx-frame bare phone"><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div class="c-tile" style="width:auto;max-width:none;height:104px;"><span style="position:absolute;left:10px;bottom:8px">mail</span></div><div class="c-tile" style="width:auto;max-width:none;height:104px;background:#60a917;"><span style="position:absolute;left:10px;bottom:8px">people</span></div><div class="c-tile" style="width:auto;max-width:none;height:104px;background:#e51400;"><span style="position:absolute;left:10px;bottom:8px">photos</span></div><div class="c-tile" style="width:auto;max-width:none;height:104px;background:#f09609;"><span style="position:absolute;left:10px;bottom:8px">store</span></div></div></div>
+          </div>
         </div>
         <div class="ctx-panel" role="tabpanel" data-ctx="web" hidden>
           <p class="prose muted">On a larger screen the same tile becomes a dashboard or a hub. There is room for many tiles at once, grouped into labelled sections, and a pointer changes the interaction: hover can surface options, but nothing essential should hide behind it.</p>
@@ -128,6 +132,10 @@ flip:    ~600ms, rotateX           peek: ~450ms, translateY</div>
             <li><b>Pointer</b>: click to open, right-click for options; show the count without a hover.</li>
             <li><b>Keyboard</b>: tiles are focusable and open with Enter.</li>
           </ul>
+          <div class="ctx-ex">
+            <p class="ctx-ex-label">example: tiles as a dashboard of live metrics</p>
+            <div class="ctx-frame bare"><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px"><div class="c-tile" style="width:auto;max-width:none;height:118px;"><span style="position:absolute;left:10px;bottom:8px">revenue</span></div><div class="c-tile" style="width:auto;max-width:none;height:118px;background:#60a917;"><span style="position:absolute;left:10px;bottom:8px">users</span></div><div class="c-tile" style="width:auto;max-width:none;height:118px;background:#e51400;"><span style="position:absolute;left:10px;bottom:8px">errors</span></div><div class="c-tile" style="width:auto;max-width:none;height:118px;background:#a200ff;"><span style="position:absolute;left:10px;bottom:8px">uptime</span></div></div></div>
+          </div>
         </div>
       </div>
     </section>
@@ -186,6 +194,6 @@ flip:    ~600ms, rotateX           peek: ~450ms, translateY</div>
     <div class="note">Inspired by Microsoft's Metro. Not affiliated with or endorsed by Microsoft.</div>
   </footer>
   <script src="js/icons.js?v=4"></script>
-  <script src="js/metropolis.js?v=28"></script>
+  <script src="js/metropolis.js?v=29"></script>
 </body>
 </html>

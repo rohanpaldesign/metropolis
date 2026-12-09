@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Badge, Metropolis</title>
 <meta name="description" content="The badge in Metropolis: a small count on a tile or an icon that reports how much is waiting.">
-<link rel="stylesheet" href="css/metropolis.css?v=28">
+<link rel="stylesheet" href="css/metropolis.css?v=29">
 </head>
 <body>
   <header class="topbar">
@@ -67,6 +67,10 @@ contrast: inverts on the accent, edged on plain</div>
             <li><b>Push</b>: updates arrive while the app is closed.</li>
             <li><b>Clear</b>: opening the app resets its count.</li>
           </ul>
+          <div class="ctx-ex">
+            <p class="ctx-ex-label">example: a count on a Start tile</p>
+            <div class="ctx-frame bare phone"><div class="c-badge-tile">mail<span class="c-badge">4</span></div></div>
+          </div>
         </div>
         <div class="ctx-panel" role="tabpanel" data-ctx="web" hidden>
           <p class="prose muted">On the web the same idea rides a nav icon or a browser tab: a count on the bell or the inbox. Keep it small and let assistive tech read it as "twelve unread", not as a loose number floating beside an icon.</p>
@@ -76,6 +80,10 @@ contrast: inverts on the accent, edged on plain</div>
             <li><b>Label</b>: expose "12 unread" for assistive tech.</li>
             <li><b>Live</b>: announce a change politely, not on every tick.</li>
           </ul>
+          <div class="ctx-ex">
+            <p class="ctx-ex-label">example: a count on a nav icon</p>
+            <div class="ctx-frame bare"><div class="c-badge-glyph"><svg viewBox="0 0 24 24"><path d="M3 5h18v14H3z"/><path d="M3 5l9 7 9-7"/></svg><span class="c-badge">12</span></div></div>
+          </div>
         </div>
       </div>
     </section>
@@ -124,6 +132,6 @@ contrast: inverts on the accent, edged on plain</div>
     <div>Designed and built by <a href="https://github.com/rohanpaldesign">Rohan Pal</a> &middot; open-source, MIT.</div>
     <div class="note">Inspired by Microsoft's Metro. Not affiliated with or endorsed by Microsoft.</div>
   </footer>
-  <script src="js/metropolis.js?v=28"></script>
+  <script src="js/metropolis.js?v=29"></script>
 </body>
 </html>

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hub, Metropolis</title>
 <meta name="description" content="The hub in Metropolis: a wide, horizontally panning surface that gathers related content under one title.">
-<link rel="stylesheet" href="css/metropolis.css?v=28">
+<link rel="stylesheet" href="css/metropolis.css?v=29">
 </head>
 <body>
   <header class="topbar">
@@ -82,6 +82,10 @@ depth:    title and content pan at different rates</div>
             <li><b>Parallax</b>: the title drifts slower than the content.</li>
             <li><b>Home</b>: use it as the app's landing surface.</li>
           </ul>
+          <div class="ctx-ex">
+            <p class="ctx-ex-label">example: the hub on a phone, panned sideways</p>
+            <div class="ctx-frame bare phone"><div class="c-pano"><div class="c-pano-track"><div class="c-pano-sec" style="width:auto"><div class="c-pano-title">music</div></div><div class="c-pano-sec"><h4>new</h4><p>new releases</p></div></div></div></div>
+          </div>
         </div>
         <div class="ctx-panel" role="tabpanel" data-ctx="web" hidden>
           <p class="prose muted">On a wide screen more of the canvas is visible at once, so the horizontal pan can feel unusual against the web's vertical habit. Keep the panning model, but make it drivable by wheel, drag and arrow keys, and ensure every section is reachable without a horizontal swipe for those who cannot.</p>
@@ -91,6 +95,10 @@ depth:    title and content pan at different rates</div>
             <li><b>Fallback</b>: let the layout wrap when horizontal is wrong.</li>
             <li><b>Reach</b>: every section reachable without a swipe.</li>
           </ul>
+          <div class="ctx-ex">
+            <p class="ctx-ex-label">example: more of the canvas shows on a wide screen</p>
+            <div class="ctx-frame bare"><div class="c-pano"><div class="c-pano-track"><div class="c-pano-sec" style="width:auto"><div class="c-pano-title">music</div></div><div class="c-pano-sec"><h4>new</h4><p>new releases</p></div><div class="c-pano-sec"><h4>apps</h4><p>radio, podcasts</p></div></div></div></div>
+          </div>
         </div>
       </div>
     </section>
@@ -139,6 +147,6 @@ depth:    title and content pan at different rates</div>
     <div>Designed and built by <a href="https://github.com/rohanpaldesign">Rohan Pal</a> &middot; open-source, MIT.</div>
     <div class="note">Inspired by Microsoft's Metro. Not affiliated with or endorsed by Microsoft.</div>
   </footer>
-  <script src="js/metropolis.js?v=28"></script>
+  <script src="js/metropolis.js?v=29"></script>
 </body>
 </html>

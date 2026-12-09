@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>App bar, Metropolis</title>
 <meta name="description" content="The Metro app bar: a bottom row of circular icon buttons with an overflow menu.">
-<link rel="stylesheet" href="css/metropolis.css?v=28">
+<link rel="stylesheet" href="css/metropolis.css?v=29">
 </head>
 <body>
   <header class="topbar">
@@ -61,6 +61,10 @@
             <li><b>Press tilt</b>: the circles tilt on press like every control.</li>
             <li><b>Collapsed</b>: icons at rest, labels on expand.</li>
           </ul>
+          <div class="ctx-ex">
+            <p class="ctx-ex-label">example: the bar sits at the bottom, within thumb reach</p>
+            <div class="ctx-frame bare phone"><div class="c-appbar"><button data-tilt aria-label="back"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><button data-tilt aria-label="add"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button data-tilt aria-label="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4-4"/></svg></button><button class="more" data-tilt aria-label="more">&middot;&middot;&middot;</button></div></div>
+          </div>
         </div>
         <div class="ctx-panel" role="tabpanel" data-ctx="web" hidden>
           <p class="prose muted">On a larger screen the same actions can sit in a top command bar with labels beside the icons, and hover reveals a tooltip. The circular icon buttons still work for a compact toolbar, with the overflow menu for secondary actions.</p>
@@ -70,6 +74,10 @@
             <li><b>Hover</b>: a tooltip names each icon button.</li>
             <li><b>Keyboard</b>: buttons are focusable and in tab order.</li>
           </ul>
+          <div class="ctx-ex">
+            <p class="ctx-ex-label">example: the same actions as a top toolbar</p>
+            <div class="ctx-frame bare"><div class="c-appbar"><button data-tilt aria-label="back"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><button data-tilt aria-label="add"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button data-tilt aria-label="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4-4"/></svg></button><button class="more" data-tilt aria-label="more">&middot;&middot;&middot;</button></div></div>
+          </div>
         </div>
       </div>
     </section>
@@ -127,6 +135,6 @@
     <div>Designed and built by <a href="https://github.com/rohanpaldesign">Rohan Pal</a> &middot; open-source, MIT.</div>
     <div class="note">Inspired by Microsoft's Metro. Not affiliated with or endorsed by Microsoft.</div>
   </footer>
-  <script src="js/metropolis.js?v=28"></script>
+  <script src="js/metropolis.js?v=29"></script>
 </body>
 </html>

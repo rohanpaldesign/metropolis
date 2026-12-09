@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Text input, Metropolis</title>
 <meta name="description" content="Metro text fields: flat, square, with a quiet label and an accent border on focus.">
-<link rel="stylesheet" href="css/metropolis.css?v=28">
+<link rel="stylesheet" href="css/metropolis.css?v=29">
 </head>
 <body>
   <header class="topbar">
@@ -65,6 +65,10 @@
             <li><b>Keyboard</b>: the focused field stays visible above it.</li>
             <li><b>One accent</b>: the active border is the only highlight.</li>
           </ul>
+          <div class="ctx-ex">
+            <p class="ctx-ex-label">example: a full-width field, label above, on a form</p>
+            <div class="ctx-frame phone"><label class="c-field"><span class="c-flabel">email</span><input class="c-input" type="email" placeholder="you@example.com"></label></div>
+          </div>
         </div>
         <div class="ctx-panel" role="tabpanel" data-ctx="web" hidden>
           <p class="prose muted">With a pointer and keyboard, fields can sit in denser forms and tab order matters. Hover gives a subtle border shift; focus takes the accent and a visible focus ring for keyboard users. Validation text sits quietly below the field.</p>
@@ -74,6 +78,10 @@
             <li><b>Density</b>: shorter fields and multi-column forms are fine.</li>
             <li><b>Inline help</b>: hints and errors below, in muted or accent text.</li>
           </ul>
+          <div class="ctx-ex">
+            <p class="ctx-ex-label">example: a denser two-column form row</p>
+            <div class="ctx-frame"><div class="row" style="align-items:flex-end"><label class="c-field" style="flex:1;margin:0"><span class="c-flabel">first name</span><input class="c-input" placeholder="Albert"></label><label class="c-field" style="flex:1;margin:0"><span class="c-flabel">last name</span><input class="c-input" placeholder="Shum"></label></div></div>
+          </div>
         </div>
       </div>
     </section>
@@ -131,6 +139,6 @@
     <div>Designed and built by <a href="https://github.com/rohanpaldesign">Rohan Pal</a> &middot; open-source, MIT.</div>
     <div class="note">Inspired by Microsoft's Metro. Not affiliated with or endorsed by Microsoft.</div>
   </footer>
-  <script src="js/metropolis.js?v=28"></script>
+  <script src="js/metropolis.js?v=29"></script>
 </body>
 </html>

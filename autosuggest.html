@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Autosuggest, Metropolis</title>
 <meta name="description" content="The autosuggest box in Metropolis: a flat search field that drops a short list of matches as you type.">
-<link rel="stylesheet" href="css/metropolis.css?v=28">
+<link rel="stylesheet" href="css/metropolis.css?v=29">
 </head>
 <body>
   <header class="topbar">
@@ -64,6 +64,10 @@ dismiss:   pick a row, or blur the field</div>
             <li><b>Keyboard</b>: the suggestion list sits clear of the keys.</li>
             <li><b>Value</b>: one tap beats typing a long value in full.</li>
           </ul>
+          <div class="ctx-ex">
+            <p class="ctx-ex-label">example: matches drop in below the field as you type</p>
+            <div class="ctx-frame phone"><div class="c-suggest"><input class="c-input" value="sa" aria-label="Search a city"><div class="c-menu"><button type="button">San Francisco</button><button type="button">San Diego</button><button type="button">Sacramento</button></div></div></div>
+          </div>
         </div>
         <div class="ctx-panel" role="tabpanel" data-ctx="web" hidden>
           <p class="prose muted">With a pointer and keyboard the list becomes navigable: the down arrow moves into it, arrows walk the matches, Enter accepts, Esc closes and returns to the typed text. A match can preview what it will insert on hover.</p>
@@ -73,6 +77,10 @@ dismiss:   pick a row, or blur the field</div>
             <li><b>Hover</b>: highlights the row the pointer is over.</li>
             <li><b>Debounce</b>: wait a beat before querying a remote source.</li>
           </ul>
+          <div class="ctx-ex">
+            <p class="ctx-ex-label">example: the match list anchored under the field</p>
+            <div class="ctx-frame"><div class="c-suggest"><input class="c-input" value="sa" aria-label="Search a city"><div class="c-menu"><button type="button">San Francisco</button><button type="button">San Diego</button><button type="button">Sacramento</button></div></div></div>
+          </div>
         </div>
       </div>
     </section>
@@ -121,6 +129,6 @@ dismiss:   pick a row, or blur the field</div>
     <div>Designed and built by <a href="https://github.com/rohanpaldesign">Rohan Pal</a> &middot; open-source, MIT.</div>
     <div class="note">Inspired by Microsoft's Metro. Not affiliated with or endorsed by Microsoft.</div>
   </footer>
-  <script src="js/metropolis.js?v=28"></script>
+  <script src="js/metropolis.js?v=29"></script>
 </body>
 </html>

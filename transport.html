@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Media controls, Metropolis</title>
 <meta name="description" content="Media transport controls in Metropolis: circular play, skip and scrub controls for anything that plays.">
-<link rel="stylesheet" href="css/metropolis.css?v=28">
+<link rel="stylesheet" href="css/metropolis.css?v=29">
 </head>
 <body>
   <header class="topbar">
@@ -74,6 +74,10 @@ toggle:   play and pause are one button</div>
             <li><b>Volume</b>: hardware volume shows the now-playing strip.</li>
             <li><b>Scrub</b>: a generous knob and track for a thumb drag.</li>
           </ul>
+          <div class="ctx-ex">
+            <p class="ctx-ex-label">example: large, centred controls for the thumb</p>
+            <div class="ctx-frame bare phone"><div class="c-transport"><div class="ctrls" style="justify-content:center;margin-top:0"><button class="c-circ" aria-label="previous"><svg viewBox="0 0 24 24"><path d="M7 5h2v14H7zM20 5v14L9 12z"/></svg></button><button class="c-circ big" aria-label="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button><button class="c-circ" aria-label="next"><svg viewBox="0 0 24 24"><path d="M4 5l11 7L4 19zM16 5h2v14h-2z"/></svg></button></div></div></div>
+          </div>
         </div>
         <div class="ctx-panel" role="tabpanel" data-ctx="web" hidden>
           <p class="prose muted">With a pointer the controls can be smaller and gain more of them, volume, shuffle, repeat, in a single bar. The keyboard matters here: Space toggles play, arrows seek and change volume, and media keys drive it when the tab is in the background.</p>
@@ -83,6 +87,10 @@ toggle:   play and pause are one button</div>
             <li><b>Media keys</b>: honour the hardware transport keys.</li>
             <li><b>Hover</b>: the scrubber shows a time at the pointer.</li>
           </ul>
+          <div class="ctx-ex">
+            <p class="ctx-ex-label">example: a compact bar with an inline scrubber</p>
+            <div class="ctx-frame bare"><div class="c-transport"><div class="ctrls" style="margin-top:0"><button class="c-circ" aria-label="previous"><svg viewBox="0 0 24 24"><path d="M7 5h2v14H7zM20 5v14L9 12z"/></svg></button><button class="c-circ" aria-label="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button><button class="c-circ" aria-label="next"><svg viewBox="0 0 24 24"><path d="M4 5l11 7L4 19zM16 5h2v14h-2z"/></svg></button><div class="scrub" style="flex:1"><div class="fill"></div><div class="knob"></div></div></div></div></div>
+          </div>
         </div>
       </div>
     </section>
@@ -131,6 +139,6 @@ toggle:   play and pause are one button</div>
     <div>Designed and built by <a href="https://github.com/rohanpaldesign">Rohan Pal</a> &middot; open-source, MIT.</div>
     <div class="note">Inspired by Microsoft's Metro. Not affiliated with or endorsed by Microsoft.</div>
   </footer>
-  <script src="js/metropolis.js?v=28"></script>
+  <script src="js/metropolis.js?v=29"></script>
 </body>
 </html>

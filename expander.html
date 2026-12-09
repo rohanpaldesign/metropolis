@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Expander, Metropolis</title>
 <meta name="description" content="The expander in Metropolis: a flat header that opens to reveal its content, for collapsing a long page into sections.">
-<link rel="stylesheet" href="css/metropolis.css?v=28">
+<link rel="stylesheet" href="css/metropolis.css?v=29">
 </head>
 <body>
   <header class="topbar">
@@ -72,6 +72,10 @@ toggle:  the whole header row</div>
             <li><b>Scroll</b>: opening a section can bring its header into view.</li>
             <li><b>Threads</b>: a natural fit for mail and comment threads.</li>
           </ul>
+          <div class="ctx-ex">
+            <p class="ctx-ex-label">example: a long page collapsed to tappable headers</p>
+            <div class="ctx-frame phone"><div class="c-exp"><button class="c-exp-head" aria-expanded="true" aria-controls="exEm1">shipping<svg class="chev" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="c-exp-body" id="exEm1">Free over fifty. Returns within thirty days.</div></div><div class="c-exp"><button class="c-exp-head" aria-expanded="false" aria-controls="exEm2">sizing<svg class="chev" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="c-exp-body" id="exEm2" hidden>Runs true; size up for a relaxed fit.</div></div></div>
+          </div>
         </div>
         <div class="ctx-panel" role="tabpanel" data-ctx="web" hidden>
           <p class="prose muted">With a pointer and keyboard the header behaves like a button: Enter or Space toggles it, and focus is visible. On a wide screen several sections open at once read fine, so there is less need to auto-close others; let the reader decide.</p>
@@ -81,6 +85,10 @@ toggle:  the whole header row</div>
             <li><b>Multiple</b>: allow several open at once on a wide screen.</li>
             <li><b>Deep link</b>: a link can open and scroll to a section.</li>
           </ul>
+          <div class="ctx-ex">
+            <p class="ctx-ex-label">example: an FAQ entry open in place</p>
+            <div class="ctx-frame"><div class="c-exp"><button class="c-exp-head" aria-expanded="true" aria-controls="exEw1">is my data encrypted?<svg class="chev" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="c-exp-body" id="exEw1">Yes, in transit and at rest; keys rotate on a schedule.</div></div></div>
+          </div>
         </div>
       </div>
     </section>
@@ -129,6 +137,6 @@ toggle:  the whole header row</div>
     <div>Designed and built by <a href="https://github.com/rohanpaldesign">Rohan Pal</a> &middot; open-source, MIT.</div>
     <div class="note">Inspired by Microsoft's Metro. Not affiliated with or endorsed by Microsoft.</div>
   </footer>
-  <script src="js/metropolis.js?v=28"></script>
+  <script src="js/metropolis.js?v=29"></script>
 </body>
 </html>

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dialogs &amp; toasts, Metropolis</title>
 <meta name="description" content="Metro dialogs and toasts: a full-width message dialog and a brief notification toast.">
-<link rel="stylesheet" href="css/metropolis.css?v=28">
+<link rel="stylesheet" href="css/metropolis.css?v=29">
 </head>
 <body>
   <header class="topbar">
@@ -64,6 +64,10 @@
             <li><b>Top toast</b>: slides from the notification area, auto-dismisses.</li>
             <li><b>No focus steal</b>: a toast never interrupts typing.</li>
           </ul>
+          <div class="ctx-ex">
+            <p class="ctx-ex-label">example: a full-width dialog anchored to the screen</p>
+            <div class="ctx-frame bare phone"><div class="c-dialog" style="margin-top:0"><h4>delete this tile?</h4><p>It will be removed from your Start screen. You can pin it again later.</p><div class="row"><button class="c-btn accent" data-tilt>delete</button><button class="c-btn" data-tilt>cancel</button></div></div></div>
+          </div>
         </div>
         <div class="ctx-panel" role="tabpanel" data-ctx="web" hidden>
           <p class="prose muted">On a larger screen a dialog is centered and constrained rather than full-bleed, with a dim behind it, and it traps focus until answered (Esc cancels). Toasts stack in a corner and each dismisses on its own or on click.</p>
@@ -73,6 +77,10 @@
             <li><b>Corner toasts</b>: stack and auto-dismiss, click to clear.</li>
             <li><b>One default</b>: the primary action is the accent button.</li>
           </ul>
+          <div class="ctx-ex">
+            <p class="ctx-ex-label">example: a centered modal over the page</p>
+            <div class="ctx-frame bare"><div style="max-width:340px;margin:0 auto"><div class="c-dialog" style="margin-top:0"><h4>delete this tile?</h4><p>It will be removed from your Start screen. You can pin it again later.</p><div class="row"><button class="c-btn accent" data-tilt>delete</button><button class="c-btn" data-tilt>cancel</button></div></div></div></div>
+          </div>
         </div>
       </div>
     </section>
@@ -131,6 +139,6 @@
     <div class="note">Inspired by Microsoft's Metro. Not affiliated with or endorsed by Microsoft.</div>
   </footer>
   <div class="c-toast" id="toast">message sent</div>
-  <script src="js/metropolis.js?v=28"></script>
+  <script src="js/metropolis.js?v=29"></script>
 </body>
 </html>
