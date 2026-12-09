@@ -83,6 +83,10 @@
           <div class="code">&lt;html data-theme="light"&gt;          /* dark | light */
 
 :root { --accent: #d80073; }      /* any WP accent */</div>
+          <p class="prose muted step"><b>Or pull in just the tokens.</b> If you'd rather keep your own styles and take only the design values, the tokens are published as data, generated from one source into CSS, Sass, JS and JSON. The variable names match the stylesheet, so they stay drop-in. Grab them from the <a href="tokens.html">tokens page</a> or the <a href="https://github.com/rohanpaldesign/metropolis/tree/main/tokens">tokens/</a> folder.</p>
+          <div class="code">/* CSS */       @import "metropolis.tokens.css";
+/* Sass */      @use "metropolis.tokens" as mp;        /* mp.$mp-accent, mp.$mp-type … */
+/* JavaScript */ import tokens from "./metropolis.tokens.js";  /* tokens.color.accent */</div>
           <p class="prose muted">Then browse the <a href="components.html">components</a>; every example on those pages is real markup you can copy.</p>
         </div>
       </div>
@@ -103,9 +107,11 @@
     <section class="section" data-enter>
       <h2 class="section-head">Where to go next</h2>
       <ul class="anatomy" style="margin-top:4px">
-        <li><a href="tokens.html"><b>Tokens</b></a>: the colours, type ramp, spacing and motion as copy-paste CSS variables.</li>
+        <li><a href="tokens.html"><b>Tokens</b></a>: the colours, type ramp, spacing and motion, as copy-paste variables or downloadable CSS, Sass, JS and JSON.</li>
         <li><a href="components.html"><b>Components</b></a>: the full set, each with a live demo and do and don't.</li>
-        <li><a href="principles.html"><b>Principles</b></a>: the rules that keep it Metro.</li>
+        <li><a href="patterns.html"><b>Patterns</b></a>: the components composed into real screens.</li>
+        <li><a href="https://github.com/rohanpaldesign/metropolis/blob/main/CONTRIBUTING.md"><b>Contributing</b></a>: conventions, how to add a component, and the versioning policy.</li>
+        <li><a href="changelog.html"><b>Changelog</b></a>: what changed, by version.</li>
         <li><a href="demo/"><b>Demo</b></a>: the components assembled into a working phone.</li>
       </ul>
     </section>
