@@ -1,0 +1,48 @@
+/*! Metropolis design tokens v1.0.0 — CSS custom properties. Generated from tokens/tokens.json by tokens/build.mjs; do not edit by hand. (c) Rohan Pal, MIT. */
+:root {
+  --accent: #1ba1e2;
+  --accent-blue: #1ba1e2;
+  --accent-teal: #00aba9;
+  --accent-green: #60a917;
+  --accent-lime: #a4cc00;
+  --accent-orange: #f09609;
+  --accent-red: #e51400;
+  --accent-magenta: #d80073;
+  --accent-pink: #e671b8;
+  --accent-purple: #a200ff;
+  --accent-brown: #a05000;
+  --bg: #000000;
+  --fg: #ffffff;
+  --subtle: rgba(255,255,255,0.55);
+  --faint: rgba(255,255,255,0.30);
+  --chrome: #1a1a1a;
+  --line: rgba(255,255,255,0.12);
+  --font: "Segoe UI", Selawik, system-ui, "Helvetica Neue", Arial, sans-serif;
+  --mono: "Cascadia Code", "Consolas", ui-monospace, monospace;
+  --t-caption: 13px;
+  --t-body: clamp(15px, 1.6vw, 16px);
+  --t-sub: clamp(18px, 2.4vw, 20px);
+  --t-title: clamp(24px, 5vw, 32px);
+  --t-header: clamp(30px, 7vw, 42px);
+  --t-display: clamp(44px, 11vw, 72px);
+  --t-hero: clamp(44px, 14vw, 150px);
+  --unit: 20px;
+  --sub: 5px;
+  --margin: clamp(16px, 4vw, 40px);
+  --d-fast: 167ms;
+  --d-normal: 250ms;
+  --d-page: 350ms;
+  --ease-out: cubic-bezier(0.1, 0.9, 0.2, 1);
+  --ease-inout: cubic-bezier(0.4, 0, 0.2, 1);
+  --radius: 0;
+}
+
+html[data-theme="light"] {
+  --bg: #ffffff;
+  --fg: #000000;
+  --subtle: rgba(0,0,0,0.55);
+  --faint: rgba(0,0,0,0.30);
+  --chrome: #f0f0f0;
+  --line: rgba(0,0,0,0.12);
+  --accent-ink: color-mix(in srgb, var(--accent) 52%, #000);
+}

@@ -8,39 +8,70 @@ It is explicitly *inspired by* Metro, with its own name, tokens and decisions, a
 
 **The design-system site is itself built in the Metropolis style**, dark canvas, light type, one accent, square edges, alive in motion. It dogfoods the system it documents.
 
-## Pages
+Live: **https://rohanpaldesign.github.io/metropolis/**
+
+## The site
 
 | Page | What |
 | --- | --- |
 | `index.html` | Overview |
 | `principles.html` | The five Metro principles (+ Metropolis's "honest & usable" rule) |
-| `foundations.html` | Type, color, grid, motion, iconography, with live specimens |
-| `components.html` | Interactive component gallery (tile, pivot, list, app bar, toggle, button) |
+| `foundations.html` | Type, color, grid, motion, iconography, tokens, accessibility, voice |
+| `components.html` | 24 components, each with guidelines / specs / code / accessibility, and a search |
+| `patterns.html` | The components composed into real screens: forms, settings, list & detail, app home |
+| `get-started.html` | How to adopt the system, for designers and engineers |
+| `changelog.html` | What changed, by version |
 | `demo/` | The signature interactions on a phone shell |
 
 ## The system, briefly
 
 - **Type**, Segoe UI (Selawik as the open fallback). The biggest text uses the lightest weight.
-- **Color**, one accent over a dark/light canvas; hierarchy from opacity, not greys.
+- **Color**, one accent over a dark/light canvas; hierarchy from opacity, not greys. Ten Metro accents, switchable at runtime; a darker `accent-ink` keeps accent text accessible in light theme.
 - **Grid**, 1 unit = 20px (5px sub-unit). **Radius 0**, flat and square, on purpose.
-- **Motion**, turnstile, tilt, continuum, swivel; 250 / 167 / 83 ms with a strong ease-out.
+- **Motion**, turnstile, tilt, continuum, swivel; 250 / 167 / 350 ms with a strong ease-out, all honouring `prefers-reduced-motion`.
+
+## Use the tokens
+
+Every design value is published as data in [`tokens/`](tokens/), generated from one source into four formats. The CSS variable names match the stylesheet, so it is drop-in:
+
+```css
+@import "tokens/dist/metropolis.tokens.css";
+.button { background: var(--accent); font: var(--t-body) var(--font); border-radius: var(--radius); }
+```
+
+Also available as Sass (`_metropolis.tokens.scss`), ESM (`metropolis.tokens.js`) and JSON. See [`tokens/README.md`](tokens/README.md) for usage in each.
 
 ## Run it
 
-No build, no dependencies:
+No build, no dependencies for the site:
 
 ```bash
 python3 -m http.server 8000   # http://localhost:8000
+# or: npm run serve
+```
+
+Tokens have a tiny Node pipeline:
+
+```bash
+npm install            # dev-only: sass, for the token tests
+npm run tokens:build   # regenerate tokens/dist
+npm run tokens:test    # validate + check the tokens match the stylesheet
 ```
 
 ## Structure
 
 ```
-index / principles / foundations / components   # the design-system site
-css/metropolis.css                              # tokens + component library
-js/metropolis.js                                # tilt, motion, component behaviours
-demo/                                           # the interaction prototype
+*.html                      # the design-system site (overview, components, patterns, ...)
+css/metropolis.css          # tokens + the component library
+js/metropolis.js            # tilt, motion, component behaviours
+js/icons.js                 # the open Metro-style icon set
+tokens/                     # tokens.json source + generator + dist/ (css, scss, js, json)
+demo/                       # the interaction prototype on a phone shell
 ```
+
+## Contributing
+
+Conventions, how to add a component, and the PR checklist are in [`CONTRIBUTING.md`](CONTRIBUTING.md). Changes are recorded in [`CHANGELOG.md`](CHANGELOG.md); the project follows [Semantic Versioning](https://semver.org).
 
 ## Credit & license
 

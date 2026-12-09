@@ -1,0 +1,26 @@
+{
+  "name": "metropolis-design-system",
+  "version": "1.0.0",
+  "description": "An independent, open-source design system inspired by Microsoft's Metro, not a replica, a preservation.",
+  "license": "MIT",
+  "author": "Rohan Pal (https://github.com/rohanpaldesign)",
+  "homepage": "https://rohanpaldesign.github.io/metropolis/",
+  "repository": { "type": "git", "url": "https://github.com/rohanpaldesign/metropolis" },
+  "type": "module",
+  "scripts": {
+    "tokens:build": "node tokens/build.mjs",
+    "tokens:test": "node tokens/test.mjs",
+    "test": "node tokens/test.mjs",
+    "serve": "python3 -m http.server 8000"
+  },
+  "devDependencies": {
+    "sass": "^1.77.0"
+  },
+  "files": [
+    "css",
+    "js",
+    "tokens",
+    "*.html"
+  ],
+  "keywords": ["design-system", "metro", "css", "design-tokens", "ui"]
+}

@@ -125,6 +125,26 @@ a { color: var(--accent); }</div>
     </section>
 
     <section class="section" data-enter>
+      <h2 class="section-head">Download &amp; import</h2>
+      <p class="prose muted">The tokens are also published as data, generated from one source into four formats. The CSS variable names match this page, so the file is drop-in. Full per-format usage is in <a href="https://github.com/rohanpaldesign/metropolis/tree/main/tokens">tokens/</a>.</p>
+      <ul class="anatomy" style="max-width:58ch">
+        <li><a href="tokens/dist/metropolis.tokens.css" download>metropolis.tokens.css</a> &mdash; CSS custom properties</li>
+        <li><a href="tokens/dist/_metropolis.tokens.scss" download>_metropolis.tokens.scss</a> &mdash; Sass variables and maps</li>
+        <li><a href="tokens/dist/metropolis.tokens.js" download>metropolis.tokens.js</a> &mdash; an ESM export</li>
+        <li><a href="tokens/dist/metropolis.tokens.json" download>metropolis.tokens.json</a> &mdash; plain JSON for design tooling</li>
+      </ul>
+      <div class="code">/* CSS */
+@import "metropolis.tokens.css";
+.button { background: var(--accent); font: var(--t-body) var(--font); border-radius: var(--radius); }</div>
+      <div class="code">// Sass
+@use "metropolis.tokens" as mp;
+.button { background: mp.$mp-accent; }</div>
+      <div class="code">// JavaScript
+import tokens, { accents } from "./metropolis.tokens.js";
+tokens.color.accent;   // "#1ba1e2"</div>
+    </section>
+
+    <section class="section" data-enter>
       <h2 class="section-head">Using it</h2>
       <p class="prose muted">With the tokens in place, the <a href="components.html">components</a> are just markup styled by these variables. Change <code>--accent</code> or flip <code>data-theme</code> and everything follows. Keep to the <a href="principles.html">principles</a>: content before chrome, type carries the hierarchy, one accent, and square, flat surfaces.</p>
     </section>
@@ -139,7 +159,7 @@ a { color: var(--accent); }</div>
   </main>
 
   <footer class="footer">
-    <div>Designed and built by <a href="https://github.com/rohanpaldesign">Rohan Pal</a> &middot; open-source, MIT.</div>
+    <div>Designed and built by <a href="https://github.com/rohanpaldesign">Rohan Pal</a> &middot; open-source, MIT. &middot; <a href="changelog.html">changelog</a></div>
     <div class="note">Inspired by Microsoft's Metro. Not affiliated with or endorsed by Microsoft. Segoe UI is a Microsoft typeface and is not redistributed here.</div>
   </footer>
   <script src="js/metropolis.js?v=44"></script>

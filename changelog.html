@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Changelog, Metropolis</title>
+<meta name="description" content="What changed in Metropolis, by version. Semantic versioning, newest first.">
+<link rel="stylesheet" href="css/metropolis.css?v=46">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html"><span class="brand-word">metropolis</span></a>
+    <nav class="pivot-nav">
+      <a href="index.html">overview</a>
+      <a href="principles.html">principles</a>
+      <a href="foundations.html">foundations</a>
+      <a href="components.html">components</a>
+      <a href="patterns.html">patterns</a>
+      <a href="demo/">demo</a>
+    </nav>
+    <button class="theme-toggle" aria-label="Switch theme" title="Switch theme"></button>
+  </header>
+
+  <main class="page">
+    <h1 class="page-title" data-enter>changelog</h1>
+    <p class="lead" data-enter>What changed, newest first. Metropolis follows <a href="https://semver.org">semantic versioning</a>: a new component or token is a minor release, a breaking change to a token name or a class contract is a major one.</p>
+
+    <section class="section" data-enter>
+      <h2 class="section-head">1.0.0 <span style="color:var(--faint);font-size:var(--t-sub)">&middot; 2026-12-08</span></h2>
+      <p class="prose muted">The first complete, adoptable release: the full component catalog, patterns, system-level guidelines, both themes, and distributable tokens.</p>
+      <ul class="anatomy" style="max-width:62ch">
+        <li><b>Added, distributable tokens</b>: one source generates CSS, Sass, JS and JSON, with a build script and tests that check the output against the stylesheet so tokens never drift.</li>
+        <li><b>Added, patterns</b>: forms &amp; sign-in, settings, list &amp; detail and app home, each a real screen in mobile and web context.</li>
+        <li><b>Added</b>: accessibility and voice &amp; content pages, component search, an interactive rating control, and the project scaffolding (contributing guide, this changelog, an npm build/test pipeline).</li>
+        <li><b>Changed</b>: every component page restructured into guidelines / specs / code / accessibility tabs with one-click copy.</li>
+        <li><b>Changed</b>: light theme uses a darker accent-ink so accent text and white-on-accent fills meet WCAG AA; native controls take the accent.</li>
+        <li><b>Changed</b>: pattern examples render as real screens; anatomy lists enlarged; homepage tiles use the Metro icon set.</li>
+        <li><b>Fixed</b>: the demo no longer flashes content before the device loads; demo password fields render as masked dots.</li>
+      </ul>
+    </section>
+
+    <section class="section" data-enter>
+      <h2 class="section-head">0.3.0 <span style="color:var(--faint);font-size:var(--t-sub)">&middot; 2026-12-07</span></h2>
+      <ul class="anatomy" style="max-width:62ch">
+        <li><b>Added</b>: a runtime accent switcher (ten Metro accents, persisted), a tokens foundations page, and a get-started adoption page.</li>
+        <li><b>Added</b>: live in-situ demo screens, settings, now-playing and a store hub.</li>
+        <li><b>Changed</b>: foundations ground-truthed against Metro sources, the type ramp, grid and touch specs, the principles, and the tile templates.</li>
+      </ul>
+    </section>
+
+    <section class="section" data-enter>
+      <h2 class="section-head">0.2.0 <span style="color:var(--faint);font-size:var(--t-sub)">&middot; 2026-12-07</span></h2>
+      <ul class="anatomy" style="max-width:62ch">
+        <li><b>Added</b>: a greatly expanded component catalog, checkbox, radio, slider, rating, autosuggest, list picker, date &amp; time, context menu, media controls, badge, status bar, expander, link button, hub, map, panorama and more.</li>
+      </ul>
+    </section>
+
+    <section class="section" data-enter>
+      <h2 class="section-head">0.1.0 <span style="color:var(--faint);font-size:var(--t-sub)">&middot; 2026-12-07</span></h2>
+      <ul class="anatomy" style="max-width:62ch">
+        <li><b>Added</b>: the initial design-system site, overview, principles, foundations, a component gallery, and the interaction demo on a Windows Phone shell.</li>
+      </ul>
+    </section>
+
+    <p class="prose muted" style="margin-top:28px">The full record lives in <a href="https://github.com/rohanpaldesign/metropolis/blob/main/CHANGELOG.md">CHANGELOG.md</a> on GitHub.</p>
+  </main>
+
+  <footer class="footer">
+    <div>Designed and built by <a href="https://github.com/rohanpaldesign">Rohan Pal</a> &middot; open-source, MIT. &middot; <a href="changelog.html">changelog</a></div>
+    <div class="note">Inspired by Microsoft's Metro. Not affiliated with or endorsed by Microsoft.</div>
+  </footer>
+  <script src="js/metropolis.js?v=44"></script>
+</body>
+</html>
