@@ -246,7 +246,6 @@ var COMPONENTS = [
   ["rating.html", "Rating"],
   ["linkbutton.html", "Link button"],
   ["inputs.html", "Text input"],
-  ["password.html", "Password box"],
   ["autosuggest.html", "Autosuggest"],
   ["picker.html", "List picker"],
   ["datetime.html", "Date & time"],

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Text input, Metropolis</title>
 <meta name="description" content="Metro text fields: flat, square, with a quiet label and an accent border on focus.">
-<link rel="stylesheet" href="css/metropolis.css?v=27">
+<link rel="stylesheet" href="css/metropolis.css?v=28">
 </head>
 <body>
   <header class="topbar">
@@ -39,6 +39,16 @@
     <section class="section" data-enter>
       <h2 class="section-head">Focus</h2>
       <p class="prose muted">On focus the border turns the one accent and the background clears to the page color, so the active field stands out without a glow or a drop shadow. The placeholder is faint and disappears as you type; there is no floating-label animation, just plain text and a clear edge.</p>
+    </section>
+
+    <section class="section" data-enter>
+      <h2 class="section-head">Field types</h2>
+      <p class="prose muted">The field is one control; what it holds changes its keyboard and its behaviour, not its look. Email and URL fields summon the right keys, a numeric field restricts to digits, and a <b>password</b> field masks each character as a dot and adds a quiet reveal so you can check what you typed without a second confirm field.</p>
+      <div class="c-pass">
+        <input class="c-input" type="password" value="metropolis" aria-label="Password">
+        <button class="reveal" type="button">show</button>
+      </div>
+      <p class="prose muted" style="margin-top:16px">Masking guards against a shoulder but it also hides your own typos, so the reveal is the honest answer: let people see what they wrote rather than enter it twice. Keep a password field masked by default, allow paste and password managers, and turn off autocorrect and suggestions.</p>
     </section>
 
     <section class="section" data-enter>
@@ -121,6 +131,6 @@
     <div>Designed and built by <a href="https://github.com/rohanpaldesign">Rohan Pal</a> &middot; open-source, MIT.</div>
     <div class="note">Inspired by Microsoft's Metro. Not affiliated with or endorsed by Microsoft.</div>
   </footer>
-  <script src="js/metropolis.js?v=27"></script>
+  <script src="js/metropolis.js?v=28"></script>
 </body>
 </html>
