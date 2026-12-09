@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <title>Metropolis, a Metro design reconstruction</title>
-<link rel="stylesheet" href="css/metro.css?v=13">
+<link rel="stylesheet" href="css/metro.css?v=14">
 </head>
 <body>
 <header class="site-topbar">
@@ -50,17 +50,16 @@
           <button class="tile" data-tilt data-nav="mail" style="--tile:#e51400">
             <span class="tile-glyph">&#9993;</span><span class="tile-label">mail</span><span class="tile-badge">8</span>
           </button>
-          <button class="tile flip" data-tilt data-flip style="--tile:#8c00ff">
-            <span class="tile-face tile-front"><span class="tile-glyph">&#9834;</span><span class="tile-label">music</span></span>
-            <span class="tile-face tile-back"><span class="tile-label">now playing</span><span class="tile-sub">Kraftwerk &middot; Metropolis</span></span>
+          <button class="tile" data-tilt data-nav="music" style="--tile:#8c00ff">
+            <span class="tile-glyph">&#9834;</span><span class="tile-label">music</span>
           </button>
           <button class="tile" data-tilt style="--tile:#60a917"><span class="tile-glyph">&#128247;</span><span class="tile-label">photos</span></button>
           <button class="tile" data-tilt style="--tile:#fa6800"><span class="tile-glyph">&#128197;</span><span class="tile-label">calendar</span></button>
           <button class="tile wide" data-tilt data-nav="about" style="--tile:#1ba1e2">
             <span class="tile-glyph">&#9873;</span><span class="tile-label">about this demo</span>
           </button>
-          <button class="tile" data-tilt style="--tile:#6a00ff"><span class="tile-glyph">&#9881;</span><span class="tile-label">settings</span></button>
-          <button class="tile" data-tilt style="--tile:#a20025"><span class="tile-glyph">&#128269;</span><span class="tile-label">store</span></button>
+          <button class="tile" data-tilt data-nav="settings" style="--tile:#6a00ff"><span class="tile-glyph">&#9881;</span><span class="tile-label">settings</span></button>
+          <button class="tile" data-tilt data-nav="store" style="--tile:#a20025"><span class="tile-glyph">&#128269;</span><span class="tile-label">store</span></button>
         </div>
       </div>
     </section>
@@ -135,6 +134,70 @@
       </div>
     </section>
 
+    <!-- ========== SETTINGS ========== -->
+    <section class="page" id="settings" data-page hidden>
+      <div class="start-scroll">
+        <header class="page-head sub"><span class="overline">metropolis</span><h1 class="title1">settings</h1></header>
+        <div class="settings">
+          <div class="set-row"><span class="set-label">airplane mode<span class="set-sub">all radios off</span></span><span class="m-toggle" data-toggle><span class="tr"><span class="th"></span></span><span class="st">off</span></span></div>
+          <div class="set-row"><span class="set-label">wi-fi<span class="set-sub">Metro-5G</span></span><span class="m-toggle on" data-toggle><span class="tr"><span class="th"></span></span><span class="st">on</span></span></div>
+          <div class="set-row"><span class="set-label">bluetooth</span><span class="m-toggle" data-toggle><span class="tr"><span class="th"></span></span><span class="st">off</span></span></div>
+          <label class="m-check on" data-check style="display:flex;padding:16px 0;border-bottom:1px solid var(--chrome)"><span class="bx"></span> notifications on lock screen</label>
+          <label class="m-check" data-check style="display:flex;padding:16px 0;border-bottom:1px solid var(--chrome)"><span class="bx"></span> use cellular data for sync</label>
+          <div style="padding:18px 0;border-bottom:1px solid var(--chrome)"><div class="set-label" style="margin-bottom:12px">brightness</div><input class="m-slider" type="range" min="0" max="100" value="70" aria-label="Brightness"></div>
+          <div style="padding:18px 0"><div class="set-label" style="margin-bottom:12px">accent colour</div><select class="m-picker" aria-label="Accent colour"><option>cyan</option><option>lime</option><option>magenta</option><option>orange</option><option>teal</option></select></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== MUSIC (NOW PLAYING) ========== -->
+    <section class="page" id="music" data-page hidden>
+      <div class="start-scroll">
+        <header class="page-head sub"><span class="overline">now playing</span><h1 class="title1">music</h1></header>
+        <div class="np">
+          <div class="np-art"></div>
+          <div class="np-track">Metropolis</div>
+          <div class="np-artist">Kraftwerk &middot; The Man-Machine</div>
+          <div class="np-scrub"><div class="fl"></div><div class="kn"></div></div>
+          <div class="np-times"><span>2:14</span><span>-3:46</span></div>
+          <div class="np-ctrls">
+            <button class="np-btn" data-tilt aria-label="previous"><svg viewBox="0 0 24 24"><path d="M7 5h2v14H7zM20 5v14L9 12z"/></svg></button>
+            <button class="np-btn big playing" id="npPlay" data-tilt aria-label="pause">
+              <span class="i-play" hidden><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+              <span class="i-pause"><svg viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></span>
+            </button>
+            <button class="np-btn" data-tilt aria-label="next"><svg viewBox="0 0 24 24"><path d="M4 5l11 7L4 19zM16 5h2v14h-2z"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== STORE (HUB) ========== -->
+    <section class="page" id="store" data-page hidden>
+      <div class="panorama" data-panorama>
+        <div class="pano-bg" data-pano-bg></div>
+        <h1 class="pano-title title-huge">store</h1>
+        <div class="pano-track" data-pano-track>
+          <div class="pano-section">
+            <h2 class="section-head">featured</h2>
+            <div class="np-art" style="width:240px;height:150px;margin:6px 0 0"></div>
+            <div class="si-name" style="margin-top:12px">Metropolis Weather</div>
+            <p class="pano-body" style="margin-top:4px">Editor's pick of the week.</p>
+          </div>
+          <div class="pano-section">
+            <h2 class="section-head">top free</h2>
+            <div class="store-item"><span class="si-ic" style="--tile:#e51400"></span><span><span class="si-name">Mail+</span><span class="si-meta"><span class="m-rate"><svg viewBox="0 0 24 24"><path class="on" d="M12 2l2.9 6.2 6.8.8-5 4.6 1.3 6.7L12 17.8 5.9 21l1.3-6.7-5-4.6 6.8-.8z"/></svg><svg viewBox="0 0 24 24"><path class="on" d="M12 2l2.9 6.2 6.8.8-5 4.6 1.3 6.7L12 17.8 5.9 21l1.3-6.7-5-4.6 6.8-.8z"/></svg><svg viewBox="0 0 24 24"><path class="on" d="M12 2l2.9 6.2 6.8.8-5 4.6 1.3 6.7L12 17.8 5.9 21l1.3-6.7-5-4.6 6.8-.8z"/></svg><svg viewBox="0 0 24 24"><path class="on" d="M12 2l2.9 6.2 6.8.8-5 4.6 1.3 6.7L12 17.8 5.9 21l1.3-6.7-5-4.6 6.8-.8z"/></svg><svg viewBox="0 0 24 24"><path class="off" d="M12 2l2.9 6.2 6.8.8-5 4.6 1.3 6.7L12 17.8 5.9 21l1.3-6.7-5-4.6 6.8-.8z"/></svg></span> &middot; free</span></span></div>
+            <div class="store-item"><span class="si-ic" style="--tile:#60a917"></span><span><span class="si-name">Photos Lab</span><span class="si-meta"><span class="m-rate"><svg viewBox="0 0 24 24"><path class="on" d="M12 2l2.9 6.2 6.8.8-5 4.6 1.3 6.7L12 17.8 5.9 21l1.3-6.7-5-4.6 6.8-.8z"/></svg><svg viewBox="0 0 24 24"><path class="on" d="M12 2l2.9 6.2 6.8.8-5 4.6 1.3 6.7L12 17.8 5.9 21l1.3-6.7-5-4.6 6.8-.8z"/></svg><svg viewBox="0 0 24 24"><path class="on" d="M12 2l2.9 6.2 6.8.8-5 4.6 1.3 6.7L12 17.8 5.9 21l1.3-6.7-5-4.6 6.8-.8z"/></svg><svg viewBox="0 0 24 24"><path class="on" d="M12 2l2.9 6.2 6.8.8-5 4.6 1.3 6.7L12 17.8 5.9 21l1.3-6.7-5-4.6 6.8-.8z"/></svg><svg viewBox="0 0 24 24"><path class="on" d="M12 2l2.9 6.2 6.8.8-5 4.6 1.3 6.7L12 17.8 5.9 21l1.3-6.7-5-4.6 6.8-.8z"/></svg></span> &middot; free</span></span></div>
+            <div class="store-item"><span class="si-ic" style="--tile:#fa6800"></span><span><span class="si-name">Transit</span><span class="si-meta"><span class="m-rate"><svg viewBox="0 0 24 24"><path class="on" d="M12 2l2.9 6.2 6.8.8-5 4.6 1.3 6.7L12 17.8 5.9 21l1.3-6.7-5-4.6 6.8-.8z"/></svg><svg viewBox="0 0 24 24"><path class="on" d="M12 2l2.9 6.2 6.8.8-5 4.6 1.3 6.7L12 17.8 5.9 21l1.3-6.7-5-4.6 6.8-.8z"/></svg><svg viewBox="0 0 24 24"><path class="on" d="M12 2l2.9 6.2 6.8.8-5 4.6 1.3 6.7L12 17.8 5.9 21l1.3-6.7-5-4.6 6.8-.8z"/></svg><svg viewBox="0 0 24 24"><path class="off" d="M12 2l2.9 6.2 6.8.8-5 4.6 1.3 6.7L12 17.8 5.9 21l1.3-6.7-5-4.6 6.8-.8z"/></svg><svg viewBox="0 0 24 24"><path class="off" d="M12 2l2.9 6.2 6.8.8-5 4.6 1.3 6.7L12 17.8 5.9 21l1.3-6.7-5-4.6 6.8-.8z"/></svg></span> &middot; free</span></span></div>
+          </div>
+          <div class="pano-section">
+            <h2 class="section-head">categories</h2>
+            <p class="pano-body">games &middot; music &middot; tools &middot; social &middot; news &middot; sports</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ========== APP BAR ========== -->
     <div class="appbar">
       <button class="appbar-btn" id="backBtn" title="back" data-tilt>&#8592;</button>
@@ -184,6 +247,6 @@
     <p class="credit">Unofficial. Built from the Metro research dossier.</p>
   </aside>
 </div>
-<script src="js/metro.js?v=13"></script>
+<script src="js/metro.js?v=14"></script>
 </body>
 </html>

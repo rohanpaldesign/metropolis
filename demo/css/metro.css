@@ -310,3 +310,53 @@ html[data-theme="light"] .pano-bg { background:
 
 /* web window fits smaller screens too */
 .device.m-web { width: 360px; max-width: 92vw; }
+
+/* ============================================================
+   IN-SITU SCREENS: settings, now-playing, store hub
+   ============================================================ */
+/* settings rows */
+.settings { padding: 4px 24px 28px; }
+.set-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--chrome); }
+.set-label { font-size: var(--size-normal); font-weight: 300; }
+.set-sub { display: block; font-size: 13px; color: var(--subtle); margin-top: 2px; }
+/* toggle switch */
+.m-toggle { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; flex: none; }
+.m-toggle .tr { width: 54px; height: 24px; border: 2px solid var(--subtle); position: relative; transition: background .15s, border-color .15s; }
+.m-toggle .th { position: absolute; top: 3px; left: 3px; width: 14px; height: 14px; background: var(--fg); transition: left .15s, background .15s; }
+.m-toggle.on .tr { border-color: var(--accent); background: var(--accent); }
+.m-toggle.on .th { left: 35px; background: #fff; }
+.m-toggle .st { font-size: 13px; color: var(--subtle); width: 22px; text-align: left; }
+/* checkbox */
+.m-check { align-items: center; gap: 12px; cursor: pointer; font-size: var(--size-normal); font-weight: 300; }
+.m-check .bx { width: 22px; height: 22px; border: 2px solid var(--subtle); position: relative; flex: none; }
+.m-check.on .bx { background: var(--accent); border-color: var(--accent); }
+.m-check.on .bx::after { content: ""; position: absolute; left: 6px; top: 1px; width: 6px; height: 12px; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+/* slider */
+.m-slider { -webkit-appearance: none; appearance: none; width: 100%; height: 4px; background: var(--chrome); outline: 0; cursor: pointer; }
+.m-slider::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 28px; background: var(--accent); border: 0; }
+.m-slider::-moz-range-thumb { width: 14px; height: 28px; background: var(--accent); border: 0; border-radius: 0; }
+/* picker */
+.m-picker { -webkit-appearance: none; appearance: none; background: var(--chrome); color: var(--fg); border: 0; border-left: 3px solid var(--accent); font-family: inherit; font-size: var(--size-small); padding: 10px 34px 10px 12px; cursor: pointer; }
+/* now-playing */
+.np { padding: 4px 24px 24px; text-align: center; }
+.np-art { width: 200px; height: 200px; margin: 6px auto 20px; background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 45%, #000)); }
+.np-track { font-size: var(--size-large); font-weight: 300; }
+.np-artist { font-size: var(--size-small); color: var(--subtle); margin-top: 4px; }
+.np-scrub { height: 4px; background: var(--chrome); position: relative; margin: 22px 0 6px; }
+.np-scrub .fl { position: absolute; left: 0; top: 0; bottom: 0; width: 38%; background: var(--accent); }
+.np-scrub .kn { position: absolute; left: 38%; top: 50%; width: 6px; height: 18px; background: var(--accent); transform: translate(-50%, -50%); }
+.np-times { display: flex; justify-content: space-between; color: var(--subtle); font-size: 13px; }
+.np-ctrls { display: flex; justify-content: center; align-items: center; gap: 28px; margin-top: 24px; }
+.np-btn { width: 54px; height: 54px; border-radius: 50%; border: 2px solid var(--fg); background: 0; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; padding: 0; }
+.np-btn svg { width: 22px; height: 22px; fill: var(--fg); display: block; }
+.np-btn.big { width: 68px; height: 68px; }
+.np-btn.big svg { width: 28px; height: 28px; }
+/* store hub */
+.store-item { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--chrome); }
+.si-ic { width: 44px; height: 44px; flex: none; background: var(--tile, var(--accent)); }
+.si-name { display: block; font-size: var(--size-normal); font-weight: 300; }
+.si-meta { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--subtle); margin-top: 3px; }
+.m-rate { display: inline-flex; gap: 2px; }
+.m-rate svg { width: 15px; height: 15px; }
+.m-rate .on { fill: var(--accent); }
+.m-rate .off { fill: none; stroke: var(--subtle); stroke-width: 2; }

@@ -107,7 +107,7 @@
       turnChildren(next).forEach(k => { k.style.transform = ""; });
       turnstileIn(next, back);
       animating = false;
-      if (id === "people") initPanorama(next);
+      initPanorama(next);
     });
   }
 
@@ -258,4 +258,18 @@
   }
   initSeg("themeSeg", "theme", v => { document.documentElement.dataset.theme = v; });
   initSeg("motionSeg", "motion", v => { document.documentElement.dataset.motion = v; });
+
+  /* ---------- in-situ controls: toggles, checkboxes, play ---------- */
+  $$("[data-toggle]").forEach(t => t.addEventListener("click", () => {
+    const on = t.classList.toggle("on");
+    const st = t.querySelector(".st"); if (st) st.textContent = on ? "on" : "off";
+  }));
+  $$("[data-check]").forEach(c => c.addEventListener("click", e => { e.preventDefault(); c.classList.toggle("on"); }));
+  const npPlay = $("#npPlay");
+  if (npPlay) npPlay.addEventListener("click", () => {
+    const playing = npPlay.classList.toggle("playing");
+    npPlay.querySelector(".i-play").hidden = playing;
+    npPlay.querySelector(".i-pause").hidden = !playing;
+    npPlay.setAttribute("aria-label", playing ? "pause" : "play");
+  });
 })();
