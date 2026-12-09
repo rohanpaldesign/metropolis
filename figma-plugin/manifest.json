@@ -1,0 +1,7 @@
+{
+  "name": "Metropolis kit builder",
+  "id": "metropolis-kit-builder",
+  "api": "1.0.0",
+  "main": "code.js",
+  "editorType": ["figma"]
+}

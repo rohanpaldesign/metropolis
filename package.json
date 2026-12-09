@@ -13,6 +13,7 @@
     "build:css": "esbuild css/metropolis.css --minify --outfile=dist/metropolis.min.css",
     "build:js": "esbuild js/metropolis.js --minify --outfile=dist/metropolis.min.js && esbuild js/icons.js --minify --outfile=dist/icons.min.js",
     "build": "npm run tokens:build && npm run build:css && npm run build:js",
+    "figma:build": "node figma-plugin/build.mjs",
     "test": "node tokens/test.mjs",
     "serve": "python3 -m http.server 8000"
   },
