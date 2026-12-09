@@ -179,7 +179,7 @@ function makeLogo(size, o) {
   const ringD = Math.round(size * 0.64);
   const ring = frame({}); ring.resize(ringD, ringD); ring.cornerRadius = ringD / 2; ring.fills = []; ring.strokes = [solid(fg)]; ring.strokeWeight = Math.max(2, Math.round(size * 0.028)); ring.strokeAlign = "INSIDE"; ring.x = (size - ringD) / 2; ring.y = (size - ringD) / 2; t.appendChild(ring);
   const m = text("m", { size: Math.round(ringD * 0.62), weight: "light", color: fg });
-  m.textAutoResize = "NONE"; m.textAlignHorizontal = "CENTER"; m.textAlignVertical = "CENTER"; m.resize(size, size); m.x = 0; m.y = Math.round(size * 0.03); t.appendChild(m);
+  m.textAutoResize = "NONE"; m.textAlignHorizontal = "CENTER"; m.textAlignVertical = "CENTER"; m.resize(size, size); m.x = 0; m.y = 0; t.appendChild(m);
   return t;
 }
 
@@ -624,10 +624,104 @@ function buildProgress(pg) {
   pg.appendChild(root);
 }
 
+/* ---- helpers for the remaining components ---- */
+function circleIcon(name, d, ink) { d = d || 48; ink = ink || INK; const b = box(d, d, { stroke: ink, sw: 2 }); b.layoutMode = "NONE"; b.cornerRadius = d / 2; const gs = Math.round(d * 0.5); const g = tryIcon(name, ink, gs); if (g) { g.x = (d - gs) / 2; g.y = (d - gs) / 2; b.appendChild(g); } return b; }
+function appBarBtn(name, label, dark) { const ink = dark ? DINK : INK; const col = frame({ mode: "VERTICAL", gap: 8, align: "CENTER" }); const b = box(48, 48, { stroke: ink, sw: 2 }); b.layoutMode = "NONE"; b.cornerRadius = 24; let g = tryIcon(name, ink, 24); if (!g && name === "more") g = svgRaw('<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>', { fill: ink, size: 24 }); if (g) { g.x = 12; g.y = 12; b.appendChild(g); } col.appendChild(b); if (label) col.appendChild(text(label, { size: 11, color: dark ? DSUB : SUB })); return col; }
+function menuPanel(items) { const p = frame({ mode: "VERTICAL", gap: 0, fill: SURF, stroke: LINE, sw: 1 }); width(p, 240); items.forEach((it) => { if (it === "-") { const d = frame({ fill: LINE }); d.resize(240, 1); p.appendChild(d); return; } const r = frame({ mode: "HORIZONTAL", align: "CENTER", pad: [11, 16], fill: it.hover ? "#f4f4f4" : null }); width(r, 240); r.appendChild(text(it.label, { size: 15, color: it.danger ? RED : INK })); p.appendChild(r); }); return p; }
+function dialogBox(o) { o = o || {}; const d = frame({ mode: "VERTICAL", gap: 16, pad: 28, fill: SURF, stroke: LINE, sw: 1 }); width(d, 420); d.appendChild(text(o.title || "Title", { size: 22, weight: "light" })); if (o.body) d.appendChild(text(o.body, { size: 15, color: SUB, lh: 150, w: 364 })); const foot = frame({ mode: "HORIZONTAL", gap: 12, justify: "MAX" }); width(foot, 364); (o.actions || [["cancel", "secondary"], ["ok", "primary"]]).forEach(([lbl, v]) => foot.appendChild(btn(lbl, { variant: v }))); d.appendChild(foot); return d; }
+function toastBar(o) { o = o || {}; const t = frame({ mode: "HORIZONTAL", gap: 16, align: "CENTER", justify: "SPACE_BETWEEN", pad: [14, 18], fill: "#1a1a1a" }); width(t, 460); t.appendChild(text(o.text || "Saved.", { size: 15, color: "#ffffff" })); if (o.action) t.appendChild(text(o.action, { size: 15, color: ACC })); return t; }
+
+function buildDialog(pg) {
+  const root = board("Dialog", "dialog", "A centred box that interrupts for a decision. A title, a line of body, and up to two actions with the primary on the right. Flat, square, one accent.");
+  ex(root, "basic", null, () => dialogBox({ title: "Discard changes?", body: "Your edits will be lost. This cannot be undone.", actions: [["keep editing", "secondary"], ["discard", "primary"]] }));
+  ex(root, "destructive", null, () => dialogBox({ title: "Delete project?", body: "The project and its files will be removed for everyone.", actions: [["cancel", "secondary"], ["delete", "primary"]] }));
+  ex(root, "on a phone", "Anchored at the bottom, full width, with a stacked primary and a text link.", () => { const s = screen(null); s.body.itemSpacing = 14; s.body.appendChild(text("Turn on location?", { size: 24, weight: "light", color: "#ffffff" })); s.body.appendChild(text("Apps can use your location while you have them open.", { size: 14, color: DSUB, lh: 150, w: SCREEN_IN })); const b1 = btn("allow", { variant: "primary" }); width(b1, SCREEN_IN); b1.primaryAxisAlignItems = "CENTER"; s.body.appendChild(b1); const lk = text("not now", { size: 15, color: ACC }); s.body.appendChild(lk); return s.s; });
+  pg.appendChild(root);
+}
+function buildMenu(pg) {
+  const root = board("Menu", "menu", "A short list of actions on a flat surface. Left-aligned text, a hairline to split groups, destructive actions in the red accent.");
+  ex(root, "context menu", null, () => menuPanel([{ label: "open" }, { label: "rename" }, { label: "duplicate" }, "-", { label: "delete", danger: true }]));
+  ex(root, "hover row", "Pointer hover fills the row faintly.", () => menuPanel([{ label: "cut" }, { label: "copy", hover: true }, { label: "paste" }]));
+  ex(root, "overflow", "Opened from an app-bar ellipsis, aligned to that edge.", () => menuPanel([{ label: "settings" }, { label: "help" }, { label: "about" }]));
+  pg.appendChild(root);
+}
+function buildAppBar(pg) {
+  const root = board("App bar", "app bar", "The command bar: a row of circle icon buttons for the main actions, an ellipsis for the rest. It lives at the bottom on phones.");
+  ex(root, "icons only", null, () => { const r = frame({ mode: "HORIZONTAL", gap: 30, align: "CENTER", justify: "CENTER", pad: [16, 20], fill: "#000000" }); width(r, 460); ["add", "search", "share", "more"].forEach((n) => r.appendChild(appBarBtn(n, null, true))); return r; });
+  ex(root, "with labels", "The lowercase label can sit under each button.", () => { const r = frame({ mode: "HORIZONTAL", gap: 30, align: "CENTER", justify: "CENTER", pad: [16, 20], fill: "#000000" }); width(r, 460); [["add", "add"], ["search", "find"], ["share", "share"], ["more", "more"]].forEach(([n, l]) => r.appendChild(appBarBtn(n, l, true))); return r; });
+  ex(root, "rules", "", () => note("Up to four primary actions as circle buttons; everything else lives under the ellipsis. Icons use the same 24px set centred in a 48px ring. Labels are lowercase and optional."));
+  pg.appendChild(root);
+}
+function buildToast(pg) {
+  const root = board("Toast", "toast", "A brief, low-weight message that appears and dismisses itself. A dark bar, one line, an optional single action in the accent.");
+  ex(root, "message", null, () => toastBar({ text: "Changes saved." }));
+  ex(root, "with an action", null, () => toastBar({ text: "Message archived.", action: "undo" }));
+  ex(root, "error", null, () => toastBar({ text: "Could not connect.", action: "retry" }));
+  ex(root, "placement", "", () => note("Anchor to the bottom of the screen, above the app bar; full width on phones, inset on desktop. Show one at a time, auto-dismiss in four to six seconds, and keep the action to a single word."));
+  pg.appendChild(root);
+}
+function buildTooltip(pg) {
+  const root = board("Tooltip", "tooltip", "A small dark label that names a control on hover or long-press. Square, one line, no arrow.");
+  ex(root, "default", null, () => { const t = frame({ mode: "HORIZONTAL", pad: [7, 10], fill: "#1a1a1a" }); t.appendChild(text("delete", { size: 13, color: "#ffffff" })); return t; });
+  ex(root, "on a control", "Appears below or beside the target after a short delay.", () => { const col = frame({ mode: "VERTICAL", gap: 8, align: "CENTER" }); col.appendChild(circleIcon("delete")); const t = frame({ mode: "HORIZONTAL", pad: [7, 10], fill: "#1a1a1a" }); t.appendChild(text("delete", { size: 13, color: "#ffffff" })); col.appendChild(t); return col; });
+  ex(root, "rules", "", () => note("Shows after about 500ms hover, or on long-press on touch. One short label, never a sentence. Dark on light, light on dark. Dismiss on move-away or tap."));
+  pg.appendChild(root);
+}
+function buildPivot(pg) {
+  const root = board("Pivot", "pivot", "Large lowercase headers you swipe between. The selected header is bright, the rest dim; no underline, type and opacity carry the state.");
+  ex(root, "headers", null, () => { const r = frame({ mode: "HORIZONTAL", gap: 28 }); r.counterAxisAlignItems = "BASELINE"; ["inbox", "flagged", "done"].forEach((l, i) => r.appendChild(text(l, { size: 30, weight: "light", color: i === 0 ? INK : "#c4c4c4" }))); return r; });
+  ex(root, "in context", "Headers above the content they switch.", () => { const col = frame({ mode: "VERTICAL", gap: 18 }); const r = frame({ mode: "HORIZONTAL", gap: 24 }); r.counterAxisAlignItems = "BASELINE"; ["inbox", "flagged", "done"].forEach((l, i) => r.appendChild(text(l, { size: 28, weight: "light", color: i === 0 ? INK : "#c4c4c4" }))); col.appendChild(r); col.appendChild(stack([wListRow({ title: "Albert Shum", sub: "lunch today?", avatar: "AS" }), wListRow({ title: "Dana Lee", sub: "re: the specs", avatar: "DL" })], 6)); return col; });
+  pg.appendChild(root);
+}
+function buildPanorama(pg) {
+  const root = board("Panorama", "panorama", "A single long canvas wider than the screen, with one title spanning it and sections that peek at the edge to invite the swipe.");
+  ex(root, "layout", "The next section peeks at the right edge.", () => { const p = frame({ mode: "VERTICAL", gap: 16, pad: [22, 20], fill: "#000000" }); width(p, 520); p.clipsContent = true; p.appendChild(text("store", { size: 40, weight: "light", color: "#ffffff" })); const row = frame({ mode: "HORIZONTAL", gap: 20, align: "MIN" }); const sec = (title, build) => { const c = frame({ mode: "VERTICAL", gap: 12 }); width(c, 300); c.appendChild(text(title, { size: 20, weight: "light", color: ACC })); build(c); return c; }; row.appendChild(sec("featured", (c) => { c.appendChild(wTile({ w: 300, h: 150, label: "editor's pick", icon: "store" })); })); row.appendChild(sec("top apps", (c) => { ["mail", "maps", "music"].forEach((n) => c.appendChild(wListRow({ title: n, sub: "free", dark: true, w: 260 }))); })); p.appendChild(row); return p; });
+  pg.appendChild(root);
+}
+function buildHub(pg) {
+  const root = board("Hub", "hub", "An app's landing: a bold header, then sections that group content and lead one to the next. Like a panorama, but read top to bottom.");
+  ex(root, "layout", null, () => { const s = screen(null); s.body.appendChild(text("music", { size: 40, weight: "light", color: "#ffffff" })); const sec = (t) => { const c = frame({ mode: "VERTICAL", gap: 10 }); width(c, SCREEN_IN); c.appendChild(text(t, { size: 18, weight: "light", color: ACC })); return c; }; const a = sec("recent"); a.appendChild(wListRow({ title: "Discovery", sub: "Daft Punk", dark: true, w: SCREEN_IN })); a.appendChild(wListRow({ title: "In Rainbows", sub: "Radiohead", dark: true, w: SCREEN_IN })); s.body.appendChild(a); const b = sec("playlists"); const g = frame({ mode: "HORIZONTAL", gap: 8, wrap: true }); width(g, SCREEN_IN); ["focus", "gym", "chill"].forEach((n) => g.appendChild(wTile({ w: 84, h: 84, label: n, pad: 8, labelSize: 12 }))); b.appendChild(g); s.body.appendChild(b); return s.s; });
+  pg.appendChild(root);
+}
+function buildPicker(pg) {
+  const root = board("Picker", "picker", "A field that opens a short list of options. Closed it shows the value and a chevron; open it drops the list with the current choice in the accent.");
+  ex(root, "closed", null, () => wField({ label: "country", value: "United States", trailNode: chevron("#888888"), w: 300 }));
+  ex(root, "open", "The list drops under the field; the selected row carries the accent.", () => { const col = frame({ mode: "VERTICAL", gap: 0 }); col.appendChild(wField({ label: "country", value: "United States", trailNode: chevron("#888888"), w: 300 })); const p = frame({ mode: "VERTICAL", gap: 0, fill: SURF, stroke: INK, sw: 2 }); width(p, 300); [["United States", true], ["United Kingdom", false], ["Canada", false], ["Australia", false]].forEach(([n, sel]) => { const r = frame({ mode: "HORIZONTAL", pad: [11, 12], fill: sel ? mix(ACC, "#ffffff", 0.88) : null }); width(r, 300); r.appendChild(text(n, { size: 15, color: sel ? mix(ACC, "#000000", 0.1) : INK })); p.appendChild(r); }); col.appendChild(p); return col; });
+  pg.appendChild(root);
+}
+function buildAutosuggest(pg) {
+  const root = board("Autosuggest", "autosuggest", "A text field that offers matches as you type. The field stays put; suggestions drop below and update with every keystroke.");
+  ex(root, "typing", "", () => { const col = frame({ mode: "VERTICAL", gap: 0 }); col.appendChild(wField({ label: "search", lead: "search", value: "lon", w: 320 })); const p = frame({ mode: "VERTICAL", gap: 0, fill: SURF, stroke: LINE, sw: 1 }); width(p, 320); ["London", "Long Beach", "Longmont", "Londonderry"].forEach((n) => { const r = frame({ mode: "HORIZONTAL", pad: [11, 12] }); width(r, 320); r.appendChild(text(n, { size: 15 })); p.appendChild(r); }); col.appendChild(p); return col; });
+  ex(root, "no matches", "When nothing matches the query.", () => { const col = frame({ mode: "VERTICAL", gap: 0 }); col.appendChild(wField({ label: "search", lead: "search", value: "zzq", w: 320 })); const p = frame({ mode: "VERTICAL", gap: 0, fill: SURF, stroke: LINE, sw: 1 }); width(p, 320); const r = frame({ mode: "HORIZONTAL", pad: [12, 12] }); width(r, 320); r.appendChild(text("no matches", { size: 14, color: FAINT })); p.appendChild(r); col.appendChild(p); return col; });
+  pg.appendChild(root);
+}
+function buildDatetime(pg) {
+  const root = board("Date picker", "date picker", "Looping spinners, one column per field. The centre row is the selection, bright between dimmed neighbours.");
+  ex(root, "spinner", null, () => { const spin = (vals, sel) => { const c = box(100, 180, { stroke: LINE, sw: 1, fill: SURF }); c.layoutMode = "VERTICAL"; c.primaryAxisAlignItems = "CENTER"; c.counterAxisAlignItems = "CENTER"; c.itemSpacing = 10; c.paddingTop = c.paddingBottom = 20; vals.forEach((v, i) => c.appendChild(text(v, { size: i === sel ? 24 : 18, weight: "light", color: i === sel ? INK : "#c4c4c4" }))); return c; }; const r = frame({ mode: "HORIZONTAL", gap: 0 }); r.appendChild(spin(["10", "11", "12", "13", "14"], 2)); r.appendChild(spin(["May", "Jun", "Jul", "Aug", "Sep"], 2)); r.appendChild(spin(["2024", "2025", "2026", "2027", "2028"], 2)); return r; });
+  ex(root, "rules", "", () => note("Each column scrolls independently and loops. The centre band is the value; a 2px accent rule can mark it. Confirm with the app-bar check, cancel with the back."));
+  pg.appendChild(root);
+}
+function buildBreadcrumb(pg) {
+  const root = board("Breadcrumb", "breadcrumb", "The path to here, each level a target, chevrons between. The current page is the only one in full ink.");
+  ex(root, "path", null, () => { const r = frame({ mode: "HORIZONTAL", gap: 8, align: "CENTER" }); const parts = [["home", false], ["library", false], ["buttons", true]]; parts.forEach(([p2, cur], i) => { r.appendChild(text(p2, { size: 15, color: cur ? INK : ACC })); if (i < parts.length - 1) r.appendChild(chevron("#b0b0b0")); }); return r; });
+  pg.appendChild(root);
+}
+function buildExpander(pg) {
+  const root = board("Expander", "expander", "A header that opens to reveal more. The chevron flips; the content sits flush below, no card and no shadow.");
+  const header = (label, open) => { const r = frame({ mode: "HORIZONTAL", justify: "SPACE_BETWEEN", align: "CENTER", pad: [14, 2] }); width(r, 420); r.appendChild(text(label, { size: 16 })); r.appendChild(svgRaw(open ? '<path d="M6 15l6-6 6 6"/>' : '<path d="M6 9l6 6 6-6"/>', { stroke: INK, sw: 1.8, size: 20 })); return r; };
+  ex(root, "collapsed", null, () => header("shipping options", false));
+  ex(root, "expanded", null, () => { const col = frame({ mode: "VERTICAL", gap: 0 }); col.appendChild(header("shipping options", true)); const body = frame({ mode: "VERTICAL", gap: 10, pad: [8, 2] }); width(body, 420); body.appendChild(text("Standard, 3 to 5 business days, free.", { size: 14, color: SUB, w: 400 })); body.appendChild(text("Express, next business day, $12.", { size: 14, color: SUB, w: 400 })); col.appendChild(body); return col; });
+  pg.appendChild(root);
+}
+
 const COMPONENTS = [
   ["Button", buildButton], ["Toggle", buildToggle], ["Checkbox", buildCheckbox], ["Radio", buildRadio],
   ["Text field", buildTextField], ["Slider", buildSlider], ["Tile", buildTile], ["List", buildList],
   ["Badge", buildBadge], ["Progress", buildProgress],
+  ["Picker", buildPicker], ["Autosuggest", buildAutosuggest], ["Date picker", buildDatetime],
+  ["Dialog", buildDialog], ["Menu", buildMenu], ["App bar", buildAppBar], ["Toast", buildToast],
+  ["Tooltip", buildTooltip], ["Pivot", buildPivot], ["Panorama", buildPanorama], ["Hub", buildHub],
+  ["Breadcrumb", buildBreadcrumb], ["Expander", buildExpander],
 ];
 
 /* ================= PATTERNS ================= */
