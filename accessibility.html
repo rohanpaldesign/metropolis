@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accessibility, Metropolis</title>
+<meta name="description" content="How Metropolis stays accessible: semantics first, keyboard and focus, contrast on both themes, honest motion, and real targets.">
+<link rel="stylesheet" href="css/metropolis.css?v=43">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html"><span class="brand-word">metropolis</span></a>
+    <nav class="pivot-nav">
+      <a href="index.html">overview</a>
+      <a href="principles.html">principles</a>
+      <a href="foundations.html" aria-current="page">foundations</a>
+      <a href="components.html">components</a>
+      <a href="demo/">demo</a>
+    </nav>
+    <button class="theme-toggle" aria-label="Switch theme" title="Switch theme"></button>
+  </header>
+
+  <main class="page">
+    <p class="crumb"><a href="foundations.html">foundations</a> / accessibility</p>
+    <h1 class="page-title" data-enter style="margin-top:10px">accessibility</h1>
+    <p class="lead" data-enter>Every component page carries its own accessibility notes; this is the shared ground they all stand on. Metro's own instincts, strong type, one accent, flat high-contrast surfaces and generous targets, carry a system a long way toward being usable by everyone. The rest is discipline: build on real elements, and never let the look carry meaning that the markup does not.</p>
+
+    <section class="section" data-enter>
+      <h2 class="section-head">Where Metro already helps</h2>
+      <p class="prose muted">The design language does a lot of the work. Big, light type and lots of air make content legible and scannable. A single accent on a dark or light field is high-contrast by construction. Touch targets are sized for a thumb, and motion is quick and purposeful rather than decorative churn. The style and the standard mostly pull the same way.</p>
+      <p class="prose muted">Two places need care, and both come from the one-accent idea. The accent is a <b>signal</b>, not the <b>only</b> signal: a filled star, a checked box or a selected tab must also differ in shape, fill or position, so it reads for a colour-blind user and in both themes. And a custom accent has to be re-checked for contrast, especially in light mode, where a bright accent on white can fall below the bar.</p>
+    </section>
+
+    <section class="section" data-enter>
+      <h2 class="section-head">The checklist</h2>
+      <p class="prose muted">What every component's accessibility tab is an instance of. Hold a new component to this, and it will meet the per-component notes almost for free.</p>
+      <ul class="anatomy" style="max-width:62ch">
+        <li><b>Semantics first</b>: build on the real element, a <code>&lt;button&gt;</code>, <code>&lt;a&gt;</code>, <code>&lt;input&gt;</code>, <code>&lt;select&gt;</code>, so keyboard, state and roles come from the browser. Reach for ARIA only to describe what a native element cannot.</li>
+        <li><b>Keyboard</b>: everything interactive is reachable by Tab and operable by Enter, Space or the arrow keys, in a sensible order. A swipe, a hold or a hover is a shortcut, never the only path.</li>
+        <li><b>Focus</b>: a visible focus indicator on every control; if you restyle an outline, replace the ring, never remove it. Move focus deliberately when a dialog opens or a section expands, and return it on close.</li>
+        <li><b>Name</b>: every control has an accessible name, from its visible text or an <code>aria-label</code> for an icon-only button. Name the action or destination, not "click here".</li>
+        <li><b>State, not colour</b>: selected, checked, on, invalid and current are exposed in the markup (<code>aria-checked</code>, <code>aria-current</code>, <code>aria-expanded</code>, <code>aria-invalid</code>) and shown by more than hue.</li>
+        <li><b>Contrast</b>: text and essential marks meet WCAG AA on both themes; re-check any custom accent, in light mode especially.</li>
+        <li><b>Target</b>: at least ~34px (9mm) with space between adjacent controls on touch; the hit area can exceed the visible shape.</li>
+        <li><b>Motion</b>: every animation honours <code>prefers-reduced-motion</code>, and nothing essential depends on it.</li>
+      </ul>
+    </section>
+
+    <section class="section" data-enter>
+      <h2 class="section-head">Colour &amp; contrast</h2>
+      <p class="prose muted">The one-accent system is the thing to watch. On the dark theme a vivid accent on near-black is comfortably above AA; on the light theme the same accent on white often is not, so a control that leans on the accent for its text or border needs a darker variant or a non-colour cue in light mode. Use the <a href="tokens.html">tokens</a> as the single source, and test both themes with the <a href="color.html">colour</a> page open. Hierarchy comes from opacity and weight, not from a second hue, which keeps the palette legible for colour-blind users.</p>
+    </section>
+
+    <section class="section" data-enter>
+      <h2 class="section-head">Motion &amp; reduced motion</h2>
+      <p class="prose muted">Metro is alive in motion, the press tilt, the turnstile, the tile flip and the panorama parallax, and all of it is decorative. Each respects <code>prefers-reduced-motion</code>: the tilt holds still, the turnstile becomes a plain cut, the parallax collapses to a flat scroll, and loading falls back to a still or fading state. A person who has asked for less motion loses the flourish and none of the function. See <a href="motion.html">motion</a> for the vocabulary and timings.</p>
+    </section>
+
+    <section class="section" data-enter>
+      <h2 class="section-head">Targets &amp; input</h2>
+      <p class="prose muted">The system is built to be driven three ways, and a component is not done until all three work. <b>Touch</b> wants a 9mm (~34px) target with room around it. <b>Pointer</b> adds hover affordances that never hide meaning. <b>Keyboard</b> adds focus order, arrow-key movement within a group, and Enter or Space to act. Where a gesture is the fast path on a phone, a tap target, a visible control or a keyboard route stands behind it for everyone who does not reach for the gesture.</p>
+    </section>
+
+    <section class="section" data-enter>
+      <h2 class="section-head">Using it</h2>
+      <div class="dd">
+        <div class="do">
+          <h4>Do</h4>
+          <ul>
+            <li>Start from the real HTML element and keep its behaviour.</li>
+            <li>Pair every colour cue with a second, non-colour one.</li>
+            <li>Keep a visible focus ring and a sensible tab order.</li>
+            <li>Test both themes, a custom accent, and reduced motion.</li>
+          </ul>
+        </div>
+        <div class="dont">
+          <h4>Don't</h4>
+          <ul>
+            <li>Rebuild a control from a <code>&lt;div&gt;</code> just to restyle it.</li>
+            <li>Signal state with the accent colour alone.</li>
+            <li>Make a hold, swipe or hover the only way to an action.</li>
+            <li>Ship an animation that cannot be turned off.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="sources">
+      <h2>Sources</h2>
+      <ul>
+        <li><a href="https://www.w3.org/WAI/WCAG22/quickref/">How to Meet WCAG (Quick Reference)</a> <span>W3C</span></li>
+        <li><a href="https://www.w3.org/WAI/ARIA/apg/patterns/">ARIA Authoring Practices, patterns</a> <span>W3C</span></li>
+        <li><a href="https://learn.microsoft.com/en-us/previous-versions/windows/apps/ff402557(v=vs.105)">Themes for Windows Phone</a> <span>Microsoft</span></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div>Designed and built by <a href="https://github.com/rohanpaldesign">Rohan Pal</a> &middot; open-source, MIT.</div>
+    <div class="note">Inspired by Microsoft's Metro. Not affiliated with or endorsed by Microsoft.</div>
+  </footer>
+  <script src="js/metropolis.js?v=43"></script>
+</body>
+</html>
