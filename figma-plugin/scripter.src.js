@@ -895,33 +895,49 @@ function vset(parent, name, grid, colW, rowH) {
   return set;
 }
 function linkText(label, target, o) { o = o || {}; const t = text(label, o); if (target) { try { t.setRangeHyperlink(0, String(label).length, { type: "NODE", value: target.id }); } catch (e) {} } return t; }
+function chunk(arr, n) { const out = []; for (let i = 0; i < arr.length; i += n) out.push(arr.slice(i, i + n)); return out; }
 function buildHowToLibrary(pg, frames) {
   figma.currentPage = pg;
-  const b0 = pg.children[0];
-  const x0 = (b0 ? b0.x : 0) + 64;
-  let y = (b0 ? b0.y + b0.height : 0) + 90;
-  const head = text("component library", { size: 44, weight: "light" }); head.x = x0; head.y = y; pg.appendChild(head); y += 60;
-  const intro = text("Every control as a component set. Drag one in, then set its properties from the panel on the right. Click a title to jump to that component's page.", { size: 15, color: SUB, lh: 150, w: 820 }); intro.x = x0; intro.y = y; pg.appendChild(intro); y += 86;
-  const place = (set, label, pageName) => { const t = linkText(label, frames[pageName], { size: 18, weight: "semibold", color: ACC }); t.x = x0; t.y = y; pg.appendChild(t); if (!set) { y += 70; return; } try { set.x = x0; set.y = y + 32; y = y + 32 + Math.max(60, set.height) + 64; } catch (e) { y += 220; } };
-  const S4 = ["default", "hover", "pressed", "disabled"];
-  place(vset(pg, "button", ["primary", "secondary", "link"].map((tp) => S4.map((st) => ({ name: "type=" + tp + ", state=" + st, node: btn(tp === "link" ? "link" : (tp === "primary" ? "save" : "cancel"), { variant: tp, state: st }) }))), 180, 62), "button", "Button");
-  place(vset(pg, "toggle", ["off", "on"].map((v) => S4.map((st) => ({ name: "value=" + v + ", state=" + st, node: wToggle(v === "on", { state: st }) }))), 94, 48), "toggle", "Toggle");
-  place(vset(pg, "checkbox", ["unchecked", "checked", "indeterminate"].map((v) => S4.map((st) => ({ name: "value=" + v + ", state=" + st, node: wCheck(v === "checked", { state: st, indeterminate: v === "indeterminate" }) }))), 72, 48), "checkbox", "Checkbox");
-  place(vset(pg, "radio", ["unselected", "selected"].map((v) => S4.map((st) => ({ name: "value=" + v + ", state=" + st, node: wRadio(v === "selected", { state: st }) }))), 72, 48), "radio", "Radio");
-  place(vset(pg, "text field", [["default", "hover", "focus", "disabled", "error"].map((st) => ({ name: "state=" + st, node: wField({ label: false, w: 240, placeholder: st, value: st === "focus" ? "typing" : undefined, state: (st === "hover" || st === "focus") ? st : undefined, disabled: st === "disabled", error: st === "error" ? " " : undefined }) }))], 262, 66), "text field", "Text field");
-  place(vset(pg, "slider", [S4.map((st) => ({ name: "state=" + st, node: wSlider({ pct: 50, state: st, w: 200 }) }))], 232, 46), "slider", "Slider");
-  place(vset(pg, "rating", [["0", "3", "5"].map((n) => ({ name: "value=" + n, node: stars(parseInt(n, 10)) }))], 180, 44), "rating", "Rating");
-  place(vset(pg, "tile", [S4.map((st) => ({ name: "state=" + st, node: wTile({ label: "mail", icon: "mail", state: st }) }))], 134, 134), "tile", "Tile");
-  place(vset(pg, "list row", [["default", "hover", "pressed", "selected", "disabled"].map((st) => ({ name: "state=" + st, node: wListRow({ title: "Albert Shum", sub: "design lead", icon: "mail", state: st, w: 320 }) }))], 360, 74), "list row", "List");
-  place(vset(pg, "badge", [[{ name: "type=count", node: wBadge({ count: 4 }) }, { name: "type=dot", node: wBadge({ dot: true }) }]], 60, 40), "badge", "Badge");
-  try { const t = linkText("progress", frames["Progress"], { size: 18, weight: "semibold", color: ACC }); t.x = x0; t.y = y; pg.appendChild(t); const pr = makeComponent("progress/bar", wProgress({ pct: 62, w: 240 })); pr.x = x0; pr.y = y + 32; y += 120; } catch (e) {}
+  const board = pg.children[0];
+  const toBoard = board && board.layoutMode === "VERTICAL";
+  const host = toBoard ? board : pg;
 
-  y += 34;
-  const ih = text("jump to a page", { size: 44, weight: "light" }); ih.x = x0; ih.y = y; pg.appendChild(ih); y += 58;
-  const ihs = text("Click any name to open that page.", { size: 14, color: SUB }); ihs.x = x0; ihs.y = y; pg.appendChild(ihs); y += 40;
-  const idx = frame({ mode: "HORIZONTAL", gap: 20, wrap: true }); width(idx, 1000);
+  // section header
+  const hdr = frame({ mode: "VERTICAL", gap: 8 });
+  hdr.appendChild(text("component library", { size: 44, weight: "light" }));
+  hdr.appendChild(text("Every control as a component set, grouped in one container. Drag one in, then set its properties from the panel on the right. Click a title to jump to that component's page.", { size: 15, color: SUB, lh: 150, w: 1000 }));
+  if (toBoard) host.appendChild(hdr); else { hdr.x = 64; hdr.y = (board ? board.y + board.height : 0) + 90; pg.appendChild(hdr); }
+
+  // the container that holds every component set, with spacing between them
+  const PAD = 40, W = 1120, GAP = 70;
+  const lib = frame({ fill: SURF, stroke: LINE, sw: 1 });
+  let y = PAD;
+  const place = (set, label, pageName) => {
+    const t = linkText(label, frames[pageName], { size: 18, weight: "semibold", color: ACC }); t.x = PAD; t.y = y; lib.appendChild(t);
+    if (!set) { y += 60; return; }
+    try { set.x = PAD; set.y = y + 34; y = y + 34 + Math.max(50, set.height) + GAP; } catch (e) { y += 200; }
+  };
+  const S4 = ["default", "hover", "pressed", "disabled"];
+  place(vset(lib, "button", ["primary", "secondary", "link"].map((tp) => S4.map((st) => ({ name: "type=" + tp + ", state=" + st, node: btn(tp === "link" ? "link" : (tp === "primary" ? "save" : "cancel"), { variant: tp, state: st }) }))), 180, 62), "button", "Button");
+  place(vset(lib, "toggle", ["off", "on"].map((v) => S4.map((st) => ({ name: "value=" + v + ", state=" + st, node: wToggle(v === "on", { state: st }) }))), 94, 48), "toggle", "Toggle");
+  place(vset(lib, "checkbox", ["unchecked", "checked", "indeterminate"].map((v) => S4.map((st) => ({ name: "value=" + v + ", state=" + st, node: wCheck(v === "checked", { state: st, indeterminate: v === "indeterminate" }) }))), 72, 48), "checkbox", "Checkbox");
+  place(vset(lib, "radio", ["unselected", "selected"].map((v) => S4.map((st) => ({ name: "value=" + v + ", state=" + st, node: wRadio(v === "selected", { state: st }) }))), 72, 48), "radio", "Radio");
+  place(vset(lib, "text field", chunk(["default", "hover", "focus", "disabled", "error"].map((st) => ({ name: "state=" + st, node: wField({ label: false, w: 240, placeholder: st, value: st === "focus" ? "typing" : undefined, state: (st === "hover" || st === "focus") ? st : undefined, disabled: st === "disabled", error: st === "error" ? " " : undefined }) })), 3), 262, 70), "text field", "Text field");
+  place(vset(lib, "slider", [S4.map((st) => ({ name: "state=" + st, node: wSlider({ pct: 50, state: st, w: 200 }) }))], 232, 46), "slider", "Slider");
+  place(vset(lib, "rating", [["0", "3", "5"].map((n) => ({ name: "value=" + n, node: stars(parseInt(n, 10)) }))], 180, 44), "rating", "Rating");
+  place(vset(lib, "tile", [S4.map((st) => ({ name: "state=" + st, node: wTile({ label: "mail", icon: "mail", state: st }) }))], 134, 134), "tile", "Tile");
+  place(vset(lib, "list row", chunk(["default", "hover", "pressed", "selected", "disabled"].map((st) => ({ name: "state=" + st, node: wListRow({ title: "Albert Shum", sub: "design lead", icon: "mail", state: st, w: 300 }) })), 3), 320, 86), "list row", "List");
+  place(vset(lib, "badge", [[{ name: "type=count", node: wBadge({ count: 4 }) }, { name: "type=dot", node: wBadge({ dot: true }) }]], 60, 40), "badge", "Badge");
+  try { const t = linkText("progress", frames["Progress"], { size: 18, weight: "semibold", color: ACC }); t.x = PAD; t.y = y; lib.appendChild(t); const pr = makeComponent("progress/bar", wProgress({ pct: 62, w: 240 })); pr.x = PAD; pr.y = y + 34; lib.appendChild(pr); y += 34 + 24 + GAP; } catch (e) {}
+  lib.resize(W, Math.max(y - GAP + PAD, 120));
+  if (toBoard) host.appendChild(lib); else { lib.x = 64; lib.y = hdr.y + 150; pg.appendChild(lib); }
+
+  // page index
+  const idxCard = card("jump to a page", "Click any name to open that page directly.", 1120);
+  const idx = frame({ mode: "HORIZONTAL", gap: 20, wrap: true }); width(idx, 1040);
   ["Foundations", "Icons"].concat(COMPONENTS.map((c) => c[0])).concat(["Patterns"]).forEach((n) => { idx.appendChild(linkText(n.toLowerCase(), frames[n], { size: 15, color: ACC })); });
-  idx.x = x0; idx.y = y; pg.appendChild(idx);
+  idxCard.appendChild(idx);
+  if (toBoard) host.appendChild(idxCard); else { idxCard.x = 64; idxCard.y = lib.y + lib.height + 60; pg.appendChild(idxCard); }
 }
 
 /* ================= HOW TO USE ================= */
