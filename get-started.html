@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Get started, Metropolis</title>
-<meta name="description" content="Add Metropolis to your project: one stylesheet, a little markup, no build step. A practical getting-started guide.">
-<link rel="stylesheet" href="css/metropolis.css?v=35">
+<meta name="description" content="Start with Metropolis: tracks for designers and engineers, the tech stack, and how it ships to web, mobile and desktop.">
+<link rel="stylesheet" href="css/metropolis.css?v=36">
 </head>
 <body>
   <header class="topbar">
@@ -23,21 +23,28 @@
   <main class="page">
     <p class="overline">metropolis</p>
     <h1 class="page-title" data-enter>get started</h1>
-    <p class="lead" data-enter>Metropolis is plain HTML and one stylesheet. No framework, no build step, no dependencies. Add two files, write semantic markup with a few classes, and you have a Metro-style interface. It is open-source under the MIT license, so you can link it, copy it, or fork it.</p>
+    <p class="lead" data-enter>Metropolis is a web design system: HTML and one stylesheet, with a little optional JavaScript. No framework, no build step, no dependencies, MIT-licensed. Below are two tracks, one for designers and one for engineers, and how the same system ships to web, mobile and desktop.</p>
 
     <section class="section" data-enter>
-      <h2 class="section-head">1 &middot; Add the files</h2>
-      <p class="prose muted">Link the stylesheet in your <code>&lt;head&gt;</code>. The small script is optional: it adds the interactions (the press tilt, toggles, flip tiles, expanders, menus). The CSS alone is enough for everything static.</p>
+      <h2 class="section-head">For designers</h2>
+      <p class="prose muted">There is no separate tool to install; the live site is the reference. You design with Metropolis the way you design with any system, to its tokens and its rules.</p>
+      <ul class="anatomy">
+        <li><b>Design to the foundations</b>: the Segoe type ramp, the 20px grid, one accent over dark or light. See <a href="tokens.html">tokens</a>, <a href="type.html">type</a>, <a href="grid.html">grid</a> and <a href="color.html">colour</a>.</li>
+        <li><b>Use the gallery as your palette</b>: every <a href="components.html">component</a> is shown live, with its states, do and don't, and how it differs on mobile and web.</li>
+        <li><b>Hold to the principles</b>: content before chrome, type carries the hierarchy, motion informs. See <a href="principles.html">principles</a>.</li>
+        <li><b>Feel the motion</b>: the <a href="demo/">demo</a> reconstructs the real interactions on a phone, so you can feel the turnstile, tilt and panorama before you spec them.</li>
+      </ul>
+      <p class="prose muted">A Figma library is on the roadmap but not available yet, so design from the live specs and the tokens for now.</p>
+    </section>
+
+    <section class="section" data-enter>
+      <h2 class="section-head">For engineers</h2>
+      <p class="prose muted">It is plain markup styled by one CSS file, so it drops into any stack, static pages or a framework. In React, Vue, Svelte or anything that renders HTML, you apply the same class names. Link the stylesheet in your <code>&lt;head&gt;</code>; the small script is optional and adds the interactions (press tilt, toggles, flip tiles, expanders, menus).</p>
       <div class="code">&lt;link rel="stylesheet"
       href="https://rohanpaldesign.github.io/metropolis/css/metropolis.css"&gt;
 &lt;script defer
       src="https://rohanpaldesign.github.io/metropolis/js/metropolis.js"&gt;&lt;/script&gt;</div>
-      <p class="prose muted">Prefer to self-host? Copy <code>metropolis.css</code> and <code>metropolis.js</code> from the <a href="https://github.com/rohanpaldesign/metropolis">repository</a> into your project and point the paths at your own copies. No other assets are required; the type uses a system font stack.</p>
-    </section>
-
-    <section class="section" data-enter>
-      <h2 class="section-head">2 &middot; Set up the page</h2>
-      <p class="prose muted">Set a theme on the <code>&lt;html&gt;</code> element, <code>dark</code> or <code>light</code>. That one attribute drives every colour in the system.</p>
+      <p class="prose muted">Set a theme on the <code>&lt;html&gt;</code> element, <code>dark</code> or <code>light</code>; that one attribute drives every colour. Prefer to self-host? Copy <code>metropolis.css</code> and <code>metropolis.js</code> from the <a href="https://github.com/rohanpaldesign/metropolis">repository</a>. No other assets are needed; the type uses a system font stack.</p>
       <div class="code">&lt;!DOCTYPE html&gt;
 &lt;html lang="en" data-theme="dark"&gt;
   &lt;head&gt;
@@ -53,8 +60,8 @@
     </section>
 
     <section class="section" data-enter>
-      <h2 class="section-head">3 &middot; Your first screen</h2>
-      <p class="prose muted">Components are just markup with a class or two. Here is a small sign-in form, the code and the live result side by side. Everything below is rendered by the same stylesheet you just linked.</p>
+      <h2 class="section-head">Your first screen</h2>
+      <p class="prose muted">Components are just markup with a class or two. Here is a small sign-in form, the code and the live result, both rendered by the stylesheet above.</p>
       <div class="code">&lt;label class="c-field"&gt;
   &lt;span class="c-flabel"&gt;email&lt;/span&gt;
   &lt;input class="c-input" type="email" placeholder="you@example.com"&gt;
@@ -75,21 +82,32 @@
     </section>
 
     <section class="section" data-enter>
-      <h2 class="section-head">4 &middot; Theme and accent</h2>
+      <h2 class="section-head">Theme and accent</h2>
       <p class="prose muted">Flip the whole interface between dark and light by changing the attribute, and set the one accent with a single CSS variable. Pick any of the ten Windows Phone accents from <a href="tokens.html">tokens</a>.</p>
       <div class="code">&lt;html data-theme="light"&gt;          /* dark | light */
 
 :root { --accent: #d80073; }      /* any WP accent */</div>
-      <p class="prose muted">That is the whole theming model: one attribute, one variable. The <a href="foundations.html">foundations</a> explain the type ramp, grid and motion the system builds on.</p>
+    </section>
+
+    <section class="section" data-enter>
+      <h2 class="section-head">Platforms &amp; tech stack</h2>
+      <p class="prose muted">Because Metropolis is built in web technology, one codebase reaches every platform; you choose how to deliver it. The core is always the same HTML, CSS and vanilla JS.</p>
+      <ul class="anatomy">
+        <li><b>Web</b> (primary): link the stylesheet and ship. Every modern browser, any framework.</li>
+        <li><b>Mobile</b>: the CSS is responsive, so it runs in a mobile browser today. For an installable, app-like build, ship it as a <b>PWA</b> (a web-app manifest and a service worker); to reach the app stores, wrap the same web app in a native webview with <b>Capacitor</b>.</li>
+        <li><b>Windows app</b>: Metro's original home. Wrap the web app in <b>Tauri</b> (it uses the system WebView2, so the build stays small) or <b>Electron</b> for a native Windows app, still one web codebase.</li>
+        <li><b>macOS app</b> (lowest priority): the same approach, Tauri (WKWebView) or Electron.</li>
+      </ul>
+      <p class="prose muted">The through-line: write it once in HTML, CSS and JS, then deliver it as responsive web, a PWA on mobile, and a Tauri or Electron shell on the desktop. The design language also maps cleanly onto native Windows (WinUI) if you ever build truly native, but the shipped code here is web.</p>
     </section>
 
     <section class="section" data-enter>
       <h2 class="section-head">Where to go next</h2>
       <ul class="anatomy" style="margin-top:4px">
         <li><a href="tokens.html"><b>Tokens</b></a>: the colours, type ramp, spacing and motion as copy-paste CSS variables.</li>
-        <li><a href="components.html"><b>Components</b></a>: the full set, each with a live demo, the markup, and do and don't.</li>
-        <li><a href="principles.html"><b>Principles</b></a>: the rules that keep it Metro, content before chrome, one accent, square and flat.</li>
-        <li><a href="demo/"><b>Demo</b></a>: the components assembled into a working phone, to see the system in motion.</li>
+        <li><a href="components.html"><b>Components</b></a>: the full set, each with a live demo and do and don't.</li>
+        <li><a href="principles.html"><b>Principles</b></a>: the rules that keep it Metro.</li>
+        <li><a href="demo/"><b>Demo</b></a>: the components assembled into a working phone.</li>
       </ul>
     </section>
 
@@ -106,6 +124,6 @@
     <div>Designed and built by <a href="https://github.com/rohanpaldesign">Rohan Pal</a> &middot; open-source, MIT.</div>
     <div class="note">Inspired by Microsoft's Metro. Not affiliated with or endorsed by Microsoft. Segoe UI is a Microsoft typeface and is not redistributed here.</div>
   </footer>
-  <script src="js/metropolis.js?v=35"></script>
+  <script src="js/metropolis.js?v=36"></script>
 </body>
 </html>
