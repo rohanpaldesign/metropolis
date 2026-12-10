@@ -67,7 +67,7 @@ body {
 .site-nav a:hover, .site-nav a[aria-current] { color: #fff; }
 
 .stage { display: flex; gap: 40px; align-items: flex-start; padding: 24px 40px 48px; }
-@media (max-width: 920px) { .stage { flex-wrap: wrap; justify-content: center; } }
+@media (max-width: 1180px) { .stage { flex-wrap: wrap; justify-content: center; } .viewer, .controls { flex-basis: 100%; width: auto; } }
 
 /* segmented control (device / theme / motion): fixed light on the gray chrome */
 .seg { display: inline-flex; border: 2px solid rgba(255,255,255,.22); }
@@ -305,7 +305,8 @@ body {
 
 /* ---- web: Surface Studio shell + website screen ---- */
 .device.m-web {
-  width: min(880px, 92vw);
+  width: 100%;
+  max-width: 880px;
   aspect-ratio: 1308 / 1136;
   background: url("../img/web-shell.png") center / 100% 100% no-repeat;
 }
