@@ -318,3 +318,63 @@
   }
   boot();
 })();
+
+/* ===========================================================
+   Metropolis Music — web demo site behaviour
+   =========================================================== */
+(function initWebsite() {
+  const site = document.getElementById("website");
+  if (!site) return;
+  const q = (s) => site.querySelector(s);
+  const qa = (s) => [...site.querySelectorAll(s)];
+
+  const pages = qa(".w-page"), tabs = qa(".w-tab");
+  function go(name) {
+    tabs.forEach(t => { const on = t.dataset.wnav === name; t.classList.toggle("is-active", on); t.setAttribute("aria-selected", String(on)); });
+    pages.forEach(p => p.classList.toggle("is-active", p.dataset.wpage === name));
+  }
+  tabs.forEach(t => t.addEventListener("click", () => go(t.dataset.wnav)));
+
+  qa(".w-pivot-tab").forEach(t => t.addEventListener("click", () => {
+    qa(".w-pivot-tab").forEach(x => { const on = x === t; x.classList.toggle("is-active", on); x.setAttribute("aria-selected", String(on)); });
+  }));
+
+  const albums = [
+    { t: "neon districts", a: "the midnight line · 2026", art: "a1", tr: ["overture|3:12", "neon districts|4:05", "last train|3:48", "paper skies|2:59", "the midnight line|5:21", "afterglow|4:14"] },
+    { t: "glass harbour", a: "mono lake · 2025", art: "a3", tr: ["tideline|3:30", "glass harbour|4:12", "drift|2:50", "harbour lights|5:02", "low tide|3:41"] },
+    { t: "north by north", a: "atlas & co · 2026", art: "a6", tr: ["compass|2:40", "north by north|4:22", "iron road|3:58", "high plains|4:10", "due north|3:19"] },
+    { t: "paper planes", a: "the vale · 2024", art: "a4", tr: ["takeoff|2:22", "paper planes|3:44", "updraft|3:01", "the vale|4:33"] },
+    { t: "signal fire", a: "halcyon · 2026", art: "a7", tr: ["spark|2:10", "signal fire|4:01", "ember|3:36", "beacon|4:48"] },
+    { t: "after hours", a: "kite society · 2025", art: "a2", tr: ["midnight|3:05", "after hours|4:18", "neon rain|3:52", "closing time|5:10"] },
+  ];
+  const dTitle = q("#dTitle"), dArtist = q("#dArtist"), dTracks = q("#dTracks"), dArt = q(".w-detail-art");
+  qa(".w-li[data-album]").forEach(li => li.addEventListener("click", () => {
+    qa(".w-li[data-album]").forEach(x => x.classList.remove("is-sel"));
+    li.classList.add("is-sel");
+    const al = albums[+li.dataset.album];
+    dTitle.textContent = al.t; dArtist.textContent = al.a;
+    dArt.className = "art " + al.art + " w-detail-art";
+    dTracks.innerHTML = al.tr.map((s, i) => { const p = s.split("|"); return '<li><span class="n">' + (i + 1) + '</span><span class="t">' + p[0] + '</span><span class="d">' + p[1] + '</span></li>'; }).join("");
+  }));
+
+  qa("[data-wtoggle]").forEach(t => t.addEventListener("click", () => { t.classList.toggle("on"); t.querySelector(".st").textContent = t.classList.contains("on") ? "on" : "off"; }));
+  qa("[data-wcheck]").forEach(c => c.addEventListener("click", e => { e.preventDefault(); c.classList.toggle("on"); }));
+  qa(".w-radios").forEach(g => [...g.querySelectorAll("[data-wradio]")].forEach(r => r.addEventListener("click", () => { [...g.querySelectorAll("[data-wradio]")].forEach(x => x.classList.remove("on")); r.classList.add("on"); })));
+
+  qa("[data-play]").forEach(b => b.addEventListener("click", () => go("playing")));
+
+  const PLAY = '<svg viewBox="0 0 24 24"><path d="M8 5l12 7-12 7z"/></svg>';
+  const PAUSE = '<svg viewBox="0 0 24 24"><path d="M8 5h3v14H8zM14 5h3v14h-3z"/></svg>';
+  qa("#wPlay, #wPlay2").forEach(b => b.addEventListener("click", () => {
+    const playing = b.getAttribute("aria-label") === "pause";
+    b.setAttribute("aria-label", playing ? "play" : "pause");
+    b.innerHTML = playing ? PLAY : PAUSE;
+  }));
+
+  const dlg = q("#wDialog");
+  if (dlg) {
+    q("#wSignout").addEventListener("click", () => { dlg.hidden = false; });
+    q("#wDlgCancel").addEventListener("click", () => { dlg.hidden = true; });
+    q("#wDlgOk").addEventListener("click", () => { dlg.hidden = true; go("home"); });
+  }
+})();

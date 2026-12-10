@@ -6,7 +6,7 @@
 <title>Metropolis, a Metro design reconstruction</title>
 <link rel="preload" as="image" href="img/wp7-shell.png">
 <link rel="preload" as="image" href="img/lumia-1020.png">
-<link rel="stylesheet" href="css/metro.css?v=21">
+<link rel="stylesheet" href="css/metro.css?v=22">
 <link rel="icon" href="../favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 </head>
@@ -211,6 +211,170 @@
     </div>
       </div><!-- /phone -->
 
+      <!-- ========================================================= -->
+      <!-- WEB: Metropolis Music (shown in web mode, in the screen)   -->
+      <!-- ========================================================= -->
+      <div class="website" id="website">
+        <header class="w-top">
+          <span class="w-brand">metropolis<span class="w-brand-sub">music</span></span>
+          <nav class="w-nav" role="tablist" aria-label="Sections">
+            <button class="w-tab is-active" role="tab" aria-selected="true" data-wnav="home">home</button>
+            <button class="w-tab" role="tab" aria-selected="false" data-wnav="browse">browse</button>
+            <button class="w-tab" role="tab" aria-selected="false" data-wnav="playing">now playing</button>
+            <button class="w-tab" role="tab" aria-selected="false" data-wnav="settings">settings</button>
+          </nav>
+          <label class="w-search"><input type="search" placeholder="search" aria-label="Search music"></label>
+        </header>
+
+        <div class="w-body">
+          <!-- ===== HOME ===== -->
+          <section class="w-page is-active" data-wpage="home">
+            <div class="w-scroll">
+              <div class="w-hero">
+                <div class="art a1 w-hero-art"></div>
+                <div class="w-hero-copy">
+                  <span class="w-eyebrow">featured album</span>
+                  <h1 class="w-hero-title">neon districts</h1>
+                  <p class="w-hero-sub">the midnight line &middot; 2026 &middot; 11 tracks</p>
+                  <div class="w-hero-actions">
+                    <button class="w-btn accent" data-play>play</button>
+                    <button class="w-btn">add</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="w-sec-head"><h2>recently played</h2><button class="w-link">see all</button></div>
+              <div class="w-row">
+                <button class="w-card" data-play><div class="art a2"></div><span class="w-card-t">after hours</span><span class="w-card-s">kite society</span></button>
+                <button class="w-card" data-play><div class="art a3"></div><span class="w-card-t">glass harbour</span><span class="w-card-s">mono lake</span></button>
+                <button class="w-card" data-play><div class="art a4"></div><span class="w-card-t">paper planes</span><span class="w-card-s">the vale</span></button>
+                <button class="w-card" data-play><div class="art a5"></div><span class="w-card-t">slow light</span><span class="w-card-s">cordelia</span></button>
+                <button class="w-card" data-play><div class="art a6"></div><span class="w-card-t">north by north</span><span class="w-card-s">atlas &amp; co</span></button>
+              </div>
+
+              <div class="w-sec-head"><h2>new releases</h2><button class="w-link">see all</button></div>
+              <div class="w-grid">
+                <button class="w-tile accent" data-play><span class="w-tile-k">new</span><span class="w-tile-t">neon districts</span></button>
+                <button class="w-tile a3" data-play><span class="w-tile-t">glass harbour</span></button>
+                <button class="w-tile a6" data-play><span class="w-tile-t">north by north</span></button>
+                <button class="w-tile a4" data-play><span class="w-tile-t">paper planes</span></button>
+                <button class="w-tile a7" data-play><span class="w-tile-t">signal fire</span></button>
+                <button class="w-tile a2" data-play><span class="w-tile-t">after hours</span></button>
+              </div>
+            </div>
+          </section>
+
+          <!-- ===== BROWSE (pivot + list/detail) ===== -->
+          <section class="w-page" data-wpage="browse">
+            <div class="w-pivot" role="tablist" aria-label="Browse">
+              <button class="w-pivot-tab is-active" role="tab" aria-selected="true" data-wpivot="albums">albums</button>
+              <button class="w-pivot-tab" role="tab" aria-selected="false" data-wpivot="artists">artists</button>
+              <button class="w-pivot-tab" role="tab" aria-selected="false" data-wpivot="songs">songs</button>
+            </div>
+            <div class="w-split">
+              <ul class="w-list" id="albumList">
+                <li class="w-li is-sel" data-album="0"><span class="art a1 w-li-art"></span><span><b>neon districts</b><i>the midnight line</i></span></li>
+                <li class="w-li" data-album="1"><span class="art a3 w-li-art"></span><span><b>glass harbour</b><i>mono lake</i></span></li>
+                <li class="w-li" data-album="2"><span class="art a6 w-li-art"></span><span><b>north by north</b><i>atlas &amp; co</i></span></li>
+                <li class="w-li" data-album="3"><span class="art a4 w-li-art"></span><span><b>paper planes</b><i>the vale</i></span></li>
+                <li class="w-li" data-album="4"><span class="art a7 w-li-art"></span><span><b>signal fire</b><i>halcyon</i></span></li>
+                <li class="w-li" data-album="5"><span class="art a2 w-li-art"></span><span><b>after hours</b><i>kite society</i></span></li>
+              </ul>
+              <div class="w-detail" id="albumDetail">
+                <div class="w-detail-head"><div class="art a1 w-detail-art"></div>
+                  <div><span class="w-eyebrow">album</span><h2 id="dTitle">neon districts</h2><p id="dArtist">the midnight line &middot; 2026</p>
+                    <div class="w-hero-actions"><button class="w-btn accent" data-play>play</button><button class="w-btn">shuffle</button></div>
+                  </div>
+                </div>
+                <ol class="w-tracks" id="dTracks">
+                  <li><span class="n">1</span><span class="t">overture</span><span class="d">3:12</span></li>
+                  <li><span class="n">2</span><span class="t">neon districts</span><span class="d">4:05</span></li>
+                  <li><span class="n">3</span><span class="t">last train</span><span class="d">3:48</span></li>
+                  <li><span class="n">4</span><span class="t">paper skies</span><span class="d">2:59</span></li>
+                  <li><span class="n">5</span><span class="t">the midnight line</span><span class="d">5:21</span></li>
+                  <li><span class="n">6</span><span class="t">afterglow</span><span class="d">4:14</span></li>
+                </ol>
+              </div>
+            </div>
+          </section>
+
+          <!-- ===== NOW PLAYING ===== -->
+          <section class="w-page" data-wpage="playing">
+            <div class="w-np">
+              <div class="art a1 w-np-art"></div>
+              <div class="w-np-info">
+                <span class="w-eyebrow">now playing</span>
+                <h1 class="w-np-title">neon districts</h1>
+                <p class="w-np-artist">the midnight line &middot; neon districts</p>
+                <div class="w-rate" role="img" aria-label="4 of 5 stars"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
+                <div class="w-scrub"><span class="w-scrub-fill"></span><span class="w-scrub-knob"></span></div>
+                <div class="w-times"><span>2:04</span><span>4:05</span></div>
+                <div class="w-transport">
+                  <button class="w-tbtn" aria-label="previous"><svg viewBox="0 0 24 24"><path d="M7 5h2v14H7zM20 5v14L9 12z"/></svg></button>
+                  <button class="w-tbtn big" id="wPlay" aria-label="pause"><svg viewBox="0 0 24 24"><path d="M8 5h3v14H8zM14 5h3v14h-3z"/></svg></button>
+                  <button class="w-tbtn" aria-label="next"><svg viewBox="0 0 24 24"><path d="M4 5l11 7L4 19zM16 5h2v14h-2z"/></svg></button>
+                </div>
+              </div>
+              <div class="w-upnext">
+                <h3>up next</h3>
+                <ul class="w-list tight">
+                  <li class="w-li"><span class="art a6 w-li-art"></span><span><b>afterglow</b><i>the midnight line</i></span></li>
+                  <li class="w-li"><span class="art a3 w-li-art"></span><span><b>glass harbour</b><i>mono lake</i></span></li>
+                  <li class="w-li"><span class="art a4 w-li-art"></span><span><b>paper planes</b><i>the vale</i></span></li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <!-- ===== SETTINGS ===== -->
+          <section class="w-page" data-wpage="settings">
+            <div class="w-scroll w-set">
+              <h1 class="w-set-title">settings</h1>
+              <div class="w-field"><span class="w-flabel">display name</span><input class="w-input" type="text" value="rohan"></div>
+              <div class="w-field"><span class="w-flabel">email</span><input class="w-input" type="email" value="you@example.com"></div>
+
+              <h3 class="w-set-h">playback</h3>
+              <div class="w-set-row"><span>gapless playback</span><span class="w-toggle on" data-wtoggle><span class="tr"><span class="th"></span></span><span class="st">on</span></span></div>
+              <div class="w-set-row"><span>crossfade</span><span class="w-toggle" data-wtoggle><span class="tr"><span class="th"></span></span><span class="st">off</span></span></div>
+              <label class="w-check on" data-wcheck><span class="bx"></span> notify me about new releases</label>
+
+              <h3 class="w-set-h">streaming quality</h3>
+              <div class="w-radios" role="radiogroup">
+                <label class="w-radio" data-wradio><span class="dot"></span> data saver</label>
+                <label class="w-radio on" data-wradio><span class="dot"></span> standard</label>
+                <label class="w-radio" data-wradio><span class="dot"></span> lossless</label>
+              </div>
+
+              <h3 class="w-set-h">volume</h3>
+              <input class="w-slider" type="range" min="0" max="100" value="70" aria-label="Volume">
+
+              <div class="w-set-actions"><button class="w-btn accent" id="wSignout">sign out</button></div>
+            </div>
+          </section>
+        </div>
+
+        <!-- persistent mini player -->
+        <footer class="w-player">
+          <span class="art a1 w-player-art"></span>
+          <span class="w-player-meta"><b>neon districts</b><i>the midnight line</i></span>
+          <span class="w-player-ctrl">
+            <button class="w-tbtn sm" aria-label="previous"><svg viewBox="0 0 24 24"><path d="M7 5h2v14H7zM20 5v14L9 12z"/></svg></button>
+            <button class="w-tbtn sm" id="wPlay2" aria-label="pause"><svg viewBox="0 0 24 24"><path d="M8 5h3v14H8zM14 5h3v14h-3z"/></svg></button>
+            <button class="w-tbtn sm" aria-label="next"><svg viewBox="0 0 24 24"><path d="M4 5l11 7L4 19zM16 5h2v14h-2z"/></svg></button>
+          </span>
+          <span class="w-player-bar"><span></span></span>
+        </footer>
+
+        <!-- sign-out dialog -->
+        <div class="w-dialog-scrim" id="wDialog" hidden>
+          <div class="w-dialog" role="dialog" aria-modal="true" aria-labelledby="wDlgT">
+            <h2 id="wDlgT">sign out?</h2>
+            <p>you'll need to sign in again to play your library.</p>
+            <div class="w-dialog-actions"><button class="w-btn accent" id="wDlgOk">sign out</button><button class="w-btn" id="wDlgCancel">cancel</button></div>
+          </div>
+        </div>
+      </div><!-- /website -->
+
       <div class="wp7-keys" aria-hidden="true">
         <button class="wp7-key back" data-key="back" title="back"><svg viewBox="0 0 24 24"><path d="M19 12H7M12 7l-5 5 5 5"/></svg></button>
         <button class="wp7-key start" data-key="start" title="start"><svg viewBox="0 0 24 24"><path d="M2 5.1 11 3.9v7.15H2zM12.2 3.73 22 2.4v8.65H12.2zM2 12.6H11v7.15L2 18.5zM12.2 12.6H22v8.65l-9.8-1.27z"/></svg></button>
@@ -251,6 +415,6 @@
     <p class="credit">Unofficial. Built from the Metro research dossier.</p>
   </aside>
 </div>
-<script src="js/metro.js?v=21"></script>
+<script src="js/metro.js?v=22"></script>
 </body>
 </html>
