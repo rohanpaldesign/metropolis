@@ -256,7 +256,7 @@
       apply(opt.dataset[attr]);
     }));
   }
-  initSeg("themeSeg", "theme", v => { document.documentElement.dataset.theme = v; });
+  initSeg("themeSeg", "theme", v => { if (device) device.dataset.theme = v; });
   initSeg("motionSeg", "motion", v => { document.documentElement.dataset.motion = v; });
 
   /* ---------- in-situ controls: toggles, checkboxes, play ---------- */
