@@ -577,3 +577,4 @@ body {
 
 /* web device selector: single fixed option (not changeable) */
 .seg-opt[disabled] { cursor: default; opacity: 1; }
+.seg[hidden] { display: none; }   /* hidden attr must beat .seg { display: inline-flex } */
