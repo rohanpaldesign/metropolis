@@ -60,6 +60,7 @@
   }
   function calOf(id) { for (var i = 0; i < S.cals.length; i++) if (S.cals[i].id === id) return S.cals[i]; return S.cals[0]; }
   function visEvents() { var on = {}; S.cals.forEach(function (c) { on[c.id] = c.on; }); return S.events.filter(function (e) { return on[e.cal]; }); }
+  function evHidden(id) { return calOf(id).on ? "" : " ev-hidden"; }
 
   /* ---------- DOM refs ---------- */
   var main = $("#main");
@@ -111,7 +112,7 @@
   function renderTime(cols) {
     var base = cols === 1 ? S.cursor : startOfWeek(S.cursor);
     var days = []; for (var i = 0; i < cols; i++) days.push(addDays(base, i));
-    var evAll = visEvents();
+    var evAll = S.events;
     var html = '<div class="tg" style="--cols:' + cols + '">';
     // head
     html += '<div class="tg-head"><div class="tg-corner"></div>';
@@ -148,14 +149,14 @@
   }
   function chip(e, cls, style) {
     var c = calOf(e.cal).color;
-    return '<div class="' + cls + '" data-ev="' + e.id + '" style="--c:' + c + ';' + style + '"><span class="t">' + esc(e.title) + '</span>' +
+    return '<div class="' + cls + evHidden(e.cal) + '" data-ev="' + e.id + '" data-cal="' + e.cal + '" style="--c:' + c + ';' + style + '"><span class="t">' + esc(e.title) + '</span>' +
       (e.allDay ? "" : '<span class="w">' + ft(e.start) + '</span>') + '</div>';
   }
 
   /* ---------- MONTH ---------- */
   function renderMonth() {
     var first = new Date(S.cursor.getFullYear(), S.cursor.getMonth(), 1);
-    var gs = startOfWeek(first), evAll = visEvents();
+    var gs = startOfWeek(first), evAll = S.events;
     var html = '<div class="mg"><div class="mg-head">';
     for (var i = 0; i < 7; i++) html += '<span>' + DOW[i] + '</span>';
     html += '</div><div class="mg-weeks">';
@@ -167,7 +168,7 @@
         des.sort(function (a, b) { return (b.allDay - a.allDay) || a.start - b.start; });
         html += '<div class="mg-cell' + (other ? " other" : "") + (isToday(day) ? " today" : "") + '" data-d="' + ymd(day) + '"><span class="mg-dnum">' + day.getDate() + '</span>';
         des.slice(0, 3).forEach(function (e) {
-          html += '<span class="mg-chip" data-ev="' + e.id + '" style="--c:' + calOf(e.cal).color + '">' + (e.allDay ? "" : ft(e.start) + " ") + esc(e.title) + '</span>';
+          html += '<span class="mg-chip' + evHidden(e.cal) + '" data-ev="' + e.id + '" data-cal="' + e.cal + '" style="--c:' + calOf(e.cal).color + '">' + (e.allDay ? "" : ft(e.start) + " ") + esc(e.title) + '</span>';
         });
         if (des.length > 3) html += '<span class="mg-more" data-d="' + ymd(day) + '">+' + (des.length - 3) + ' more</span>';
         html += '</div>';
@@ -180,7 +181,7 @@
 
   /* ---------- AGENDA ---------- */
   function renderAgenda() {
-    var from = startOfDay(S.cursor), evAll = visEvents().filter(function (e) { return e.end >= from.getTime(); });
+    var from = startOfDay(S.cursor), evAll = S.events.filter(function (e) { return e.end >= from.getTime(); });
     evAll.sort(function (a, b) { return a.start - b.start; });
     var byDay = {}, order = [];
     evAll.forEach(function (e) { var k = ymd(new Date(e.start)); if (!byDay[k]) { byDay[k] = []; order.push(k); } byDay[k].push(e); });
@@ -191,7 +192,7 @@
       var d = new Date(k + "T00:00"), td = isToday(d);
       html += '<div class="ag-day"><div class="ag-dlabel' + (td ? " today" : "") + '"><div class="d1">' + d.getDate() + '</div><div class="d2">' + DOW[d.getDay()] + " · " + MON[d.getMonth()].slice(0, 3) + '</div></div><div class="ag-list">';
       byDay[k].forEach(function (e) {
-        html += '<div class="ag-ev" data-ev="' + e.id + '"><span class="dot" style="--c:' + calOf(e.cal).color + '"></span>' +
+        html += '<div class="ag-ev' + evHidden(e.cal) + '" data-ev="' + e.id + '" data-cal="' + e.cal + '"><span class="dot" style="--c:' + calOf(e.cal).color + '"></span>' +
           '<span class="when">' + (e.allDay ? "all day" : ft(e.start) + " – " + ft(e.end)) + '</span>' +
           '<span><span class="ttl">' + esc(e.title) + '</span>' + (e.loc ? ' <span class="loc">· ' + esc(e.loc) + '</span>' : "") + '</span></div>';
       });
@@ -301,6 +302,7 @@
     else S.cursor = addDays(S.cursor, dir * 7);
     S.mini = startOfDay(S.cursor); render();
   }
+  function toggleRail() { var col = $("#rail").classList.toggle("collapsed"); $("#btnRail").setAttribute("aria-expanded", col ? "false" : "true"); try { localStorage.setItem("mcal.rail", col ? "1" : "0"); } catch (e) {} }
 
   /* ---------- command menu ---------- */
   var CMDS = [
@@ -310,7 +312,7 @@
     { t: "Day view", k: "D", run: function () { close($("#cmdScrim")); go("day"); } },
     { t: "Month view", k: "M", run: function () { close($("#cmdScrim")); go("month"); } },
     { t: "Agenda view", k: "A", run: function () { close($("#cmdScrim")); go("agenda"); } },
-    { t: "Toggle sidebar", k: "~", run: function () { close($("#cmdScrim")); $("#rail").classList.toggle("hidden"); } },
+    { t: "Toggle sidebar", k: "~", run: function () { close($("#cmdScrim")); toggleRail(); } },
     { t: "Toggle theme", k: "", run: function () { close($("#cmdScrim")); $(".theme-toggle").click(); } },
     { t: "Keyboard shortcuts", k: "?", run: function () { close($("#cmdScrim")); openHelp(); } }
   ];
@@ -388,7 +390,13 @@
       var mn = e.target.closest("[data-mini]"); if (mn) { S.mini = addMonths(S.mini, +mn.dataset.mini); renderMini(); return; }
       var g = e.target.closest("[data-go]"); if (g) { S.cursor = new Date(g.dataset.go + "T00:00"); S.mini = startOfDay(S.cursor); if (S.view === "agenda") {} render(); }
     });
-    $("#calList").addEventListener("click", function (e) { var r = e.target.closest("[data-cal]"); if (r) { var c = calOf(r.dataset.cal); c.on = !c.on; save(); render(); } });
+    $("#calList").addEventListener("click", function (e) {
+      var r = e.target.closest("[data-cal]"); if (!r) return;
+      var c = calOf(r.dataset.cal); c.on = !c.on; save();
+      document.querySelectorAll('#main [data-cal="' + c.id + '"]').forEach(function (el) { el.classList.toggle("ev-hidden", !c.on); });
+      renderMini(); renderWhatsNext(); renderCals();
+    });
+    $("#btnRail").onclick = toggleRail;
     $("#wnext").addEventListener("click", function (e) { var a = e.target.closest("[data-ev]"); if (a) { e.preventDefault(); var o = find(a.dataset.ev); if (o) openEdit(o); } });
 
     // command menu input
@@ -421,7 +429,7 @@
       case "a": go("agenda"); break;
       case "n": e.preventDefault(); openNew(); break;
       case "k": e.preventDefault(); openCmd(); break;
-      case "~": $("#rail").classList.toggle("hidden"); break;
+      case "~": toggleRail(); break;
       case "?": openHelp(); break;
       default: return;
     }
@@ -440,5 +448,6 @@
 
   /* ---------- boot ---------- */
   load(); wire(); render();
+  if (localStorage.getItem("mcal.rail") === "1") { $("#rail").classList.add("collapsed"); $("#btnRail").setAttribute("aria-expanded", "false"); }
   setInterval(checkReminders, 30000);
 })();
