@@ -187,7 +187,12 @@
               </ul>
               <div class="ctx-ex">
                 <p class="ctx-ex-label">example: the Start screen, a grid of tiles</p>
-                <div class="ctx-frame bare phone"><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div class="c-tile" style="width:auto;max-width:none;height:104px;"><span style="position:absolute;left:10px;bottom:8px">mail</span></div><div class="c-tile" style="width:auto;max-width:none;height:104px;background:#60a917;"><span style="position:absolute;left:10px;bottom:8px">people</span></div><div class="c-tile" style="width:auto;max-width:none;height:104px;background:#e51400;"><span style="position:absolute;left:10px;bottom:8px">photos</span></div><div class="c-tile" style="width:auto;max-width:none;height:104px;background:#f09609;"><span style="position:absolute;left:10px;bottom:8px">store</span></div></div></div>
+                <div class="ctx-frame bare phone"><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+                  <div class="c-tile" style="width:auto;max-width:none;height:104px" data-tilt><span class="glyph" data-icon="mail"></span><span class="badge">8</span><span class="label">mail</span></div>
+                  <div class="c-tile" style="width:auto;max-width:none;height:104px;background:#60a917" data-tilt><span class="glyph" data-icon="people"></span><span class="label">people</span></div>
+                  <div class="c-tile" style="width:auto;max-width:none;height:104px;background:linear-gradient(135deg,#ff8a00,#e52e71)" data-tilt><span class="glyph" data-icon="pictures"></span><span class="label">photos</span></div>
+                  <div class="c-tile" style="width:auto;max-width:none;height:104px;background:#f09609" data-tilt><span class="glyph" data-icon="cloud"></span><span style="position:absolute;right:12px;top:10px;font-size:20px;font-weight:300">72&deg;</span><span class="label">weather</span></div>
+                </div></div>
               </div>
             </div>
             <div class="ctx-panel" role="tabpanel" data-ctx="web" hidden>
@@ -200,7 +205,12 @@
               </ul>
               <div class="ctx-ex">
                 <p class="ctx-ex-label">example: tiles as a dashboard of live metrics</p>
-                <div class="ctx-frame bare"><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px"><div class="c-tile" style="width:auto;max-width:none;height:118px;"><span style="position:absolute;left:10px;bottom:8px">revenue</span></div><div class="c-tile" style="width:auto;max-width:none;height:118px;background:#60a917;"><span style="position:absolute;left:10px;bottom:8px">users</span></div><div class="c-tile" style="width:auto;max-width:none;height:118px;background:#e51400;"><span style="position:absolute;left:10px;bottom:8px">errors</span></div><div class="c-tile" style="width:auto;max-width:none;height:118px;background:#a200ff;"><span style="position:absolute;left:10px;bottom:8px">uptime</span></div></div></div>
+                <div class="ctx-frame bare"><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px">
+                  <div class="c-tile" style="width:auto;max-width:none;height:118px" data-tilt><span class="glyph" data-icon="dollar"></span><span style="position:absolute;left:14px;bottom:36px;font-size:24px;font-weight:300">$48k</span><span class="label">revenue</span></div>
+                  <div class="c-tile" style="width:auto;max-width:none;height:118px;background:#60a917" data-tilt><span class="glyph" data-icon="people"></span><span style="position:absolute;left:14px;bottom:36px;font-size:24px;font-weight:300">1,284</span><span class="label">users</span></div>
+                  <div class="c-tile" style="width:auto;max-width:none;height:118px;background:#e51400" data-tilt><span class="glyph" data-icon="shield"></span><span style="position:absolute;left:14px;bottom:36px;font-size:24px;font-weight:300">3</span><span class="label">errors</span></div>
+                  <div class="c-tile" style="width:auto;max-width:none;height:118px;background:#a200ff" data-tilt><span class="glyph" data-icon="chart-bar"></span><span style="position:absolute;left:14px;bottom:36px;font-size:24px;font-weight:300">99.9%</span><span class="label">uptime</span></div>
+                </div></div>
               </div>
             </div>
           </div>
