@@ -154,6 +154,9 @@
     device.classList.toggle("m-mobile", mobile);
     device.classList.toggle("m-web", !mobile);
     fitWp7();
+    const dsM = document.getElementById("deviceSelect"), dsW = document.getElementById("deviceSelectWeb");
+    if (dsM) dsM.hidden = !mobile;    // phones for mobile; Surface Studio for web (fixed, one device)
+    if (dsW) dsW.hidden = mobile;
     if (mobile) device.classList.remove("web-booted"); else bootWeb();
   }));
   $$("#deviceSelect .seg-opt").forEach(tab => tab.addEventListener("click", () => {

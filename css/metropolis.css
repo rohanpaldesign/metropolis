@@ -298,7 +298,7 @@ a { color: var(--accent); text-decoration: none; }
 .c-tile.peek.peeked .peek-stack { transform: translateY(-50%); }
 .peek-panel { position: relative; }
 /* anatomy legend */
-.anatomy { list-style: none; margin: 20px 0 0; padding: 0; display: grid; gap: 14px; align-content: start; max-width: 46ch; }
+.anatomy { list-style: none; margin: 20px 0 0; padding: 0; display: grid; gap: 14px; align-content: start; max-width: 64ch; }
 .anatomy li { font-size: clamp(16px, 1.7vw, 17.5px); color: var(--fg); line-height: 1.6; }
 .anatomy b { color: var(--fg); font-weight: 600; }
 .tile-row .anatomy { margin-top: 0; }

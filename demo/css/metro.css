@@ -574,3 +574,6 @@ body {
 .device.m-web .w-page.is-active > .w-np > *:nth-child(3) { animation-delay: .16s; }
 @keyframes wIn { from { opacity: 0; transform: translateX(32px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .device.m-web .w-page.is-active * { animation: none !important; } }
+
+/* web device selector: single fixed option (not changeable) */
+.seg-opt[disabled] { cursor: default; opacity: 1; }
