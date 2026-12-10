@@ -1,6 +1,6 @@
 /* Metropolis Calendar — minimal offline service worker (app shell cache). */
-var C = "mcal-v2";
-var SHELL = ["./", "./index.html", "./app.css?v=2", "./app.js?v=1",
+var C = "mcal-v3";
+var SHELL = ["./", "./index.html", "./app.css?v=3", "./app.js?v=2",
   "../css/metropolis.css?v=57", "../js/metropolis.js?v=45", "./icon-192.png"];
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(C).then(function (c) { return Promise.all(SHELL.map(function (u) { return c.add(u).catch(function () {}); })); }).then(function () { return self.skipWaiting(); }));

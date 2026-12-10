@@ -62,11 +62,11 @@
   function visEvents() { var on = {}; S.cals.forEach(function (c) { on[c.id] = c.on; }); return S.events.filter(function (e) { return on[e.cal]; }); }
 
   /* ---------- DOM refs ---------- */
-  var main = $("#main"), titleEl = $("#calTitle"), weekEl = $("#calWeek");
+  var main = $("#main");
 
   /* ---------- render dispatch ---------- */
   function render() {
-    document.querySelectorAll(".cal-views .cv").forEach(function (b) { b.setAttribute("aria-selected", b.dataset.view === S.view ? "true" : "false"); });
+    document.querySelectorAll("#views button").forEach(function (b) { b.setAttribute("aria-current", b.dataset.view === S.view ? "true" : "false"); });
     setTitle();
     if (S.view === "month") renderMonth();
     else if (S.view === "agenda") renderAgenda();
@@ -74,13 +74,21 @@
     renderMini(); renderWhatsNext(); renderCals();
   }
   function setTitle() {
-    var d = S.cursor;
-    if (S.view === "week") { var ws = startOfWeek(d), we = addDays(ws, 6);
-      titleEl.textContent = (ws.getMonth() === we.getMonth() ? MON[ws.getMonth()] + " " + ws.getFullYear()
-        : MON[ws.getMonth()] + " – " + MON[we.getMonth()] + " " + we.getFullYear());
-      weekEl.textContent = "W" + weekNo(d);
-    } else if (S.view === "day") { titleEl.textContent = DOW[d.getDay()] + ", " + MON[d.getMonth()] + " " + d.getDate(); weekEl.textContent = "W" + weekNo(d); }
-    else { titleEl.textContent = MON[d.getMonth()] + " " + d.getFullYear(); weekEl.textContent = ""; }
+    var d = S.cursor, now = new Date(), cap = "calendar", t = "";
+    if (S.view === "week") {
+      var ws = startOfWeek(d), we = addDays(ws, 6);
+      t = (ws.getMonth() === we.getMonth() ? MON[ws.getMonth()] + " " + ws.getFullYear()
+        : MON[ws.getMonth()] + " – " + MON[we.getMonth()] + " " + we.getFullYear()) + " · w" + weekNo(d);
+      if (now >= ws && now < addDays(we, 1)) cap = "this week";
+    } else if (S.view === "day") {
+      t = DOW[d.getDay()] + ", " + MON[d.getMonth()] + " " + d.getDate();
+      cap = isToday(d) ? "today" : "day";
+    } else if (S.view === "month") {
+      t = MON[d.getMonth()] + " " + d.getFullYear();
+      if (now.getMonth() === d.getMonth() && now.getFullYear() === d.getFullYear()) cap = "this month";
+    } else { cap = "agenda"; t = "upcoming"; }
+    document.getElementById("calCap").textContent = cap;
+    document.getElementById("calTitle").textContent = t;
   }
 
   /* ---------- simple overlap layout ---------- */
@@ -356,7 +364,7 @@
     $("#btnNext").onclick = function () { step(1); };
     $("#btnNew").onclick = function () { openNew(); };
     $("#btnCmd").onclick = openCmd;
-    $("#views").addEventListener("click", function (e) { var b = e.target.closest(".cv"); if (b) go(b.dataset.view); });
+    $("#views").addEventListener("click", function (e) { var b = e.target.closest("button[data-view]"); if (b) go(b.dataset.view); });
     $("#fCal").onchange = updateCalDot;
     $("#fAllday").addEventListener("click", function () { setTimeout(function () { setAllday($("#fAllday").classList.contains("on")); }, 0); });
     $("#dlg").addEventListener("submit", saveDlg);

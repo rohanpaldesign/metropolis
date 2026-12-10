@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#000000">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="../css/metropolis.css?v=57">
-<link rel="stylesheet" href="app.css?v=2">
+<link rel="stylesheet" href="app.css?v=3">
 <link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="icon-192.png">
 </head>
@@ -20,16 +20,8 @@
         <button class="ico" id="btnPrev" aria-label="Previous">&lsaquo;</button>
         <button class="ico" id="btnNext" aria-label="Next">&rsaquo;</button>
       </span>
-      <h1 class="cal-title" id="calTitle">&nbsp;</h1>
-      <span class="cal-wk" id="calWeek"></span>
     </div>
     <div class="cal-top-r">
-      <nav class="cal-views" id="views" role="tablist" aria-label="Calendar view">
-        <button class="cv" data-view="day" role="tab" aria-selected="false">day</button>
-        <button class="cv" data-view="week" role="tab" aria-selected="true">week</button>
-        <button class="cv" data-view="month" role="tab" aria-selected="false">month</button>
-        <button class="cv" data-view="agenda" role="tab" aria-selected="false">agenda</button>
-      </nav>
       <button class="c-btn cmdk" id="btnCmd" data-tilt title="Command menu — press K"><span>K</span> menu</button>
       <button class="c-btn accent" id="btnNew" data-tilt>new event</button>
       <button class="theme-toggle" aria-label="Switch theme" title="Switch theme"></button>
@@ -49,7 +41,19 @@
       </section>
       <p class="rail-tip">press <kbd>?</kbd> for shortcuts</p>
     </aside>
-    <main class="cal-main" id="main" tabindex="-1"></main>
+    <section class="cal-stage">
+      <header class="cal-head">
+        <p class="cal-cap" id="calCap">calendar</p>
+        <div class="c-pivot cal-pivot" id="views" role="tablist" aria-label="Calendar view">
+          <button data-view="day" aria-current="false">day</button>
+          <button data-view="week" aria-current="true">week</button>
+          <button data-view="month" aria-current="false">month</button>
+          <button data-view="agenda" aria-current="false">agenda</button>
+        </div>
+        <p class="cal-subhead" id="calTitle">&nbsp;</p>
+      </header>
+      <main class="cal-main" id="main" tabindex="-1"></main>
+    </section>
   </div>
 
   <!-- event create / edit dialog -->
@@ -106,7 +110,7 @@
   <div class="toasts" id="toasts" aria-live="polite"></div>
 
   <script src="../js/metropolis.js?v=45"></script>
-  <script src="app.js?v=1"></script>
+  <script src="app.js?v=2"></script>
   <script>if ("serviceWorker" in navigator) { window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(()=>{})); }</script>
 </body>
 </html>

@@ -37,7 +37,16 @@ body.cal { margin: 0; display: flex; flex-direction: column; height: 100vh; over
 .rail-h { font-size: var(--t-caption); text-transform: lowercase; letter-spacing: .4px; color: var(--faint); margin: 0 0 10px; }
 .rail-block { }
 .rail-tip { color: var(--faint); font-size: var(--t-caption); margin: auto 0 0; }
-.cal-main { flex: 1; min-width: 0; display: flex; flex-direction: column; overflow: hidden; outline: none; }
+.cal-main { flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; overflow: hidden; outline: none; }
+
+/* ---- Metro pivot header (caption · huge light pivot · date) ---- */
+.cal-stage { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.cal-head { padding: 14px clamp(16px, 2.6vw, 30px) 2px; flex: none; }
+.cal-cap { font-size: var(--t-caption); text-transform: uppercase; letter-spacing: .14em; color: var(--faint); margin: 0 0 5px; }
+.cal-pivot { gap: 30px; flex-wrap: nowrap; overflow: hidden; }
+.cal-pivot button { font-size: clamp(30px, 4.2vw, 46px); font-weight: 200; letter-spacing: -.012em; line-height: 1; padding: 0; white-space: nowrap; transition: color var(--d-fast) var(--ease-out); }
+.cal-pivot button:not([aria-current="true"]):hover { color: var(--subtle); }
+.cal-subhead { font-size: var(--t-sub); font-weight: 300; color: var(--subtle); text-transform: lowercase; margin: 9px 0 3px; }
 
 /* ---- mini month ---- */
 .mini-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
