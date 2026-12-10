@@ -670,19 +670,20 @@ html[data-theme="light"] .c-link:focus-visible { outline-color: var(--accent-ink
 .ref-src { color: var(--accent); }
 .ref-k { float: right; color: var(--faint); font-size: var(--t-caption); letter-spacing: .06em; text-transform: uppercase; }
 
-.appgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(248px, 1fr)); gap: 14px; margin-top: 22px; max-width: 920px; align-items: start; }
+.appgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 22px; max-width: 920px; }
+@media (max-width: 520px) { .appgrid { grid-template-columns: 1fr; } }
 .appcard { background: var(--chrome); padding: 18px 20px; border-top: 3px solid var(--accent); }
 .appcard h3 { font-size: var(--t-sub); font-weight: 400; margin: 0; }
 .appcard .dev { color: var(--accent); font-size: var(--t-caption); margin: 3px 0 9px; }
 .appcard p { color: var(--subtle); font-size: var(--t-body); line-height: 1.5; margin: 0; }
 /* expandable screenshot cards */
-details.appcard { padding: 0; }
-details.appcard > summary { padding: 18px 20px; cursor: pointer; list-style: none; display: block; }
+details.appcard { padding: 0; display: flex; flex-direction: column; }
+details.appcard > summary { padding: 18px 20px; cursor: pointer; list-style: none; display: flex; flex-direction: column; flex: 1 1 auto; min-height: 184px; }
 details.appcard > summary::-webkit-details-marker { display: none; }
 details.appcard > summary h3 { font-size: var(--t-sub); font-weight: 400; margin: 0; }
 details.appcard > summary .dev { color: var(--accent); font-size: var(--t-caption); margin: 3px 0 9px; }
 details.appcard > summary p { color: var(--subtle); font-size: var(--t-body); line-height: 1.5; margin: 0; }
-.shots-cue { display: inline-block; margin-top: 12px; color: var(--accent); font-size: var(--t-caption); letter-spacing: .04em; }
+.shots-cue { display: inline-block; margin-top: auto; padding-top: 14px; color: var(--accent); font-size: var(--t-caption); letter-spacing: .04em; }
 .shots-cue::before { content: "+ "; }
 details.appcard[open] > summary .shots-cue::before { content: "\2013 "; }
 details.appcard[open] { grid-column: 1 / -1; }
