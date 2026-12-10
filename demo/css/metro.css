@@ -275,8 +275,8 @@ body {
   max-width: 92vw;
   filter: drop-shadow(0 34px 60px rgba(0,0,0,.5));
 }
-.device.m-mobile.d-htc   { aspect-ratio: 666 / 1200;  background: url("../img/wp7-shell.png")  center / 100% 100% no-repeat; }
-.device.m-mobile.d-lumia { aspect-ratio: 1526 / 2794; background: url("../img/lumia-1020.png") center / 100% 100% no-repeat; }
+.device.m-mobile.d-htc   { aspect-ratio: 666 / 1200;  width: min(360px, 92vw, calc((100vh - 190px) * 666 / 1200));  background: url("../img/wp7-shell.png")  center / 100% 100% no-repeat; }
+.device.m-mobile.d-lumia { aspect-ratio: 1526 / 2794; width: min(360px, 92vw, calc((100vh - 190px) * 1526 / 2794)); background: url("../img/lumia-1020.png") center / 100% 100% no-repeat; }
 .device.m-mobile .web-bar, .device.m-mobile .wp7-top { display: none; }
 
 .device.m-mobile .phone {
@@ -305,9 +305,9 @@ body {
 
 /* ---- web: Surface Studio shell + website screen ---- */
 .device.m-web {
-  width: 100%;
-  max-width: 880px;
   aspect-ratio: 1308 / 1136;
+  /* fit within the viewport height (no page scroll); width follows the aspect ratio */
+  width: min(880px, 100%, calc((100vh - 190px) * 1308 / 1136));
   background: url("../img/web-shell.png") center / 100% 100% no-repeat;
 }
 /* hide the phone-only parts in web mode */
@@ -539,3 +539,15 @@ body {
 .w-dialog h2 { font-size: 22px; font-weight: 300; margin-bottom: 8px; }
 .w-dialog p { color: var(--subtle); font-size: 14px; margin-bottom: 20px; }
 .w-dialog-actions { display: flex; gap: 10px; }
+
+/* ---- web boot: shell shows first, then the site loads in ---- */
+.device.m-web .website { opacity: 0; }
+.device.m-web.web-booted .website { opacity: 1; transition: opacity .3s var(--ease-out); }
+.device.m-web.web-booted [data-wpage="home"].is-active .w-scroll > * { animation: wIn .5s var(--ease-out) both; }
+.device.m-web.web-booted [data-wpage="home"].is-active .w-scroll > *:nth-child(1) { animation-delay: .05s; }
+.device.m-web.web-booted [data-wpage="home"].is-active .w-scroll > *:nth-child(2) { animation-delay: .14s; }
+.device.m-web.web-booted [data-wpage="home"].is-active .w-scroll > *:nth-child(3) { animation-delay: .22s; }
+.device.m-web.web-booted [data-wpage="home"].is-active .w-scroll > *:nth-child(4) { animation-delay: .30s; }
+.device.m-web.web-booted [data-wpage="home"].is-active .w-scroll > *:nth-child(5) { animation-delay: .36s; }
+@keyframes wIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .device.m-web.web-booted [data-wpage="home"] .w-scroll > * { animation: none; } }

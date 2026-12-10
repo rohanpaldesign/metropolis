@@ -139,12 +139,22 @@
     const dev = device.classList.contains("d-lumia") ? "lumia" : "htc";
     phone.style.transform = "scale(" + (device.clientWidth * DEV_WF[dev] / 360) + ")";
   }
+  function bootWeb() {   // shell appears first, then the site loads in
+    device.classList.remove("web-booted");
+    const show = () => setTimeout(() => device.classList.add("web-booted"), 450);
+    const img = new Image();
+    img.addEventListener("load", show);
+    img.addEventListener("error", show);
+    img.src = "img/web-shell.png";
+    if (img.complete) show();
+  }
   $$(".mode-tab").forEach(tab => tab.addEventListener("click", () => {
     $$(".mode-tab").forEach(t => { const on = t === tab; t.classList.toggle("is-active", on); t.setAttribute("aria-selected", String(on)); });
     const mobile = tab.dataset.mode === "mobile";
     device.classList.toggle("m-mobile", mobile);
     device.classList.toggle("m-web", !mobile);
     fitWp7();
+    if (mobile) device.classList.remove("web-booted"); else bootWeb();
   }));
   $$("#deviceSelect .seg-opt").forEach(tab => tab.addEventListener("click", () => {
     $$("#deviceSelect .seg-opt").forEach(t => { const on = t === tab; t.classList.toggle("is-active", on); t.setAttribute("aria-selected", String(on)); });
