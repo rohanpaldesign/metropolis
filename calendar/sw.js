@@ -1,17 +1,19 @@
-/* Metropolis Calendar — minimal offline service worker (app shell cache). */
-var C = "mcal-v4";
-var SHELL = ["./", "./index.html", "./app.css?v=4", "./app.js?v=3",
-  "../css/metropolis.css?v=57", "../js/metropolis.js?v=45", "./icon-192.png"];
-self.addEventListener("install", function (e) {
-  e.waitUntil(caches.open(C).then(function (c) { return Promise.all(SHELL.map(function (u) { return c.add(u).catch(function () {}); })); }).then(function () { return self.skipWaiting(); }));
-});
+/* Metropolis Calendar — service worker.
+   Network-first (always fresh when online), cache fallback for offline. */
+var C = "mcal-v5";
+self.addEventListener("install", function () { self.skipWaiting(); });
 self.addEventListener("activate", function (e) {
-  e.waitUntil(caches.keys().then(function (k) { return Promise.all(k.map(function (x) { return x === C ? null : caches.delete(x); })); }).then(function () { return self.clients.claim(); }));
+  e.waitUntil(caches.keys().then(function (ks) {
+    return Promise.all(ks.map(function (k) { return k === C ? null : caches.delete(k); }));
+  }).then(function () { return self.clients.claim(); }));
 });
 self.addEventListener("fetch", function (e) {
   if (e.request.method !== "GET") return;
-  e.respondWith(caches.match(e.request).then(function (r) {
-    return r || fetch(e.request).then(function (res) { var cp = res.clone(); caches.open(C).then(function (c) { c.put(e.request, cp); }); return res; })
-      .catch(function () { return caches.match("./index.html"); });
-  }));
+  e.respondWith(
+    fetch(e.request).then(function (res) {
+      var cp = res.clone(); caches.open(C).then(function (c) { c.put(e.request, cp); }); return res;
+    }).catch(function () {
+      return caches.match(e.request).then(function (r) { return r || caches.match("./index.html"); });
+    })
+  );
 });

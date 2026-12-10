@@ -10,8 +10,9 @@ body.cal { margin: 0; display: flex; flex-direction: column; height: 100vh; over
 .cal kbd { font: inherit; font-size: .82em; border: 1px solid var(--line); padding: 1px 5px; color: var(--subtle); }
 
 /* ---- top bar ---- */
-.cal-top { display: flex; align-items: center; justify-content: space-between; gap: 18px;
-  padding: 10px clamp(14px, 2.5vw, 26px); border-bottom: 1px solid var(--line); flex: none; }
+.cal-top { display: flex; align-items: center; gap: 14px;
+  padding: 6px clamp(14px, 2.5vw, 26px); border-bottom: 1px solid var(--line); flex: none; }
+.cal-top-sp { flex: 1; }
 .cal-top-l { display: flex; align-items: baseline; gap: 14px; min-width: 0; }
 .cal-nav { display: inline-flex; gap: 2px; }
 .cal-top .ico { background: none; border: 1px solid transparent; color: var(--subtle); font-size: 22px;
@@ -45,12 +46,18 @@ body.cal { margin: 0; display: flex; flex-direction: column; height: 100vh; over
 
 /* ---- Metro pivot header (caption · huge light pivot · date) ---- */
 .cal-stage { flex: 1; min-width: 0; display: flex; flex-direction: column; }
-.cal-head { padding: 14px clamp(16px, 2.6vw, 30px) 2px; flex: none; }
-.cal-cap { font-size: var(--t-caption); text-transform: uppercase; letter-spacing: .14em; color: var(--faint); margin: 0 0 5px; }
-.cal-pivot { gap: 30px; flex-wrap: nowrap; overflow: hidden; }
-.cal-pivot button { font-size: clamp(30px, 4.2vw, 46px); font-weight: 200; letter-spacing: -.012em; line-height: 1; padding: 0; white-space: nowrap; transition: color var(--d-fast) var(--ease-out); }
+.cal-head { display: flex; align-items: center; gap: 14px; padding: 9px clamp(16px, 2.6vw, 30px) 3px; flex: none; }
+.cal-head-txt { min-width: 0; }
+.cal-cap { font-size: var(--t-caption); text-transform: uppercase; letter-spacing: .14em; color: var(--faint); margin: 0 0 2px; }
+.cal-subhead { font-size: var(--t-sub); font-weight: 300; color: var(--subtle); text-transform: lowercase; margin: 0; }
+.cal-pivot { gap: 22px; flex-wrap: nowrap; }
+.cal-pivot button { font-size: clamp(22px, 3vw, 34px); font-weight: 200; letter-spacing: -.012em; line-height: 1.05; padding: 0; white-space: nowrap; transition: color var(--d-fast) var(--ease-out); }
 .cal-pivot button:not([aria-current="true"]):hover { color: var(--subtle); }
-.cal-subhead { font-size: var(--t-sub); font-weight: 300; color: var(--subtle); text-transform: lowercase; margin: 9px 0 3px; }
+.rail-x { background: none; border: 1px solid var(--line); color: var(--subtle); width: 34px; height: 30px; flex: none;
+  display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+  transition: color var(--d-fast) var(--ease-out), border-color var(--d-fast) var(--ease-out); }
+.rail-x:hover { color: var(--fg); border-color: var(--subtle); }
+.rail-x svg { display: block; }
 
 /* ---- mini month ---- */
 .mini-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }

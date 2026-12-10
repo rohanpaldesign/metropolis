@@ -204,13 +204,13 @@
 
   /* ---------- mini month ---------- */
   function renderMini() {
-    var m = S.mini, first = new Date(m.getFullYear(), m.getMonth(), 1), gs = startOfWeek(first);
+    var m = S.cursor, first = new Date(m.getFullYear(), m.getMonth(), 1), gs = startOfWeek(first);
     var lo, hi;
     if (S.view === "month") { lo = startOfWeek(new Date(S.cursor.getFullYear(), S.cursor.getMonth(), 1)).getTime(); hi = addDays(new Date(lo), 41).getTime(); }
     else if (S.view === "day") { lo = hi = startOfDay(S.cursor).getTime(); }
     else { lo = startOfWeek(S.cursor).getTime(); hi = addDays(new Date(lo), 6).getTime(); }
     var days = {}; visEvents().forEach(function (e) { days[ymd(new Date(e.start))] = 1; });
-    var html = '<div class="mini-top"><span class="mini-title">' + MON[m.getMonth()] + " " + m.getFullYear() + '</span><span class="mini-nav"><button data-mini="-1" aria-label="Previous month">&lsaquo;</button><button data-mini="1" aria-label="Next month">&rsaquo;</button></span></div><div class="mini-grid">';
+    var html = '<div class="mini-top"><span class="mini-title">' + MON[m.getMonth()] + " " + m.getFullYear() + '</span></div><div class="mini-grid">';
     for (var i = 0; i < 7; i++) html += '<span>' + DOW[i][0] + '</span>';
     for (var k = 0; k < 42; k++) {
       var day = addDays(gs, k), t = startOfDay(day).getTime();
