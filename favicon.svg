@@ -1,5 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Metropolis">
-  <circle cx="16" cy="16" r="13.5" fill="none" stroke="#1ba1e2" stroke-width="2"/>
-  <text x="16" y="16" text-anchor="middle" dominant-baseline="central" dy="0.08em"
-        font-family="'Segoe UI','Selawik',system-ui,Arial,sans-serif" font-size="18" font-weight="400" fill="#1ba1e2">m</text>
-</svg>
