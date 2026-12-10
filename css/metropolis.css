@@ -613,7 +613,18 @@ html[data-theme="light"] .c-link:focus-visible { outline-color: var(--accent-ink
 
 /* tile templates: iconic big count, cycle image field */
 .c-tile .icount { position: absolute; right: 12px; top: 8px; font-size: 46px; font-weight: 300; line-height: 1; }
-.c-tile.cycle { background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 50%, #000)); }
+/* cycle template: rotates through up to nine images (gradient placeholders here) */
+.c-tile.cycle { background: #111; }
+.cycle-imgs { position: absolute; inset: 0; }
+.cycle-imgs i { position: absolute; inset: 0; opacity: 0; animation: tileCycle 12s var(--ease-inout) infinite; }
+.cycle-imgs i:nth-child(1) { background: linear-gradient(135deg, #ff8a00, #e52e71); animation-delay: 0s; }
+.cycle-imgs i:nth-child(2) { background: linear-gradient(135deg, #00c6ff, #0050ef); animation-delay: -3s; }
+.cycle-imgs i:nth-child(3) { background: linear-gradient(135deg, #60a917, #008a7c); animation-delay: -6s; }
+.cycle-imgs i:nth-child(4) { background: linear-gradient(135deg, #a200ff, #6a00ff); animation-delay: -9s; }
+.c-tile.cycle::after { content: ""; position: absolute; inset: auto 0 0 0; height: 55%; background: linear-gradient(transparent, rgba(0,0,0,.5)); }
+.c-tile.cycle .label { z-index: 2; text-shadow: 0 1px 6px rgba(0,0,0,.45); }
+@keyframes tileCycle { 0% { opacity: 0 } 4% { opacity: 1 } 22% { opacity: 1 } 27% { opacity: 0 } 100% { opacity: 0 } }
+@media (prefers-reduced-motion: reduce) { .cycle-imgs i { animation: none } .cycle-imgs i:nth-child(1) { opacity: 1 } }
 
 /* ======== status bar (system tray) ======== */
 .c-statusbar { display: flex; align-items: center; gap: 12px; color: var(--fg); padding: 7px 14px; font-size: var(--t-caption); }
