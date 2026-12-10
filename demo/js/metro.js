@@ -307,11 +307,14 @@
     };
     const shell = device.classList.contains("d-lumia") ? "img/lumia-1020.png" : "img/wp7-shell.png";
     const img = new Image();
+    img.src = shell;
+    // reveal only once the shell is decoded and paint-ready, so the inner
+    // content can never flash in before the device frame is on screen.
+    if (img.decode) img.decode().then(reveal, reveal);
     img.addEventListener("load", reveal);
     img.addEventListener("error", reveal);
-    img.src = shell;
-    if (img.complete) reveal();          // already cached
-    setTimeout(reveal, 1400);            // safety: never leave the screen dark
+    if (img.complete) reveal();          // already cached (e.g. preloaded in <head>)
+    setTimeout(reveal, 2500);            // safety: never leave the screen dark
   }
   boot();
 })();

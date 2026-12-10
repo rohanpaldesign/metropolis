@@ -5,7 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Progress, Metropolis</title>
 <meta name="description" content="Metro progress: the indeterminate dot run and the thin determinate bar.">
-<link rel="stylesheet" href="css/metropolis.css?v=47">
+<link rel="stylesheet" href="css/metropolis.css?v=49">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
 <body>
   <header class="topbar">
@@ -130,6 +133,12 @@ motion: respects prefers-reduced-motion</div>
 
       <!-- ===================== CODE ===================== -->
       <div class="ppanel" role="tabpanel" data-tab="code" hidden>
+        <div class="langsw">
+          <div class="langsw-bar" role="tablist" aria-label="Platform">
+            <button class="langtab" role="tab" aria-selected="true" data-lang="web">web · html/css</button>
+            <button class="langtab" role="tab" aria-selected="false" data-lang="react">react · tsx</button>
+          </div>
+          <div class="langsw-panel" role="tabpanel" data-lang="web">
         <section class="section">
           <h2 class="section-head">Markup</h2>
           <p class="prose muted">Each indicator is one element the CSS animates. The dot run is five <code>&lt;i&gt;</code> dots in a <code>.c-dots</code>; the determinate bar is a <code>.c-bar</code> with a fill <code>&lt;i&gt;</code>; the ring is a single <code>.c-ring</code>.</p>
@@ -150,6 +159,29 @@ motion: respects prefers-reduced-motion</div>
             <li><b>.c-bar</b>: the determinate track; its <code>&lt;i&gt;</code> is the accent fill.</li>
             <li><b>.c-ring</b>: the compact spinning ring for an in-place wait.</li>
           </ul>
+        </section>
+      </div>
+          <div class="langsw-panel" role="tabpanel" data-lang="react" hidden>
+            <section class="section">
+              <h2 class="section-head">In React</h2>
+              <p class="prose muted">Determinate uses a filling bar; indeterminate uses the sweeping dots. Set the ARIA when you know the value.</p>
+              <div class="code">{/* determinate */}
+&lt;div className=&quot;c-bar&quot; role=&quot;progressbar&quot;
+     aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}&gt;
+  &lt;span style={{ width: `${pct}%` }} /&gt;
+&lt;/div&gt;
+
+{/* indeterminate */}
+&lt;div className=&quot;c-dots&quot; aria-label=&quot;Loading&quot;&gt;&lt;i/&gt;&lt;i/&gt;&lt;i/&gt;&lt;i/&gt;&lt;i/&gt;&lt;/div&gt;</div>
+            </section>
+            <section class="section">
+              <p class="code-src">Reference: <a href="https://github.com/rohanpaldesign/metropolis/blob/main/code/web/progress/progress.html">code/web/progress/</a> · rules in <a href="https://github.com/rohanpaldesign/metropolis/blob/main/components.json">components.json</a></p>
+            </section>
+          </div>
+        </div>
+              <section class="section">
+          <h2 class="section-head">Other platforms</h2>
+          <p class="prose muted">Desktop and mobile build from the same <a href="https://github.com/rohanpaldesign/metropolis/tree/main/tokens/dist">design tokens</a> to this component&rsquo;s spec; the <a href="https://github.com/rohanpaldesign/metropolis/tree/main/code/winui">winui</a> / <a href="https://github.com/rohanpaldesign/metropolis/tree/main/code/ios">ios</a> / <a href="https://github.com/rohanpaldesign/metropolis/tree/main/code/android">android</a> Button &amp; Toggle exemplars show the pattern. All rules are in <a href="https://github.com/rohanpaldesign/metropolis/blob/main/AGENTS.md">AGENTS.md</a>; this component&rsquo;s states and accessibility are in <a href="https://github.com/rohanpaldesign/metropolis/blob/main/components.json">components.json</a>.</p>
         </section>
       </div>
 
@@ -188,6 +220,6 @@ motion: respects prefers-reduced-motion</div>
     <div>Designed and built by <a href="https://github.com/rohanpaldesign">Rohan Pal</a> &middot; open-source, MIT. &middot; <a href="changelog.html">changelog</a></div>
     <div class="note">Inspired by Microsoft's Metro. Not affiliated with or endorsed by Microsoft.</div>
   </footer>
-  <script src="js/metropolis.js?v=44"></script>
+  <script src="js/metropolis.js?v=45"></script>
 </body>
 </html>

@@ -5,7 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Date &amp; time, Metropolis</title>
 <meta name="description" content="The date and time pickers in Metropolis: looping wheels of values, one column each, the current value in the accent.">
-<link rel="stylesheet" href="css/metropolis.css?v=47">
+<link rel="stylesheet" href="css/metropolis.css?v=49">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
 <body>
   <header class="topbar">
@@ -133,6 +136,12 @@ order:    follows the locale's date format</div>
 
       <!-- ===================== CODE ===================== -->
       <div class="ppanel" role="tabpanel" data-tab="code" hidden>
+        <div class="langsw">
+          <div class="langsw-bar" role="tablist" aria-label="Platform">
+            <button class="langtab" role="tab" aria-selected="true" data-lang="web">web · html/css</button>
+            <button class="langtab" role="tab" aria-selected="false" data-lang="react">react · tsx</button>
+          </div>
+          <div class="langsw-panel" role="tabpanel" data-lang="web">
         <section class="section">
           <h2 class="section-head">Markup</h2>
           <p class="prose muted">The wheels are a row of <code>.c-wheel</code> columns inside a <code>.c-wheels</code> group. Each column holds its values; the centre one carries <code>now</code> and the neighbours <code>dim</code>. This is the mobile presentation; see accessibility for how to back it with a real control.</p>
@@ -155,6 +164,26 @@ order:    follows the locale's date format</div>
             <li><b>.now</b>: the selected centre row, in the accent.</li>
             <li><b>.dim</b>: the faint neighbour rows, a preview of the loop.</li>
           </ul>
+        </section>
+      </div>
+          <div class="langsw-panel" role="tabpanel" data-lang="react" hidden>
+            <section class="section">
+              <h2 class="section-head">In React</h2>
+              <p class="prose muted">Flickable wheels, one column per part. Always offer a typable fallback for accessibility.</p>
+              <div class="code">&lt;div className=&quot;c-wheels&quot; role=&quot;group&quot; aria-label=&quot;Date&quot;&gt;
+  &lt;Wheel values={months} /&gt;
+  &lt;Wheel values={days} /&gt;
+  &lt;Wheel values={years} /&gt;
+&lt;/div&gt;</div>
+            </section>
+            <section class="section">
+              <p class="code-src">Reference: <a href="https://github.com/rohanpaldesign/metropolis/blob/main/code/web/datetime/datetime.html">code/web/datetime/</a> · rules in <a href="https://github.com/rohanpaldesign/metropolis/blob/main/components.json">components.json</a></p>
+            </section>
+          </div>
+        </div>
+              <section class="section">
+          <h2 class="section-head">Other platforms</h2>
+          <p class="prose muted">Desktop and mobile build from the same <a href="https://github.com/rohanpaldesign/metropolis/tree/main/tokens/dist">design tokens</a> to this component&rsquo;s spec; the <a href="https://github.com/rohanpaldesign/metropolis/tree/main/code/winui">winui</a> / <a href="https://github.com/rohanpaldesign/metropolis/tree/main/code/ios">ios</a> / <a href="https://github.com/rohanpaldesign/metropolis/tree/main/code/android">android</a> Button &amp; Toggle exemplars show the pattern. All rules are in <a href="https://github.com/rohanpaldesign/metropolis/blob/main/AGENTS.md">AGENTS.md</a>; this component&rsquo;s states and accessibility are in <a href="https://github.com/rohanpaldesign/metropolis/blob/main/components.json">components.json</a>.</p>
         </section>
       </div>
 
@@ -193,6 +222,6 @@ order:    follows the locale's date format</div>
     <div>Designed and built by <a href="https://github.com/rohanpaldesign">Rohan Pal</a> &middot; open-source, MIT. &middot; <a href="changelog.html">changelog</a></div>
     <div class="note">Inspired by Microsoft's Metro. Not affiliated with or endorsed by Microsoft.</div>
   </footer>
-  <script src="js/metropolis.js?v=44"></script>
+  <script src="js/metropolis.js?v=45"></script>
 </body>
 </html>

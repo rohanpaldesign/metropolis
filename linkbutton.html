@@ -5,7 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Link button, Metropolis</title>
 <meta name="description" content="The link button in Metropolis: accent-coloured text with no box, for a low-weight action or a jump.">
-<link rel="stylesheet" href="css/metropolis.css?v=47">
+<link rel="stylesheet" href="css/metropolis.css?v=49">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
 <body>
   <header class="topbar">
@@ -127,6 +130,12 @@ weight:   lower than a bordered button</div>
 
       <!-- ===================== CODE ===================== -->
       <div class="ppanel" role="tabpanel" data-tab="code" hidden>
+        <div class="langsw">
+          <div class="langsw-bar" role="tablist" aria-label="Platform">
+            <button class="langtab" role="tab" aria-selected="true" data-lang="web">web · html/css</button>
+            <button class="langtab" role="tab" aria-selected="false" data-lang="react">react · tsx</button>
+          </div>
+          <div class="langsw-panel" role="tabpanel" data-lang="web">
         <section class="section">
           <h2 class="section-head">Markup</h2>
           <p class="prose muted">Pick the element by the job: a <code>&lt;button type="button"&gt;</code> for an in-page action, a real <code>&lt;a&gt;</code> for a navigation jump. Both take the <code>c-link</code> class for the accent text and the hover underline.</p>
@@ -144,6 +153,24 @@ weight:   lower than a bordered button</div>
             <li><b>button[type=button]</b>: use for an action that does not navigate.</li>
             <li><b>a[href]</b>: use for a link that goes somewhere.</li>
           </ul>
+        </section>
+      </div>
+          <div class="langsw-panel" role="tabpanel" data-lang="react" hidden>
+            <section class="section">
+              <h2 class="section-head">Component</h2>
+              <p class="prose muted">The typed component — accent text, no box, a real button. Use `<a>` instead if it navigates.</p>
+              <div class="code">import { LinkButton } from &quot;@metropolis/react&quot;;
+
+&lt;LinkButton onClick={reset}&gt;forgot password&lt;/LinkButton&gt;</div>
+            </section>
+            <section class="section">
+              <p class="code-src">Reference: <a href="https://github.com/rohanpaldesign/metropolis/blob/main/code/web/linkbutton/linkbutton.html">code/web/linkbutton/</a> · <a href="https://github.com/rohanpaldesign/metropolis/tree/main/code/react">code/react/</a> · rules in <a href="https://github.com/rohanpaldesign/metropolis/blob/main/components.json">components.json</a></p>
+            </section>
+          </div>
+        </div>
+              <section class="section">
+          <h2 class="section-head">Other platforms</h2>
+          <p class="prose muted">Desktop and mobile build from the same <a href="https://github.com/rohanpaldesign/metropolis/tree/main/tokens/dist">design tokens</a> — follow the Button &amp; Toggle exemplars in <a href="https://github.com/rohanpaldesign/metropolis/tree/main/code/winui">winui</a>, <a href="https://github.com/rohanpaldesign/metropolis/tree/main/code/ios">ios</a> and <a href="https://github.com/rohanpaldesign/metropolis/tree/main/code/android">android</a>. All rules are in <a href="https://github.com/rohanpaldesign/metropolis/blob/main/AGENTS.md">AGENTS.md</a>; this component&rsquo;s states and accessibility are in <a href="https://github.com/rohanpaldesign/metropolis/blob/main/components.json">components.json</a>.</p>
         </section>
       </div>
 
@@ -182,6 +209,6 @@ weight:   lower than a bordered button</div>
     <div>Designed and built by <a href="https://github.com/rohanpaldesign">Rohan Pal</a> &middot; open-source, MIT. &middot; <a href="changelog.html">changelog</a></div>
     <div class="note">Inspired by Microsoft's Metro. Not affiliated with or endorsed by Microsoft.</div>
   </footer>
-  <script src="js/metropolis.js?v=44"></script>
+  <script src="js/metropolis.js?v=45"></script>
 </body>
 </html>

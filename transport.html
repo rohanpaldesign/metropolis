@@ -5,7 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Media controls, Metropolis</title>
 <meta name="description" content="Media transport controls in Metropolis: circular play, skip and scrub controls for anything that plays.">
-<link rel="stylesheet" href="css/metropolis.css?v=47">
+<link rel="stylesheet" href="css/metropolis.css?v=49">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
 <body>
   <header class="topbar">
@@ -136,6 +139,12 @@ toggle:   play and pause are one button</div>
 
       <!-- ===================== CODE ===================== -->
       <div class="ppanel" role="tabpanel" data-tab="code" hidden>
+        <div class="langsw">
+          <div class="langsw-bar" role="tablist" aria-label="Platform">
+            <button class="langtab" role="tab" aria-selected="true" data-lang="web">web · html/css</button>
+            <button class="langtab" role="tab" aria-selected="false" data-lang="react">react · tsx</button>
+          </div>
+          <div class="langsw-panel" role="tabpanel" data-lang="web">
         <section class="section">
           <h2 class="section-head">Controls</h2>
           <p class="prose muted">Circular <code>.c-circ</code> buttons in a <code>.ctrls</code> row; promote play with <code>big</code>. Play and pause are one button holding both glyphs (<code>.i-play</code> / <code>.i-pause</code>); the script swaps which is hidden and updates the label.</p>
@@ -168,6 +177,29 @@ toggle:   play and pause are one button</div>
             <li><b>.scrub</b> (<code>role="slider"</code>) + <b>.fill</b> / <b>.knob</b>: the seek bar.</li>
             <li><b>.times</b>: the elapsed and remaining labels.</li>
           </ul>
+        </section>
+      </div>
+          <div class="langsw-panel" role="tabpanel" data-lang="react" hidden>
+            <section class="section">
+              <h2 class="section-head">In React</h2>
+              <p class="prose muted">Circular icon buttons plus a scrubber (a slider with a time value). play/pause toggles its label.</p>
+              <div class="code">&lt;div className=&quot;c-transport&quot;&gt;
+  &lt;button className=&quot;c-circ&quot; aria-label=&quot;Previous&quot;&gt;⏮&lt;/button&gt;
+  &lt;button className=&quot;c-circ&quot; aria-label={playing ? &quot;Pause&quot; : &quot;Play&quot;}
+          onClick={() =&gt; setPlaying(p =&gt; !p)}&gt;{playing ? &quot;⏸&quot; : &quot;▶&quot;}&lt;/button&gt;
+  &lt;button className=&quot;c-circ&quot; aria-label=&quot;Next&quot;&gt;⏭&lt;/button&gt;
+  &lt;input type=&quot;range&quot; className=&quot;c-slider&quot; aria-label=&quot;Seek&quot;
+         aria-valuetext={time} /&gt;
+&lt;/div&gt;</div>
+            </section>
+            <section class="section">
+              <p class="code-src">Reference: <a href="https://github.com/rohanpaldesign/metropolis/blob/main/code/web/transport/transport.html">code/web/transport/</a> · rules in <a href="https://github.com/rohanpaldesign/metropolis/blob/main/components.json">components.json</a></p>
+            </section>
+          </div>
+        </div>
+              <section class="section">
+          <h2 class="section-head">Other platforms</h2>
+          <p class="prose muted">Desktop and mobile build from the same <a href="https://github.com/rohanpaldesign/metropolis/tree/main/tokens/dist">design tokens</a> to this component&rsquo;s spec; the <a href="https://github.com/rohanpaldesign/metropolis/tree/main/code/winui">winui</a> / <a href="https://github.com/rohanpaldesign/metropolis/tree/main/code/ios">ios</a> / <a href="https://github.com/rohanpaldesign/metropolis/tree/main/code/android">android</a> Button &amp; Toggle exemplars show the pattern. All rules are in <a href="https://github.com/rohanpaldesign/metropolis/blob/main/AGENTS.md">AGENTS.md</a>; this component&rsquo;s states and accessibility are in <a href="https://github.com/rohanpaldesign/metropolis/blob/main/components.json">components.json</a>.</p>
         </section>
       </div>
 
@@ -206,6 +238,6 @@ toggle:   play and pause are one button</div>
     <div>Designed and built by <a href="https://github.com/rohanpaldesign">Rohan Pal</a> &middot; open-source, MIT. &middot; <a href="changelog.html">changelog</a></div>
     <div class="note">Inspired by Microsoft's Metro. Not affiliated with or endorsed by Microsoft.</div>
   </footer>
-  <script src="js/metropolis.js?v=44"></script>
+  <script src="js/metropolis.js?v=45"></script>
 </body>
 </html>

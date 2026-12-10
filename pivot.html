@@ -5,7 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pivot, Metropolis</title>
 <meta name="description" content="The pivot in Metropolis: a set of views you flick between, each a filter or facet of the same content.">
-<link rel="stylesheet" href="css/metropolis.css?v=47">
+<link rel="stylesheet" href="css/metropolis.css?v=49">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
 <body>
   <header class="topbar">
@@ -146,6 +149,12 @@ chrome:   none; type and space do the work</div>
 
       <!-- ===================== CODE ===================== -->
       <div class="ppanel" role="tabpanel" data-tab="code" hidden>
+        <div class="langsw">
+          <div class="langsw-bar" role="tablist" aria-label="Platform">
+            <button class="langtab" role="tab" aria-selected="true" data-lang="web">web · html/css</button>
+            <button class="langtab" role="tab" aria-selected="false" data-lang="react">react · tsx</button>
+          </div>
+          <div class="langsw-panel" role="tabpanel" data-lang="web">
         <section class="section">
           <h2 class="section-head">Markup</h2>
           <p class="prose muted">A <code>.c-pivot</code> row of header buttons, pointed at its panel container with <code>data-panels</code>. The container holds one <code>.c-pivot-panel</code> per view; the active one carries <code>on</code>. The script moves <code>on</code> and <code>aria-current</code> together as you switch.</p>
@@ -168,6 +177,28 @@ chrome:   none; type and space do the work</div>
             <li><b>button[aria-current]</b>: one header per view; the current one is marked.</li>
             <li><b>.c-pivot-panel</b>: one view's content; <b>.on</b> is the visible one.</li>
           </ul>
+        </section>
+      </div>
+          <div class="langsw-panel" role="tabpanel" data-lang="react" hidden>
+            <section class="section">
+              <h2 class="section-head">In React</h2>
+              <p class="prose muted">Views you flick between, each a filter of one content set. Use the tabs ARIA pattern.</p>
+              <div class="code">&lt;div className=&quot;c-pivot&quot; role=&quot;tablist&quot;&gt;
+  {views.map(v =&gt; (
+    &lt;button key={v} role=&quot;tab&quot; aria-selected={v === active}
+            onClick={() =&gt; setActive(v)}&gt;{v}&lt;/button&gt;
+  ))}
+&lt;/div&gt;
+&lt;div className=&quot;c-pivot-panel&quot; role=&quot;tabpanel&quot;&gt;{/* active view */}&lt;/div&gt;</div>
+            </section>
+            <section class="section">
+              <p class="code-src">Reference: <a href="https://github.com/rohanpaldesign/metropolis/blob/main/code/web/pivot/pivot.html">code/web/pivot/</a> · rules in <a href="https://github.com/rohanpaldesign/metropolis/blob/main/components.json">components.json</a></p>
+            </section>
+          </div>
+        </div>
+              <section class="section">
+          <h2 class="section-head">Other platforms</h2>
+          <p class="prose muted">Desktop and mobile build from the same <a href="https://github.com/rohanpaldesign/metropolis/tree/main/tokens/dist">design tokens</a> to this component&rsquo;s spec; the <a href="https://github.com/rohanpaldesign/metropolis/tree/main/code/winui">winui</a> / <a href="https://github.com/rohanpaldesign/metropolis/tree/main/code/ios">ios</a> / <a href="https://github.com/rohanpaldesign/metropolis/tree/main/code/android">android</a> Button &amp; Toggle exemplars show the pattern. All rules are in <a href="https://github.com/rohanpaldesign/metropolis/blob/main/AGENTS.md">AGENTS.md</a>; this component&rsquo;s states and accessibility are in <a href="https://github.com/rohanpaldesign/metropolis/blob/main/components.json">components.json</a>.</p>
         </section>
       </div>
 
@@ -206,6 +237,6 @@ chrome:   none; type and space do the work</div>
     <div>Designed and built by <a href="https://github.com/rohanpaldesign">Rohan Pal</a> &middot; open-source, MIT. &middot; <a href="changelog.html">changelog</a></div>
     <div class="note">Inspired by Microsoft's Metro. Not affiliated with or endorsed by Microsoft.</div>
   </footer>
-  <script src="js/metropolis.js?v=44"></script>
+  <script src="js/metropolis.js?v=45"></script>
 </body>
 </html>

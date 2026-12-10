@@ -1,13 +1,11 @@
 # Metropolis design tokens
 
-Every value the system is built from, colours, the type ramp, spacing, motion, the ten accents, as data you can drop into your own project. One source of truth, four formats.
+Every value the system is built from, colours, the type ramp, spacing, motion, the ten accents, as data you can drop into your own project. One source of truth, generated for web and native so the values are identical on every platform.
 
 - **Source:** [`tokens.json`](tokens.json) — edit this.
 - **Generated** (never edit by hand), in [`dist/`](dist):
-  - `metropolis.tokens.css` — CSS custom properties
-  - `_metropolis.tokens.scss` — Sass variables and maps
-  - `metropolis.tokens.js` — ESM export
-  - `metropolis.tokens.json` — a copy of the source
+  - **Web** — `metropolis.tokens.css` (CSS custom properties), `_metropolis.tokens.scss` (Sass variables and maps), `metropolis.tokens.js` (ESM export), `metropolis.tokens.json` (a copy of the source)
+  - **Native** — `Metropolis.xaml` (WinUI 3 / XAML `ResourceDictionary`), `Metropolis.swift` (SwiftUI `Metro` enum), `Metropolis.kt` (Jetpack Compose `Metro` object)
 
 The CSS custom-property names are identical to the ones in `css/metropolis.css`, so the token file is a drop-in: use it on its own, or alongside the full stylesheet.
 
@@ -71,6 +69,25 @@ tokens.color.accent;        // "#1ba1e2"
 tokens.type.body;           // "clamp(15px, 1.6vw, 16px)"
 accents.magenta;            // "#d80073"
 ```
+
+### Native — WinUI / SwiftUI / Compose
+
+Build desktop and mobile from the same values, so the look matches the web exactly.
+
+```xml
+<!-- WinUI 3 / XAML — merge Metropolis.xaml, then: -->
+<Border Background="{StaticResource MetroAccent}" CornerRadius="{StaticResource MetroRadius}" />
+```
+```swift
+// SwiftUI — add Metropolis.swift:
+Rectangle().fill(Metro.accent)            // Metro.darkFg, Metro.typeBody, Metro.motionFast …
+```
+```kotlin
+// Jetpack Compose — add Metropolis.kt:
+Box(Modifier.background(Metro.Accent, RectangleShape))   // Metro.radius, Metro.typeBody …
+```
+
+Exemplar components and the full per-platform recipe are in [`../code/`](../code) and [`../AGENTS.md`](../AGENTS.md).
 
 ### Design tools
 

@@ -5,7 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Status bar, Metropolis</title>
 <meta name="description" content="The status bar in Metropolis: the thin system tray of signal, battery and clock that sits quietly above the app.">
-<link rel="stylesheet" href="css/metropolis.css?v=47">
+<link rel="stylesheet" href="css/metropolis.css?v=49">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
 <body>
   <header class="topbar">
@@ -124,6 +127,12 @@ chrome:  none; it sits on the screen, not in a tray</div>
 
       <!-- ===================== CODE ===================== -->
       <div class="ppanel" role="tabpanel" data-tab="code" hidden>
+        <div class="langsw">
+          <div class="langsw-bar" role="tablist" aria-label="Platform">
+            <button class="langtab" role="tab" aria-selected="true" data-lang="web">web · html/css</button>
+            <button class="langtab" role="tab" aria-selected="false" data-lang="react">react · tsx</button>
+          </div>
+          <div class="langsw-panel" role="tabpanel" data-lang="web">
         <section class="section">
           <h2 class="section-head">Markup</h2>
           <p class="prose muted">On a phone the OS draws this; the markup below is for standing in for it (in a demo or a mock). A <code>.c-statusbar</code> row with signal and carrier at the left, a flexible <code>.sb-spacer</code>, then battery and the <code>.sb-time</code> clock. The glyphs are decorative SVG, marked <code>aria-hidden</code>.</p>
@@ -144,6 +153,24 @@ chrome:  none; it sits on the screen, not in a tray</div>
             <li><b>.sb-spacer</b>: the flexible gap that pushes battery and clock right.</li>
             <li><b>.sb-time</b>: the clock at the right.</li>
           </ul>
+        </section>
+      </div>
+          <div class="langsw-panel" role="tabpanel" data-lang="react" hidden>
+            <section class="section">
+              <h2 class="section-head">In React</h2>
+              <p class="prose muted">The system tray strip. Decorative in a web mock; a system surface on-device.</p>
+              <div class="code">&lt;div className=&quot;c-statusbar&quot; aria-hidden=&quot;true&quot;&gt;
+  {/* signal · wifi · battery · time */}
+&lt;/div&gt;</div>
+            </section>
+            <section class="section">
+              <p class="code-src">Reference: <a href="https://github.com/rohanpaldesign/metropolis/blob/main/code/web/status/status.html">code/web/status/</a> · rules in <a href="https://github.com/rohanpaldesign/metropolis/blob/main/components.json">components.json</a></p>
+            </section>
+          </div>
+        </div>
+              <section class="section">
+          <h2 class="section-head">Other platforms</h2>
+          <p class="prose muted">This is a Metro screen pattern, not a native widget. Recreate it from the <a href="https://github.com/rohanpaldesign/metropolis/tree/main/tokens/dist">design tokens</a> and the layout spec above &mdash; there is no direct iOS/Android control for it. All rules are in <a href="https://github.com/rohanpaldesign/metropolis/blob/main/AGENTS.md">AGENTS.md</a>; this component&rsquo;s states and accessibility are in <a href="https://github.com/rohanpaldesign/metropolis/blob/main/components.json">components.json</a>.</p>
         </section>
       </div>
 
@@ -182,6 +209,6 @@ chrome:  none; it sits on the screen, not in a tray</div>
     <div>Designed and built by <a href="https://github.com/rohanpaldesign">Rohan Pal</a> &middot; open-source, MIT. &middot; <a href="changelog.html">changelog</a></div>
     <div class="note">Inspired by Microsoft's Metro. Not affiliated with or endorsed by Microsoft.</div>
   </footer>
-  <script src="js/metropolis.js?v=44"></script>
+  <script src="js/metropolis.js?v=45"></script>
 </body>
 </html>

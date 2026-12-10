@@ -5,7 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Text input, Metropolis</title>
 <meta name="description" content="Metro text fields: flat, square, with a quiet label and an accent border on focus.">
-<link rel="stylesheet" href="css/metropolis.css?v=47">
+<link rel="stylesheet" href="css/metropolis.css?v=49">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
 <body>
   <header class="topbar">
@@ -138,6 +141,12 @@ password:  masked dots + a quiet reveal toggle</div>
 
       <!-- ===================== CODE ===================== -->
       <div class="ppanel" role="tabpanel" data-tab="code" hidden>
+        <div class="langsw">
+          <div class="langsw-bar" role="tablist" aria-label="Platform">
+            <button class="langtab" role="tab" aria-selected="true" data-lang="web">web · html/css</button>
+            <button class="langtab" role="tab" aria-selected="false" data-lang="react">react · tsx</button>
+          </div>
+          <div class="langsw-panel" role="tabpanel" data-lang="web">
         <section class="section">
           <h2 class="section-head">Fields</h2>
           <p class="prose muted">A real <code>&lt;input&gt;</code> or <code>&lt;textarea&gt;</code> wrapped in a <code>.c-field</code> label, with the label text in a <code>.c-flabel</code> span above it. Set the <code>type</code> to summon the right keyboard.</p>
@@ -170,6 +179,32 @@ password:  masked dots + a quiet reveal toggle</div>
             <li><b>.c-textarea</b>: the multi-line variant.</li>
             <li><b>.c-pass</b> / <b>.reveal</b>: the password wrapper and its reveal toggle.</li>
           </ul>
+        </section>
+      </div>
+          <div class="langsw-panel" role="tabpanel" data-lang="react" hidden>
+            <section class="section">
+              <h2 class="section-head">Fields</h2>
+              <p class="prose muted">The label is a prop and sits above the field. Set <code>type</code> to summon the right mobile keyboard. <code>&lt;TextArea&gt;</code> is the multi-line variant; <code>&lt;PasswordField&gt;</code> adds the show / hide reveal.</p>
+              <div class="code">import { TextField, TextArea, PasswordField } from "@metropolis/react";
+
+&lt;TextField label="email" type="email" placeholder="you@example.com" /&gt;
+&lt;TextArea  label="message" rows={3} /&gt;
+&lt;PasswordField label="password" /&gt;
+&lt;TextField label="account id" value="metro-0017" disabled /&gt;</div>
+            </section>
+            <section class="section">
+              <h2 class="section-head">Props</h2>
+              <ul class="anatomy" style="max-width:56ch">
+                <li><b>TextField</b> / <b>TextArea</b>: <code>label</code> plus all native input/textarea props (<code>type</code>, <code>value</code>, <code>onChange</code>, <code>placeholder</code>, <code>disabled</code>).</li>
+                <li><b>PasswordField</b>: optional <code>label</code>; manages its own show/hide.</li>
+              </ul>
+              <p class="code-src">Source: <a href="https://github.com/rohanpaldesign/metropolis/blob/main/code/react/TextField.tsx">code/react/TextField.tsx</a></p>
+            </section>
+          </div>
+        </div>
+              <section class="section">
+          <h2 class="section-head">Other platforms</h2>
+          <p class="prose muted">Desktop and mobile build from the same <a href="https://github.com/rohanpaldesign/metropolis/tree/main/tokens/dist">design tokens</a> — follow the Button &amp; Toggle exemplars in <a href="https://github.com/rohanpaldesign/metropolis/tree/main/code/winui">winui</a>, <a href="https://github.com/rohanpaldesign/metropolis/tree/main/code/ios">ios</a> and <a href="https://github.com/rohanpaldesign/metropolis/tree/main/code/android">android</a>. All rules are in <a href="https://github.com/rohanpaldesign/metropolis/blob/main/AGENTS.md">AGENTS.md</a>; this component&rsquo;s states and accessibility are in <a href="https://github.com/rohanpaldesign/metropolis/blob/main/components.json">components.json</a>.</p>
         </section>
       </div>
 
@@ -208,6 +243,6 @@ password:  masked dots + a quiet reveal toggle</div>
     <div>Designed and built by <a href="https://github.com/rohanpaldesign">Rohan Pal</a> &middot; open-source, MIT. &middot; <a href="changelog.html">changelog</a></div>
     <div class="note">Inspired by Microsoft's Metro. Not affiliated with or endorsed by Microsoft.</div>
   </footer>
-  <script src="js/metropolis.js?v=44"></script>
+  <script src="js/metropolis.js?v=45"></script>
 </body>
 </html>

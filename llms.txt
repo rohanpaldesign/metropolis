@@ -1,0 +1,22 @@
+# Metropolis
+
+> An open-source design system inspired by Microsoft's Metro: flat, square, one
+> accent, type-led, honest motion. Build web, desktop or mobile products that
+> adhere to it from one set of design tokens.
+
+Start here:
+- [AGENTS.md](AGENTS.md): rules + per-platform build recipes (web, React, WinUI, SwiftUI, Compose).
+- [components.json](components.json): machine-readable index of all 24 components (states, classes, props, a11y).
+
+Tokens (single source: tokens/tokens.json):
+- Web: css/metropolis.css, tokens/dist/metropolis.tokens.{css,scss,js,json}
+- Desktop (WinUI/XAML): tokens/dist/Metropolis.xaml
+- iOS (SwiftUI): tokens/dist/Metropolis.swift
+- Android (Compose): tokens/dist/Metropolis.kt
+
+Code:
+- code/web/<id>/ — all-states HTML reference
+- code/react/ — typed React components
+- code/winui/, code/ios/, code/android/ — native exemplar controls + how-to
+
+Principles: flat (no gradients/shadows), square (radius 0), one accent used sparingly, type is the UI (lowercase, light), honest motion (respect prefers-reduced-motion).

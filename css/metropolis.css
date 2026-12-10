@@ -96,7 +96,7 @@ html[data-theme="light"] .theme-toggle .ti-moon { display: block; }
 /* ---------------- hero ---------------- */
 .hero { padding: clamp(28px,6vw,48px) var(--margin) 24px; }
 .hero-word { font-size: var(--t-hero); font-weight: 200; line-height: .84; letter-spacing: -0.03em; }
-.hero-lead { font-size: var(--t-title); font-weight: 300; margin-top: 18px; max-width: 22ch; line-height: 1.08; text-wrap: balance; }
+.hero-lead { font-size: var(--t-title); font-weight: 300; margin-top: 28px; max-width: 22ch; line-height: 1.08; text-wrap: balance; }
 .hero-sub { font-size: var(--t-sub); color: var(--subtle); margin-top: 16px; max-width: 54ch; line-height: 1.38; text-wrap: pretty; }
 
 /* ---------------- tiles ---------------- */
@@ -259,7 +259,7 @@ th { color: var(--subtle); font-weight: 400; }
 .icon-appbar .btn.accent { border-color: var(--accent); background: var(--accent); color: #fff; }
 
 /* ---- refinements: links, buttons, Metro pivot nav ---- */
-a { text-decoration: none; }
+a { color: var(--accent); text-decoration: none; }
 .prose a, .lead a, .pbody a, .card p a, .dd li a { color: var(--accent); }
 .c-btn { padding: 8px 16px; text-decoration: none; display: inline-block; }
 .brand { flex: none; }
@@ -307,6 +307,28 @@ a { text-decoration: none; }
 .c-btn:hover { background: color-mix(in srgb, var(--accent) 14%, transparent); }
 .c-btn.accent:hover { background: color-mix(in srgb, #000 10%, var(--accent)); }
 .c-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.c-btn:disabled, .c-btn.accent:disabled { opacity: .35; cursor: default; pointer-events: none; }
+.c-btn.accent:disabled { background: var(--accent); }
+/* button with a leading icon */
+.c-btn.icon { display: inline-flex; align-items: center; gap: 8px; }
+.c-btn.icon svg { width: 18px; height: 18px; flex: none; }
+/* disabled toggle */
+.c-toggle.disabled { opacity: .35; pointer-events: none; }
+/* disabled form controls */
+.c-input:disabled, .c-textarea:disabled { opacity: .45; cursor: default; }
+.c-check:has(input:disabled), .c-radio:has(input:disabled) { opacity: .4; cursor: default; }
+.c-slider:disabled { opacity: .4; cursor: default; }
+
+/* ---- code platform switcher: web / react ---- */
+.langsw { margin-top: 2px; }
+.langsw-bar { display: flex; gap: 22px; align-items: baseline; margin-bottom: 14px; }
+.langtab { background: none; border: 0; border-bottom: 2px solid transparent; padding: 0 0 5px; font-family: inherit; cursor: pointer; font-size: var(--t-sub); font-weight: 400; color: var(--faint); transition: color .12s var(--ease-out), border-color .12s var(--ease-out); }
+.langtab[aria-selected="true"] { color: var(--fg); border-bottom-color: var(--accent); }
+.langtab:hover { color: var(--fg); }
+.langsw-panel[hidden] { display: none; }
+.langsw-panel .code { margin-top: 0; }
+.code-src { font-size: var(--t-caption); color: var(--faint); margin: 10px 0 0; }
+.code-src a { color: var(--subtle); }
 
 /* ---- context selector: mobile / web, sub-page style (pivot) ---- */
 .ctx { margin-top: 20px; }
@@ -416,7 +438,7 @@ a.toc-link:hover { color: var(--fg); }
 /* Tint native controls (the open select list, checkbox, radio, range, progress)
    with the one accent, and track the accent switcher. */
 html { accent-color: var(--accent); }
-.comp-search { margin: 6px 0 2px; }
+.comp-search { margin: 28px 0 2px; }
 .comp-search .c-input { max-width: 360px; width: 100%; }
 .comp-search-empty { color: var(--subtle); margin-top: 16px; }
 

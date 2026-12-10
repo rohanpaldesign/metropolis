@@ -5,7 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Buttons &amp; toggles, Metropolis</title>
 <meta name="description" content="Buttons and the toggle switch in Metropolis: flat, square, outlined or filled with the accent, with a press tilt.">
-<link rel="stylesheet" href="css/metropolis.css?v=47">
+<link rel="stylesheet" href="css/metropolis.css?v=49">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
 <body>
   <header class="topbar">
@@ -152,31 +155,96 @@ motion: thumb slides, ~167ms, ease-out</div>
 
       <!-- ===================== CODE ===================== -->
       <div class="ppanel" role="tabpanel" data-tab="code" hidden>
-        <section class="section">
-          <h2 class="section-head">Buttons</h2>
-          <p class="prose muted">A real <code>&lt;button&gt;</code> with one class. Add <code>accent</code> for the primary action and <code>data-tilt</code> for the press feedback (the script wires that up).</p>
-          <div class="code">&lt;button class="c-btn" data-tilt&gt;button&lt;/button&gt;
-&lt;button class="c-btn accent" data-tilt&gt;accent&lt;/button&gt;</div>
-        </section>
+        <div class="langsw">
+          <div class="langsw-bar" role="tablist" aria-label="Platform">
+            <button class="langtab" role="tab" aria-selected="true" data-lang="web">web · html/css</button>
+            <button class="langtab" role="tab" aria-selected="false" data-lang="react">react · tsx</button>
+          </div>
 
-        <section class="section">
-          <h2 class="section-head">Toggle switch</h2>
-          <p class="prose muted">The script toggles the <code>on</code> class and the state word when the control is pressed.</p>
-          <div class="code">&lt;div class="c-toggle on"&gt;
+          <!-- ---- WEB ---- -->
+          <div class="langsw-panel" role="tabpanel" data-lang="web">
+            <section class="section">
+              <h2 class="section-head">Buttons</h2>
+              <p class="prose muted">A real <code>&lt;button&gt;</code> with one class. Add <code>accent</code> for the primary action, <code>icon</code> for a leading icon, <code>fw</code> for full width, the native <code>disabled</code> attribute, and <code>data-tilt</code> for the press feedback (the script wires that up).</p>
+              <div class="code">&lt;button class="c-btn" data-tilt&gt;button&lt;/button&gt;
+&lt;button class="c-btn accent" data-tilt&gt;accent&lt;/button&gt;
+&lt;button class="c-link"&gt;link&lt;/button&gt;
+
+&lt;!-- leading icon --&gt;
+&lt;button class="c-btn accent icon" data-tilt&gt;
+  &lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"&gt;
+    &lt;path d="M5 12l5 5L20 7"/&gt;
+  &lt;/svg&gt; save
+&lt;/button&gt;
+
+&lt;!-- full width · disabled --&gt;
+&lt;button class="c-btn accent fw" data-tilt&gt;save changes&lt;/button&gt;
+&lt;button class="c-btn" disabled&gt;button&lt;/button&gt;</div>
+            </section>
+
+            <section class="section">
+              <h2 class="section-head">Toggle switch</h2>
+              <p class="prose muted">The script toggles the <code>on</code> class and the state word when the control is pressed; add <code>disabled</code> to lock it.</p>
+              <div class="code">&lt;div class="c-toggle on"&gt;
   &lt;span class="track"&gt;&lt;span class="thumb"&gt;&lt;/span&gt;&lt;/span&gt;
   &lt;span class="state"&gt;on&lt;/span&gt;
 &lt;/div&gt;</div>
-        </section>
+            </section>
 
-        <section class="section">
-          <h2 class="section-head">Classes</h2>
-          <ul class="anatomy" style="max-width:52ch">
-            <li><b>.c-btn</b>: outline button, the default.</li>
-            <li><b>.c-btn.accent</b>: the one filled, primary button on a surface.</li>
-            <li><b>.c-link</b>: a text-only, low-weight button (no box).</li>
-            <li><b>data-tilt</b>: adds the 3D press tilt; needs <code>metropolis.js</code>.</li>
-            <li><b>.c-toggle</b> / <b>.c-toggle.on</b>: the switch, off and on.</li>
-          </ul>
+            <section class="section">
+              <h2 class="section-head">Classes</h2>
+              <ul class="anatomy" style="max-width:56ch">
+                <li><b>.c-btn</b>: outline button, the default.</li>
+                <li><b>.c-btn.accent</b>: the one filled, primary button on a surface.</li>
+                <li><b>.c-btn.icon</b>: lays out a leading icon beside the label (icon-only in the app bar; add <code>aria-label</code>).</li>
+                <li><b>.c-btn.fw</b>: full width. <b>[disabled]</b>: dims and disables.</li>
+                <li><b>.c-link</b>: a text-only, low-weight button (no box).</li>
+                <li><b>data-tilt</b>: adds the 3D press tilt; needs <code>metropolis.js</code>.</li>
+                <li><b>.c-toggle</b> / <b>.c-toggle.on</b> / <b>.c-toggle.disabled</b>: the switch.</li>
+              </ul>
+              <p class="code-src">Full reference: <a href="https://github.com/rohanpaldesign/metropolis/blob/main/code/web/buttons/buttons.html">code/web/buttons/</a></p>
+            </section>
+          </div>
+
+          <!-- ---- REACT ---- -->
+          <div class="langsw-panel" role="tabpanel" data-lang="react" hidden>
+            <section class="section">
+              <h2 class="section-head">Buttons</h2>
+              <p class="prose muted">Typed components wrapping the same classes. The press tilt is a <code>useTilt</code> hook, so no global script is needed. Import the stylesheet once to get the tokens and <code>.c-*</code> styles.</p>
+              <div class="code">import { Button } from "@metropolis/react";
+import { LinkButton } from "@metropolis/react";
+
+&lt;Button&gt;button&lt;/Button&gt;
+&lt;Button variant="accent"&gt;accent&lt;/Button&gt;
+&lt;Button variant="accent" icon={&lt;PlusIcon /&gt;}&gt;new&lt;/Button&gt;
+&lt;Button variant="accent" fullWidth&gt;save changes&lt;/Button&gt;
+&lt;Button disabled&gt;button&lt;/Button&gt;
+&lt;LinkButton&gt;cancel&lt;/LinkButton&gt;</div>
+            </section>
+
+            <section class="section">
+              <h2 class="section-head">Toggle switch</h2>
+              <p class="prose muted">Controlled, the React way — the app owns the on/off state. Renders <code>role="switch"</code> so assistive tech hears it.</p>
+              <div class="code">const [on, setOn] = useState(false);
+
+&lt;Toggle checked={on} onChange={setOn} aria-label="Wi-Fi" /&gt;
+&lt;Toggle checked disabled aria-label="Locked" /&gt;</div>
+            </section>
+
+            <section class="section">
+              <h2 class="section-head">Props</h2>
+              <ul class="anatomy" style="max-width:56ch">
+                <li><b>Button</b>: <code>variant</code> "outline" | "accent", <code>icon</code>, <code>fullWidth</code>, <code>tilt</code>, plus all native <code>&lt;button&gt;</code> props (<code>disabled</code>, <code>onClick</code>…).</li>
+                <li><b>Toggle</b>: <code>checked</code>, <code>onChange</code>, <code>labels</code>, <code>disabled</code>, <code>aria-label</code>.</li>
+                <li><b>useTilt</b>: returns an <code>onPointerDown</code> for any pressable element; honours reduced-motion.</li>
+              </ul>
+              <p class="code-src">Source: <a href="https://github.com/rohanpaldesign/metropolis/tree/main/code/react">code/react/</a> — Button.tsx, LinkButton.tsx, Toggle.tsx, useTilt.ts</p>
+            </section>
+          </div>
+        </div>
+              <section class="section">
+          <h2 class="section-head">Other platforms</h2>
+          <p class="prose muted">Desktop and mobile build from the same <a href="https://github.com/rohanpaldesign/metropolis/tree/main/tokens/dist">design tokens</a> — follow the Button &amp; Toggle exemplars in <a href="https://github.com/rohanpaldesign/metropolis/tree/main/code/winui">winui</a>, <a href="https://github.com/rohanpaldesign/metropolis/tree/main/code/ios">ios</a> and <a href="https://github.com/rohanpaldesign/metropolis/tree/main/code/android">android</a>. All rules are in <a href="https://github.com/rohanpaldesign/metropolis/blob/main/AGENTS.md">AGENTS.md</a>; this component&rsquo;s states and accessibility are in <a href="https://github.com/rohanpaldesign/metropolis/blob/main/components.json">components.json</a>.</p>
         </section>
       </div>
 
@@ -217,6 +285,6 @@ motion: thumb slides, ~167ms, ease-out</div>
     <div>Designed and built by <a href="https://github.com/rohanpaldesign">Rohan Pal</a> &middot; open-source, MIT. &middot; <a href="changelog.html">changelog</a></div>
     <div class="note">Inspired by Microsoft's Metro. Not affiliated with or endorsed by Microsoft.</div>
   </footer>
-  <script src="js/metropolis.js?v=44"></script>
+  <script src="js/metropolis.js?v=45"></script>
 </body>
 </html>

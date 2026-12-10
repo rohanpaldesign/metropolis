@@ -1,0 +1,52 @@
+{
+  "name": "metropolis-react",
+  "version": "1.0.0",
+  "description": "React + TypeScript components for the Metropolis design system (Metro-inspired).",
+  "license": "MIT",
+  "author": "Rohan Pal (https://github.com/rohanpaldesign)",
+  "homepage": "https://rohanpaldesign.github.io/metropolis/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/rohanpaldesign/metropolis",
+    "directory": "code/react"
+  },
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "prepublishOnly": "npm run build"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18",
+    "metropolis-css": ">=1"
+  },
+  "peerDependenciesMeta": {
+    "metropolis-css": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "typescript": "^5.4.0",
+    "@types/react": "^18.2.0"
+  },
+  "keywords": [
+    "design-system",
+    "metro",
+    "react",
+    "components",
+    "ui"
+  ]
+}

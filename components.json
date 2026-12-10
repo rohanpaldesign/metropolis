@@ -1,0 +1,811 @@
+{
+  "$schema_note": "Machine-readable index of Metropolis components for agents. Pair with AGENTS.md (rules) and tokens/dist/ (values). Each component's page has guidelines/specs/code/a11y tabs; web code is the reference, React wraps the same classes, native builds from tokens to these specs.",
+  "name": "Metropolis",
+  "version": "1.0.0",
+  "license": "MIT",
+  "principles": [
+    "Flat: no gradients, bevels, shadows or faux-3D.",
+    "Square: corners are 0; the radio dot is the one round form.",
+    "One accent: a single accent colour carries emphasis; use it sparingly.",
+    "Type is the UI: content and clear lowercase type lead, chrome recedes.",
+    "Honest motion: fast, directional, meaningful (the press tilt, turnstile, slide); respect prefers-reduced-motion."
+  ],
+  "tokens": {
+    "source": "tokens/tokens.json",
+    "web": [
+      "dist/metropolis.min.css",
+      "tokens/dist/metropolis.tokens.css",
+      "tokens/dist/_metropolis.tokens.scss",
+      "tokens/dist/metropolis.tokens.js",
+      "tokens/dist/metropolis.tokens.json"
+    ],
+    "winui": "tokens/dist/Metropolis.xaml",
+    "ios": "tokens/dist/Metropolis.swift",
+    "android": "tokens/dist/Metropolis.kt"
+  },
+  "platforms": {
+    "web": {
+      "code": "code/web/<id>/",
+      "styles": "css/metropolis.css",
+      "script": "js/metropolis.js",
+      "status": "reference",
+      "package": "metropolis-css",
+      "cdn": "https://cdn.jsdelivr.net/gh/rohanpaldesign/metropolis@main/dist/metropolis.min.css"
+    },
+    "react": {
+      "code": "code/react/",
+      "status": "typed components wrapping the same classes (core controls); class-based composition for the rest. Load metropolis-css for styles.",
+      "package": "metropolis-react"
+    },
+    "winui": {
+      "tokens": "tokens/dist/Metropolis.xaml",
+      "exemplars": "code/winui/MetropolisControls.xaml",
+      "status": "build from tokens to spec; Button/Toggle are the pattern"
+    },
+    "ios": {
+      "tokens": "tokens/dist/Metropolis.swift",
+      "exemplars": "code/ios/MetropolisControls.swift",
+      "status": "build from tokens to spec; Button/Toggle are the pattern"
+    },
+    "android": {
+      "tokens": "tokens/dist/Metropolis.kt",
+      "exemplars": "code/android/MetropolisControls.kt",
+      "status": "build from tokens to spec; Button/Toggle are the pattern"
+    }
+  },
+  "components": [
+    {
+      "id": "buttons",
+      "name": "button & toggle",
+      "category": "control",
+      "page": "buttons.html",
+      "purpose": "The plainest controls and the ones that set the tone: a flat square outline, or a solid accent block for the one primary action. Toggle is an honest on/off.",
+      "rule": "One accent button per surface, for the primary action; everything else is outline.",
+      "states": [
+        "outline",
+        "accent",
+        "link",
+        "icon (leading)",
+        "icon-only",
+        "full-width",
+        "disabled",
+        "hover",
+        "focus",
+        "pressed",
+        "toggle off/on/disabled"
+      ],
+      "web": {
+        "classes": [
+          "c-btn",
+          "c-btn.accent",
+          "c-btn.icon",
+          "c-btn.fw",
+          "c-link",
+          "c-toggle",
+          "c-toggle.on",
+          "c-toggle.disabled"
+        ],
+        "reference": "code/web/buttons/"
+      },
+      "react": {
+        "components": [
+          "Button",
+          "LinkButton",
+          "Toggle",
+          "useTilt"
+        ]
+      },
+      "native": "tokens+exemplar",
+      "a11y": [
+        "Use a real <button>; never a div.",
+        "Icon-only button needs aria-label.",
+        "Keep a visible focus ring.",
+        "Toggle exposes role=switch + aria-checked.",
+        "Target >= ~34px."
+      ]
+    },
+    {
+      "id": "checkbox",
+      "name": "checkbox",
+      "category": "input",
+      "page": "checkbox.html",
+      "purpose": "Independent on/off options where any number can be on. Square box fills with the accent and shows a white tick when checked.",
+      "rule": "Use for a set of independent options or deferred (submit-time) changes; use a toggle for a single instant setting.",
+      "states": [
+        "unchecked",
+        "checked",
+        "disabled",
+        "focus"
+      ],
+      "web": {
+        "classes": [
+          "c-choices",
+          "c-check",
+          "box"
+        ],
+        "reference": "code/web/checkbox/"
+      },
+      "react": {
+        "components": [
+          "Checkbox",
+          "Choices"
+        ]
+      },
+      "native": "tokens+exemplar",
+      "a11y": [
+        "Real hidden <input type=checkbox>, label wraps it.",
+        "Keep focus-visible outline on the box.",
+        "Each box is its own yes/no."
+      ]
+    },
+    {
+      "id": "radio",
+      "name": "radio buttons",
+      "category": "input",
+      "page": "radio.html",
+      "purpose": "Exactly one of a short set; picking one clears the rest. The circle is the one round form in a square system.",
+      "rule": "Radios are one-of-many; checkboxes are any-of-many. Past 5-6 options, use a list picker.",
+      "states": [
+        "unselected",
+        "selected",
+        "disabled",
+        "focus"
+      ],
+      "web": {
+        "classes": [
+          "c-choices",
+          "c-radio",
+          "dot"
+        ],
+        "reference": "code/web/radio/"
+      },
+      "react": {
+        "components": [
+          "RadioGroup",
+          "Radio"
+        ]
+      },
+      "native": "tokens+exemplar",
+      "a11y": [
+        "Inputs share one name to form a group.",
+        "A group can't return to nothing-selected; add an explicit option if needed.",
+        "Keep focus-visible outline on the dot."
+      ]
+    },
+    {
+      "id": "inputs",
+      "name": "text input",
+      "category": "input",
+      "page": "inputs.html",
+      "purpose": "Flat square text fields with a quiet lowercase label above. On focus the border turns accent and the background clears.",
+      "rule": "Label above every field; set type to summon the right mobile keyboard. No floating-label animation.",
+      "states": [
+        "default",
+        "focus",
+        "placeholder",
+        "textarea",
+        "password (reveal)",
+        "disabled"
+      ],
+      "web": {
+        "classes": [
+          "c-field",
+          "c-flabel",
+          "c-input",
+          "c-textarea",
+          "c-pass",
+          "reveal"
+        ],
+        "reference": "code/web/inputs/"
+      },
+      "react": {
+        "components": [
+          "TextField",
+          "TextArea",
+          "PasswordField"
+        ]
+      },
+      "native": "tokens+exemplar",
+      "a11y": [
+        "Associate label with field (wrap or for/id).",
+        "Focus state must not rely on colour alone \u2014 the border also thickens/changes.",
+        "Placeholder is not a label."
+      ]
+    },
+    {
+      "id": "slider",
+      "name": "slider",
+      "category": "input",
+      "page": "slider.html",
+      "purpose": "A thin track with a square accent thumb, for an approximate felt value along a range.",
+      "rule": "Use when the feel of more/less matters more than the exact number; show a live readout or use a text field when the figure counts.",
+      "states": [
+        "default",
+        "stepped",
+        "full-width",
+        "disabled"
+      ],
+      "web": {
+        "classes": [
+          "c-slider",
+          "c-slider.fw"
+        ],
+        "reference": "code/web/slider/"
+      },
+      "react": {
+        "components": [
+          "Slider"
+        ]
+      },
+      "native": "tokens+exemplar",
+      "a11y": [
+        "Native <input type=range>.",
+        "Always give an aria-label.",
+        "If a readout matters, bind it live to the value."
+      ]
+    },
+    {
+      "id": "linkbutton",
+      "name": "link button",
+      "category": "control",
+      "page": "linkbutton.html",
+      "purpose": "Accent-coloured text with no box, for a low-weight action or a jump (forgot password, see all).",
+      "rule": "Use for secondary/low-weight actions; never as the primary action on a surface.",
+      "states": [
+        "default",
+        "hover",
+        "focus"
+      ],
+      "web": {
+        "classes": [
+          "c-link"
+        ],
+        "reference": "code/web/linkbutton/"
+      },
+      "react": {
+        "components": [
+          "LinkButton"
+        ]
+      },
+      "native": "tokens+exemplar",
+      "a11y": [
+        "Real <button> (or <a> if it navigates).",
+        "Underline or clear affordance on hover/focus."
+      ]
+    },
+    {
+      "id": "rating",
+      "name": "rating",
+      "category": "input",
+      "page": "rating.html",
+      "purpose": "A compact score out of five: a row of drawn stars, filled with the accent for the score, outlined for the rest.",
+      "rule": "Read-only to show a score; interactive to collect one. Keep it to five.",
+      "states": [
+        "display",
+        "interactive",
+        "hover (web)",
+        "empty"
+      ],
+      "web": {
+        "classes": [
+          "c-rate",
+          "c-rate-set"
+        ],
+        "reference": "code/web/rating/"
+      },
+      "react": {
+        "components": null,
+        "note": "compose from the web classes; see the page's react tab"
+      },
+      "native": "tokens+spec",
+      "a11y": [
+        "Interactive rating is a radiogroup or a group of buttons with labels like '3 of 5 stars'.",
+        "Don't rely on colour alone; filled vs outlined shape carries the score."
+      ]
+    },
+    {
+      "id": "picker",
+      "name": "list picker",
+      "category": "input",
+      "page": "picker.html",
+      "purpose": "Collapses one-choice-from-many to a single field showing the current value; opening reveals the full list.",
+      "rule": "Use when there are too many options for radios but one choice is needed.",
+      "states": [
+        "closed",
+        "open",
+        "selected",
+        "disabled"
+      ],
+      "web": {
+        "classes": [
+          "c-picker"
+        ],
+        "reference": "code/web/picker/"
+      },
+      "react": {
+        "components": null,
+        "note": "compose from the web classes; see the page's react tab"
+      },
+      "native": "tokens+spec",
+      "a11y": [
+        "Keyboard: open/close and arrow through options.",
+        "Expose the expanded/collapsed state to assistive tech."
+      ]
+    },
+    {
+      "id": "datetime",
+      "name": "date & time",
+      "category": "input",
+      "page": "datetime.html",
+      "purpose": "Ordered, looping values picked on flickable wheels, one column per part.",
+      "rule": "Use wheels for date/time; show the resolved value plainly in the field.",
+      "states": [
+        "field",
+        "open wheels",
+        "selected"
+      ],
+      "web": {
+        "classes": [
+          "c-field",
+          "c-flabel",
+          "c-input",
+          "c-wheel",
+          "c-wheels"
+        ],
+        "reference": "code/web/datetime/"
+      },
+      "react": {
+        "components": null,
+        "note": "compose from the web classes; see the page's react tab"
+      },
+      "native": "tokens+spec",
+      "a11y": [
+        "Provide a typable fallback for accessibility.",
+        "Announce the selected value."
+      ]
+    },
+    {
+      "id": "autosuggest",
+      "name": "autosuggest",
+      "category": "input",
+      "page": "autosuggest.html",
+      "purpose": "A text field that narrows a short list of matches as you type.",
+      "rule": "Use to find a long known value in a few letters; keep the match list short.",
+      "states": [
+        "idle",
+        "typing/suggesting",
+        "no matches",
+        "selected"
+      ],
+      "web": {
+        "classes": [
+          "c-suggest",
+          "c-input",
+          "c-menu"
+        ],
+        "reference": "code/web/autosuggest/"
+      },
+      "react": {
+        "components": null,
+        "note": "compose from the web classes; see the page's react tab"
+      },
+      "native": "tokens+spec",
+      "a11y": [
+        "Use role=combobox + aria-expanded + aria-activedescendant.",
+        "Arrow keys move through matches; Enter selects."
+      ]
+    },
+    {
+      "id": "expander",
+      "name": "expander",
+      "category": "layout",
+      "page": "expander.html",
+      "purpose": "A header that opens to show its content and closes to hide it, collapsing a long page into openable titles.",
+      "rule": "Use to keep a dense screen scannable; the chevron/arrow shows state.",
+      "states": [
+        "collapsed",
+        "expanded",
+        "focus"
+      ],
+      "web": {
+        "classes": [
+          "c-exp",
+          "c-exp-head",
+          "c-exp-body"
+        ],
+        "reference": "code/web/expander/"
+      },
+      "react": {
+        "components": null,
+        "note": "compose from the web classes; see the page's react tab"
+      },
+      "native": "tokens+spec",
+      "a11y": [
+        "Header is a <button> with aria-expanded.",
+        "Content region is associated via aria-controls."
+      ]
+    },
+    {
+      "id": "badge",
+      "name": "badge",
+      "category": "feedback",
+      "page": "badge.html",
+      "purpose": "A small count riding on a tile or icon: unread mail, missed calls, updates waiting.",
+      "rule": "The quietest notification \u2014 a single number; don't overload with text.",
+      "states": [
+        "count",
+        "glyph",
+        "on-tile",
+        "on-icon"
+      ],
+      "web": {
+        "classes": [
+          "c-badge",
+          "c-badge-glyph",
+          "c-badge-row",
+          "c-badge-tile"
+        ],
+        "reference": "code/web/badge/"
+      },
+      "react": {
+        "components": null,
+        "note": "compose from the web classes; see the page's react tab"
+      },
+      "native": "tokens+spec",
+      "a11y": [
+        "Give the badge an accessible label ('3 unread'), not just a number glyph."
+      ]
+    },
+    {
+      "id": "progress",
+      "name": "progress",
+      "category": "feedback",
+      "page": "progress.html",
+      "purpose": "Two forms of waiting: a sweep of dots when the length is unknown, a thin bar when it is known.",
+      "rule": "Indeterminate = dots; determinate = bar filling from the left.",
+      "states": [
+        "indeterminate (dots)",
+        "determinate (bar)",
+        "ring"
+      ],
+      "web": {
+        "classes": [
+          "c-dots",
+          "c-bar",
+          "c-ring"
+        ],
+        "reference": "code/web/progress/"
+      },
+      "react": {
+        "components": null,
+        "note": "compose from the web classes; see the page's react tab"
+      },
+      "native": "tokens+spec",
+      "a11y": [
+        "Use role=progressbar with aria-valuenow/min/max when determinate.",
+        "Respect prefers-reduced-motion for the sweep."
+      ]
+    },
+    {
+      "id": "appbar",
+      "name": "app bar",
+      "category": "navigation",
+      "page": "appbar.html",
+      "purpose": "A screen's actions along the bottom: a short row of circular icon buttons plus an overflow menu.",
+      "rule": "Keep to the few most-used commands; the rest go in overflow. Icon buttons are circular here.",
+      "states": [
+        "collapsed",
+        "expanded (labels)",
+        "overflow open"
+      ],
+      "web": {
+        "classes": [
+          "c-appbar"
+        ],
+        "reference": "code/web/appbar/"
+      },
+      "react": {
+        "components": null,
+        "note": "compose from the web classes; see the page's react tab"
+      },
+      "native": "tokens+spec",
+      "a11y": [
+        "Every icon button needs an aria-label.",
+        "Overflow is a real menu button with aria-expanded."
+      ]
+    },
+    {
+      "id": "menu",
+      "name": "context menu",
+      "category": "navigation",
+      "page": "menu.html",
+      "purpose": "A short list of actions for one item, raised by press-and-hold.",
+      "rule": "Offer secondary actions (pin, share, delete) without cluttering each row.",
+      "states": [
+        "closed",
+        "open"
+      ],
+      "web": {
+        "classes": [
+          "c-menu",
+          "c-btn"
+        ],
+        "reference": "code/web/menu/"
+      },
+      "react": {
+        "components": null,
+        "note": "compose from the web classes; see the page's react tab"
+      },
+      "native": "tokens+spec",
+      "a11y": [
+        "Open on contextmenu/long-press and a keyboard affordance.",
+        "role=menu / menuitem; Escape closes."
+      ]
+    },
+    {
+      "id": "dialogs",
+      "name": "dialogs & toasts",
+      "category": "feedback",
+      "page": "dialogs.html",
+      "purpose": "A message dialog takes over for a decision that can't wait; a toast slides in briefly and leaves on its own.",
+      "rule": "Dialog = must act before continuing; toast = tell and move on. Never a dialog for what a toast could carry.",
+      "states": [
+        "dialog",
+        "toast",
+        "toast dismissed"
+      ],
+      "web": {
+        "classes": [
+          "c-dialog",
+          "c-toast",
+          "c-btn"
+        ],
+        "reference": "code/web/dialogs/"
+      },
+      "react": {
+        "components": null,
+        "note": "compose from the web classes; see the page's react tab"
+      },
+      "native": "tokens+spec",
+      "a11y": [
+        "Dialog: role=dialog, aria-modal, focus trapped, Escape/primary action.",
+        "Toast: role=status (polite), auto-dismiss, never steals focus."
+      ]
+    },
+    {
+      "id": "lists",
+      "name": "lists",
+      "category": "layout",
+      "page": "lists.html",
+      "purpose": "One row per item: a glyph or photo, a primary line, a quieter second line, a hairline between rows.",
+      "rule": "Group long lists; keep the row quiet so the content leads.",
+      "states": [
+        "single-line",
+        "two-line",
+        "with glyph",
+        "with photo",
+        "grouped"
+      ],
+      "web": {
+        "classes": [
+          "c-list",
+          "c-group"
+        ],
+        "reference": "code/web/lists/"
+      },
+      "react": {
+        "components": null,
+        "note": "compose from the web classes; see the page's react tab"
+      },
+      "native": "tokens+spec",
+      "a11y": [
+        "Use a list structure (ul/li or role=list).",
+        "Whole row is the target; keep it reachable by keyboard."
+      ]
+    },
+    {
+      "id": "tiles",
+      "name": "live tiles",
+      "category": "layout",
+      "page": "tiles.html",
+      "purpose": "The face of an app: tap to open, and a small living surface that shows what's inside (peek, flip, cycle).",
+      "rule": "The tile is the content, not chrome. Animate meaningfully, not constantly.",
+      "states": [
+        "small",
+        "medium",
+        "wide",
+        "iconic+count",
+        "flip",
+        "peek",
+        "cycle"
+      ],
+      "web": {
+        "classes": [
+          "c-tile"
+        ],
+        "reference": "code/web/tiles/"
+      },
+      "react": {
+        "components": null,
+        "note": "compose from the web classes; see the page's react tab"
+      },
+      "native": "tokens+spec",
+      "a11y": [
+        "The tile is a link/button with an accessible name.",
+        "Live animation respects prefers-reduced-motion."
+      ]
+    },
+    {
+      "id": "hub",
+      "name": "hub",
+      "category": "navigation",
+      "page": "hub.html",
+      "purpose": "The front page of an app and the core Metro idea: one wide canvas panned sideways, gathering everything the app is about.",
+      "rule": "Pan horizontally; the title and next section peek to invite movement.",
+      "states": [
+        "sections",
+        "panned"
+      ],
+      "web": {
+        "classes": [
+          "c-hub",
+          "c-pano"
+        ],
+        "reference": "code/web/hub/"
+      },
+      "react": {
+        "components": null,
+        "note": "compose from the web classes; see the page's react tab"
+      },
+      "native": "web-only-concept",
+      "a11y": [
+        "Provide a keyboard/scroll fallback for horizontal panning.",
+        "Each section has a heading."
+      ]
+    },
+    {
+      "id": "panorama",
+      "name": "panorama",
+      "category": "navigation",
+      "page": "panorama.html",
+      "purpose": "One canvas wider than the screen, panned sideways; the title runs off the edge and the next section peeks in.",
+      "rule": "Use for a magazine-like overview; let content bleed past the edge.",
+      "states": [
+        "sections",
+        "peeking next"
+      ],
+      "web": {
+        "classes": [
+          "c-pano",
+          "c-pano-track",
+          "c-pano-sec",
+          "c-pano-title"
+        ],
+        "reference": "code/web/panorama/"
+      },
+      "react": {
+        "components": null,
+        "note": "compose from the web classes; see the page's react tab"
+      },
+      "native": "web-only-concept",
+      "a11y": [
+        "Horizontal pan needs a keyboard/scroll fallback.",
+        "Headings per section."
+      ]
+    },
+    {
+      "id": "pivot",
+      "name": "pivot",
+      "category": "navigation",
+      "page": "pivot.html",
+      "purpose": "A set of views you flick between, each a filter of the same content (all, unread, flagged).",
+      "rule": "Use for facets of one content set; keep headers in large light type.",
+      "states": [
+        "tabs",
+        "active",
+        "panel"
+      ],
+      "web": {
+        "classes": [
+          "c-pivot",
+          "c-pivot-panel",
+          "c-list"
+        ],
+        "reference": "code/web/pivot/"
+      },
+      "react": {
+        "components": null,
+        "note": "compose from the web classes; see the page's react tab"
+      },
+      "native": "tokens+spec",
+      "a11y": [
+        "role=tablist / tab / tabpanel; arrow keys move between tabs.",
+        "Selected tab has aria-selected."
+      ]
+    },
+    {
+      "id": "status",
+      "name": "status bar",
+      "category": "layout",
+      "page": "status.html",
+      "purpose": "The thinnest strip, owned by the phone: signal, connection, battery, time.",
+      "rule": "The app owns this least; keep it minimal and system-like.",
+      "states": [
+        "default",
+        "light/dark"
+      ],
+      "web": {
+        "classes": [
+          "c-statusbar"
+        ],
+        "reference": "code/web/status/"
+      },
+      "react": {
+        "components": null,
+        "note": "compose from the web classes; see the page's react tab"
+      },
+      "native": "web-only-concept",
+      "a11y": [
+        "Decorative in a web mock; on-device it's a system surface."
+      ]
+    },
+    {
+      "id": "map",
+      "name": "map",
+      "category": "layout",
+      "page": "map.html",
+      "purpose": "Mostly someone else's pixels: let the map be the map and add only flat, accent pins.",
+      "rule": "Restraint \u2014 no chrome bolted on top of the map.",
+      "states": [
+        "map",
+        "pin"
+      ],
+      "web": {
+        "classes": [
+          "c-map",
+          "c-pin"
+        ],
+        "reference": "code/web/map/"
+      },
+      "react": {
+        "components": null,
+        "note": "compose from the web classes; see the page's react tab"
+      },
+      "native": "tokens+spec",
+      "a11y": [
+        "Pins need accessible names.",
+        "Don't convey place by colour alone."
+      ]
+    },
+    {
+      "id": "transport",
+      "name": "media controls",
+      "category": "media",
+      "page": "transport.html",
+      "purpose": "Controls for anything that plays: circular icon buttons plus a scrubber for position.",
+      "rule": "Borrow the app bar's circular icon buttons; add a scrubber.",
+      "states": [
+        "play",
+        "pause",
+        "prev/next",
+        "scrubber"
+      ],
+      "web": {
+        "classes": [
+          "c-transport",
+          "c-circ"
+        ],
+        "reference": "code/web/transport/"
+      },
+      "react": {
+        "components": null,
+        "note": "compose from the web classes; see the page's react tab"
+      },
+      "native": "tokens+spec",
+      "a11y": [
+        "Each control has an aria-label; play/pause toggles its label.",
+        "Scrubber is a slider with aria-valuetext (time)."
+      ]
+    }
+  ]
+}

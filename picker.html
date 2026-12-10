@@ -5,7 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>List picker, Metropolis</title>
 <meta name="description" content="The list picker in Metropolis: a flat field with an accent edge that opens a full list to choose one value from many.">
-<link rel="stylesheet" href="css/metropolis.css?v=47">
+<link rel="stylesheet" href="css/metropolis.css?v=49">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
 <body>
   <header class="topbar">
@@ -132,6 +135,12 @@ few:      5+ options; fewer should be radios</div>
 
       <!-- ===================== CODE ===================== -->
       <div class="ppanel" role="tabpanel" data-tab="code" hidden>
+        <div class="langsw">
+          <div class="langsw-bar" role="tablist" aria-label="Platform">
+            <button class="langtab" role="tab" aria-selected="true" data-lang="web">web · html/css</button>
+            <button class="langtab" role="tab" aria-selected="false" data-lang="react">react · tsx</button>
+          </div>
+          <div class="langsw-panel" role="tabpanel" data-lang="web">
         <section class="section">
           <h2 class="section-head">Markup</h2>
           <p class="prose muted">A native <code>&lt;select&gt;</code> with the <code>c-picker</code> class. The accent left edge and the drawn chevron are CSS on the native control, so the browser keeps the open list, type-ahead and keyboard. Give it a label.</p>
@@ -149,6 +158,26 @@ few:      5+ options; fewer should be radios</div>
             <li><b>option</b>: one value each; the selected one shows in the closed field.</li>
             <li><b>aria-label</b> / <b>&lt;label&gt;</b>: names the field, since the closed state shows only the value.</li>
           </ul>
+        </section>
+      </div>
+          <div class="langsw-panel" role="tabpanel" data-lang="react" hidden>
+            <section class="section">
+              <h2 class="section-head">In React</h2>
+              <p class="prose muted">Collapses many options to one field; opening reveals the list. Expose the open/closed state.</p>
+              <div class="code">&lt;button className=&quot;c-picker&quot; aria-haspopup=&quot;listbox&quot;
+        aria-expanded={open} onClick={() =&gt; setOpen(o =&gt; !o)}&gt;
+  {value}
+&lt;/button&gt;
+{open &amp;&amp; &lt;ul role=&quot;listbox&quot;&gt;{/* options */}&lt;/ul&gt;}</div>
+            </section>
+            <section class="section">
+              <p class="code-src">Reference: <a href="https://github.com/rohanpaldesign/metropolis/blob/main/code/web/picker/picker.html">code/web/picker/</a> · rules in <a href="https://github.com/rohanpaldesign/metropolis/blob/main/components.json">components.json</a></p>
+            </section>
+          </div>
+        </div>
+              <section class="section">
+          <h2 class="section-head">Other platforms</h2>
+          <p class="prose muted">Desktop and mobile build from the same <a href="https://github.com/rohanpaldesign/metropolis/tree/main/tokens/dist">design tokens</a> to this component&rsquo;s spec; the <a href="https://github.com/rohanpaldesign/metropolis/tree/main/code/winui">winui</a> / <a href="https://github.com/rohanpaldesign/metropolis/tree/main/code/ios">ios</a> / <a href="https://github.com/rohanpaldesign/metropolis/tree/main/code/android">android</a> Button &amp; Toggle exemplars show the pattern. All rules are in <a href="https://github.com/rohanpaldesign/metropolis/blob/main/AGENTS.md">AGENTS.md</a>; this component&rsquo;s states and accessibility are in <a href="https://github.com/rohanpaldesign/metropolis/blob/main/components.json">components.json</a>.</p>
         </section>
       </div>
 
@@ -187,6 +216,6 @@ few:      5+ options; fewer should be radios</div>
     <div>Designed and built by <a href="https://github.com/rohanpaldesign">Rohan Pal</a> &middot; open-source, MIT. &middot; <a href="changelog.html">changelog</a></div>
     <div class="note">Inspired by Microsoft's Metro. Not affiliated with or endorsed by Microsoft.</div>
   </footer>
-  <script src="js/metropolis.js?v=44"></script>
+  <script src="js/metropolis.js?v=45"></script>
 </body>
 </html>

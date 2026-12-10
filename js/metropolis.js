@@ -97,6 +97,14 @@
       panels.forEach(p => { p.hidden = p.dataset.ctx !== tab.dataset.ctx; });
     }));
   });
+  /* ---- code platform switcher (web / react), per code block group ---- */
+  $$(".langsw").forEach(sw => {
+    const tabs = $$(".langtab", sw), panels = $$(".langsw-panel", sw);
+    tabs.forEach(tab => tab.addEventListener("click", () => {
+      tabs.forEach(t => t.setAttribute("aria-selected", String(t === tab)));
+      panels.forEach(p => { p.hidden = p.dataset.lang !== tab.dataset.lang; });
+    }));
+  });
   $$(".c-toggle").forEach(t => t.addEventListener("click", () => {
     t.classList.toggle("on");
     const s = t.querySelector(".state"); if (s) s.textContent = t.classList.contains("on") ? "on" : "off";

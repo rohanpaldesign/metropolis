@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Downloads, Metropolis</title>
+<meta name="description" content="Download Metropolis: the CSS and JS, the design tokens in every format, the React components, native token exports for WinUI, SwiftUI and Compose, and the Figma kit.">
+<link rel="stylesheet" href="css/metropolis.css?v=49">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html"><span class="brand-word">metropolis</span></a>
+    <nav class="pivot-nav">
+      <a href="index.html">overview</a>
+      <a href="principles.html">principles</a>
+      <a href="foundations.html">foundations</a>
+      <a href="components.html">components</a>
+      <a href="patterns.html">patterns</a>
+      <a href="demo/">demo</a>
+    </nav>
+    <button class="theme-toggle" aria-label="Switch theme" title="Switch theme"></button>
+  </header>
+
+  <main class="page">
+    <h1 class="page-title" data-enter>downloads</h1>
+    <p class="lead" data-enter>Everything you need to build with Metropolis, in one place. The web build is a single link; the tokens drive every other platform. All MIT-licensed, generated from one source so the values match everywhere.</p>
+
+    <section class="section" data-enter>
+      <h2 class="section-head">Web, via CDN</h2>
+      <p class="prose muted">The fastest start: no build step, no install. Add the two lines and use the classes. Set <code>data-theme</code> on <code>&lt;html&gt;</code> to switch dark/light.</p>
+      <div class="code">&lt;link rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/rohanpaldesign/metropolis@main/dist/metropolis.min.css"&gt;
+&lt;script defer src="https://cdn.jsdelivr.net/gh/rohanpaldesign/metropolis@main/dist/metropolis.min.js"&gt;&lt;/script&gt;</div>
+      <p class="prose muted">For production, pin to a release tag (for example <code>@v0.50.0-beta</code>) once one is cut, so the build never changes under you. Full walkthrough on <a href="get-started.html">get started</a>.</p>
+    </section>
+
+    <section class="section" data-enter>
+      <h2 class="section-head">Web, self-hosted</h2>
+      <p class="prose muted">Prefer to vendor the files? Download the stylesheet and scripts and serve them yourself. No other assets are needed, the type uses a system font stack.</p>
+      <ul class="anatomy">
+        <li><a href="dist/metropolis.min.css" download><b>metropolis.min.css</b></a>: the whole system, minified, styles and tokens.</li>
+        <li><a href="dist/metropolis.min.js" download><b>metropolis.min.js</b></a>: the interactions (press tilt, toggles, flip tiles, expanders, menus, tabs, theme).</li>
+        <li><a href="dist/icons.min.js" download><b>icons.min.js</b></a>: the Metro glyph set, drawn wherever you use <code>data-icon</code>.</li>
+        <li>Unminified sources: <a href="https://github.com/rohanpaldesign/metropolis/blob/main/css/metropolis.css">css/metropolis.css</a>, <a href="https://github.com/rohanpaldesign/metropolis/blob/main/js/metropolis.js">js/metropolis.js</a>.</li>
+      </ul>
+    </section>
+
+    <section class="section" data-enter>
+      <h2 class="section-head">npm</h2>
+      <p class="prose muted">Two packages, published at the beta launch. Until then, the CDN link above works today and the component source is on <a href="https://github.com/rohanpaldesign/metropolis/tree/main/code">GitHub</a>.</p>
+      <div class="code">npm i metropolis-css      # the stylesheet + tokens
+npm i metropolis-react    # typed React components (peer: react, metropolis-css)</div>
+      <div class="code">import "metropolis-css/metropolis.css";
+import { Button, Toggle, TextField } from "metropolis-react";</div>
+    </section>
+
+    <section class="section" data-enter>
+      <h2 class="section-head">Design tokens</h2>
+      <p class="prose muted">Every design value, generated from one source. The CSS variable names match the stylesheet, so any of these is drop-in. Keep your own styles and take only the values, or theme another system with them.</p>
+      <ul class="anatomy">
+        <li><a href="tokens/dist/metropolis.tokens.css" download><b>metropolis.tokens.css</b></a>: CSS custom properties.</li>
+        <li><a href="tokens/dist/_metropolis.tokens.scss" download><b>_metropolis.tokens.scss</b></a>: Sass variables.</li>
+        <li><a href="tokens/dist/metropolis.tokens.js" download><b>metropolis.tokens.js</b></a>: ESM, <code>tokens.color.accent</code> …</li>
+        <li><a href="tokens/dist/metropolis.tokens.json" download><b>metropolis.tokens.json</b></a>: raw JSON, for design-token plugins and build tools.</li>
+      </ul>
+      <p class="prose muted">More on the <a href="tokens.html">tokens</a> page.</p>
+    </section>
+
+    <section class="section" data-enter>
+      <h2 class="section-head">Native (desktop &amp; mobile)</h2>
+      <p class="prose muted">Building truly native rather than a web shell? The same tokens are generated for each platform, so the look is identical. Build to the component specs on each page, and follow the exemplar controls. Full recipe in <a href="https://github.com/rohanpaldesign/metropolis/blob/main/AGENTS.md">AGENTS.md</a>.</p>
+      <ul class="anatomy">
+        <li><a href="tokens/dist/Metropolis.xaml" download><b>Metropolis.xaml</b></a>: WinUI 3 / XAML <code>ResourceDictionary</code> for Windows. Exemplars: <a href="https://github.com/rohanpaldesign/metropolis/tree/main/code/winui">code/winui</a>.</li>
+        <li><a href="tokens/dist/Metropolis.swift" download><b>Metropolis.swift</b></a>: SwiftUI <code>Metro</code> enum for iOS. Exemplars: <a href="https://github.com/rohanpaldesign/metropolis/tree/main/code/ios">code/ios</a>.</li>
+        <li><a href="tokens/dist/Metropolis.kt" download><b>Metropolis.kt</b></a>: Jetpack Compose <code>Metro</code> object for Android. Exemplars: <a href="https://github.com/rohanpaldesign/metropolis/tree/main/code/android">code/android</a>.</li>
+      </ul>
+    </section>
+
+    <section class="section" data-enter>
+      <h2 class="section-head">Figma kit</h2>
+      <p class="prose muted">A companion Figma kit, colour and type styles, light and dark variables, every icon and component, plus usage guidance, is on the way and will be published to the Figma Community at the beta launch. In the meantime, build the base from the tokens above and design from the live component specs.</p>
+    </section>
+
+    <section class="section" data-enter>
+      <h2 class="section-head">Building with an AI agent?</h2>
+      <p class="prose muted">Point it at the repository. <a href="https://github.com/rohanpaldesign/metropolis/blob/main/AGENTS.md">AGENTS.md</a> gives the rules and a per-platform recipe; <a href="https://github.com/rohanpaldesign/metropolis/blob/main/components.json">components.json</a> is a machine-readable index of all 24 components, their states, classes, props and accessibility.</p>
+    </section>
+
+    <section class="section" data-enter>
+      <h2 class="section-head">Source</h2>
+      <p class="prose muted">Everything lives in the <a href="https://github.com/rohanpaldesign/metropolis">GitHub repository</a>, MIT-licensed. Clone it, read the <a href="https://github.com/rohanpaldesign/metropolis/blob/main/README.md">README</a>, or browse the <a href="changelog.html">changelog</a>.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div>Designed and built by <a href="https://github.com/rohanpaldesign">Rohan Pal</a> &middot; open-source, MIT. &middot; <a href="changelog.html">changelog</a></div>
+    <div class="note">Inspired by Microsoft's Metro. Not affiliated with or endorsed by Microsoft. Segoe UI is a Microsoft typeface and is not redistributed here.</div>
+  </footer>
+  <script src="js/metropolis.js?v=45"></script>
+</body>
+</html>

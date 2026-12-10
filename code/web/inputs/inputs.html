@@ -1,0 +1,30 @@
+<!-- Metropolis · text fields — web reference (all states)
+     Requires: css/metropolis.css (+ js/metropolis.js for the password reveal). -->
+
+<!-- text / email: label above, set type for the right keyboard -->
+<label class="c-field">
+  <span class="c-flabel">name</span>
+  <input class="c-input" type="text" placeholder="Albert Shum">
+</label>
+<label class="c-field">
+  <span class="c-flabel">email</span>
+  <input class="c-input" type="email" placeholder="you@example.com">
+</label>
+
+<!-- multi-line -->
+<label class="c-field">
+  <span class="c-flabel">message</span>
+  <textarea class="c-textarea" rows="3" placeholder="Say something"></textarea>
+</label>
+
+<!-- password with reveal toggle (js flips type password<->text) -->
+<div class="c-pass">
+  <input class="c-input" type="password" aria-label="Password">
+  <button class="reveal" type="button">show</button>
+</div>
+
+<!-- disabled -->
+<label class="c-field">
+  <span class="c-flabel">account id</span>
+  <input class="c-input" type="text" value="metro-0017" disabled>
+</label>

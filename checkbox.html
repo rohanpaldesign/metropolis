@@ -5,7 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Checkbox, Metropolis</title>
 <meta name="description" content="The checkbox in Metropolis: a flat, square box that fills with the accent and a white tick when checked.">
-<link rel="stylesheet" href="css/metropolis.css?v=47">
+<link rel="stylesheet" href="css/metropolis.css?v=49">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
 <body>
   <header class="topbar">
@@ -140,6 +143,12 @@ target:   the full row is clickable</div>
 
       <!-- ===================== CODE ===================== -->
       <div class="ppanel" role="tabpanel" data-tab="code" hidden>
+        <div class="langsw">
+          <div class="langsw-bar" role="tablist" aria-label="Platform">
+            <button class="langtab" role="tab" aria-selected="true" data-lang="web">web · html/css</button>
+            <button class="langtab" role="tab" aria-selected="false" data-lang="react">react · tsx</button>
+          </div>
+          <div class="langsw-panel" role="tabpanel" data-lang="web">
         <section class="section">
           <h2 class="section-head">Markup</h2>
           <p class="prose muted">A real <code>&lt;input type="checkbox"&gt;</code> wrapped in its <code>&lt;label&gt;</code>. The input is visually hidden; the <code>.box</code> span is the square you see and the tick is drawn in CSS. Stack a set in a <code>.c-choices</code> column.</p>
@@ -160,6 +169,36 @@ target:   the full row is clickable</div>
             <li><b>.box</b>: the drawn square; fills with the accent and shows the tick when the input is checked.</li>
             <li><b>input</b>: a real checkbox, visually hidden but still focused and toggled.</li>
           </ul>
+        </section>
+      </div>
+          <div class="langsw-panel" role="tabpanel" data-lang="react" hidden>
+            <section class="section">
+              <h2 class="section-head">Checkbox</h2>
+              <p class="prose muted">Controlled components wrapping the same classes. Each checkbox is its own yes/no; group related ones with <code>&lt;Choices&gt;</code>. Built on a real hidden <code>&lt;input&gt;</code>, so focus and keyboard work for free.</p>
+              <div class="code">import { Checkbox, Choices } from "@metropolis/react";
+
+const [push, setPush] = useState(true);
+
+&lt;Choices&gt;
+  &lt;Checkbox checked={push} onChange={e =&gt; setPush(e.target.checked)}&gt;
+    push notifications
+  &lt;/Checkbox&gt;
+  &lt;Checkbox defaultChecked disabled&gt;keep me signed in&lt;/Checkbox&gt;
+&lt;/Choices&gt;</div>
+            </section>
+            <section class="section">
+              <h2 class="section-head">Props</h2>
+              <ul class="anatomy" style="max-width:56ch">
+                <li><b>Checkbox</b>: <code>children</code> (the label) plus every native checkbox prop — <code>checked</code>, <code>onChange</code>, <code>defaultChecked</code>, <code>disabled</code>.</li>
+                <li><b>Choices</b>: stacks a related set in a column.</li>
+              </ul>
+              <p class="code-src">Source: <a href="https://github.com/rohanpaldesign/metropolis/blob/main/code/react/Checkbox.tsx">code/react/Checkbox.tsx</a></p>
+            </section>
+          </div>
+        </div>
+              <section class="section">
+          <h2 class="section-head">Other platforms</h2>
+          <p class="prose muted">Desktop and mobile build from the same <a href="https://github.com/rohanpaldesign/metropolis/tree/main/tokens/dist">design tokens</a> — follow the Button &amp; Toggle exemplars in <a href="https://github.com/rohanpaldesign/metropolis/tree/main/code/winui">winui</a>, <a href="https://github.com/rohanpaldesign/metropolis/tree/main/code/ios">ios</a> and <a href="https://github.com/rohanpaldesign/metropolis/tree/main/code/android">android</a>. All rules are in <a href="https://github.com/rohanpaldesign/metropolis/blob/main/AGENTS.md">AGENTS.md</a>; this component&rsquo;s states and accessibility are in <a href="https://github.com/rohanpaldesign/metropolis/blob/main/components.json">components.json</a>.</p>
         </section>
       </div>
 
@@ -198,6 +237,6 @@ target:   the full row is clickable</div>
     <div>Designed and built by <a href="https://github.com/rohanpaldesign">Rohan Pal</a> &middot; open-source, MIT. &middot; <a href="changelog.html">changelog</a></div>
     <div class="note">Inspired by Microsoft's Metro. Not affiliated with or endorsed by Microsoft.</div>
   </footer>
-  <script src="js/metropolis.js?v=44"></script>
+  <script src="js/metropolis.js?v=45"></script>
 </body>
 </html>

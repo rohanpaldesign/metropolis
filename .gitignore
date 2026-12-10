@@ -1,0 +1,5 @@
+node_modules/
+code/react/node_modules/
+code/react/dist/
+*.log
+.DS_Store

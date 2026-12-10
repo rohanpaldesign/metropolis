@@ -5,7 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tokens, Metropolis</title>
 <meta name="description" content="The Metropolis design tokens: colours, type ramp, spacing and motion as CSS variables you can drop into your own project.">
-<link rel="stylesheet" href="css/metropolis.css?v=47">
+<link rel="stylesheet" href="css/metropolis.css?v=49">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
 <body>
   <header class="topbar">
@@ -126,12 +129,19 @@ a { color: var(--accent); }</div>
 
     <section class="section" data-enter>
       <h2 class="section-head">Download &amp; import</h2>
-      <p class="prose muted">The tokens are also published as data, generated from one source into four formats. The CSS variable names match this page, so the file is drop-in. Full per-format usage is in <a href="https://github.com/rohanpaldesign/metropolis/tree/main/tokens">tokens/</a>.</p>
+      <p class="prose muted">The tokens are also published as data, generated from one source into every format below, web and native, so the values are identical on every platform. The CSS variable names match this page, so the web file is drop-in. Full per-format usage is in <a href="https://github.com/rohanpaldesign/metropolis/tree/main/tokens">tokens/</a>, and everything is on the <a href="downloads.html">downloads</a> page.</p>
+      <p class="prose muted" style="margin-bottom:6px"><b>Web</b></p>
       <ul class="anatomy" style="max-width:58ch">
         <li><a href="tokens/dist/metropolis.tokens.css" download>metropolis.tokens.css</a> &mdash; CSS custom properties</li>
         <li><a href="tokens/dist/_metropolis.tokens.scss" download>_metropolis.tokens.scss</a> &mdash; Sass variables and maps</li>
         <li><a href="tokens/dist/metropolis.tokens.js" download>metropolis.tokens.js</a> &mdash; an ESM export</li>
         <li><a href="tokens/dist/metropolis.tokens.json" download>metropolis.tokens.json</a> &mdash; plain JSON for design tooling</li>
+      </ul>
+      <p class="prose muted" style="margin:14px 0 6px"><b>Native</b> &mdash; build desktop and mobile from the exact same values. Recipe in <a href="https://github.com/rohanpaldesign/metropolis/blob/main/AGENTS.md">AGENTS.md</a>.</p>
+      <ul class="anatomy" style="max-width:58ch">
+        <li><a href="tokens/dist/Metropolis.xaml" download>Metropolis.xaml</a> &mdash; WinUI 3 / XAML <code>ResourceDictionary</code> (Windows)</li>
+        <li><a href="tokens/dist/Metropolis.swift" download>Metropolis.swift</a> &mdash; SwiftUI <code>Metro</code> enum (iOS)</li>
+        <li><a href="tokens/dist/Metropolis.kt" download>Metropolis.kt</a> &mdash; Jetpack Compose <code>Metro</code> object (Android)</li>
       </ul>
       <div class="code">/* CSS */
 @import "metropolis.tokens.css";
@@ -162,6 +172,6 @@ tokens.color.accent;   // "#1ba1e2"</div>
     <div>Designed and built by <a href="https://github.com/rohanpaldesign">Rohan Pal</a> &middot; open-source, MIT. &middot; <a href="changelog.html">changelog</a></div>
     <div class="note">Inspired by Microsoft's Metro. Not affiliated with or endorsed by Microsoft. Segoe UI is a Microsoft typeface and is not redistributed here.</div>
   </footer>
-  <script src="js/metropolis.js?v=44"></script>
+  <script src="js/metropolis.js?v=45"></script>
 </body>
 </html>

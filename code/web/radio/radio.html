@@ -1,0 +1,11 @@
+<!-- Metropolis · radio — web reference (all states)
+     Requires: css/metropolis.css. Real <input type="radio"> sharing one name,
+     so the browser treats them as a single one-of-many group. -->
+
+<div class="c-choices" role="radiogroup" aria-label="Size">
+  <label class="c-radio"><input type="radio" name="size" checked><span class="dot"></span> small</label>
+  <label class="c-radio"><input type="radio" name="size"><span class="dot"></span> medium</label>
+  <label class="c-radio"><input type="radio" name="size"><span class="dot"></span> large</label>
+  <!-- disabled -->
+  <label class="c-radio"><input type="radio" name="size" disabled><span class="dot"></span> extra large (sold out)</label>
+</div>

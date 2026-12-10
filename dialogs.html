@@ -5,7 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dialogs &amp; toasts, Metropolis</title>
 <meta name="description" content="Metro dialogs and toasts: a full-width message dialog and a brief notification toast.">
-<link rel="stylesheet" href="css/metropolis.css?v=47">
+<link rel="stylesheet" href="css/metropolis.css?v=49">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
 <body>
   <header class="topbar">
@@ -136,6 +139,12 @@ rule:     dialog to decide, toast to inform</div>
 
       <!-- ===================== CODE ===================== -->
       <div class="ppanel" role="tabpanel" data-tab="code" hidden>
+        <div class="langsw">
+          <div class="langsw-bar" role="tablist" aria-label="Platform">
+            <button class="langtab" role="tab" aria-selected="true" data-lang="web">web · html/css</button>
+            <button class="langtab" role="tab" aria-selected="false" data-lang="react">react · tsx</button>
+          </div>
+          <div class="langsw-panel" role="tabpanel" data-lang="web">
         <section class="section">
           <h2 class="section-head">Message dialog</h2>
           <p class="prose muted">A <code>.c-dialog</code> with a title, a line of body text and a <code>.row</code> of real buttons; the primary action takes <code>accent</code>. Mark it as a modal dialog for assistive tech (see accessibility).</p>
@@ -162,6 +171,31 @@ rule:     dialog to decide, toast to inform</div>
             <li><b>.row</b>: the action row; the primary button takes <code>accent</code>.</li>
             <li><b>.c-toast</b>: the brief accent notice that slides in and auto-dismisses.</li>
           </ul>
+        </section>
+      </div>
+          <div class="langsw-panel" role="tabpanel" data-lang="react" hidden>
+            <section class="section">
+              <h2 class="section-head">In React</h2>
+              <p class="prose muted">Dialog for a decision that can't wait (modal, focus-trapped); toast to tell and move on (polite, auto-dismiss).</p>
+              <div class="code">{/* dialog */}
+&lt;div className=&quot;c-dialog&quot; role=&quot;dialog&quot; aria-modal=&quot;true&quot; aria-labelledby=&quot;t&quot;&gt;
+  &lt;h2 id=&quot;t&quot;&gt;delete photo?&lt;/h2&gt;
+  &lt;p&gt;this cannot be undone.&lt;/p&gt;
+  &lt;button className=&quot;c-btn accent&quot; onClick={del}&gt;delete&lt;/button&gt;
+  &lt;button className=&quot;c-btn&quot; onClick={close}&gt;cancel&lt;/button&gt;
+&lt;/div&gt;
+
+{/* toast */}
+&lt;div className=&quot;c-toast&quot; role=&quot;status&quot;&gt;saved&lt;/div&gt;</div>
+            </section>
+            <section class="section">
+              <p class="code-src">Reference: <a href="https://github.com/rohanpaldesign/metropolis/blob/main/code/web/dialogs/dialogs.html">code/web/dialogs/</a> · rules in <a href="https://github.com/rohanpaldesign/metropolis/blob/main/components.json">components.json</a></p>
+            </section>
+          </div>
+        </div>
+              <section class="section">
+          <h2 class="section-head">Other platforms</h2>
+          <p class="prose muted">Desktop and mobile build from the same <a href="https://github.com/rohanpaldesign/metropolis/tree/main/tokens/dist">design tokens</a> to this component&rsquo;s spec; the <a href="https://github.com/rohanpaldesign/metropolis/tree/main/code/winui">winui</a> / <a href="https://github.com/rohanpaldesign/metropolis/tree/main/code/ios">ios</a> / <a href="https://github.com/rohanpaldesign/metropolis/tree/main/code/android">android</a> Button &amp; Toggle exemplars show the pattern. All rules are in <a href="https://github.com/rohanpaldesign/metropolis/blob/main/AGENTS.md">AGENTS.md</a>; this component&rsquo;s states and accessibility are in <a href="https://github.com/rohanpaldesign/metropolis/blob/main/components.json">components.json</a>.</p>
         </section>
       </div>
 
@@ -201,6 +235,6 @@ rule:     dialog to decide, toast to inform</div>
     <div class="note">Inspired by Microsoft's Metro. Not affiliated with or endorsed by Microsoft.</div>
   </footer>
   <div class="c-toast" id="toast">message sent</div>
-  <script src="js/metropolis.js?v=44"></script>
+  <script src="js/metropolis.js?v=45"></script>
 </body>
 </html>

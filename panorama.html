@@ -5,7 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Panorama, Metropolis</title>
 <meta name="description" content="The panorama in Metropolis: one canvas wider than the screen that you pan across, with a parallax title.">
-<link rel="stylesheet" href="css/metropolis.css?v=47">
+<link rel="stylesheet" href="css/metropolis.css?v=49">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
 <body>
   <header class="topbar">
@@ -147,6 +150,12 @@ parallax: background drifts slower than content</div>
 
       <!-- ===================== CODE ===================== -->
       <div class="ppanel" role="tabpanel" data-tab="code" hidden>
+        <div class="langsw">
+          <div class="langsw-bar" role="tablist" aria-label="Platform">
+            <button class="langtab" role="tab" aria-selected="true" data-lang="web">web · html/css</button>
+            <button class="langtab" role="tab" aria-selected="false" data-lang="react">react · tsx</button>
+          </div>
+          <div class="langsw-panel" role="tabpanel" data-lang="web">
         <section class="section">
           <h2 class="section-head">Markup</h2>
           <p class="prose muted">A <code>.c-pano</code> viewport wraps a wide <code>.c-pano-track</code> of <code>.c-pano-sec</code> sections. The first holds the oversized <code>.c-pano-title</code>; the rest carry their own small header and content. The parallax background is a CSS layer on the viewport. The script pans the track and drifts the title and background at their own rates.</p>
@@ -172,6 +181,28 @@ parallax: background drifts slower than content</div>
             <li><b>.c-pano-sec</b>: one section; set its own width to fit its content.</li>
             <li><b>.c-pano-title</b>: the oversized title that drifts and bleeds off the edge.</li>
           </ul>
+        </section>
+      </div>
+          <div class="langsw-panel" role="tabpanel" data-lang="react" hidden>
+            <section class="section">
+              <h2 class="section-head">In React</h2>
+              <p class="prose muted">Sections side by side, the next peeking in. Horizontal pan needs a keyboard/scroll fallback.</p>
+              <div class="code">&lt;div className=&quot;c-pano&quot;&gt;
+  &lt;h1 className=&quot;c-pano-title&quot;&gt;store&lt;/h1&gt;
+  &lt;div className=&quot;c-pano-track&quot;&gt;
+    &lt;section className=&quot;c-pano-sec&quot;&gt;&lt;h2 className=&quot;c-pano-title&quot;&gt;apps&lt;/h2&gt;…&lt;/section&gt;
+    &lt;section className=&quot;c-pano-sec&quot;&gt;&lt;h2 className=&quot;c-pano-title&quot;&gt;games&lt;/h2&gt;…&lt;/section&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</div>
+            </section>
+            <section class="section">
+              <p class="code-src">Reference: <a href="https://github.com/rohanpaldesign/metropolis/blob/main/code/web/panorama/panorama.html">code/web/panorama/</a> · rules in <a href="https://github.com/rohanpaldesign/metropolis/blob/main/components.json">components.json</a></p>
+            </section>
+          </div>
+        </div>
+              <section class="section">
+          <h2 class="section-head">Other platforms</h2>
+          <p class="prose muted">This is a Metro screen pattern, not a native widget. Recreate it from the <a href="https://github.com/rohanpaldesign/metropolis/tree/main/tokens/dist">design tokens</a> and the layout spec above &mdash; there is no direct iOS/Android control for it. All rules are in <a href="https://github.com/rohanpaldesign/metropolis/blob/main/AGENTS.md">AGENTS.md</a>; this component&rsquo;s states and accessibility are in <a href="https://github.com/rohanpaldesign/metropolis/blob/main/components.json">components.json</a>.</p>
         </section>
       </div>
 
@@ -210,6 +241,6 @@ parallax: background drifts slower than content</div>
     <div>Designed and built by <a href="https://github.com/rohanpaldesign">Rohan Pal</a> &middot; open-source, MIT. &middot; <a href="changelog.html">changelog</a></div>
     <div class="note">Inspired by Microsoft's Metro. Not affiliated with or endorsed by Microsoft.</div>
   </footer>
-  <script src="js/metropolis.js?v=44"></script>
+  <script src="js/metropolis.js?v=45"></script>
 </body>
 </html>

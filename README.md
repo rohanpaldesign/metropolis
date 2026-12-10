@@ -30,9 +30,35 @@ Live: **https://rohanpaldesign.github.io/metropolis/**
 - **Grid**, 1 unit = 20px (5px sub-unit). **Radius 0**, flat and square, on purpose.
 - **Motion**, turnstile, tilt, continuum, swivel; 250 / 167 / 350 ms with a strong ease-out, all honouring `prefers-reduced-motion`.
 
+## Use it
+
+**Web — add one link, then use the classes** (no build step):
+
+```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rohanpaldesign/metropolis@main/dist/metropolis.min.css">
+<script defer src="https://cdn.jsdelivr.net/gh/rohanpaldesign/metropolis@main/dist/metropolis.min.js"></script>
+
+<button class="c-btn accent" data-tilt>sign in</button>
+```
+
+That one stylesheet *is* the system: the `.c-*` classes are defined in terms of the tokens (flat, square, one accent, the press tilt), so plain markup renders as Metro. Set `data-theme="light"` on `<html>` to switch themes.
+
+**React** — typed components wrapping the same classes:
+
+```tsx
+import { Button } from "metropolis-react";   // load metropolis-css for styles
+<Button variant="accent">sign in</Button>
+```
+
+**Native** — build from the generated tokens: [`Metropolis.xaml`](tokens/dist/Metropolis.xaml) (WinUI), [`.swift`](tokens/dist/Metropolis.swift) (SwiftUI), [`.kt`](tokens/dist/Metropolis.kt) (Compose), with exemplar controls in [`code/`](code/).
+
+> **Packages** `metropolis-css` (stylesheet + tokens) and `metropolis-react` (components) publish at the v0.50-beta launch; the CDN link and the source in [`code/`](code/) work today.
+
+**Building with an AI agent?** Point it at [`AGENTS.md`](AGENTS.md) (rules + per-platform recipes) and [`components.json`](components.json) (machine-readable index of all 24 components).
+
 ## Use the tokens
 
-Every design value is published as data in [`tokens/`](tokens/), generated from one source into four formats. The CSS variable names match the stylesheet, so it is drop-in:
+Every design value is published as data in [`tokens/`](tokens/), generated from one source into every format — web (CSS, SCSS, JS, JSON) and native (WinUI/XAML, SwiftUI, Compose) — so the values are identical on every platform. The CSS variable names match the stylesheet, so the web file is drop-in:
 
 ```css
 @import "tokens/dist/metropolis.tokens.css";

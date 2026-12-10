@@ -5,7 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Get started, Metropolis</title>
 <meta name="description" content="Start with Metropolis: tabbed tracks for designers and engineers, the tech stack, and how it ships to web, mobile and desktop.">
-<link rel="stylesheet" href="css/metropolis.css?v=47">
+<link rel="stylesheet" href="css/metropolis.css?v=49">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
 <body>
   <header class="topbar">
@@ -42,7 +45,7 @@
             <li><b>Hold to the principles and feel the motion</b>: content before chrome, type carries the hierarchy (<a href="principles.html">principles</a>); the <a href="demo/">demo</a> reconstructs the real turnstile, tilt and panorama so you can spec the timing.</li>
             <li><b>Skip the hand-entry</b>: import <a href="tokens/dist/metropolis.tokens.json" download>metropolis.tokens.json</a> into a design-tokens plugin to pull every value in at once.</li>
           </ul>
-          <p class="prose muted"><b>Figma kit.</b> There is a companion <a href="https://github.com/rohanpaldesign/metropolis/tree/main/figma-plugin">Figma kit</a> that builds the whole system in a file: colour and type styles, light and dark variables, every icon and component, and usage guidance. Use it to design straight from the system, or build the base from the tokens above if you prefer.</p>
+          <p class="prose muted"><b>Figma kit.</b> A companion Figma kit (colour and type styles, light and dark variables, every icon and component, plus usage guidance) is on the way. In the meantime, build the base from the tokens above and design from the live specs.</p>
         </div>
 
         <div class="ctx-panel" role="tabpanel" data-ctx="engineers" hidden>
@@ -52,7 +55,7 @@
 
 &lt;script defer src="https://rohanpaldesign.github.io/metropolis/js/icons.js"&gt;&lt;/script&gt;
 &lt;script defer src="https://rohanpaldesign.github.io/metropolis/js/metropolis.js"&gt;&lt;/script&gt;</div>
-          <p class="prose muted step"><b>Set up the page.</b> Set a theme on the <code>&lt;html&gt;</code> element, <code>dark</code> or <code>light</code>; that one attribute drives every colour. Prefer to self-host? Copy <code>css/metropolis.css</code>, <code>js/metropolis.js</code> and (for glyphs) <code>js/icons.js</code> from the <a href="https://github.com/rohanpaldesign/metropolis">repository</a>. No other assets are needed; the type uses a system font stack. The link above tracks the latest; for the <b>minified build</b> over a CDN, use jsDelivr, and <b>pin to a release tag</b> (for example <code>@v1.0.0</code>) once one is cut:</p>
+          <p class="prose muted step"><b>Set up the page.</b> Set a theme on the <code>&lt;html&gt;</code> element, <code>dark</code> or <code>light</code>; that one attribute drives every colour. Prefer to self-host? Copy <code>css/metropolis.css</code>, <code>js/metropolis.js</code> and (for glyphs) <code>js/icons.js</code> from the <a href="https://github.com/rohanpaldesign/metropolis">repository</a>. No other assets are needed; the type uses a system font stack. The link above tracks the latest; for the <b>minified build</b> over a CDN, use jsDelivr, and <b>pin to a release tag</b> (for example <code>@v0.50.0-beta</code>) once one is cut:</p>
           <div class="code">&lt;link rel="stylesheet"
       href="https://cdn.jsdelivr.net/gh/rohanpaldesign/metropolis@main/dist/metropolis.min.css"&gt;
 &lt;script defer src="https://cdn.jsdelivr.net/gh/rohanpaldesign/metropolis@main/dist/metropolis.min.js"&gt;&lt;/script&gt;</div>
@@ -85,6 +88,13 @@
             <label class="c-check" style="display:flex;margin:14px 0 18px"><input type="checkbox" checked><span class="box"></span> keep me signed in</label>
             <button class="c-btn accent" data-tilt>sign in</button>
           </div>
+          <p class="prose muted step"><b>Using React?</b> The same classes are wrapped as typed components in <code>metropolis-react</code>, so you <code>import</code> instead of hand-writing markup. They render real elements, keep state controlled, and carry the press tilt as a <code>useTilt</code> hook. Load the stylesheet once (the CDN link above, or <code>import "metropolis-css/metropolis.css"</code>), then:</p>
+          <div class="code">import { Button, Checkbox, TextField } from "metropolis-react";
+
+&lt;TextField label="email" type="email" placeholder="you@example.com" /&gt;
+&lt;Checkbox defaultChecked&gt;keep me signed in&lt;/Checkbox&gt;
+&lt;Button variant="accent"&gt;sign in&lt;/Button&gt;</div>
+          <p class="prose muted">The <code>metropolis-css</code> and <code>metropolis-react</code> packages publish at the beta launch; until then the component source is in <a href="https://github.com/rohanpaldesign/metropolis/tree/main/code/react">code/react/</a> and the CDN link works today.</p>
           <p class="prose muted step"><b>Theme and accent.</b> Flip the whole interface between dark and light by changing the attribute, and set the one accent with a single CSS variable. Pick any of the ten accents from <a href="tokens.html">tokens</a>.</p>
           <div class="code">&lt;html data-theme="light"&gt;          /* dark | light */
 
@@ -108,7 +118,7 @@
         <li><b>Windows app</b>: Metro's original home. Wrap the web app in <b>Tauri</b> (it uses the system WebView2, so the build stays small) or <b>Electron</b> for a native Windows app, still one web codebase.</li>
         <li><b>macOS app</b> (lowest priority): the same approach, Tauri (WKWebView) or Electron.</li>
       </ul>
-      <p class="prose muted">The through-line: write it once in HTML, CSS and JS, then deliver it as responsive web, a PWA on mobile, and a Tauri or Electron shell on the desktop. The design language also maps cleanly onto native Windows (WinUI) if you ever build truly native, but the shipped code here is web.</p>
+      <p class="prose muted">The through-line: write it once in HTML, CSS and JS, then deliver it as responsive web, a PWA on mobile, and a Tauri or Electron shell on the desktop. If you build <b>truly native</b> instead, the tokens are generated for you — <a href="https://github.com/rohanpaldesign/metropolis/blob/main/tokens/dist/Metropolis.xaml">WinUI/XAML</a> for Windows, <a href="https://github.com/rohanpaldesign/metropolis/blob/main/tokens/dist/Metropolis.swift">SwiftUI</a> for iOS, <a href="https://github.com/rohanpaldesign/metropolis/blob/main/tokens/dist/Metropolis.kt">Compose</a> for Android — with exemplar controls in <a href="https://github.com/rohanpaldesign/metropolis/tree/main/code">code/</a> and the full recipe in <a href="https://github.com/rohanpaldesign/metropolis/blob/main/AGENTS.md">AGENTS.md</a>. Same tokens, same look, native widgets.</p>
     </section>
 
     <section class="section" data-enter>
@@ -136,6 +146,6 @@
     <div>Designed and built by <a href="https://github.com/rohanpaldesign">Rohan Pal</a> &middot; open-source, MIT. &middot; <a href="changelog.html">changelog</a></div>
     <div class="note">Inspired by Microsoft's Metro. Not affiliated with or endorsed by Microsoft. Segoe UI is a Microsoft typeface and is not redistributed here.</div>
   </footer>
-  <script src="js/metropolis.js?v=44"></script>
+  <script src="js/metropolis.js?v=45"></script>
 </body>
 </html>

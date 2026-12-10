@@ -1,5 +1,5 @@
 {
-  "name": "metropolis-design-system",
+  "name": "metropolis-css",
   "version": "1.0.0",
   "description": "An independent, open-source design system inspired by Microsoft's Metro, not a replica, a preservation.",
   "license": "MIT",
@@ -7,13 +7,27 @@
   "homepage": "https://rohanpaldesign.github.io/metropolis/",
   "repository": { "type": "git", "url": "https://github.com/rohanpaldesign/metropolis" },
   "type": "module",
+  "exports": {
+    ".": "./css/metropolis.css",
+    "./metropolis.css": "./css/metropolis.css",
+    "./metropolis.min.css": "./dist/metropolis.min.css",
+    "./metropolis.js": "./js/metropolis.js",
+    "./metropolis.min.js": "./dist/metropolis.min.js",
+    "./icons.js": "./js/icons.js",
+    "./tokens.css": "./tokens/dist/metropolis.tokens.css",
+    "./tokens.scss": "./tokens/dist/_metropolis.tokens.scss",
+    "./tokens.js": "./tokens/dist/metropolis.tokens.js",
+    "./tokens.json": "./tokens/dist/metropolis.tokens.json",
+    "./tokens/xaml": "./tokens/dist/Metropolis.xaml",
+    "./tokens/swift": "./tokens/dist/Metropolis.swift",
+    "./tokens/kotlin": "./tokens/dist/Metropolis.kt"
+  },
   "scripts": {
     "tokens:build": "node tokens/build.mjs",
     "tokens:test": "node tokens/test.mjs",
     "build:css": "esbuild css/metropolis.css --minify --outfile=dist/metropolis.min.css",
     "build:js": "esbuild js/metropolis.js --minify --outfile=dist/metropolis.min.js && esbuild js/icons.js --minify --outfile=dist/icons.min.js",
     "build": "npm run tokens:build && npm run build:css && npm run build:js",
-    "figma:build": "node figma-plugin/build.mjs",
     "test": "node tokens/test.mjs",
     "serve": "python3 -m http.server 8000"
   },
@@ -24,8 +38,10 @@
   "files": [
     "css",
     "js",
-    "tokens",
-    "*.html"
+    "dist",
+    "tokens/tokens.json",
+    "tokens/dist",
+    "README.md"
   ],
   "keywords": ["design-system", "metro", "css", "design-tokens", "ui"]
 }

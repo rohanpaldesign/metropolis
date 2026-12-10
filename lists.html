@@ -5,7 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lists, Metropolis</title>
 <meta name="description" content="Metro lists: long, grouped, scannable rows with glyph or photo leads and a jump list.">
-<link rel="stylesheet" href="css/metropolis.css?v=47">
+<link rel="stylesheet" href="css/metropolis.css?v=49">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
 <body>
   <header class="topbar">
@@ -73,7 +76,7 @@
           <div class="ctx">
             <div class="ctx-tabs" role="tablist" aria-label="Platform">
               <button class="ctx-tab" role="tab" aria-selected="true" data-ctx="mobile">mobile</button>
-              <button class="ctx-tab" role="tab" aria-selected="false" data-ctx="web">web</button>
+              <button class="ctx-tab" role="tab" aria-selected="false" data-ctx="web">web &amp; desktop</button>
             </div>
             <div class="ctx-panel" role="tabpanel" data-ctx="mobile">
               <p class="prose muted">On a phone the list is the main surface: full-width rows, generous tap targets, and the jump list to cross a long list quickly. Tapping a row opens its detail with a turnstile.</p>
@@ -89,12 +92,15 @@
               </div>
             </div>
             <div class="ctx-panel" role="tabpanel" data-ctx="web" hidden>
-              <p class="prose muted">On a larger screen a list can share the width with a detail pane, rows can be denser, and hover highlights the row under the pointer. Keyboard users move row to row with the arrow keys and open with Enter.</p>
+              <p class="prose muted">With a pointer the same list gets denser, gains hover, and usually sits beside its detail. The rows, type and hairlines are identical to mobile — only the input and the surrounding layout change. The notes marked <b>desktop</b> are the few places a resizable window goes further than the browser.</p>
               <ul class="anatomy">
                 <li><b>List + detail</b>: the row opens a pane beside it, not a new screen.</li>
                 <li><b>Density</b>: shorter rows are fine with a pointer.</li>
                 <li><b>Hover</b>: a quiet highlight on the row under the cursor.</li>
                 <li><b>Keyboard</b>: arrow keys move the selection, Enter opens.</li>
+                <li><b>Desktop &mdash; master/detail</b>: the list/detail split is resizable, and the list keeps its width as the window grows rather than stretching.</li>
+                <li><b>Desktop &mdash; long lists</b>: virtualize rows (render only what's visible) so thousands stay smooth.</li>
+                <li><b>Desktop &mdash; context menu</b>: a right-click opens the <a href="menu.html">context menu</a>, in place of the mobile press-and-hold.</li>
               </ul>
               <div class="ctx-ex">
                 <p class="ctx-ex-label">example: the list in a column beside other content</p>
@@ -145,6 +151,12 @@ group:     accent header; tap for the jump list</div>
 
       <!-- ===================== CODE ===================== -->
       <div class="ppanel" role="tabpanel" data-tab="code" hidden>
+        <div class="langsw">
+          <div class="langsw-bar" role="tablist" aria-label="Platform">
+            <button class="langtab" role="tab" aria-selected="true" data-lang="web">web · html/css</button>
+            <button class="langtab" role="tab" aria-selected="false" data-lang="react">react · tsx</button>
+          </div>
+          <div class="langsw-panel" role="tabpanel" data-lang="web">
         <section class="section">
           <h2 class="section-head">A list</h2>
           <p class="prose muted">A real <code>&lt;ul class="c-list"&gt;</code>, one <code>&lt;li&gt;</code> per row: a <code>.ava</code> lead (its colour set with <code>--tile</code>) and the two text lines, <code>.pri</code> and <code>.sec</code>.</p>
@@ -176,6 +188,30 @@ group:     accent header; tap for the jump list</div>
             <li><b>.pri</b> / <b>.sec</b>: the primary and secondary text lines.</li>
             <li><b>.c-group</b>: the accent group header that feeds the jump list.</li>
           </ul>
+        </section>
+      </div>
+          <div class="langsw-panel" role="tabpanel" data-lang="react" hidden>
+            <section class="section">
+              <h2 class="section-head">In React</h2>
+              <p class="prose muted">One row per item: glyph/photo, primary line, quieter second line. Use a list structure.</p>
+              <div class="code">&lt;ul className=&quot;c-list&quot;&gt;
+  {items.map(i =&gt; (
+    &lt;li key={i.id}&gt;
+      {i.glyph}
+      &lt;span className=&quot;primary&quot;&gt;{i.title}&lt;/span&gt;
+      &lt;span className=&quot;secondary&quot;&gt;{i.sub}&lt;/span&gt;
+    &lt;/li&gt;
+  ))}
+&lt;/ul&gt;</div>
+            </section>
+            <section class="section">
+              <p class="code-src">Reference: <a href="https://github.com/rohanpaldesign/metropolis/blob/main/code/web/lists/lists.html">code/web/lists/</a> · rules in <a href="https://github.com/rohanpaldesign/metropolis/blob/main/components.json">components.json</a></p>
+            </section>
+          </div>
+        </div>
+              <section class="section">
+          <h2 class="section-head">Other platforms</h2>
+          <p class="prose muted">Desktop and mobile build from the same <a href="https://github.com/rohanpaldesign/metropolis/tree/main/tokens/dist">design tokens</a> to this component&rsquo;s spec; the <a href="https://github.com/rohanpaldesign/metropolis/tree/main/code/winui">winui</a> / <a href="https://github.com/rohanpaldesign/metropolis/tree/main/code/ios">ios</a> / <a href="https://github.com/rohanpaldesign/metropolis/tree/main/code/android">android</a> Button &amp; Toggle exemplars show the pattern. For how the list <em>behaves</em> on each platform &mdash; touch rows and the jump list on mobile, denser rows, hover and a resizable master/detail on web &amp; desktop &mdash; see the platform split in the <b>guidelines</b> tab above. All rules are in <a href="https://github.com/rohanpaldesign/metropolis/blob/main/AGENTS.md">AGENTS.md</a>; this component&rsquo;s states and accessibility are in <a href="https://github.com/rohanpaldesign/metropolis/blob/main/components.json">components.json</a>.</p>
         </section>
       </div>
 
@@ -214,6 +250,6 @@ group:     accent header; tap for the jump list</div>
     <div>Designed and built by <a href="https://github.com/rohanpaldesign">Rohan Pal</a> &middot; open-source, MIT. &middot; <a href="changelog.html">changelog</a></div>
     <div class="note">Inspired by Microsoft's Metro. Not affiliated with or endorsed by Microsoft.</div>
   </footer>
-  <script src="js/metropolis.js?v=44"></script>
+  <script src="js/metropolis.js?v=45"></script>
 </body>
 </html>

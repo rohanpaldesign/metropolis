@@ -5,7 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Radio buttons, Metropolis</title>
 <meta name="description" content="Radio buttons in Metropolis: a flat circular outline with an accent dot, for choosing one from a short set.">
-<link rel="stylesheet" href="css/metropolis.css?v=47">
+<link rel="stylesheet" href="css/metropolis.css?v=49">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
 <body>
   <header class="topbar">
@@ -138,6 +141,12 @@ rule:      name every radio in a group the same</div>
 
       <!-- ===================== CODE ===================== -->
       <div class="ppanel" role="tabpanel" data-tab="code" hidden>
+        <div class="langsw">
+          <div class="langsw-bar" role="tablist" aria-label="Platform">
+            <button class="langtab" role="tab" aria-selected="true" data-lang="web">web · html/css</button>
+            <button class="langtab" role="tab" aria-selected="false" data-lang="react">react · tsx</button>
+          </div>
+          <div class="langsw-panel" role="tabpanel" data-lang="web">
         <section class="section">
           <h2 class="section-head">Markup</h2>
           <p class="prose muted">Real <code>&lt;input type="radio"&gt;</code> controls that share one <code>name</code>, so the browser treats them as a single group. The input is visually hidden; the <code>.dot</code> span is the ring and dot you see.</p>
@@ -163,6 +172,35 @@ rule:      name every radio in a group the same</div>
             <li><b>.dot</b>: the circular ring; shows the accent dot when the input is selected.</li>
             <li><b>name</b>: the shared attribute that binds the inputs into one group.</li>
           </ul>
+        </section>
+      </div>
+          <div class="langsw-panel" role="tabpanel" data-lang="react" hidden>
+            <section class="section">
+              <h2 class="section-head">Radio</h2>
+              <p class="prose muted">One-of-many. The <code>&lt;RadioGroup&gt;</code> owns the selected value and binds the set; only one <code>&lt;Radio&gt;</code> can be on. Remember a group can't return to nothing-selected — add an explicit option if the user needs that.</p>
+              <div class="code">import { RadioGroup, Radio } from "@metropolis/react";
+
+const [size, setSize] = useState("small");
+
+&lt;RadioGroup value={size} onChange={setSize}&gt;
+  &lt;Radio value="small"&gt;small&lt;/Radio&gt;
+  &lt;Radio value="medium"&gt;medium&lt;/Radio&gt;
+  &lt;Radio value="large" disabled&gt;large (sold out)&lt;/Radio&gt;
+&lt;/RadioGroup&gt;</div>
+            </section>
+            <section class="section">
+              <h2 class="section-head">Props</h2>
+              <ul class="anatomy" style="max-width:56ch">
+                <li><b>RadioGroup</b>: <code>value</code>, <code>onChange</code>, optional <code>name</code>, <code>disabled</code>.</li>
+                <li><b>Radio</b>: <code>value</code> (what it selects), <code>disabled</code>, <code>children</code> (the label).</li>
+              </ul>
+              <p class="code-src">Source: <a href="https://github.com/rohanpaldesign/metropolis/blob/main/code/react/Radio.tsx">code/react/Radio.tsx</a></p>
+            </section>
+          </div>
+        </div>
+              <section class="section">
+          <h2 class="section-head">Other platforms</h2>
+          <p class="prose muted">Desktop and mobile build from the same <a href="https://github.com/rohanpaldesign/metropolis/tree/main/tokens/dist">design tokens</a> — follow the Button &amp; Toggle exemplars in <a href="https://github.com/rohanpaldesign/metropolis/tree/main/code/winui">winui</a>, <a href="https://github.com/rohanpaldesign/metropolis/tree/main/code/ios">ios</a> and <a href="https://github.com/rohanpaldesign/metropolis/tree/main/code/android">android</a>. All rules are in <a href="https://github.com/rohanpaldesign/metropolis/blob/main/AGENTS.md">AGENTS.md</a>; this component&rsquo;s states and accessibility are in <a href="https://github.com/rohanpaldesign/metropolis/blob/main/components.json">components.json</a>.</p>
         </section>
       </div>
 
@@ -202,6 +240,6 @@ rule:      name every radio in a group the same</div>
     <div>Designed and built by <a href="https://github.com/rohanpaldesign">Rohan Pal</a> &middot; open-source, MIT. &middot; <a href="changelog.html">changelog</a></div>
     <div class="note">Inspired by Microsoft's Metro. Not affiliated with or endorsed by Microsoft.</div>
   </footer>
-  <script src="js/metropolis.js?v=44"></script>
+  <script src="js/metropolis.js?v=45"></script>
 </body>
 </html>

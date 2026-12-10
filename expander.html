@@ -5,7 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Expander, Metropolis</title>
 <meta name="description" content="The expander in Metropolis: a flat header that opens to reveal its content, for collapsing a long page into sections.">
-<link rel="stylesheet" href="css/metropolis.css?v=47">
+<link rel="stylesheet" href="css/metropolis.css?v=49">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
 <body>
   <header class="topbar">
@@ -135,6 +138,12 @@ motion:  height animates, ~200ms; reduced-motion aware</div>
 
       <!-- ===================== CODE ===================== -->
       <div class="ppanel" role="tabpanel" data-tab="code" hidden>
+        <div class="langsw">
+          <div class="langsw-bar" role="tablist" aria-label="Platform">
+            <button class="langtab" role="tab" aria-selected="true" data-lang="web">web · html/css</button>
+            <button class="langtab" role="tab" aria-selected="false" data-lang="react">react · tsx</button>
+          </div>
+          <div class="langsw-panel" role="tabpanel" data-lang="web">
         <section class="section">
           <h2 class="section-head">Markup</h2>
           <p class="prose muted">Each section is a <code>.c-exp</code> holding a <code>.c-exp-head</code> button and a <code>.c-exp-body</code>. The button's <code>aria-expanded</code> reflects the state and <code>aria-controls</code> points at the body's <code>id</code>; the body carries <code>hidden</code> when closed. The script animates the height and keeps those attributes in step.</p>
@@ -155,6 +164,30 @@ motion:  height animates, ~200ms; reduced-motion aware</div>
             <li><b>.chev</b>: the chevron that rotates on open.</li>
             <li><b>.c-exp-body</b>: the content; <code>hidden</code> when closed, with its <code>id</code> matching <code>aria-controls</code>.</li>
           </ul>
+        </section>
+      </div>
+          <div class="langsw-panel" role="tabpanel" data-lang="react" hidden>
+            <section class="section">
+              <h2 class="section-head">In React</h2>
+              <p class="prose muted">A header button that toggles a body. The header owns aria-expanded; the body is linked by aria-controls.</p>
+              <div class="code">const [open, setOpen] = useState(false);
+
+&lt;div className=&quot;c-exp&quot;&gt;
+  &lt;button className=&quot;c-exp-head&quot; aria-expanded={open}
+          aria-controls=&quot;sec1&quot; onClick={() =&gt; setOpen(o =&gt; !o)}&gt;
+    details
+  &lt;/button&gt;
+  &lt;div className=&quot;c-exp-body&quot; id=&quot;sec1&quot; hidden={!open}&gt;…&lt;/div&gt;
+&lt;/div&gt;</div>
+            </section>
+            <section class="section">
+              <p class="code-src">Reference: <a href="https://github.com/rohanpaldesign/metropolis/blob/main/code/web/expander/expander.html">code/web/expander/</a> · rules in <a href="https://github.com/rohanpaldesign/metropolis/blob/main/components.json">components.json</a></p>
+            </section>
+          </div>
+        </div>
+              <section class="section">
+          <h2 class="section-head">Other platforms</h2>
+          <p class="prose muted">Desktop and mobile build from the same <a href="https://github.com/rohanpaldesign/metropolis/tree/main/tokens/dist">design tokens</a> to this component&rsquo;s spec; the <a href="https://github.com/rohanpaldesign/metropolis/tree/main/code/winui">winui</a> / <a href="https://github.com/rohanpaldesign/metropolis/tree/main/code/ios">ios</a> / <a href="https://github.com/rohanpaldesign/metropolis/tree/main/code/android">android</a> Button &amp; Toggle exemplars show the pattern. All rules are in <a href="https://github.com/rohanpaldesign/metropolis/blob/main/AGENTS.md">AGENTS.md</a>; this component&rsquo;s states and accessibility are in <a href="https://github.com/rohanpaldesign/metropolis/blob/main/components.json">components.json</a>.</p>
         </section>
       </div>
 
@@ -193,6 +226,6 @@ motion:  height animates, ~200ms; reduced-motion aware</div>
     <div>Designed and built by <a href="https://github.com/rohanpaldesign">Rohan Pal</a> &middot; open-source, MIT. &middot; <a href="changelog.html">changelog</a></div>
     <div class="note">Inspired by Microsoft's Metro. Not affiliated with or endorsed by Microsoft.</div>
   </footer>
-  <script src="js/metropolis.js?v=44"></script>
+  <script src="js/metropolis.js?v=45"></script>
 </body>
 </html>

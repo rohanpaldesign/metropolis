@@ -1,0 +1,69 @@
+<!-- Metropolis · WinUI 3 exemplar controls (desktop)
+     The authentic Metro surface. These Styles bind to the generated token
+     resources in tokens/dist/Metropolis.xaml — merge that first:
+
+       <ResourceDictionary.MergedDictionaries>
+         <ResourceDictionary Source="ms-appx:///Metropolis.xaml" />
+         <ResourceDictionary Source="ms-appx:///MetropolisControls.xaml" />
+       </ResourceDictionary.MergedDictionaries>
+
+     Use these two as the pattern for every other control: flat, square
+     (CornerRadius 0 via MetroRadius), 2px border, one accent, no shadow. -->
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- Outline button: the default. -->
+    <Style x:Key="MetroButton" TargetType="Button">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Foreground" Value="{StaticResource MetroDarkFg}" />
+        <Setter Property="BorderBrush" Value="{StaticResource MetroDarkFg}" />
+        <Setter Property="BorderThickness" Value="2" />
+        <Setter Property="CornerRadius" Value="{StaticResource MetroRadius}" />
+        <Setter Property="FontFamily" Value="{StaticResource MetroFont}" />
+        <Setter Property="FontSize" Value="{StaticResource MetroTypeBody}" />
+        <Setter Property="FontWeight" Value="Light" />
+        <Setter Property="Padding" Value="22,10" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="Root" Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="{TemplateBinding CornerRadius}"
+                            Padding="{TemplateBinding Padding}">
+                        <!-- RenderTransform gives the Metro press "tilt" via a
+                             PlaneProjection animation in VisualStates (omitted
+                             for brevity; animate Projection.RotationX ~8deg). -->
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Root" Property="Background" Value="{StaticResource MetroAccent}" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="Root" Property="Opacity" Value="0.35" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Accent button: the one primary action on a surface. -->
+    <Style x:Key="MetroButtonAccent" TargetType="Button" BasedOn="{StaticResource MetroButton}">
+        <Setter Property="Background" Value="{StaticResource MetroAccent}" />
+        <Setter Property="BorderBrush" Value="{StaticResource MetroAccent}" />
+        <Setter Property="Foreground" Value="White" />
+    </Style>
+
+    <!-- Toggle: honest on/off. WinUI's ToggleSwitch, squared and accent-filled. -->
+    <Style x:Key="MetroToggle" TargetType="ToggleSwitch">
+        <Setter Property="FontFamily" Value="{StaticResource MetroFont}" />
+        <Setter Property="OnContent" Value="on" />
+        <Setter Property="OffContent" Value="off" />
+        <!-- In the template, set the fill/stroke to MetroAccent when on and use
+             square geometry (no rounded knob) to stay true to Metro. -->
+    </Style>
+
+</ResourceDictionary>
