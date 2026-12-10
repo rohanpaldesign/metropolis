@@ -183,23 +183,6 @@ function makeLogo(size, o) {
   m.y = Math.round((size - m.height) / 2 - size * 0.055);
   return t;
 }
-function onDarkTile(node, s) { const d = box(s || 150, s || 150, { fill: "#000000" }); d.layoutMode = "HORIZONTAL"; d.primaryAxisAlignItems = "CENTER"; d.counterAxisAlignItems = "CENTER"; d.appendChild(node); return d; }
-function logoTile(size, build, bg) { const t = box(size, size, { fill: bg || ACC }); t.layoutMode = "NONE"; t.clipsContent = true; build(t, size); return t; }
-function optGeoM(size) { return logoTile(size, (t) => { t.appendChild(svgRaw('<path d="M5 18.5V7l7 7 7-7v11.5"/>', { stroke: "#ffffff", sw: 2.4, size: size, cap: "square", join: "miter" })); }); }
-function optTransit(size) { return logoTile(size, (t) => { t.appendChild(svgRaw('<line x1="5" y1="19" x2="19" y2="5" stroke="#ffffff" stroke-width="2.2"/><circle cx="5" cy="19" r="2.2" fill="#ffffff"/><circle cx="19" cy="5" r="2.2" fill="#ffffff"/><circle cx="12" cy="12" r="3" fill="' + ACC + '" stroke="#ffffff" stroke-width="2"/>', { size: size })); }); }
-function optNested(size) { return logoTile(size, (t, s) => { const o1 = frame({ stroke: "#ffffff", sw: 2 }); o1.resize(Math.round(s * 0.56), Math.round(s * 0.56)); o1.x = Math.round(s * 0.22); o1.y = Math.round(s * 0.22); t.appendChild(o1); const o2 = frame({ stroke: "#ffffff", sw: 2 }); o2.resize(Math.round(s * 0.28), Math.round(s * 0.28)); o2.x = Math.round(s * 0.36); o2.y = Math.round(s * 0.36); t.appendChild(o2); }); }
-function optOffset(size) { return logoTile(size, (t, s) => { const a = frame({ fill: "rgba(255,255,255,0.4)" }); a.resize(Math.round(s * 0.4), Math.round(s * 0.4)); a.x = Math.round(s * 0.2); a.y = Math.round(s * 0.26); t.appendChild(a); const b = frame({ fill: "#ffffff" }); b.resize(Math.round(s * 0.4), Math.round(s * 0.4)); b.x = Math.round(s * 0.4); b.y = Math.round(s * 0.42); t.appendChild(b); }); }
-function optCorner(size) { return logoTile(size, (t, s) => { const notch = frame({ fill: "#000000" }); notch.resize(Math.round(s * 0.42), Math.round(s * 0.42)); notch.x = s - Math.round(s * 0.42); notch.y = 0; t.appendChild(notch); const dot = frame({ fill: "#ffffff" }); dot.resize(Math.round(s * 0.16), Math.round(s * 0.16)); dot.x = Math.round(s * 0.18); dot.y = s - Math.round(s * 0.34); t.appendChild(dot); }); }
-/* fusion helpers: ring + m glyph for arbitrary placement */
-function ringNode(d, color, sw) { const r = frame({ stroke: color || "#ffffff", sw: sw || 2 }); r.resize(d, d); r.cornerRadius = d / 2; r.fills = []; return r; }
-function mGlyph(d, color) { const m = text("m", { size: Math.round(d * 0.62), weight: "light", color: color || "#ffffff" }); return m; }
-function placeM(t, m, cx, cy, d) { m.x = Math.round(cx - m.width / 2); m.y = Math.round(cy - m.height / 2 - d * 0.055); t.appendChild(m); }
-/* FUSIONS: current circle + offset-square depth */
-function fuseRingTiles(size) { return logoTile(size, (t, s) => { const off = frame({ fill: "rgba(255,255,255,0.3)" }); off.resize(Math.round(s * 0.44), Math.round(s * 0.44)); off.x = Math.round(s * 0.13); off.y = Math.round(s * 0.15); t.appendChild(off); const d = Math.round(s * 0.52); const cx = Math.round(s * 0.56), cy = Math.round(s * 0.56); const r = ringNode(d, "#ffffff", 2); r.x = cx - Math.round(d / 2); r.y = cy - Math.round(d / 2); t.appendChild(r); placeM(t, mGlyph(d, "#ffffff"), cx, cy, d); }); }
-function fuseTilesInRing(size) { return logoTile(size, (t, s) => { const d = Math.round(s * 0.66); const r = ringNode(d, "#ffffff", 2); r.x = Math.round((s - d) / 2); r.y = Math.round((s - d) / 2); t.appendChild(r); const cx = s / 2, cy = s / 2, sq = Math.round(d * 0.26); const a = frame({ fill: "rgba(255,255,255,0.45)" }); a.resize(sq, sq); a.x = Math.round(cx - sq * 0.85); a.y = Math.round(cy - sq * 0.85); t.appendChild(a); const b = frame({ fill: "#ffffff" }); b.resize(sq, sq); b.x = Math.round(cx - sq * 0.05); b.y = Math.round(cy - sq * 0.05); t.appendChild(b); }); }
-function fuseRingBehind(size) { return logoTile(size, (t, s) => { const d = Math.round(s * 0.6); const r = ringNode(d, "rgba(255,255,255,0.5)", 2); r.x = Math.round((s - d) / 2); r.y = Math.round((s - d) / 2); t.appendChild(r); const a = frame({ fill: "rgba(255,255,255,0.4)" }); a.resize(Math.round(s * 0.32), Math.round(s * 0.32)); a.x = Math.round(s * 0.22); a.y = Math.round(s * 0.26); t.appendChild(a); const b = frame({ fill: "#ffffff" }); b.resize(Math.round(s * 0.32), Math.round(s * 0.32)); b.x = Math.round(s * 0.44); b.y = Math.round(s * 0.42); t.appendChild(b); }); }
-function fuseMonoM(size) { return logoTile(size, (t, s) => { const off = frame({ fill: "rgba(255,255,255,0.3)" }); off.resize(Math.round(s * 0.42), Math.round(s * 0.42)); off.x = Math.round(s * 0.12); off.y = Math.round(s * 0.12); t.appendChild(off); const d = Math.round(s * 0.52); placeM(t, mGlyph(d, "#ffffff"), Math.round(s * 0.56), Math.round(s * 0.56), d); }); }
-function fuseRingOffsetRing(size) { return logoTile(size, (t, s) => { const d = Math.round(s * 0.46); const r1 = ringNode(d, "rgba(255,255,255,0.45)", 2); r1.x = Math.round(s * 0.16); r1.y = Math.round(s * 0.18); t.appendChild(r1); const cx = Math.round(s * 0.58), cy = Math.round(s * 0.58); const r2 = ringNode(d, "#ffffff", 2); r2.x = cx - Math.round(d / 2); r2.y = cy - Math.round(d / 2); t.appendChild(r2); placeM(t, mGlyph(d, "#ffffff"), cx, cy, d); }); }
 
 /* ---------- settings panel (dark) ---------- */
 function panel(w) { const p = frame({ mode: "VERTICAL", gap: 0, fill: DBG }); width(p, w || 440); return p; }
@@ -370,15 +353,6 @@ function buildFoundations(pg) {
   bCard.appendChild(bulletList(["Clear space: keep at least half the mark's height clear on every side.", "Minimum size: 24px; below that, drop the ring and keep the square and m.", "Don't recolour the mark, add effects or outlines, or place it on a busy photo without a solid chip behind it."], 1000));
   root.appendChild(bCard);
 
-  // logo explorations
-  const lCard = card("logo explorations", "The current mark plus more modern directions to consider. Tell me which to develop and I'll make it the system mark and update the cover.", 1120);
-  const lRow = demoRow([demo(onDarkTile(makeLogo(84)), "current: ring + m"), demo(onDarkTile(optGeoM(84)), "geometric M"), demo(onDarkTile(optTransit(84)), "transit line (metro)"), demo(onDarkTile(optNested(84)), "nested squares"), demo(onDarkTile(optOffset(84)), "offset squares"), demo(onDarkTile(optCorner(84)), "notch + dot")]);
-  lCard.appendChild(lRow); root.appendChild(lCard);
-
-  // fusions: circle + offset tiles
-  const fCard = card("logo concepts: circle + offset tiles", "Bringing the current ring-and-m together with the offset-square depth. Flat, square, one accent, layered by opacity instead of shadow. Tell me which to develop.", 1120);
-  const fRow = demoRow([demo(onDarkTile(fuseRingTiles(84)), "ring + m on a tile"), demo(onDarkTile(fuseMonoM(84)), "m on a tile"), demo(onDarkTile(fuseTilesInRing(84)), "tiles inside the ring"), demo(onDarkTile(fuseRingBehind(84)), "ring behind tiles"), demo(onDarkTile(fuseRingOffsetRing(84)), "offset rings + m")]);
-  fCard.appendChild(fRow); root.appendChild(fCard);
 
   // platforms
   const pCard = card("designing for mobile, web and desktop", "One system, three input models. The look and the tokens never change; what changes is target size, density, and which states you design.", 1120);
