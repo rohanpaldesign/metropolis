@@ -47,7 +47,7 @@
       window.addEventListener("pointercancel", release);
     });
   }
-  const rebindTilt = () => $$("[data-tilt]").forEach(el => {
+  const rebindTilt = () => $$("[data-tilt], .w-card, .w-tile, .w-btn, .w-tbtn, .w-li, .w-brand-mark").forEach(el => {
     if (!el.__tilt) { el.__tilt = true; bindTilt(el); }
   });
   rebindTilt();
