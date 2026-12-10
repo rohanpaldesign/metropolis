@@ -235,7 +235,7 @@ body {
 .phone.no-appbar .page { bottom: 0; }  /* reclaim the app bar space when it is hidden */
 
 /* ---------- controls panel ---------- */
-.controls { flex: 0 0 280px; width: 280px; color: #eee; font-size: 14px; }
+.controls { flex: 0 0 280px; width: 280px; color: #eee; font-size: 14px; margin-top: 46px; }
 .controls h3 { font-weight: 300; font-size: 28px; margin-bottom: 4px; }
 .controls-sub { color: #aaa; margin-bottom: 20px; line-height: 1.4; }
 .control-row { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 18px; }
@@ -401,7 +401,8 @@ body {
 .w-brand { font-size: 19px; font-weight: 600; letter-spacing: -.01em; }
 .w-brand-sub { color: var(--accent); font-weight: 300; margin-left: 2px; }
 .w-nav { display: flex; gap: 20px; }
-.w-tab { background: 0; border: 0; color: var(--subtle); font-size: 15px; font-weight: 300; padding: 4px 0; border-bottom: 2px solid transparent; transition: color .12s, border-color .12s; }
+.w-nav { flex-wrap: nowrap; }
+.w-tab { background: 0; border: 0; color: var(--subtle); font-size: 15px; font-weight: 300; padding: 4px 0; border-bottom: 2px solid transparent; white-space: nowrap; transition: color .12s, border-color .12s; }
 .w-tab:hover { color: var(--fg); }
 .w-tab.is-active { color: var(--fg); border-bottom-color: var(--accent); }
 .w-search { margin-left: auto; }
