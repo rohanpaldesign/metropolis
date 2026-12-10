@@ -316,7 +316,7 @@ body {
 /* the website lives in the shell's screen cutout (measured: 3.52% / 4.40% / 92.89% / 71.21%) */
 .website {
   position: absolute;
-  left: 3.52%; top: 4.40%; width: 92.89%; height: 71.21%;
+  left: 3.2%; top: 4.1%; width: 93.6%; height: 72.2%;  /* slight overcover so no shell edge shows */
   background: var(--bg); color: var(--fg);
   overflow: hidden;
   display: flex; flex-direction: column;
@@ -397,9 +397,9 @@ body {
 .art.a7 { background: linear-gradient(135deg, #f09609, #e51400); }
 
 /* ---- top bar / nav ---- */
-.w-top { display: flex; align-items: center; gap: 20px; padding: 0 20px; height: 50px; flex: none; border-bottom: 1px solid var(--chrome); }
-.w-brand { font-size: 19px; font-weight: 600; letter-spacing: -.01em; }
-.w-brand-sub { color: var(--accent); font-weight: 300; margin-left: 2px; }
+.w-top { display: flex; align-items: center; gap: 20px; padding: 0 20px; height: 50px; flex: none; }
+.w-brand { display: inline-flex; align-items: center; font-size: 19px; font-weight: 300; letter-spacing: .01em; }
+.w-brand-mark { width: 14px; height: 14px; background: var(--accent); margin-right: 9px; }
 .w-nav { display: flex; gap: 20px; }
 .w-nav { flex-wrap: nowrap; }
 .w-tab { background: 0; border: 0; color: var(--subtle); font-size: 15px; font-weight: 300; padding: 4px 0; border-bottom: 2px solid transparent; white-space: nowrap; transition: color .12s, border-color .12s; }
@@ -411,8 +411,8 @@ body {
 
 /* ---- page machinery ---- */
 .w-body { flex: 1; position: relative; overflow: hidden; }
-.w-page { position: absolute; inset: 0; overflow: hidden; opacity: 0; transform: translateX(14px); pointer-events: none; transition: opacity .25s var(--ease-out), transform .25s var(--ease-out); }
-.w-page.is-active { opacity: 1; transform: none; pointer-events: auto; }
+.w-page { position: absolute; inset: 0; overflow: hidden; opacity: 0; pointer-events: none; transition: opacity .22s var(--ease-out); }
+.w-page.is-active { opacity: 1; pointer-events: auto; }
 .w-scroll { height: 100%; overflow-y: auto; padding: 22px; }
 .website ::-webkit-scrollbar { width: 8px; } .website ::-webkit-scrollbar-thumb { background: var(--chrome); }
 
@@ -512,7 +512,7 @@ body {
 .w-check, .w-radio { display: flex; align-items: center; gap: 12px; padding: 12px 0; cursor: pointer; font-size: 14px; }
 .w-check .bx { width: 20px; height: 20px; border: 2px solid var(--subtle); flex: none; position: relative; }
 .w-check.on .bx { background: var(--accent); border-color: var(--accent); }
-.w-check.on .bx::after { content: ""; position: absolute; left: 6px; top: 1px; width: 6px; height: 12px; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.w-check.on .bx::after { content: ""; position: absolute; left: 6px; top: 2px; width: 5px; height: 10px; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg); }
 .w-radios { display: flex; flex-direction: column; }
 .w-radio .dot { width: 20px; height: 20px; border: 2px solid var(--subtle); border-radius: 50%; flex: none; position: relative; }
 .w-radio.on .dot { border-color: var(--accent); }
@@ -523,7 +523,7 @@ body {
 .w-set-actions { margin-top: 26px; }
 
 /* ---- persistent mini player ---- */
-.w-player { flex: none; height: 56px; display: flex; align-items: center; gap: 14px; padding: 0 20px; border-top: 1px solid var(--chrome); }
+.w-player { flex: none; height: 56px; display: flex; align-items: center; gap: 14px; padding: 0 20px; }
 .w-player-art { width: 38px; height: 38px; flex: none; }
 .w-player-meta { display: flex; flex-direction: column; min-width: 120px; }
 .w-player-meta b { font-weight: 400; font-size: 13px; }
@@ -540,14 +540,32 @@ body {
 .w-dialog p { color: var(--subtle); font-size: 14px; margin-bottom: 20px; }
 .w-dialog-actions { display: flex; gap: 10px; }
 
-/* ---- web boot: shell shows first, then the site loads in ---- */
-.device.m-web .website { opacity: 0; }
-.device.m-web.web-booted .website { opacity: 1; transition: opacity .3s var(--ease-out); }
-.device.m-web.web-booted [data-wpage="home"].is-active .w-scroll > * { animation: wIn .5s var(--ease-out) both; }
-.device.m-web.web-booted [data-wpage="home"].is-active .w-scroll > *:nth-child(1) { animation-delay: .05s; }
-.device.m-web.web-booted [data-wpage="home"].is-active .w-scroll > *:nth-child(2) { animation-delay: .14s; }
-.device.m-web.web-booted [data-wpage="home"].is-active .w-scroll > *:nth-child(3) { animation-delay: .22s; }
-.device.m-web.web-booted [data-wpage="home"].is-active .w-scroll > *:nth-child(4) { animation-delay: .30s; }
-.device.m-web.web-booted [data-wpage="home"].is-active .w-scroll > *:nth-child(5) { animation-delay: .36s; }
+/* ---- minimal made-up browser chrome ---- */
+.w-bbar { flex: none; height: 36px; display: flex; align-items: center; gap: 10px; padding: 0 12px; background: #2a2a2a; }
+.device[data-theme="light"] .w-bbar { background: #e6e6e6; }
+.w-bbtns { display: flex; gap: 2px; }
+.w-bbtn { width: 24px; height: 24px; border: 0; background: 0; color: #8a8a8a; display: grid; place-items: center; }
+.w-bbtn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.w-burl { flex: 1; display: flex; align-items: center; gap: 8px; background: #1a1a1a; color: #a6a6a6; font-size: 12px; padding: 6px 12px; }
+.device[data-theme="light"] .w-burl { background: #fff; color: #555; }
+.w-lock { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2; opacity: .75; }
+
+/* ---- web boot: black screen + browser first, then the page loads in ---- */
+.device.m-web .website { opacity: 1; }                        /* screen (black) visible at once, no white flash */
+.device.m-web .w-top, .device.m-web .w-body, .device.m-web .w-player { opacity: 0; }
+.device.m-web.web-booted .w-top, .device.m-web.web-booted .w-body, .device.m-web.web-booted .w-player { opacity: 1; transition: opacity .35s var(--ease-out); }
+/* content of the active page slides up in a gentle stagger (every page, every visit) */
+.device.m-web .w-page.is-active .w-scroll > *,
+.device.m-web .w-page.is-active > .w-pivot,
+.device.m-web .w-page.is-active > .w-split,
+.device.m-web .w-page.is-active > .w-np > * { animation: wIn .5s var(--ease-out) both; }
+.device.m-web .w-page.is-active .w-scroll > *:nth-child(1) { animation-delay: .04s; }
+.device.m-web .w-page.is-active .w-scroll > *:nth-child(2) { animation-delay: .12s; }
+.device.m-web .w-page.is-active .w-scroll > *:nth-child(3) { animation-delay: .20s; }
+.device.m-web .w-page.is-active .w-scroll > *:nth-child(4) { animation-delay: .28s; }
+.device.m-web .w-page.is-active .w-scroll > *:nth-child(5) { animation-delay: .34s; }
+.device.m-web .w-page.is-active > .w-split { animation-delay: .07s; }
+.device.m-web .w-page.is-active > .w-np > *:nth-child(2) { animation-delay: .08s; }
+.device.m-web .w-page.is-active > .w-np > *:nth-child(3) { animation-delay: .16s; }
 @keyframes wIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
-@media (prefers-reduced-motion: reduce) { .device.m-web.web-booted [data-wpage="home"] .w-scroll > * { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .device.m-web .w-page.is-active * { animation: none !important; } }

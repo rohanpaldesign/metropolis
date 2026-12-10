@@ -7,7 +7,7 @@
 <link rel="preload" as="image" href="img/wp7-shell.png">
 <link rel="preload" as="image" href="img/lumia-1020.png">
 <link rel="preload" as="image" href="img/web-shell.png">
-<link rel="stylesheet" href="css/metro.css?v=25">
+<link rel="stylesheet" href="css/metro.css?v=26">
 <link rel="icon" href="../favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 </head>
@@ -216,8 +216,15 @@
       <!-- WEB: Metropolis Music (shown in web mode, in the screen)   -->
       <!-- ========================================================= -->
       <div class="website" id="website">
+        <div class="w-bbar" aria-hidden="true">
+          <span class="w-bbtns">
+            <button class="w-bbtn" tabindex="-1"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+            <button class="w-bbtn" tabindex="-1"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+          </span>
+          <span class="w-burl"><svg class="w-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>cadence.example.com</span>
+        </div>
         <header class="w-top">
-          <span class="w-brand">metropolis<span class="w-brand-sub">music</span></span>
+          <span class="w-brand"><span class="w-brand-mark"></span>cadence</span>
           <nav class="w-nav" role="tablist" aria-label="Sections">
             <button class="w-tab is-active" role="tab" aria-selected="true" data-wnav="home">home</button>
             <button class="w-tab" role="tab" aria-selected="false" data-wnav="browse">browse</button>
@@ -416,6 +423,6 @@
     <p class="credit">Unofficial. Built from the Metro research dossier.</p>
   </aside>
 </div>
-<script src="js/metro.js?v=25"></script>
+<script src="js/metro.js?v=26"></script>
 </body>
 </html>

@@ -387,4 +387,24 @@
     q("#wDlgCancel").addEventListener("click", () => { dlg.hidden = true; });
     q("#wDlgOk").addEventListener("click", () => { dlg.hidden = true; go("home"); });
   }
+
+  // interactive scrubber + progress bars (click and drag)
+  function fmt(s) { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); }
+  function wireBar(el, onPct) {
+    if (!el) return;
+    el.style.cursor = "pointer";
+    const set = (clientX) => { const r = el.getBoundingClientRect(); let p = (clientX - r.left) / r.width; p = Math.max(0, Math.min(1, p)); onPct(p); };
+    let down = false;
+    el.addEventListener("pointerdown", e => { down = true; try { el.setPointerCapture(e.pointerId); } catch (_) {} set(e.clientX); });
+    el.addEventListener("pointermove", e => { if (down) set(e.clientX); });
+    window.addEventListener("pointerup", () => { down = false; });
+  }
+  const sFill = q(".w-scrub-fill"), sKnob = q(".w-scrub-knob"), times = qa(".w-times span"), TOTAL = 245; // 4:05
+  wireBar(q(".w-scrub"), p => {
+    if (sFill) sFill.style.width = (p * 100) + "%";
+    if (sKnob) sKnob.style.left = (p * 100) + "%";
+    if (times[0]) times[0].textContent = fmt(p * TOTAL);
+  });
+  const pFill = q(".w-player-bar span");
+  wireBar(q(".w-player-bar"), p => { if (pFill) pFill.style.width = (p * 100) + "%"; });
 })();
