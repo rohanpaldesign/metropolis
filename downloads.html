@@ -4,11 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Downloads, Metropolis</title>
-<meta name="description" content="Download Metropolis: the CSS and JS, the design tokens in every format, the React components, native token exports for WinUI, SwiftUI and Compose, and the Figma kit.">
+<meta name="description" content="Download Metropolis: the stylesheet and scripts, the design tokens in every web and native format, and the Figma kit. One click each.">
 <link rel="stylesheet" href="css/metropolis.css?v=49">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+  .dl-grid { display: grid; gap: 8px; margin-top: 16px; max-width: 680px; }
+  .dl { display: flex; align-items: center; justify-content: space-between; gap: 18px;
+        background: var(--chrome); border-left: 4px solid var(--accent); padding: 15px 18px;
+        text-decoration: none; color: var(--fg); transition: background var(--d-fast) var(--ease-out); }
+  .dl:hover { background: color-mix(in srgb, var(--accent) 14%, var(--chrome)); }
+  .dl-name { font-size: var(--t-sub); font-weight: 400; }
+  .dl-desc { display: block; color: var(--subtle); font-size: var(--t-caption); margin-top: 3px; }
+  .dl-meta { color: var(--faint); font-size: var(--t-caption); white-space: nowrap; font-variant-numeric: tabular-nums; letter-spacing: .3px; }
+  .dl-arrow { color: var(--accent); margin-left: 10px; }
+  .dl.soon { opacity: .55; border-left-color: var(--faint); pointer-events: none; }
+  .dl.soon .dl-arrow { color: var(--faint); }
+</style>
 </head>
 <body>
   <header class="topbar">
@@ -26,72 +39,92 @@
 
   <main class="page">
     <h1 class="page-title" data-enter>downloads</h1>
-    <p class="lead" data-enter>Everything you need to build with Metropolis, in one place. The web build is a single link; the tokens drive every other platform. All MIT-licensed, generated from one source so the values match everywhere.</p>
+    <p class="lead" data-enter>Grab the files. One click each. If you'd rather pull it in by CDN or npm, or want to know how to use any of these, see <a href="get-started.html">get started</a>.</p>
 
     <section class="section" data-enter>
-      <h2 class="section-head">Web, via CDN</h2>
-      <p class="prose muted">The fastest start: no build step, no install. Add the two lines and use the classes. Set <code>data-theme</code> on <code>&lt;html&gt;</code> to switch dark/light.</p>
-      <div class="code">&lt;link rel="stylesheet"
-      href="https://cdn.jsdelivr.net/gh/rohanpaldesign/metropolis@main/dist/metropolis.min.css"&gt;
-&lt;script defer src="https://cdn.jsdelivr.net/gh/rohanpaldesign/metropolis@main/dist/metropolis.min.js"&gt;&lt;/script&gt;</div>
-      <p class="prose muted">For production, pin to a release tag (for example <code>@v0.50.0-beta</code>) once one is cut, so the build never changes under you. Full walkthrough on <a href="get-started.html">get started</a>.</p>
+      <h2 class="section-head">Stylesheet &amp; scripts</h2>
+      <p class="prose muted">The whole web system, minified and ready to drop in.</p>
+      <div class="dl-grid">
+        <a class="dl" href="dist/metropolis.min.css" download>
+          <span><span class="dl-name">metropolis.min.css</span><span class="dl-desc">The whole system — styles and tokens in one file</span></span>
+          <span class="dl-meta">CSS · 34 KB<span class="dl-arrow">↓</span></span>
+        </a>
+        <a class="dl" href="dist/metropolis.min.js" download>
+          <span><span class="dl-name">metropolis.min.js</span><span class="dl-desc">The interactions — press tilt, toggles, tabs, flip tiles, theme</span></span>
+          <span class="dl-meta">JS · 14 KB<span class="dl-arrow">↓</span></span>
+        </a>
+        <a class="dl" href="dist/icons.min.js" download>
+          <span><span class="dl-name">icons.min.js</span><span class="dl-desc">The Metro glyph set, drawn wherever you use data-icon</span></span>
+          <span class="dl-meta">JS · 18 KB<span class="dl-arrow">↓</span></span>
+        </a>
+      </div>
     </section>
 
     <section class="section" data-enter>
-      <h2 class="section-head">Web, self-hosted</h2>
-      <p class="prose muted">Prefer to vendor the files? Download the stylesheet and scripts and serve them yourself. No other assets are needed, the type uses a system font stack.</p>
-      <ul class="anatomy">
-        <li><a href="dist/metropolis.min.css" download><b>metropolis.min.css</b></a>: the whole system, minified, styles and tokens.</li>
-        <li><a href="dist/metropolis.min.js" download><b>metropolis.min.js</b></a>: the interactions (press tilt, toggles, flip tiles, expanders, menus, tabs, theme).</li>
-        <li><a href="dist/icons.min.js" download><b>icons.min.js</b></a>: the Metro glyph set, drawn wherever you use <code>data-icon</code>.</li>
-        <li>Unminified sources: <a href="https://github.com/rohanpaldesign/metropolis/blob/main/css/metropolis.css">css/metropolis.css</a>, <a href="https://github.com/rohanpaldesign/metropolis/blob/main/js/metropolis.js">js/metropolis.js</a>.</li>
-      </ul>
+      <h2 class="section-head">Design tokens — web</h2>
+      <p class="prose muted">Every design value as data, in whichever format your pipeline wants.</p>
+      <div class="dl-grid">
+        <a class="dl" href="tokens/dist/metropolis.tokens.css" download>
+          <span><span class="dl-name">metropolis.tokens.css</span><span class="dl-desc">CSS custom properties</span></span>
+          <span class="dl-meta">CSS · 1 KB<span class="dl-arrow">↓</span></span>
+        </a>
+        <a class="dl" href="tokens/dist/_metropolis.tokens.scss" download>
+          <span><span class="dl-name">_metropolis.tokens.scss</span><span class="dl-desc">Sass variables and maps</span></span>
+          <span class="dl-meta">SCSS · 1 KB<span class="dl-arrow">↓</span></span>
+        </a>
+        <a class="dl" href="tokens/dist/metropolis.tokens.js" download>
+          <span><span class="dl-name">metropolis.tokens.js</span><span class="dl-desc">ESM export for JS and tooling</span></span>
+          <span class="dl-meta">JS · 2 KB<span class="dl-arrow">↓</span></span>
+        </a>
+        <a class="dl" href="tokens/dist/metropolis.tokens.json" download>
+          <span><span class="dl-name">metropolis.tokens.json</span><span class="dl-desc">Raw JSON, for design-token plugins</span></span>
+          <span class="dl-meta">JSON · 2 KB<span class="dl-arrow">↓</span></span>
+        </a>
+      </div>
     </section>
 
     <section class="section" data-enter>
-      <h2 class="section-head">npm</h2>
-      <p class="prose muted">Two packages, published at the beta launch. Until then, the CDN link above works today and the component source is on <a href="https://github.com/rohanpaldesign/metropolis/tree/main/code">GitHub</a>.</p>
-      <div class="code">npm i metropolis-css      # the stylesheet + tokens
-npm i metropolis-react    # typed React components (peer: react, metropolis-css)</div>
-      <div class="code">import "metropolis-css/metropolis.css";
-import { Button, Toggle, TextField } from "metropolis-react";</div>
-    </section>
-
-    <section class="section" data-enter>
-      <h2 class="section-head">Design tokens</h2>
-      <p class="prose muted">Every design value, generated from one source. The CSS variable names match the stylesheet, so any of these is drop-in. Keep your own styles and take only the values, or theme another system with them.</p>
-      <ul class="anatomy">
-        <li><a href="tokens/dist/metropolis.tokens.css" download><b>metropolis.tokens.css</b></a>: CSS custom properties.</li>
-        <li><a href="tokens/dist/_metropolis.tokens.scss" download><b>_metropolis.tokens.scss</b></a>: Sass variables.</li>
-        <li><a href="tokens/dist/metropolis.tokens.js" download><b>metropolis.tokens.js</b></a>: ESM, <code>tokens.color.accent</code> …</li>
-        <li><a href="tokens/dist/metropolis.tokens.json" download><b>metropolis.tokens.json</b></a>: raw JSON, for design-token plugins and build tools.</li>
-      </ul>
-      <p class="prose muted">More on the <a href="tokens.html">tokens</a> page.</p>
-    </section>
-
-    <section class="section" data-enter>
-      <h2 class="section-head">Native (desktop &amp; mobile)</h2>
-      <p class="prose muted">Building truly native rather than a web shell? The same tokens are generated for each platform, so the look is identical. Build to the component specs on each page, and follow the exemplar controls. Full recipe in <a href="https://github.com/rohanpaldesign/metropolis/blob/main/AGENTS.md">AGENTS.md</a>.</p>
-      <ul class="anatomy">
-        <li><a href="tokens/dist/Metropolis.xaml" download><b>Metropolis.xaml</b></a>: WinUI 3 / XAML <code>ResourceDictionary</code> for Windows. Exemplars: <a href="https://github.com/rohanpaldesign/metropolis/tree/main/code/winui">code/winui</a>.</li>
-        <li><a href="tokens/dist/Metropolis.swift" download><b>Metropolis.swift</b></a>: SwiftUI <code>Metro</code> enum for iOS. Exemplars: <a href="https://github.com/rohanpaldesign/metropolis/tree/main/code/ios">code/ios</a>.</li>
-        <li><a href="tokens/dist/Metropolis.kt" download><b>Metropolis.kt</b></a>: Jetpack Compose <code>Metro</code> object for Android. Exemplars: <a href="https://github.com/rohanpaldesign/metropolis/tree/main/code/android">code/android</a>.</li>
-      </ul>
+      <h2 class="section-head">Design tokens — native</h2>
+      <p class="prose muted">The same values for desktop and mobile, so the look matches the web exactly.</p>
+      <div class="dl-grid">
+        <a class="dl" href="tokens/dist/Metropolis.xaml" download>
+          <span><span class="dl-name">Metropolis.xaml</span><span class="dl-desc">WinUI 3 / XAML ResourceDictionary — Windows</span></span>
+          <span class="dl-meta">XAML · 5 KB<span class="dl-arrow">↓</span></span>
+        </a>
+        <a class="dl" href="tokens/dist/Metropolis.swift" download>
+          <span><span class="dl-name">Metropolis.swift</span><span class="dl-desc">SwiftUI Metro enum — iOS</span></span>
+          <span class="dl-meta">Swift · 3 KB<span class="dl-arrow">↓</span></span>
+        </a>
+        <a class="dl" href="tokens/dist/Metropolis.kt" download>
+          <span><span class="dl-name">Metropolis.kt</span><span class="dl-desc">Jetpack Compose Metro object — Android</span></span>
+          <span class="dl-meta">Kotlin · 2 KB<span class="dl-arrow">↓</span></span>
+        </a>
+      </div>
     </section>
 
     <section class="section" data-enter>
       <h2 class="section-head">Figma kit</h2>
-      <p class="prose muted">A companion Figma kit, colour and type styles, light and dark variables, every icon and component, plus usage guidance, is on the way and will be published to the Figma Community at the beta launch. In the meantime, build the base from the tokens above and design from the live component specs.</p>
+      <div class="dl-grid">
+        <span class="dl soon">
+          <span><span class="dl-name">Metropolis Figma kit</span><span class="dl-desc">Styles, variables, every icon and component — publishing to the Figma Community at the beta launch</span></span>
+          <span class="dl-meta">coming soon</span>
+        </span>
+      </div>
     </section>
 
     <section class="section" data-enter>
-      <h2 class="section-head">Building with an AI agent?</h2>
-      <p class="prose muted">Point it at the repository. <a href="https://github.com/rohanpaldesign/metropolis/blob/main/AGENTS.md">AGENTS.md</a> gives the rules and a per-platform recipe; <a href="https://github.com/rohanpaldesign/metropolis/blob/main/components.json">components.json</a> is a machine-readable index of all 24 components, their states, classes, props and accessibility.</p>
-    </section>
-
-    <section class="section" data-enter>
-      <h2 class="section-head">Source</h2>
-      <p class="prose muted">Everything lives in the <a href="https://github.com/rohanpaldesign/metropolis">GitHub repository</a>, MIT-licensed. Clone it, read the <a href="https://github.com/rohanpaldesign/metropolis/blob/main/README.md">README</a>, or browse the <a href="changelog.html">changelog</a>.</p>
+      <h2 class="section-head">Everything</h2>
+      <p class="prose muted">The whole project — source, components and all — in one go.</p>
+      <div class="dl-grid">
+        <a class="dl" href="https://github.com/rohanpaldesign/metropolis/archive/refs/heads/main.zip" download>
+          <span><span class="dl-name">metropolis-main.zip</span><span class="dl-desc">The full repository as a zip</span></span>
+          <span class="dl-meta">ZIP<span class="dl-arrow">↓</span></span>
+        </a>
+        <a class="dl" href="https://github.com/rohanpaldesign/metropolis">
+          <span><span class="dl-name">View on GitHub</span><span class="dl-desc">Browse the source, or clone it — MIT-licensed</span></span>
+          <span class="dl-meta">repo<span class="dl-arrow">→</span></span>
+        </a>
+      </div>
     </section>
   </main>
 
