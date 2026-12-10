@@ -398,6 +398,7 @@
     el.addEventListener("pointerdown", e => { down = true; try { el.setPointerCapture(e.pointerId); } catch (_) {} set(e.clientX); });
     el.addEventListener("pointermove", e => { if (down) set(e.clientX); });
     window.addEventListener("pointerup", () => { down = false; });
+    el.addEventListener("click", e => set(e.clientX));   // fallback for environments that don't emit pointer events
   }
   const sFill = q(".w-scrub-fill"), sKnob = q(".w-scrub-knob"), times = qa(".w-times span"), TOTAL = 245; // 4:05
   wireBar(q(".w-scrub"), p => {

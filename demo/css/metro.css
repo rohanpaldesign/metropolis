@@ -480,9 +480,10 @@ body {
 .w-rate { display: flex; gap: 4px; margin-bottom: 18px; }
 .w-rate i { width: 16px; height: 16px; background: var(--chrome); clip-path: polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%); }
 .w-rate i.on { background: var(--accent); }
-.w-scrub { position: relative; height: 4px; background: var(--chrome); margin-bottom: 7px; }
-.w-scrub-fill { position: absolute; left: 0; top: 0; bottom: 0; width: 50%; background: var(--accent); }
-.w-scrub-knob { position: absolute; left: 50%; top: 50%; width: 10px; height: 10px; background: var(--accent); transform: translate(-50%,-50%); }
+.w-scrub { position: relative; height: 16px; margin-bottom: 2px; cursor: pointer; touch-action: none; }
+.w-scrub::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 4px; transform: translateY(-50%); background: var(--chrome); }
+.w-scrub-fill { position: absolute; left: 0; top: 50%; height: 4px; transform: translateY(-50%); width: 50%; background: var(--accent); }
+.w-scrub-knob { position: absolute; left: 50%; top: 50%; width: 12px; height: 12px; background: var(--accent); transform: translate(-50%,-50%); }
 .w-times { display: flex; justify-content: space-between; color: var(--subtle); font-size: 11px; margin-bottom: 18px; }
 .w-transport { display: flex; align-items: center; gap: 16px; }
 .w-tbtn { width: 44px; height: 44px; border: 2px solid var(--fg); background: 0; color: var(--fg); display: grid; place-items: center; border-radius: 50%; transition: background .12s, color .12s; }
@@ -529,8 +530,9 @@ body {
 .w-player-meta b { font-weight: 400; font-size: 13px; }
 .w-player-meta i { font-style: normal; color: var(--subtle); font-size: 11px; }
 .w-player-ctrl { display: flex; align-items: center; gap: 10px; }
-.w-player-bar { flex: 1; height: 3px; background: var(--chrome); position: relative; max-width: 300px; margin-left: auto; }
-.w-player-bar span { position: absolute; left: 0; top: 0; bottom: 0; width: 38%; background: var(--accent); }
+.w-player-bar { flex: 1; height: 14px; position: relative; max-width: 300px; margin-left: auto; cursor: pointer; touch-action: none; }
+.w-player-bar::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 3px; transform: translateY(-50%); background: var(--chrome); }
+.w-player-bar span { position: absolute; left: 0; top: 50%; height: 3px; transform: translateY(-50%); width: 38%; background: var(--accent); }
 
 /* ---- dialog ---- */
 .w-dialog-scrim { position: absolute; inset: 0; background: rgba(0,0,0,.5); display: grid; place-items: center; z-index: 5; }
