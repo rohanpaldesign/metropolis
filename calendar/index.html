@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calendar, Metropolis</title>
+<meta name="description" content="A keyboard-first calendar built on the Metropolis design system — Metro meets Cron.">
+<meta name="theme-color" content="#000000">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="../css/metropolis.css?v=57">
+<link rel="stylesheet" href="app.css?v=1">
+<link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="icon-192.png">
+</head>
+<body class="cal">
+  <header class="cal-top">
+    <div class="cal-top-l">
+      <button class="c-btn" id="btnToday" data-tilt>today</button>
+      <span class="cal-nav">
+        <button class="ico" id="btnPrev" aria-label="Previous">&lsaquo;</button>
+        <button class="ico" id="btnNext" aria-label="Next">&rsaquo;</button>
+      </span>
+      <h1 class="cal-title" id="calTitle">&nbsp;</h1>
+      <span class="cal-wk" id="calWeek"></span>
+    </div>
+    <div class="cal-top-r">
+      <nav class="cal-views" id="views" role="tablist" aria-label="Calendar view">
+        <button class="cv" data-view="day" role="tab" aria-selected="false">day</button>
+        <button class="cv" data-view="week" role="tab" aria-selected="true">week</button>
+        <button class="cv" data-view="month" role="tab" aria-selected="false">month</button>
+        <button class="cv" data-view="agenda" role="tab" aria-selected="false">agenda</button>
+      </nav>
+      <button class="c-btn cmdk" id="btnCmd" data-tilt title="Command menu — press K"><span>K</span> menu</button>
+      <button class="c-btn accent" id="btnNew" data-tilt>new event</button>
+      <button class="theme-toggle" aria-label="Switch theme" title="Switch theme"></button>
+    </div>
+  </header>
+
+  <div class="cal-shell">
+    <aside class="cal-rail" id="rail">
+      <div class="mini" id="mini"></div>
+      <section class="rail-block">
+        <p class="rail-h">what's next</p>
+        <div id="wnext"></div>
+      </section>
+      <section class="rail-block">
+        <p class="rail-h">calendars</p>
+        <div id="calList"></div>
+      </section>
+      <p class="rail-tip">press <kbd>?</kbd> for shortcuts</p>
+    </aside>
+    <main class="cal-main" id="main" tabindex="-1"></main>
+  </div>
+
+  <!-- event create / edit dialog -->
+  <div class="scrim" id="dlgScrim" hidden>
+    <form class="c-dialog cal-dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgH">
+      <div class="cal-dlg-top"><h4 id="dlgH">New event</h4><span class="cal-dlg-cal" id="dlgCalDot"></span></div>
+      <div class="c-field"><span class="c-flabel">title</span><input class="c-input" id="fTitle" autocomplete="off" placeholder="Add a title"></div>
+      <div class="cal-dlg-row">
+        <div class="c-toggle" id="fAllday" role="switch" aria-checked="false" tabindex="0"><span class="track"><span class="thumb"></span></span><span class="state">off</span></div>
+        <span class="cal-dlg-alllabel">all day</span>
+      </div>
+      <div class="cal-dlg-grid">
+        <div class="c-field"><span class="c-flabel">starts</span><input class="c-input" type="date" id="fSd"></div>
+        <div class="c-field cal-timecol"><span class="c-flabel">&nbsp;</span><input class="c-input" type="time" id="fSt"></div>
+        <div class="c-field"><span class="c-flabel">ends</span><input class="c-input" type="date" id="fEd"></div>
+        <div class="c-field cal-timecol"><span class="c-flabel">&nbsp;</span><input class="c-input" type="time" id="fEt"></div>
+      </div>
+      <div class="cal-dlg-grid2">
+        <div class="c-field"><span class="c-flabel">calendar</span><select class="c-input cal-select" id="fCal"></select></div>
+        <div class="c-field"><span class="c-flabel">reminder</span><select class="c-input cal-select" id="fRem">
+          <option value="-1">none</option><option value="0">at time of event</option><option value="5">5 min before</option>
+          <option value="10">10 min before</option><option value="30">30 min before</option><option value="60">1 hour before</option>
+          <option value="1440">1 day before</option></select></div>
+      </div>
+      <div class="c-field"><span class="c-flabel">location</span><input class="c-input" id="fLoc" autocomplete="off" placeholder="Add a location"></div>
+      <div class="c-field"><span class="c-flabel">notes</span><textarea class="c-input c-textarea" id="fNotes" rows="2"></textarea></div>
+      <div class="cal-dlg-foot">
+        <button type="button" class="c-link cal-del" id="fDelete" hidden>delete</button>
+        <span class="cal-spacer"></span>
+        <button type="button" class="c-btn" id="fCancel" data-tilt>cancel</button>
+        <button type="submit" class="c-btn accent" id="fSave" data-tilt>save</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- command menu -->
+  <div class="scrim cmd-scrim" id="cmdScrim" hidden>
+    <div class="cmd" role="dialog" aria-modal="true" aria-label="Command menu">
+      <input class="cmd-input" id="cmdInput" autocomplete="off" spellcheck="false"
+             placeholder="Type a command, or an event like &ldquo;Lunch tomorrow 12-1pm&rdquo;">
+      <div class="cmd-list" id="cmdList"></div>
+    </div>
+  </div>
+
+  <!-- keyboard shortcuts help -->
+  <div class="scrim" id="helpScrim" hidden>
+    <div class="help" role="dialog" aria-modal="true" aria-labelledby="helpH">
+      <h4 id="helpH">Keyboard shortcuts</h4>
+      <div class="help-grid" id="helpGrid"></div>
+      <div class="cal-dlg-foot"><span class="cal-spacer"></span><button class="c-btn" id="helpClose" data-tilt>close</button></div>
+    </div>
+  </div>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
+  <script src="../js/metropolis.js?v=45"></script>
+  <script src="app.js?v=1"></script>
+  <script>if ("serviceWorker" in navigator) { window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(()=>{})); }</script>
+</body>
+</html>
