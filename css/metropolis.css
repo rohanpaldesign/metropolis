@@ -707,3 +707,29 @@ details.appcard .shot-cap { color: var(--faint); font-size: var(--t-caption); pa
   details.appcard[open] .shot-cap { animation: capRise .4s var(--ease-out) .36s both; }
   @keyframes capRise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 }
+
+/* ---- date & time pickers (c-datepick / c-timepick) ---- */
+.c-datepick, .c-timepick { width: 100%; background: var(--chrome); color: var(--fg); border: 2px solid var(--line); font-family: inherit; font-size: var(--t-sub); font-weight: 300; padding: 10px 12px; text-align: left; cursor: pointer; display: inline-flex; align-items: center; }
+.c-datepick:hover, .c-timepick:hover { border-color: var(--subtle); }
+.c-datepick:focus, .c-timepick:focus { outline: 0; border-color: var(--accent); }
+.mp-pop { position: fixed; z-index: 95; background: var(--chrome); border: 1px solid var(--line); box-shadow: 0 14px 38px rgba(0,0,0,.5); }
+.mp-datepop { width: 256px; padding: 10px; }
+.mp-dp-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+.mp-dp-title { font-size: var(--t-body); color: var(--fg); text-transform: lowercase; }
+.mp-dp-nav { background: none; border: 0; color: var(--subtle); font-size: 20px; line-height: 1; cursor: pointer; width: 30px; height: 30px; }
+.mp-dp-nav:hover { color: var(--fg); }
+.mp-dp-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 1px; }
+.mp-dp-dow { text-align: center; font-size: 11px; color: var(--faint); padding: 3px 0; }
+.mp-dp-day { background: none; border: 0; color: var(--subtle); aspect-ratio: 1; cursor: pointer; font-family: inherit; font-size: 13px; }
+.mp-dp-day:hover { background: var(--line); color: var(--fg); }
+.mp-dp-day.other { color: var(--faint); }
+.mp-dp-day.today { color: var(--accent); }
+.mp-dp-day.sel { background: var(--accent); color: #fff; }
+.mp-timepop { width: 150px; max-height: 248px; overflow-y: auto; padding: 4px 0; }
+.mp-tp-opt { display: block; width: 100%; background: none; border: 0; color: var(--subtle); text-align: left; padding: 8px 16px; cursor: pointer; font-family: inherit; font-size: var(--t-body); }
+.mp-tp-opt:hover { background: var(--line); color: var(--fg); }
+.mp-tp-opt.sel { color: var(--accent); }
+
+/* softer toggle off-state (on-state keeps the accent) */
+.c-toggle .track { border-color: var(--subtle); }
+.c-toggle .thumb { background: var(--subtle); }

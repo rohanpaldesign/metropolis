@@ -4,6 +4,22 @@ All notable changes to Metropolis are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project
 follows [Semantic Versioning](https://semver.org).
 
+## [1.1.0] - 2026-12-11
+
+### Added
+- **Date & time pickers** (`.c-datepick`, `.c-timepick`) — the pointer control
+  the date & time component had only described before. A field shows the set
+  value and opens a small surface: a flat month grid for a date, a scrollable
+  list of times for a time. `metropolis.js` wires every picker on load, fills
+  `.pk-val` from `data-value` (`YYYY-MM-DD` / 24-hour `HH:MM`), and fires a
+  bubbling `change`; `Metro.datePicker`, `Metro.timePicker` and
+  `Metro.autowirePickers` wire fields added later. The date & time page now
+  demos both live, and `components.json` lists the new classes.
+
+### Changed
+- **Toggle off-state** softened — the off track and thumb use `--subtle` rather
+  than the full foreground, so an off toggle reads as quietly inactive.
+
 ## [1.0.0] - 2026-12-08
 
 The first complete, adoptable release: the full component catalog, patterns,

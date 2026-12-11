@@ -208,7 +208,7 @@
       "native": "tokens+exemplar",
       "a11y": [
         "Associate label with field (wrap or for/id).",
-        "Focus state must not rely on colour alone \u2014 the border also thickens/changes.",
+        "Focus state must not rely on colour alone — the border also thickens/changes.",
         "Placeholder is not a label."
       ]
     },
@@ -337,18 +337,22 @@
       "name": "date & time",
       "category": "input",
       "page": "datetime.html",
-      "purpose": "Ordered, looping values picked on flickable wheels, one column per part.",
-      "rule": "Use wheels for date/time; show the resolved value plainly in the field.",
+      "purpose": "Pick a date or time: a field that opens a flat month grid or a times list on pointer, flickable wheels on touch.",
+      "rule": "On pointer use the picker fields (.c-datepick/.c-timepick); on touch use wheels. Show the resolved value plainly in the field.",
       "states": [
         "field",
-        "open wheels",
+        "focus",
+        "open (date grid)",
+        "open (time list)",
         "selected"
       ],
       "web": {
         "classes": [
+          "c-datepick",
+          "c-timepick",
+          "pk-val",
           "c-field",
           "c-flabel",
-          "c-input",
           "c-wheel",
           "c-wheels"
         ],
@@ -360,8 +364,10 @@
       },
       "native": "tokens+spec",
       "a11y": [
-        "Provide a typable fallback for accessibility.",
-        "Announce the selected value."
+        "Fields are real buttons; name them via a wrapping label or aria-label.",
+        "Keep the accent focus ring; let arrow keys move the date grid.",
+        "Announce the selected value and update it on change.",
+        "Provide a typable fallback where wheels are used."
       ]
     },
     {
@@ -431,7 +437,7 @@
       "category": "feedback",
       "page": "badge.html",
       "purpose": "A small count riding on a tile or icon: unread mail, missed calls, updates waiting.",
-      "rule": "The quietest notification \u2014 a single number; don't overload with text.",
+      "rule": "The quietest notification — a single number; don't overload with text.",
       "states": [
         "count",
         "glyph",
@@ -755,7 +761,7 @@
       "category": "layout",
       "page": "map.html",
       "purpose": "Mostly someone else's pixels: let the map be the map and add only flat, accent pins.",
-      "rule": "Restraint \u2014 no chrome bolted on top of the map.",
+      "rule": "Restraint — no chrome bolted on top of the map.",
       "states": [
         "map",
         "pin"

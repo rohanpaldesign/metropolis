@@ -1,5 +1,24 @@
-<!-- Metropolis · datetime, web reference. Requires css/metropolis.css (+ js/metropolis.js). -->
+<!-- Metropolis · datetime, web reference. Requires css/metropolis.css + js/metropolis.js. -->
 
+<!-- Pointer control: fields that open a month grid / a times list.
+     metropolis.js wires every .c-datepick / .c-timepick on load,
+     fills .pk-val from data-value, and fires a bubbling "change". -->
+<label class="c-field" style="max-width:184px">
+  <span class="c-flabel">date</span>
+  <button class="c-datepick" data-value="2026-06-21"><span class="pk-val"></span></button>
+</label>
+
+<label class="c-field" style="max-width:132px">
+  <span class="c-flabel">time</span>
+  <button class="c-timepick" data-value="09:30"><span class="pk-val"></span></button>
+</label>
+
+<!-- Read the value back from el.dataset.value on "change".
+     Wire a picker added after load:  Metro.datePicker(el) / Metro.timePicker(el)
+     Wire a whole subtree:            Metro.autowirePickers(root) -->
+
+<!-- Touch presentation: looping wheels, one column per part.
+     Centre row carries .now (accent); neighbours carry .dim. -->
 <div class="c-wheels">
   <div class="c-wheel">
     <span class="dim">May</span>

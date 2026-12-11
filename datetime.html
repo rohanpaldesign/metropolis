@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Date &amp; time, Metropolis</title>
 <meta name="description" content="The date and time pickers in Metropolis: looping wheels of values, one column each, the current value in the accent.">
-<link rel="stylesheet" href="css/metropolis.css?v=52">
+<link rel="stylesheet" href="css/metropolis.css?v=58">
 <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
@@ -28,7 +28,15 @@
   <main class="page">
     <p class="crumb"><a href="components.html">components</a> / date &amp; time</p>
     <h1 class="page-title" data-enter style="margin-top:10px">date &amp; time</h1>
-    <p class="lead" data-enter>Setting a date or a time is a special kind of picking: the values are ordered and they loop. Metro answers it with wheels, one column per part, that you flick up and down. The value in the centre, in the accent, is the one that is set.</p>
+    <p class="lead" data-enter>Setting a date or a time is a special kind of picking: the values are ordered and they loop. On touch, Metro answers with wheels, one column per part, that you flick up and down — the value in the centre, in the accent, is the one that is set. With a pointer, the same job is quieter as a field that drops a small surface: a flat month grid for a date, a short list of times. Both are below.</p>
+
+    <div class="ctx-frame" data-enter style="margin-top:26px">
+      <p class="ctx-ex-label">try the pointer control — click a field to open its picker</p>
+      <div class="row" style="gap:16px;align-items:flex-start;flex-wrap:wrap;justify-content:center">
+        <label class="c-field" style="margin:0;max-width:184px"><span class="c-flabel">date</span><button class="c-datepick" data-value="2026-06-21"><span class="pk-val"></span></button></label>
+        <label class="c-field" style="margin:0;max-width:132px"><span class="c-flabel">time</span><button class="c-timepick" data-value="09:30"><span class="pk-val"></span></button></label>
+      </div>
+    </div>
 
     <div class="ptabs" data-enter>
       <div class="ptabs-bar" role="tablist" aria-label="Section">
@@ -81,16 +89,16 @@
               </div>
             </div>
             <div class="ctx-panel" role="tabpanel" data-ctx="web" hidden>
-              <p class="prose muted">With a pointer and keyboard, typing is often faster than spinning. Offer a plain text field in the locale's format alongside the wheels, and let a scroll or the arrow keys drive a column when the pointer is over it.</p>
+              <p class="prose muted">With a pointer, a field that drops a small surface beats a wheel you cannot flick. The <code>.c-datepick</code> field opens a flat month grid — the Metro way to browse a month; <code>.c-timepick</code> opens a short, scrollable list of times. Each field shows the value it holds, and both are real buttons you can reach and open from the keyboard.</p>
               <ul class="anatomy">
-                <li><b>Type</b>: a text field in the locale format, for quick entry.</li>
-                <li><b>Scroll</b>: the wheel under the pointer responds to the wheel gesture.</li>
-                <li><b>Keyboard</b>: arrows move a focused column; Enter confirms.</li>
-                <li><b>Calendar</b>: offer a grid when browsing beats dialling.</li>
+                <li><b>Field</b>: shows the set value; a click or Enter drops the surface just below it.</li>
+                <li><b>Date</b>: a flat month grid with <code>&lsaquo; &rsaquo;</code> to move months; the set day sits in the accent.</li>
+                <li><b>Time</b>: a scrollable list at a fixed step, opened scrolled to the set time, which is in the accent.</li>
+                <li><b>Dismiss</b>: a pick closes the surface; so does Escape, a click away, or a scroll.</li>
               </ul>
               <div class="ctx-ex">
-                <p class="ctx-ex-label">example: type the date, or pick with the wheels</p>
-                <div class="ctx-frame"><div class="row" style="align-items:flex-start;gap:18px"><label class="c-field" style="margin:0"><span class="c-flabel">date</span><input class="c-input" value="2011-06-21" style="max-width:150px"></label><div class="c-wheels" style="margin-top:0"><div class="c-wheel"><span class="dim">May</span><span class="now">Jun</span><span class="dim">Jul</span></div><div class="c-wheel"><span class="dim">20</span><span class="now">21</span><span class="dim">22</span></div><div class="c-wheel"><span class="dim">2010</span><span class="now">2011</span><span class="dim">2012</span></div></div></div></div>
+                <p class="ctx-ex-label">example: click a field to open its picker</p>
+                <div class="ctx-frame"><div class="row" style="align-items:flex-start;gap:16px;justify-content:center"><label class="c-field" style="margin:0;max-width:184px"><span class="c-flabel">starts</span><button class="c-datepick" data-value="2026-06-21"><span class="pk-val"></span></button></label><label class="c-field" style="margin:0;max-width:132px"><span class="c-flabel">at</span><button class="c-timepick" data-value="14:00"><span class="pk-val"></span></button></label></div></div>
               </div>
             </div>
           </div>
@@ -124,7 +132,19 @@
       <!-- ===================== SPECS ===================== -->
       <div class="ppanel" role="tabpanel" data-tab="specs" hidden>
         <section class="section">
-          <h2 class="section-head">Anatomy</h2>
+          <h2 class="section-head">The pointer pickers</h2>
+          <p class="prose muted">The field is a flat button on the chrome fill with a 2px outline, square like every Metro control; its border goes to the accent on focus. The surface floats on the same fill behind a hairline edge, placed just below the field and clamped to the viewport.</p>
+          <div class="code">field:     square, 2px outline, chrome fill, 10/12 padding
+           border → accent on focus
+date pop:  256px wide · 7-column month grid
+           &lsaquo; &rsaquo; month nav · selected day on the accent
+time pop:  150px wide · up to 248px tall, then scrolls
+           15-minute step · selected time in the accent
+value:     data-value — YYYY-MM-DD · HH:MM (24-hour)
+dismiss:   a pick, Escape, a click away, or a scroll</div>
+        </section>
+        <section class="section">
+          <h2 class="section-head">The touch wheels</h2>
           <p class="prose muted">Each column is a looping list: flick past December and January comes round again. Only the selected row is in the accent; its neighbours are faint, which both shows where you are and hints that there is more in each direction. Columns are ordered the way the locale writes the value.</p>
           <div class="code">columns:  one per part (month / day / year)
 selected: centre row, accent colour
@@ -143,8 +163,24 @@ order:    follows the locale's date format</div>
           </div>
           <div class="langsw-panel" role="tabpanel" data-lang="web">
         <section class="section">
-          <h2 class="section-head">Markup</h2>
-          <p class="prose muted">The wheels are a row of <code>.c-wheel</code> columns inside a <code>.c-wheels</code> group. Each column holds its values; the centre one carries <code>now</code> and the neighbours <code>dim</code>. This is the mobile presentation; see accessibility for how to back it with a real control.</p>
+          <h2 class="section-head">Markup — the pickers</h2>
+          <p class="prose muted">A picker is a <code>&lt;button&gt;</code> with <code>.c-datepick</code> or <code>.c-timepick</code> and its value in <code>data-value</code> — a date as <code>YYYY-MM-DD</code>, a time as 24-hour <code>HH:MM</code>. An inner <code>.pk-val</code> span holds the text the field shows. The script wires every picker on load: it fills that span from the value, opens the surface on click, and fires a bubbling <code>change</code> when a value is set.</p>
+          <div class="code">&lt;button class="c-datepick" data-value="2026-06-21"&gt;
+  &lt;span class="pk-val"&gt;&lt;/span&gt;
+&lt;/button&gt;
+
+&lt;button class="c-timepick" data-value="09:30"&gt;
+  &lt;span class="pk-val"&gt;&lt;/span&gt;
+&lt;/button&gt;</div>
+          <p class="prose muted" style="margin-top:16px">Read the value back from <code>el.dataset.value</code> when <code>change</code> fires. Pickers added after load are wired through the API.</p>
+          <div class="code">Metro.datePicker(el);          // wire one date field
+Metro.timePicker(el);          // wire one time field
+Metro.autowirePickers(root);   // wire a whole subtree</div>
+        </section>
+
+        <section class="section">
+          <h2 class="section-head">Markup — the touch wheels</h2>
+          <p class="prose muted">On touch the value is a row of <code>.c-wheel</code> columns inside a <code>.c-wheels</code> group. Each column holds its values; the centre one carries <code>now</code> and the neighbours <code>dim</code>. See accessibility for backing it with a real control.</p>
           <div class="code">&lt;div class="c-wheels"&gt;
   &lt;div class="c-wheel"&gt;
     &lt;span class="dim"&gt;May&lt;/span&gt;
@@ -158,11 +194,13 @@ order:    follows the locale's date format</div>
 
         <section class="section">
           <h2 class="section-head">Classes</h2>
-          <ul class="anatomy" style="max-width:52ch">
-            <li><b>.c-wheels</b>: the row of columns.</li>
-            <li><b>.c-wheel</b>: one looping column (a part of the value).</li>
-            <li><b>.now</b>: the selected centre row, in the accent.</li>
-            <li><b>.dim</b>: the faint neighbour rows, a preview of the loop.</li>
+          <ul class="anatomy" style="max-width:56ch">
+            <li><b>.c-datepick</b>: the date field button; opens a flat month grid.</li>
+            <li><b>.c-timepick</b>: the time field button; opens a scrollable list.</li>
+            <li><b>.pk-val</b>: the span inside a field that shows the set value.</li>
+            <li><b>data-value</b>: the held value — <code>YYYY-MM-DD</code> or <code>HH:MM</code>.</li>
+            <li><b>.c-wheels</b> / <b>.c-wheel</b>: the touch row, and one looping column.</li>
+            <li><b>.now</b> / <b>.dim</b>: the selected centre row, and the faint neighbours.</li>
           </ul>
         </section>
       </div>
@@ -190,7 +228,18 @@ order:    follows the locale's date format</div>
       <!-- ===================== ACCESSIBILITY ===================== -->
       <div class="ppanel" role="tabpanel" data-tab="a11y" hidden>
         <section class="section">
-          <h2 class="section-head">Accessibility</h2>
+          <h2 class="section-head">The pickers</h2>
+          <p class="prose muted">Both fields are real <code>&lt;button&gt;</code>s, so they focus and open from the keyboard, and the days and times inside the surface are buttons too. A product finishes the control like this:</p>
+          <ul class="anatomy" style="max-width:58ch">
+            <li><b>Name the field</b>: tie the visible label to the button — wrap both in a <code>&lt;label&gt;</code>, or add an <code>aria-label</code> — so it is announced as a date or time, not a bare button.</li>
+            <li><b>Keep focus visible</b>: the field's border turns to the accent on focus; if you restyle it, replace that cue.</li>
+            <li><b>Arrow the grid</b>: for full parity let the arrow keys move between days; the surface already closes on Escape, a click away, or a scroll.</li>
+            <li><b>Announce the value</b>: expose the composed date or time, and update it on the <code>change</code> event.</li>
+            <li><b>Not colour alone</b>: the set day and time are marked by the accent fill and their position, not hue alone.</li>
+          </ul>
+        </section>
+        <section class="section">
+          <h2 class="section-head">The touch wheels</h2>
           <p class="prose muted">The wheels are a visual presentation and are marked <code>aria-hidden</code> in the demo; the real value must come from a control that can be typed, announced and validated.</p>
           <ul class="anatomy" style="max-width:56ch">
             <li><b>Back it with a real control</b>: on the web, pair the wheels with <code>&lt;input type="date"&gt;</code> / <code>&lt;input type="time"&gt;</code>, or labelled selects per column, so the value is keyboard-entered and announced.</li>
@@ -222,6 +271,6 @@ order:    follows the locale's date format</div>
     <div>Designed and built by <a href="https://github.com/rohanpaldesign">Rohan Pal</a> &middot; open-source, MIT. &middot; <a href="changelog.html">changelog</a></div>
     <div class="note">Not affiliated with or endorsed by Microsoft.</div>
   </footer>
-  <script src="js/metropolis.js?v=45"></script>
+  <script src="js/metropolis.js?v=47"></script>
 </body>
 </html>

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Changelog, Metropolis</title>
 <meta name="description" content="What changed in Metropolis, by version. Semantic versioning, newest first.">
-<link rel="stylesheet" href="css/metropolis.css?v=52">
+<link rel="stylesheet" href="css/metropolis.css?v=58">
 <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
@@ -27,6 +27,15 @@
   <main class="page">
     <h1 class="page-title" data-enter>changelog</h1>
     <p class="lead" data-enter>What changed, newest first. Metropolis follows <a href="https://semver.org">semantic versioning</a>: a new component or token is a minor release, a breaking change to a token name or a class contract is a major one.</p>
+
+    <section class="section" data-enter>
+      <h2 class="section-head">1.1.0 <span style="color:var(--faint);font-size:var(--t-sub)">&middot; 2026-12-11</span></h2>
+      <p class="prose muted">The date &amp; time component grows its pointer control: real, interactive pickers to sit beside the touch wheels.</p>
+      <ul class="anatomy" style="max-width:62ch">
+        <li><b>Added, date &amp; time pickers</b>: <code>.c-datepick</code> opens a flat month grid, <code>.c-timepick</code> a scrollable list of times. The script wires every picker on load, shows the value from <code>data-value</code>, and fires a bubbling <code>change</code>; <code>Metro.datePicker</code> / <code>Metro.timePicker</code> / <code>Metro.autowirePickers</code> wire fields added later. The date &amp; time page demos both live.</li>
+        <li><b>Changed</b>: the toggle off-state softened to <code>--subtle</code>, so an off toggle reads as quietly inactive rather than in full foreground.</li>
+      </ul>
+    </section>
 
     <section class="section" data-enter>
       <h2 class="section-head">1.0.0 <span style="color:var(--faint);font-size:var(--t-sub)">&middot; 2026-12-08</span></h2>
@@ -72,6 +81,6 @@
     <div>Designed and built by <a href="https://github.com/rohanpaldesign">Rohan Pal</a> &middot; open-source, MIT. &middot; <a href="changelog.html">changelog</a></div>
     <div class="note">Not affiliated with or endorsed by Microsoft.</div>
   </footer>
-  <script src="js/metropolis.js?v=45"></script>
+  <script src="js/metropolis.js?v=47"></script>
 </body>
 </html>
