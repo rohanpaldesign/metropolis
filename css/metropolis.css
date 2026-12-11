@@ -730,6 +730,8 @@ details.appcard .shot-cap { color: var(--faint); font-size: var(--t-caption); pa
 .mp-tp-opt:hover { background: var(--line); color: var(--fg); }
 .mp-tp-opt.sel { color: var(--accent); }
 
-/* softer toggle off-state (on-state keeps the accent) */
-.c-toggle .track { border-color: var(--subtle); }
-.c-toggle .thumb { background: var(--subtle); }
+/* toggle off-state: a faint-filled, subtle-outlined track with a crisp
+   foreground thumb, so track and thumb stay distinct in both themes
+   (on-state keeps the accent via higher-specificity rules above) */
+.c-toggle .track { border-color: var(--subtle); background: var(--line); }
+.c-toggle .thumb { background: var(--fg); }
